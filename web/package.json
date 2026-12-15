@@ -2,7 +2,7 @@
   "name": "retailsense-web",
   "private": true,
   "version": "0.1.0",
-  "description": "RetailSense • S1 — reprodução 3D somente leitura de uma visita sintética",
+  "description": "RetailSense • reprodução 3D somente leitura (S1) e simulador conectado à API local (S2)",
   "type": "module",
   "engines": {
     "node": ">=20.19"
@@ -12,7 +12,8 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "typecheck": "tsc -b --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:integration": "vitest run --config vitest.integration.config.ts"
   },
   "dependencies": {
     "ajv": "^8.20.0",

@@ -37,4 +37,26 @@ npm run typecheck
 npm run build
 npm run dev      # http://127.0.0.1:5173/  (?webgl=0 força a tabela)
 ```
-Atalhos: Espaço reproduz/pausa, ← → navegam por evento. Para os testes Python no Windows use `$env:PYTHONUTF8=1`. S2 (modo conectado, proxy /v1) ainda não iniciado.
+Atalhos: Espaço reproduz/pausa, ← → navegam por evento. Para os testes Python no Windows use `$env:PYTHONUTF8=1`. Continuação na seção S2 abaixo.
+
+## Entrega S2 • 15/12/2026 — simulador conectado à API
+Requisito: docs/twin/07-entregas.md S2 (“nova visita com IDs próprios, revisão humana e recuperação após retry”) e docs/twin/04-integracao.md. Decisão em ADR-012. API v0.2, contratos, exemplos e arquivos Python inalterados. Replay S1 mantido somente leitura.
+
+**Arquivos.** Novos em web/: `src/Root.tsx` (alternância de modo, `?modo=conectado`), `src/services/retailApi.ts` (cliente REST, retry, perda simulada de retorno), `src/features/connected/` (roteiro, execução, percurso, painéis, tela), `src/components/TopBar.tsx` e `SceneBoundary.tsx` (extraídos de App.tsx), `src/motion.ts`, `vitest.integration.config.ts`. Alterados: App.tsx, main.tsx, VisitCart.tsx, StoreScene.tsx e engine.ts (rótulo do avatar), styles.css, index.html (título), package.json (script), tsconfig.json, vite.config.ts (proxy /v1 e leitura de examples/visita.json).
+
+**Comandos e resultados.**
+- Raiz: `python -m unittest` com `PYTHONUTF8=1` → 17 testes OK.
+- `npm test` → 10 arquivos, 90 testes aprovados (59 de S1 e 31 novos). `npm run typecheck` → 0 erros. `npm run build` → aprovado; chaves de laboratório e rota /v1/events só no chunk ConnectedApp.
+- `npm run test:integration` contra a API real em banco descartável → 7 testes aprovados: retorno perdido sem unidade duplicada no carrinho e no funil, três perdas e recuperação, três decisões de revisão com saída bloqueada (409), dois revisores concorrentes, sessão invisível para a loja sul (404).
+- Chrome headless (evidence/s2/s2.mjs, browser-report.json): visita com divergência, revisão e encerramento em R$ 29,90; API desligada de fato no meio da visita → três envios idênticos, fora de sincronia, API religada e mesmo corpo aceito; retorno perdido na saída → “já gravado”; 0 POST no replay e ao criar a execução; celular 390 px sem rolagem horizontal, operado por teclado; `?webgl=0` utilizável. Os únicos erros de console são os três 502 da queda provocada.
+
+**Falhas encontradas e corrigidas.** Contador de tentativas ignorava o reenvio manual. Leitura de baixa confiança aparecia como “Pegou arroz” antes da revisão. Avatar rotulado V01 fora do replay. Mensagem repetia o código HTTP.
+
+**Limitações.** Recarregar a página perde a execução na tela; a sessão fica aberta no banco e fora do funil, que só conta encerradas. Trocar de modo preserva a execução. Estoque não é compartilhado entre visitas (S3). Simulador e revisor estão na mesma tela e as chaves não autenticam uma pessoa. A API não registra justificativa da revisão. O funil soma todas as visitas encerradas do banco em uso. test:integration não está no workflow de CI.
+
+**Executar localmente.** Dois terminais, a partir da raiz:
+```powershell
+$env:RETAIL_DB="s2-lab.sqlite"; .\.venv\Scripts\python.exe -m uvicorn app:app --host 127.0.0.1 --port 8000
+cd web; npm ci; npm run dev      # http://127.0.0.1:5173/?modo=conectado
+```
+Com a API no ar, `npm run test:integration` grava visitas no banco indicado em RETAIL_DB. Use um banco descartável. Para outra porta, defina RETAIL_API_PORT no terminal do Vite.

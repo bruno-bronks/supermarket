@@ -18,10 +18,12 @@ export interface StoreSceneProps {
   resetToken: number;
   reducedMotion: boolean;
   onWebGLError(msg: string): void;
+  /** Rótulo do avatar, fixado na criação da cena. */
+  rotuloCliente?: string;
 }
 
 export function StoreScene(props: StoreSceneProps): JSX.Element {
-  const { store, frames, t, estoque, cart, selection, view, focusToken, resetToken, reducedMotion } = props;
+  const { store, frames, t, estoque, cart, selection, view, focusToken, resetToken, reducedMotion, rotuloCliente = 'V01' } = props;
   const containerRef = useRef<HTMLDivElement>(null);
   const engineRef = useRef<SceneEngine | null>(null);
 
@@ -41,6 +43,7 @@ export function StoreScene(props: StoreSceneProps): JSX.Element {
     try {
       engine = new SceneEngine(container, store, {
         onSelect: (id) => latest.current.onSelect(id),
+        rotuloAvatar: latest.current.rotuloCliente,
       });
     } catch (e) {
       latest.current.onWebGLError(e instanceof Error ? e.message : String(e));
@@ -102,7 +105,7 @@ export function StoreScene(props: StoreSceneProps): JSX.Element {
       ref={containerRef}
       className="scene-canvas"
       role="img"
-      aria-label={`Planta 3D da loja ${store.id} com gôndolas ${ids} e o cliente V01`}
+      aria-label={`Planta 3D da loja ${store.id} com gôndolas ${ids} e o cliente ${rotuloCliente}`}
     />
   );
 }

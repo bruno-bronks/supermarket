@@ -1,0 +1,20 @@
+
+> retailsense-web@0.1.0 test:integration
+> vitest run --config vitest.integration.config.ts --reporter=verbose
+
+
+ RUN  v5.1.2 C:/Users/bruno.antunes/Documents/Projetos/SmartMarket/web
+
+ ✓ src/features/connected/api.integration.ts > S2 contra a API real > retorno perdido após gravar: uma unidade só, também no funil 442ms
+ ✓ src/features/connected/api.integration.ts > S2 contra a API real > três retornos perdidos: fora de sincronia e recuperação com o mesmo ID 126ms
+ ✓ src/features/connected/api.integration.ts > S2 contra a API real > divergência bloqueia a saída até o revisor decidir pegar 222ms
+ ✓ src/features/connected/api.integration.ts > S2 contra a API real > divergência bloqueia a saída até o revisor decidir devolver 161ms
+ ✓ src/features/connected/api.integration.ts > S2 contra a API real > divergência bloqueia a saída até o revisor decidir ignorar 195ms
+ ✓ src/features/connected/api.integration.ts > S2 contra a API real > dois revisores: a segunda decisão é recusada e o estado da API é adotado 214ms
+ ✓ src/features/connected/api.integration.ts > S2 contra a API real > a sessão não é visível para a outra loja 43ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  11:55:40
+   Duration  3.13s (tests 71%, transform 24%, import 4%, worker 1%)
+

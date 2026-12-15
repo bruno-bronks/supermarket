@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import type { Replay } from './replay/types';
 import type { LoadResult } from './data';
 import { frameIndexAt, nextEventTime, prevEventTime } from './replay/clock';
@@ -10,22 +10,12 @@ import { ShelfInspector } from './components/ShelfInspector';
 import { EventLog } from './components/EventLog';
 import { AccessibleReplay } from './components/AccessibleReplay';
 import { SummaryPanel } from './components/SummaryPanel';
+import { SceneBoundary } from './components/SceneBoundary';
+import { TopBar } from './components/TopBar';
+import { prefersReducedMotion } from './motion';
 
 // Three.js fica em chunk separado: a tabela funciona mesmo se a cena não carregar.
 const StoreScene = lazy(() => import('./scene/StoreScene').then((m) => ({ default: m.StoreScene })));
-
-class SceneBoundary extends Component<{ onError(msg: string): void; children: ReactNode }, { failed: boolean }> {
-  state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  componentDidCatch(err: unknown) {
-    this.props.onError(err instanceof Error ? err.message : String(err));
-  }
-  render() {
-    return this.state.failed ? null : this.props.children;
-  }
-}
 
 const SELECTABLE = [
   { id: 'A', label: 'A • Café' },
@@ -33,10 +23,6 @@ const SELECTABLE = [
   { id: 'M', label: 'M • Mista' },
   { id: 'V01', label: 'Cliente V01' },
 ];
-
-function prefersReducedMotion() {
-  return typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-}
 
 export default function App({ data }: { data: LoadResult }) {
   if (!data.ok) {
@@ -250,21 +236,5 @@ function Player({ replay }: { replay: Replay }) {
       </main>
       <div className="sr-only" aria-live="polite" aria-atomic="true">{announce}</div>
     </div>
-  );
-}
-
-function TopBar({ storeId, clock, total }: { storeId: string; clock: string; total: number | null }) {
-  return (
-    <header className="topbar">
-      <div className="brand">
-        <span className="logo" aria-hidden="true">◆</span> Bronk’s IA <span className="product">RetailSense</span>
-      </div>
-      <dl className="topbar-meta">
-        <div><dt>Loja</dt><dd>{storeId}</dd></div>
-        <div><dt>Modo</dt><dd><span className="mode"><span aria-hidden="true">▶</span> Replay • somente leitura</span></dd></div>
-        <div><dt>Relógio</dt><dd><time className="clock">{clock}</time></dd></div>
-        {total !== null && <div><dt>Total V01</dt><dd className="topbar-total">{formatBRL(total)}</dd></div>}
-      </dl>
-    </header>
   );
 }

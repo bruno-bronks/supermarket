@@ -1,0 +1,84 @@
+{
+ "erros": [
+  "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+  "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+  "Failed to load resource: the server responded with a status of 502 (Bad Gateway)"
+ ],
+ "http4xx5xx": [
+  "502 /v1/events",
+  "502 /v1/events",
+  "502 /v1/events"
+ ],
+ "subidaApiMs": [
+  4173,
+  48959
+ ],
+ "replay": {
+  "total": "R$ 24,90",
+  "posts": 0
+ },
+ "postsAoIniciar": 0,
+ "pendencia": {
+  "situacao": "⚠\nAguardando revisão",
+  "total": "R$ 24,90",
+  "mensagem": "s2-tz1k4g0mnz-3 confirmado pela API. Há uma pendência: o revisor precisa decidir."
+ },
+ "aposRevisao": {
+  "situacao": "●\nPronta",
+  "total": "R$ 0,00",
+  "mensagem": "s2-tz1k4g0mnz-4 confirmado pela API."
+ },
+ "apiForaDoAr": {
+  "situacao": "⚠\nFora de sincronia",
+  "total": "R$ 0,00",
+  "mensagem": "Fora de sincronia após 3 tentativa(s) de s2-tz1k4g0mnz-5: API fora do ar ou com falha (HTTP 502). A API pode ou não ter gravado.",
+  "posts": 3,
+  "corposIguais": true
+ },
+ "recuperado": {
+  "situacao": "●\nPronta",
+  "total": "R$ 29,90",
+  "mensagem": "s2-tz1k4g0mnz-5 confirmado pela API.",
+  "mesmoCorpo": true
+ },
+ "final": {
+  "situacao": "✔\nEncerrada",
+  "total": "R$ 29,90",
+  "mensagem": "s2-tz1k4g0mnz-6 já estava gravado. Nenhuma unidade foi somada de novo. Visita encerrada."
+ },
+ "linhas": [
+  "s2-tz1k4g0mnz-1\tedge\tAbriu a visita\t1\t✔ aplicado\tR$ 0,00",
+  "s2-tz1k4g0mnz-2\tedge\tPegou café\t1\t✔ aplicado\tR$ 24,90",
+  "s2-tz1k4g0mnz-3\tedge\tConflito câmera × balança café\t1\t⚠ pendente\tR$ 24,90",
+  "s2-tz1k4g0mnz-4\trevisor\tRevisão: confirmar devolução\t1\t✔ aplicado\tR$ 0,00",
+  "s2-tz1k4g0mnz-5\tedge\tPegou arroz\t4\t✔ aplicado\tR$ 29,90",
+  "s2-tz1k4g0mnz-6\tedge\tSaiu da loja\t2\t↻ já gravado\tR$ 29,90"
+ ],
+ "funil": [
+  "Café\t1\t1\t1\t0\t0%",
+  "Leite\t0\t0\t0\t0\tsem amostra",
+  "Arroz\t1\t1\t0\t1\t100%"
+ ],
+ "ids": [
+  "s2-tz1k4g0mnz-1",
+  "s2-tz1k4g0mnz-2",
+  "s2-tz1k4g0mnz-3",
+  "s2-tz1k4g0mnz-4",
+  "s2-tz1k4g0mnz-5",
+  "s2-tz1k4g0mnz-5",
+  "s2-tz1k4g0mnz-5",
+  "s2-tz1k4g0mnz-5",
+  "s2-tz1k4g0mnz-6",
+  "s2-tz1k4g0mnz-6"
+ ],
+ "mobile": {
+  "scrollWidth": 390,
+  "innerWidth": 390
+ },
+ "mobileFinal": {
+  "situacao": "✔\nEncerrada",
+  "total": "R$ 29,90",
+  "mensagem": "s2-u1eoqsuwla-6 confirmado pela API. Visita encerrada."
+ },
+ "semWebgl": "⚠ Cena 3D indisponível: WebGL desativado pelo parâmetro ?webgl=0."
+}

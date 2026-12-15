@@ -11,6 +11,8 @@ export type ViewMode = 'orbita' | 'superior';
 
 export interface SceneEngineOptions {
   onSelect(id: string | null): void;
+  /** Texto sobre o avatar; o ID de seleção continua V01. */
+  rotuloAvatar?: string;
 }
 
 const COR_GRAFITE = 0x2b2f36;
@@ -113,6 +115,7 @@ export class SceneEngine {
   private readonly container: HTMLElement;
   private readonly store: Store;
   private readonly onSelect: (id: string | null) => void;
+  private readonly rotuloAvatar: string;
 
   private readonly renderer: THREE.WebGLRenderer;
   private readonly labelRenderer: CSS2DRenderer;
@@ -148,6 +151,7 @@ export class SceneEngine {
     this.container = container;
     this.store = store;
     this.onSelect = opts.onSelect;
+    this.rotuloAvatar = opts.rotuloAvatar ?? ID_AVATAR;
 
     try {
       this.renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -686,7 +690,7 @@ export class SceneEngine {
     naoSelecionavel(anel);
     root.add(anel);
 
-    this.rotulo(ID_AVATAR, new THREE.Vector3(0, 2.05, 0), root);
+    this.rotulo(this.rotuloAvatar, new THREE.Vector3(0, 2.05, 0), root);
 
     return {
       root,
