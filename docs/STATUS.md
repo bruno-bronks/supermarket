@@ -52,7 +52,7 @@ Requisito: docs/twin/07-entregas.md S2 (“nova visita com IDs próprios, revis�
 
 **Falhas encontradas e corrigidas.** Contador de tentativas ignorava o reenvio manual. Leitura de baixa confiança aparecia como “Pegou arroz” antes da revisão. Avatar rotulado V01 fora do replay. Mensagem repetia o código HTTP.
 
-**Limitações.** Recarregar a página perde a execução na tela; a sessão fica aberta no banco e fora do funil, que só conta encerradas. Trocar de modo preserva a execução. Estoque não é compartilhado entre visitas (S3). Simulador e revisor estão na mesma tela e as chaves não autenticam uma pessoa. A API não registra justificativa da revisão. O funil soma todas as visitas encerradas do banco em uso. test:integration não está no workflow de CI.
+**Limitações.** Recarregar a página perde a execução na tela; a sessão fica aberta no banco e fora do funil, que só conta encerradas. Trocar de modo preserva a execução. Estoque não é compartilhado entre visitas (S3). Simulador e revisor estão na mesma tela e as chaves não autenticam uma pessoa. A API não registra justificativa da revisão. O funil soma todas as visitas encerradas do banco em uso. O job `integration` do workflow executa test:integration contra a API real.
 
 **Executar localmente.** Dois terminais, a partir da raiz:
 ```powershell
