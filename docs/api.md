@@ -11,4 +11,6 @@ Após b2, GET /v1/sessions/B com rio-revisor mostra pending e zero centavos. O r
 
 ID único por loja. Reenvio idêntico retorna o estado atual e duplicado=true. Conflito de sequência, estado ou ID retorna 409. Perfil inválido retorna 403, sessão invisível 404 e formato inválido 422. Não avance a sequência em erro. Consulte contracts/openapi.json e contracts/event.json. São gerados por python export.py. A validação condicional é feita no domínio.
 
+Para execuções com vários clientes, fila de revisão, prateleiras e agregados em `/v1/runs`, consulte os contratos de [S3](twin/09-contrato-s3.md) e [S4](twin/10-contrato-s4.md). O perfil rio-repositor serve apenas às prateleiras.
+
 Consulte [o piloto](piloto.md) para os dois endpoints shadow e suas restrições.

@@ -1,7 +1,7 @@
 // Funções puras: do histórico de registros ao que se vê no instante t.
 import type { Frame } from '../../replay/types';
 import type { VisitanteCena } from '../../scene/engine';
-import type { Registro } from './contrato';
+import type { Registro, RegistroVisita } from './contrato';
 
 const PERMANENCIA_SAIDA_MS = 600;
 
@@ -12,7 +12,7 @@ export interface Trajeto {
   saiu: number | null;
 }
 export interface LinhaDoTempo {
-  /** Instante de cada registro; a revisão ocorre no instante da pendência, com o relógio parado. */
+  /** Instante de cada registro. Revisão e prateleira não têm instante próprio: vale o maior já gravado. */
   instantes: number[];
   trajetos: Map<string, Trajeto>;
   /** Até onde todas as posições são conhecidas. */
@@ -22,8 +22,13 @@ export interface LinhaDoTempo {
 export function montarLinha(registros: readonly Registro[], encerrada: boolean): LinhaDoTempo {
   const instantes: number[] = [];
   const trajetos = new Map<string, Trajeto>();
+  const emRevisao = new Set<string>();
   let t = 0;
   for (const r of registros) {
+    if (r.operacao) {
+      instantes.push(t);
+      continue;
+    }
     const { session, kind } = r.evento;
     let v = trajetos.get(session);
     if (r.quadro) {
@@ -39,11 +44,18 @@ export function montarLinha(registros: readonly Registro[], encerrada: boolean):
       const i = v.frames.length - 1;
       v.frames[i] = { ...v.frames[i], evento: r.evento, ...(zona && { zona }) };
       if (kind === 'sair') v.saiu = t;
+    } else if (v) {
+      // Com pausa por visita, os outros seguiram durante a revisão; este cliente ficou parado até aqui.
+      const u = v.frames[v.frames.length - 1];
+      if (u.t_ms < t) v.frames.push({ t_ms: t, xz: u.xz, estado: r.estado, estoque: {} });
     }
+    if (r.estado.pending) emRevisao.add(session);
+    else emRevisao.delete(session);
     instantes.push(t);
   }
   // Quem caminha só revela o trajeto no próximo evento. A cena espera pelo mais atrasado.
-  const abertos = [...trajetos.values()].filter((v) => v.saiu === null).map((v) => v.frames[v.frames.length - 1].t_ms);
+  // Quem aguarda revisão está parado, portanto não segura a cena.
+  const abertos = [...trajetos].filter(([id, v]) => v.saiu === null && !emRevisao.has(id)).map(([, v]) => v.frames[v.frames.length - 1].t_ms);
   return { instantes, trajetos, limite: encerrada ? t : Math.min(t, ...abertos) };
 }
 
@@ -60,13 +72,13 @@ export function ocorridos(instantes: readonly number[], t: number): number {
 }
 
 /** Último registro de cada visita entre os n primeiros. */
-export function ultimosPorVisita(registros: readonly Registro[], n: number): Map<string, Registro> {
-  const m = new Map<string, Registro>();
-  for (let i = 0; i < n; i++) m.set(registros[i].evento.session, registros[i]);
+export function ultimosPorVisita(registros: readonly Registro[], n: number): Map<string, RegistroVisita> {
+  const m = new Map<string, RegistroVisita>();
+  for (const r of registros.slice(0, n)) if (r.evento) m.set(r.evento.session, r);
   return m;
 }
 
-export function visitantesEm(linha: LinhaDoTempo, ultimos: ReadonlyMap<string, Registro>, t: number): VisitanteCena[] {
+export function visitantesEm(linha: LinhaDoTempo, ultimos: ReadonlyMap<string, RegistroVisita>, t: number): VisitanteCena[] {
   const r: VisitanteCena[] = [];
   for (const [id, v] of linha.trajetos) {
     const u = ultimos.get(id);

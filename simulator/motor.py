@@ -1,7 +1,8 @@
 """Motor determinístico: o resultado depende só de semente, parâmetros, planta e respostas da API.
 
 Um evento é enviado por vez, em ordem de instante virtual e número do cliente. Como o motor
-espera a resposta, uma pendência pausa todos os clientes (D4 do contrato)."""
+espera a resposta, uma pendência pausa todos os clientes (D4 do contrato). Com pausa='visita'
+(D7 de S4), só o cliente em revisão para, e o resultado passa a depender da demora do revisor."""
 import hashlib,heapq,random
 from math import ceil
 from .grade import Grade,distancia
@@ -10,6 +11,7 @@ PASSO_MS=50
 VELOCIDADE_M_S=1.2
 ESCOLHA_MS=800
 ESPERA_VAGA_MS=500
+ESPERA_REVISAO_MS=500
 
 def em_passos(ms):
     return ceil(ms/PASSO_MS-1e-9)*PASSO_MS
@@ -19,8 +21,12 @@ def gerador(semente,i):
     return random.Random(int.from_bytes(hashlib.sha256(f'{semente}:{i}'.encode()).digest()[:8],'big'))
 
 class Motor:
-    def __init__(self,planta,semente,parametros,porta,verdade=lambda linha:None,ritmo=lambda t:None):
-        """porta.enviar(evento,quadro) devolve o estado confirmado da visita, já sem pendência."""
+    def __init__(self,planta,semente,parametros,porta,verdade=lambda linha:None,ritmo=lambda t:None,pausa='execucao'):
+        """porta.enviar(evento,quadro) devolve o estado confirmado da visita, já sem pendência. Com pausa='visita',
+        ele pode voltar pendente, e a decisão vem depois por porta.decisao(sessao,esperando,bloquear)."""
+        self.pausa=pausa
+        self.revisando=set()
+        self.sem_vaga=set()
         self.planta,self.semente,self.p=planta,semente,parametros
         self.porta,self.verdade,self.ritmo=porta,verdade,ritmo
         self.grade=Grade(planta)
@@ -46,13 +52,14 @@ class Motor:
         visitas=[self._visita(i) for i in range(1,self.p['clientes']+1)]
         for i,v in enumerate(visitas):
             heapq.heappush(fila,(next(v),i))
+        self.ativas=len(visitas)
         while fila:
             t,i=heapq.heappop(fila)
             self.ritmo(t)
             try:
                 heapq.heappush(fila,(visitas[i].send(t),i))
             except StopIteration:
-                pass
+                self.ativas-=1
 
     def _visita(self,i):
         """Corrotina: cede o próximo instante em que precisa agir e recebe a vez nesse instante."""
@@ -97,6 +104,20 @@ class Motor:
             emitir(t,'observar',self.gondolas[item['sku']]['id'],acao,sku=item['sku'],camera=acao,
                    balanca=outra if ruido else acao,confianca=item['confianca'])
 
+        def aguardar(t):
+            """Com pausa por visita, espera parado a decisão enquanto os outros clientes seguem."""
+            nonlocal estado
+            while self.pausa=='visita' and estado['pending']:
+                self.revisando.add(sessao)
+                # Se ninguém mais pode andar, o relógio virtual também espera.
+                r=self.porta.decisao(sessao,self.revisando,len(self.revisando|self.sem_vaga)==self.ativas)
+                if r:
+                    estado=r
+                    self.revisando.discard(sessao)
+                else:
+                    t=yield t+ESPERA_REVISAO_MS
+            return t
+
         t=yield chegada
         trecho=[[t,*pos]]
         emitir(t,'abrir')
@@ -105,16 +126,20 @@ class Motor:
                 livres=[v for v in self.vagas[item['sku']] if v not in self.ocupadas]
                 if livres:
                     break
+                self.sem_vaga.add(sessao)
                 t=yield t+ESPERA_VAGA_MS
+            self.sem_vaga.discard(sessao)
             vaga=min(livres,key=lambda v:(distancia(pos,v),v))
             self.ocupadas[vaga]=sessao
             t=yield andar(t,vaga)+ESCOLHA_MS
             antes=estado['cart'].get(item['sku'],0)
             observar(t,item,'pegar',item['ruido'][0])
+            t=yield from aguardar(t)
             # Só devolve o que a API confirmou no carrinho.
             if item['devolve'] and estado['cart'].get(item['sku'],0)>antes:
                 t=yield t+item['reflete']
                 observar(t,item,'devolver',item['ruido'][1])
+                t=yield from aguardar(t)
             del self.ocupadas[vaga]
         t=yield andar(t,self.planta['saida'])
         emitir(t,'sair')

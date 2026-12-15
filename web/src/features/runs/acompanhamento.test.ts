@@ -101,11 +101,22 @@ describe('ControleAcompanhamento', () => {
     });
     await ate(c, (x) => !!x.pendencia);
     expect(c.ler().pendencia).toMatchObject({ sessao: 'c002', motivo: 'sem_saldo', saldo: 0, noCarrinho: 0 });
-    await Promise.all([c.decidir('ignorar'), c.decidir('pegar')]); // clique duplo
-    expect(corpos.map((b) => JSON.parse(b))).toEqual([{ evento: { id: 'c002-3', session: 'c002', seq: 3, kind: 'revisar', decisao: 'ignorar' } }]);
+    await Promise.all([c.decidir('ignorar', 'outro'), c.decidir('pegar', 'outro')]); // clique duplo
+    expect(corpos.map((b) => JSON.parse(b))).toEqual([{ evento: { id: 'c002-3', session: 'c002', seq: 3, kind: 'revisar', decisao: 'ignorar' }, justificativa: 'outro' }]);
     expect(c.ler().pendencia).not.toBeNull();
     liberar();
     await ate(c, (x) => x.pendencia === null && x.revisao === 'livre');
+  });
+
+  it('fila por visita: a mais antiga primeiro, liberada pela contagem posterior à leitura', async () => {
+    const [a, b, c1, c2] = REGISTROS;
+    const pend = { ...c1, estado: { ...c1.estado, cart: {}, pending: { ...c2.estado.pending!, motivo: 'confianca' } } };
+    const op = (cursor: number, base: number) => ({
+      cursor, perfil: 'repositor' as const, estoque: c2.estoque, operacao: { id: `t${cursor}`, tipo: 'confirmar' as const, zona: 'B', sku: 'arroz', contado: 0, reposto: 0, base },
+    });
+    const { c } = montar({ streams: [(i) => sse([a, b, pend, c2, op(5, 2), op(6, 3)].map(msg), 'aberto', i.signal)] });
+    await ate(c, (x) => x.registros.length === 6);
+    expect(c.ler()).toMatchObject({ pendentes: 2, pendencia: { sessao: 'c001', motivo: 'confianca', conferida: true } });
   });
 
   it('decisão sem retorno só pode ser reenviada igual; recusa devolve a escolha', async () => {
@@ -114,9 +125,9 @@ describe('ControleAcompanhamento', () => {
       posts: [falhar, falhar, falhar, () => Response.json({ detail: 'Sem unidade' }, { status: 409 })],
     });
     await ate(c, (x) => !!x.pendencia);
-    await c.decidir('pegar');
+    await c.decidir('pegar', 'outro');
     expect(c.ler().revisao).toBe('sem_retorno');
-    await c.decidir('ignorar');
+    await c.decidir('ignorar', 'outro');
     expect(corpos).toHaveLength(3);
     await c.reenviarDecisao();
     expect(new Set(corpos).size).toBe(1);

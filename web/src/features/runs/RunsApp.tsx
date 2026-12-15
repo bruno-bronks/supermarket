@@ -218,7 +218,7 @@ function Painel({ controle, onVoltar }: { controle: ControleAcompanhamento; onVo
               </dl>
             )}
           </section>
-          <Revisor x={x} onDecidir={(d) => void controle.decidir(d)} onReenviar={() => void controle.reenviarDecisao()} />
+          <Revisor x={x} onDecidir={(d, j) => void controle.decidir(d, j)} onReenviar={() => void controle.reenviarDecisao()} />
           <section className="panel" aria-labelledby="est-title">
             <h2 id="est-title">Prateleiras no instante da cena</h2>
             <ul className="cart-items">

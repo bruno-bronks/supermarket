@@ -1,5 +1,5 @@
 """Ligação do motor com a API: repetição segura, espera do revisor e leitura do stream."""
-import json,time
+import json,threading,time
 import httpx
 
 ESPERAS_S=(.5,1.5)
@@ -12,6 +12,12 @@ class Porta:
         self.http,self.h,self.dormir,self.avisar=http,{'X-Demo-Key':chave},dormir,avisar
         self.run=None
         self.cursor=0
+        # Pausa por visita: uma thread lê o stream e entrega as decisões ao motor.
+        self.pausa='execucao'
+        self.chegou=threading.Condition()
+        self.decisoes_lidas={}
+        self.falha=None
+        self.leitor=None
 
     def pedir(self,metodo,rota,corpo=None):
         dados=None if corpo is None else json.dumps(corpo)
@@ -33,16 +39,59 @@ class Porta:
     def criar(self,corpo):
         r=self.pedir('POST','/v1/runs',corpo)
         self.run=r['run_id']
+        self.pausa=corpo.get('pausa','execucao')
         return r
 
     def enviar(self,evento,quadro):
         r=self.pedir('POST',f'/v1/runs/{self.run}/events',dict(evento=evento,quadro=quadro))
         self.cursor=r['cursor']
         estado=r['estado']
+        if estado['pending'] and self.pausa=='visita':
+            self.avisar(f"{evento['session']} entrou na fila de revisão: {estado['pending']['motivo']}")
+            return estado
         while estado['pending']:
             self.avisar(f"{evento['session']} aguarda o revisor: {estado['pending']['motivo']}")
             estado=self.esperar_revisao(evento['session'])
         return estado
+
+    def decisao(self,sessao,esperando,bloquear):
+        """Pausa por visita: estado após a revisão, ou None se ela ainda não chegou."""
+        if self.leitor is None:
+            self.leitor=threading.Thread(target=self._ler_decisoes,daemon=True)
+            self.leitor.start()
+        with self.chegou:
+            while bloquear and not self.falha and not self.decisoes_lidas.keys()&esperando:
+                self.chegou.wait(.5)  # curto, para Ctrl+C funcionar no Windows
+            if self.falha:
+                raise self.falha
+            return self.decisoes_lidas.pop(sessao,None)
+
+    def _ler_decisoes(self):
+        cursor=0
+        try:
+            while True:
+                try:
+                    with self.http.stream('GET',f'/v1/runs/{self.run}/stream',headers=self.h|{'Last-Event-ID':str(cursor)},
+                                          timeout=httpx.Timeout(10,read=45)) as r:
+                        if 400<=r.status_code<500:
+                            raise Recusa(f'stream • HTTP {r.status_code}')
+                        for linha in r.iter_lines():
+                            if linha=='event: fim':
+                                return
+                            if linha.startswith('data: '):
+                                m=json.loads(linha[6:])
+                                cursor=m['cursor']
+                                if m.get('evento',{}).get('kind')=='revisar':
+                                    with self.chegou:
+                                        self.decisoes_lidas[m['evento']['session']]=m['estado']
+                                        self.chegou.notify_all()
+                except httpx.TransportError:
+                    pass
+                time.sleep(1)
+        except (Recusa,RuntimeError) as e:  # RuntimeError: cliente HTTP fechado ao terminar
+            with self.chegou:
+                self.falha=e if isinstance(e,Recusa) else Recusa(str(e))
+                self.chegou.notify_all()
 
     def esperar_revisao(self,sessao):
         """Com a pausa global, o registro seguinte à pendência é sempre a decisão do revisor."""

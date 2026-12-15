@@ -23,6 +23,20 @@ describe('linha do tempo', () => {
     expect(montarLinha(REGISTROS, true).instantes).toEqual([0, 1000, 6000, 7000, 7000, 12000, 13000]);
   });
 
+  it('com pausa por visita, quem espera fica parado e não segura nem faz a cena voltar', () => {
+    const [a1, a2, b1, b2, rev] = REGISTROS;
+    const outro = { ...a1, cursor: 5, evento: { ...a1.evento, id: 'c003-1', session: 'c003' }, quadro: { zona: null, caminho: [[20000, 1, 8]] as [number, number, number][] } };
+    const saiu = REGISTROS[5];
+    const op = { cursor: 6, perfil: 'repositor' as const, operacao: { id: 't', tipo: 'reservar' as const, zona: 'B', sku: 'arroz' }, estoque: a1.estoque };
+    const antes = [a1, a2, b1, b2, saiu, outro, op];
+    expect(montarLinha(antes, false).limite).toBe(20000);
+    const linha = montarLinha([...antes, rev], false);
+    expect(linha.limite).toBe(20000);
+    expect(linha.instantes.slice(-2)).toEqual([20000, 20000]);
+    expect(positionAt(linha.trajetos.get('c002')!.frames, 15000)).toEqual([5, 5]);
+    expect(ultimosPorVisita(antes, antes.length).size).toBe(3);
+  });
+
   it('busca registros por instante, inclusive nas bordas', () => {
     const { instantes } = montarLinha(REGISTROS, true);
     expect([-1, 0, 999, 1000, 6999, 7000, 99999].map((t) => ocorridos(instantes, t))).toEqual([0, 1, 1, 2, 3, 5, 7]);

@@ -1,16 +1,9 @@
 import { describeEvent, formatBRL, formatSeconds, nomeProduto } from '../../replay/format';
 import type { Acompanhamento, Decisao, Pendencia } from './acompanhamento';
-import type { Motivo, Registro } from './contrato';
+import type { Motivo, Registro, RegistroVisita } from './contrato';
+import { BotoesDecisao, Evidencia, MOTIVO, type Justificativa } from './Decisao';
 
-const MOTIVO: Record<Motivo, string> = {
-  divergencia: 'Câmera e balança discordam',
-  sinal_unico: 'Só um sensor registrou',
-  confianca: 'Confiança abaixo de 0,95',
-  sem_saldo: 'Retirada com prateleira sem saldo',
-};
-const sensor = (v: string | null) => v ?? 'sem leitura';
-
-export function Revisor({ x, onDecidir, onReenviar }: { x: Acompanhamento; onDecidir(d: Decisao): void; onReenviar(): void }) {
+export function Revisor({ x, onDecidir, onReenviar }: { x: Acompanhamento; onDecidir(d: Decisao, j: Justificativa): void; onReenviar(): void }) {
   const p: Pendencia | null = x.pendencia;
   const ocupado = x.revisao !== 'livre';
   return (
@@ -20,26 +13,13 @@ export function Revisor({ x, onDecidir, onReenviar }: { x: Acompanhamento; onDec
         <p className="muted">Nenhuma pendência para decidir.</p>
       ) : (
         <>
-          <p><span aria-hidden="true">⚠</span> <strong>{MOTIVO[p.motivo] ?? p.motivo}</strong>. A simulação está pausada.</p>
-          <dl className="kv">
-            <dt>Cliente</dt><dd><code>{p.sessao}</code></dd>
-            <dt>Produto</dt><dd>{nomeProduto(p.sku)}</dd>
-            <dt>Câmera</dt><dd>{sensor(p.camera)}</dd>
-            <dt>Balança</dt><dd>{sensor(p.balanca)}</dd>
-            <dt>Confiança</dt><dd>{p.confianca?.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) ?? '—'}</dd>
-            <dt>Na prateleira</dt><dd>{p.saldo}</dd>
-            <dt>No carrinho</dt><dd>{p.noCarrinho}</dd>
-          </dl>
+          <p><span aria-hidden="true">⚠</span> <strong>{MOTIVO[p.motivo] ?? p.motivo}</strong>. {x.cabecalho?.pausa === 'visita' ? `${x.pendentes} na fila; esta é a mais antiga.` : 'A simulação está pausada.'}</p>
+          <Evidencia p={p} />
           {x.revisao === 'sem_retorno' ? (
             <button type="button" className="btn btn-primary" onClick={onReenviar}>Reenviar a mesma decisão</button>
           ) : (
-            <div className="decisions" role="group" aria-label="Decisão do revisor">
-              <button type="button" className="btn" disabled={ocupado || p.saldo === 0} onClick={() => onDecidir('pegar')}>Confirmar retirada</button>
-              <button type="button" className="btn" disabled={ocupado || p.noCarrinho === 0} onClick={() => onDecidir('devolver')}>Confirmar devolução</button>
-              <button type="button" className="btn" disabled={ocupado} onClick={() => onDecidir('ignorar')}>Ignorar leitura</button>
-            </div>
+            <BotoesDecisao key={`${p.sessao}-${p.seq}`} p={p} bloqueado={ocupado} onDecidir={onDecidir} />
           )}
-          {p.saldo === 0 && <p className="hint">Sem saldo, a retirada não pode ser confirmada. A conferência da prateleira chega na S4.</p>}
         </>
       )}
     </section>
@@ -47,7 +27,7 @@ export function Revisor({ x, onDecidir, onReenviar }: { x: Acompanhamento; onDec
 }
 
 export function Visitas({ ultimos, selecao, onSelecionar }: {
-  ultimos: ReadonlyMap<string, Registro>;
+  ultimos: ReadonlyMap<string, RegistroVisita>;
   selecao: string | null;
   onSelecionar(id: string | null): void;
 }) {
@@ -83,7 +63,13 @@ export function Visitas({ ultimos, selecao, onSelecionar }: {
 
 const REVISAO = { pegar: 'retirada confirmada', devolver: 'devolução confirmada', ignorar: 'leitura ignorada' };
 
-function descrever({ evento: e, estado }: Registro): string {
+function descrever(r: Registro): string {
+  if (r.operacao) {
+    const o = r.operacao;
+    if (o.tipo === 'confirmar') return `Prateleira ${o.zona}: contou ${o.contado}, repôs ${o.reposto}`;
+    return `Prateleira ${o.zona}: ${o.tipo === 'reservar' ? 'tarefa reservada' : 'tarefa liberada'}`;
+  }
+  const { evento: e, estado } = r;
   if (e.kind === 'revisar') return `Revisão: ${REVISAO[e.decisao!]}`;
   // Pendente não é movimento: nada foi pego nem devolvido até a revisão.
   if (estado.pending) return `Em revisão: ${nomeProduto(e.sku).toLowerCase()} • ${MOTIVO[estado.pending.motivo as Motivo]}`;
@@ -111,7 +97,7 @@ export function Registros({ registros, instantes }: { registros: readonly Regist
                 <tr key={r.cursor}>
                   <td>{r.cursor}</td>
                   <td>{formatSeconds(instantes[inicio + i])}</td>
-                  <td>{r.evento.session}</td>
+                  <td>{r.evento?.session ?? '—'}</td>
                   <td>{r.perfil}</td>
                   <td>{descrever(r)}</td>
                 </tr>

@@ -18,3 +18,8 @@
 | RF15 | Retirada sem saldo preserva a evidência, vai para revisão e torna a contagem incerta | test_ultima_unidade |
 | RF16 | Mesma semente, parâmetros e decisões produzem o mesmo resumo | test_simulator |
 | RF17 | Stream retoma do cursor, sem lacuna nem repetição, e confere com o snapshot | test_runs.Stream, acompanhamento.test.ts, runs.integration.ts |
+| RF18 | Contagem física vale para o cursor em que foi feita e não desconta duas vezes a unidade em revisão | test_ops.Prateleira |
+| RF19 | Reservar não muda saldo. Uma tarefa por zona e reposição única após reenvio | test_reservas_paralelas, test_reenvio |
+| RF20 | Várias pendências por execução, com motivo, idade e justificativa de lista fechada | test_ops.Fila, test_ops.PausaPorVisita |
+| RF21 | Agregados com denominador, de uma só execução e iguais ao cálculo manual | test_ops.Agregados |
+| RF22 | Repositor e gestor sem acesso a visitas individuais. Loja isolada em todas as rotas | test_ops.Acesso |

@@ -4,7 +4,7 @@
 import type { FunnelRow, ReplayEvent, VisitState } from '../replay/types';
 
 /** Chaves públicas do laboratório (docs/api.md). Nunca colocar credencial real aqui. */
-export const PERFIS = { edge: 'rio-edge', revisor: 'rio-revisor', gestor: 'rio-gestor' } as const;
+export const PERFIS = { edge: 'rio-edge', revisor: 'rio-revisor', gestor: 'rio-gestor', repositor: 'rio-repositor' } as const;
 export type Perfil = keyof typeof PERFIS;
 
 /**

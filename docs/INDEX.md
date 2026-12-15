@@ -11,6 +11,7 @@
 - [07 • Backlog para o Antigravity](twin/07-entregas.md)
 - [08 • Plano de validação e operação](twin/08-validacao.md)
 - [09 • Contrato de S3](twin/09-contrato-s3.md)
+- [10 • Contrato de S4](twin/10-contrato-s4.md)
 
 ## Laboratório e engenharia
 

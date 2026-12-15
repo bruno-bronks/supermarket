@@ -10,9 +10,9 @@ from domain import Event,replay,apply,Name
 from insights import funnel,suggest
 from runs import rotas
 
-app=FastAPI(title='RetailSense • Simulador local',version='0.3.0')
+app=FastAPI(title='RetailSense • Simulador local',version='0.4.0')
 # Apenas identidades sintéticas para laboratório em loopback.
-profiles={f'{t}-{r}':(t,r) for t in ('rio','sul') for r in ('edge','gestor','revisor')}
+profiles={f'{t}-{r}':(t,r) for t in ('rio','sul') for r in ('edge','gestor','revisor','repositor')}
 
 def identity(x_demo_key:str=Header()):
     if x_demo_key not in profiles:

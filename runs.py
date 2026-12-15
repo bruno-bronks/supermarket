@@ -1,15 +1,18 @@
-"""Execuções com estoque compartilhado (S3). Contrato em docs/twin/09-contrato-s3.md.
+"""Execuções com estoque compartilhado (S3), fila, prateleiras e agregados (S4).
+Contratos em docs/twin/09-contrato-s3.md e docs/twin/10-contrato-s4.md.
 
 As rotas e tabelas da v0.2 não são usadas nem alteradas aqui."""
 import asyncio,hashlib,json,secrets,sqlite3
 from contextlib import closing
 from copy import deepcopy
+from datetime import datetime,timezone
 from pathlib import Path
 from typing import Annotated,Literal
-from fastapi import APIRouter,Depends,Header,HTTPException
+from fastapi import APIRouter,Depends,Header,HTTPException,Query
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel,ConfigDict,Field
+from pydantic import BaseModel,ConfigDict,Field,RootModel
+from analytics import MOTIVOS,agregar
 from domain import PRICE,SKU,Event,Name,apply,empty
 
 # A loja vem do perfil. Só rio tem planta no laboratório.
@@ -35,6 +38,8 @@ class NovaExecucao(Fechado):
     modo:Literal['simulado']
     motor_versao:str=Field(min_length=1,max_length=20)
     parametros:Parametros
+    # Com 'visita', os demais clientes seguem durante a revisão e a semente deixa de garantir o mesmo resumo.
+    pausa:Literal['execucao','visita']='execucao'
 
 class Quadro(Fechado):
     """Apresentação da cena. Nunca participa das regras de carrinho ou estoque."""
@@ -44,20 +49,102 @@ class Quadro(Fechado):
 class Registro(Fechado):
     evento:Event
     quadro:Quadro|None=None
+    justificativa:Literal['evidencia_conferida','contagem_fisica','leitura_invalida','outro']|None=None
+
+Unidades=Annotated[int,Field(ge=0,le=999)]
+Zona=Literal['A','B','M']
+
+class Reservar(Fechado):
+    id:Name
+    tipo:Literal['reservar']
+    zona:Zona
+
+class Liberar(Fechado):
+    id:Name
+    tipo:Literal['liberar']
+    tarefa:Name
+
+class Confirmar(Fechado):
+    """contado: unidades vistas antes de repor. base: último cursor conhecido ao contar."""
+    id:Name
+    tipo:Literal['confirmar']
+    tarefa:Name
+    contado:Unidades
+    reposto:Unidades
+    base:int=Field(ge=0)
+
+class Operacao(RootModel):
+    root:Annotated[Reservar|Liberar|Confirmar,Field(discriminator='tipo')]
 
 class Projecao:
     """Estado da execução, reconstruído dos registros em ordem de cursor."""
-    def __init__(self,inicial):
+    def __init__(self,inicial,planta,pausa='execucao'):
+        self.pausa=pausa
+        self.zonas={g['id']:g['sku'] for g in planta['gondolas']}
         self.estoque={k:dict(saldo=v,contagem='confirmada') for k,v in inicial.items()}
         self.sessoes={}
         self.precos={}
         self.instante={}
         self.cursor=0
+        # Contagem física: movimentos com leitura até base[sku] já estão incluídos nela.
+        self.base=dict.fromkeys(inicial,0)
+        self.movimentos={k:[] for k in inicial}
+        self.repostos=dict.fromkeys(inicial,0)
+        self.ajustes=dict.fromkeys(inicial,0)
+        self.leitura={}    # visita com pendência -> cursor da leitura do sensor
+        self.tarefas={}    # zona -> reserva aberta
+        self.contagens={}  # zona -> última confirmação
         self.hash=hashlib.sha256()
 
-    def aplicar(self,e,quadro,precos):
+    def _fechar(self,r):
+        """Numera e resume o registro já aplicado."""
+        self.cursor+=1
+        r=dict(cursor=self.cursor,**r,estoque=deepcopy(self.estoque))
+        self.hash.update(json.dumps(r,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()+b'\n')
+        return r
+
+    def operar(self,o):
+        """Tarefa de prateleira. Só confirmar muda o saldo."""
+        op=o.model_dump()
+        if o.tipo=='reservar':
+            sku=self.zonas.get(o.zona)
+            if sku is None:
+                raise ValueError('Zona sem contagem')
+            if o.zona in self.tarefas:
+                raise ValueError('Zona já reservada')
+            self.tarefas[o.zona]=dict(id=o.id,cursor=self.cursor+1)
+            return self._fechar(dict(operacao=op|dict(sku=sku)))
+        zona=next((z for z,t in self.tarefas.items() if t['id']==o.tarefa),None)
+        if zona is None:
+            raise ValueError('Tarefa inexistente, liberada ou concluída')
+        sku=self.zonas[zona]
+        op|=dict(zona=zona,sku=sku)
+        if o.tipo=='confirmar':
+            if o.base>self.cursor:
+                raise ValueError('Contagem à frente da execução')
+            if zona in self.contagens and o.base<self.contagens[zona]['cursor']:
+                raise ValueError('Contagem anterior à última confirmação. Conte de novo')
+            depois=[(c,d) for c,d in self.movimentos[sku] if c>o.base]
+            saldo=o.contado+o.reposto+sum(d for _,d in depois)
+            if saldo<0:
+                raise ValueError('Saíram mais unidades do que as contadas. Conte de novo')
+            op['diferenca']=saldo-o.reposto-self.estoque[sku]['saldo']
+            self.repostos[sku]+=o.reposto
+            self.ajustes[sku]+=op['diferenca']
+            self.base[sku],self.movimentos[sku]=o.base,depois
+            aberta=any(v['pending'] and v['pending']['sku']==sku and v['pending']['motivo']=='sem_saldo'
+                       and self.leitura[n]>o.base for n,v in self.sessoes.items())
+            self.estoque[sku]=dict(saldo=saldo,contagem='incerta' if aberta else 'confirmada')
+            self.contagens[zona]=dict(cursor=self.cursor+1,contado=o.contado,reposto=o.reposto,diferenca=op['diferenca'])
+        del self.tarefas[zona]
+        return self._fechar(dict(operacao=op))
+
+    def conferida(self,sessao):
+        return self.leitura[sessao]<=self.base[self.sessoes[sessao]['pending']['sku']]
+
+    def aplicar(self,e,quadro,precos,justificativa=None):
         """Levanta ValueError se o evento não couber; a projeção deve então ser descartada."""
-        if any(s['pending'] and n!=e.session for n,s in self.sessoes.items()):
+        if self.pausa=='execucao' and any(s['pending'] and n!=e.session for n,s in self.sessoes.items()):
             raise ValueError('Outra visita aguarda revisão')
         precos=self.precos.setdefault(e.session,precos)
         estado=self.sessoes.get(e.session) or empty()
@@ -70,7 +157,10 @@ class Projecao:
             self.instante[e.session]=quadro['caminho'][-1][0]
         antes=deepcopy(estado)
         sku,acao=apply(estado,e,precos)
-        if acao=='pegar' and self.estoque[sku]['saldo']==0:
+        leitura=self.leitura[e.session] if e.kind=='revisar' else self.cursor+1
+        # A unidade que saiu ou voltou antes da contagem já está refletida nela.
+        na_contagem=sku is not None and leitura<=self.base[sku]
+        if acao=='pegar' and not na_contagem and self.estoque[sku]['saldo']==0:
             if e.kind=='revisar':
                 raise ValueError('Sem unidade disponível na prateleira')
             # Há evidência de retirada do que o sistema julgava esgotado: preservar e revisar.
@@ -79,17 +169,23 @@ class Projecao:
             motivo='sem_saldo'
         else:
             if acao in ('pegar','devolver'):
-                self.estoque[sku]['saldo']+=-1 if acao=='pegar' else 1
+                delta=-1 if acao=='pegar' else 1
+                if na_contagem:
+                    self.ajustes[sku]-=delta
+                else:
+                    self.estoque[sku]['saldo']+=delta
+                    self.movimentos[sku].append((leitura,delta))
             motivo=('sinal_unico' if not (e.camera and e.balanca) else
                     'divergencia' if e.camera!=e.balanca else 'confianca')
         if estado['pending']:
             estado['pending']['motivo']=motivo
+            self.leitura[e.session]=self.cursor+1
+        else:
+            self.leitura.pop(e.session,None)
         self.sessoes[e.session]=estado
-        self.cursor+=1
-        r=dict(cursor=self.cursor,evento=e.model_dump(exclude_none=True),quadro=quadro,
-               estado=deepcopy(estado),estoque=deepcopy(self.estoque))
-        self.hash.update(json.dumps(r,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()+b'\n')
-        return r
+        # Sem justificativa, o registro é idêntico ao de S3 e o resumo também.
+        extra=dict(justificativa=justificativa) if justificativa else {}
+        return self._fechar(dict(evento=e.model_dump(exclude_none=True),quadro=quadro,estado=deepcopy(estado),**extra))
 
 def tabelas(con):
     con.execute('''CREATE TABLE IF NOT EXISTS runs
@@ -100,6 +196,17 @@ def tabelas(con):
        (store TEXT, run_id TEXT, cursor INTEGER, event_id TEXT, payload TEXT, quadro TEXT, precos TEXT,
         actor TEXT, ts TEXT DEFAULT CURRENT_TIMESTAMP,
         PRIMARY KEY(store,run_id,cursor), UNIQUE(store,run_id,event_id))''')
+    existentes={x[1] for x in con.execute('PRAGMA table_info(run_records)')}
+    for coluna,tipo in (('tipo',"TEXT DEFAULT 'evento'"),('justificativa','TEXT')):
+        if coluna not in existentes:
+            try:
+                con.execute(f'ALTER TABLE run_records ADD COLUMN {coluna} {tipo}')
+            except sqlite3.OperationalError as e:
+                if 'duplicate column' not in str(e):  # outra conexão migrou antes
+                    raise
+
+def utc(ts):
+    return ts.replace(' ','T')+'Z'
 
 def rotas(identity,db):
     api=APIRouter(prefix='/v1/runs')
@@ -125,18 +232,31 @@ def rotas(identity,db):
         """Aplica à projeção os registros gravados depois do seu cursor."""
         for x in con.execute('SELECT * FROM run_records WHERE store=? AND run_id=? AND cursor>? ORDER BY cursor',
                              (row['store'],row['run_id'],p.cursor)).fetchall():
-            r=p.aplicar(Event.model_validate_json(x['payload']),json.loads(x['quadro']),json.loads(x['precos']))
+            if x['tipo']=='operacao':
+                r=p.operar(Operacao.model_validate_json(x['payload']).root)
+            else:
+                r=p.aplicar(Event.model_validate_json(x['payload']),json.loads(x['quadro']),json.loads(x['precos']),x['justificativa'])
             yield dict(perfil=x['actor'],**r)
 
+    def nova_projecao(row):
+        return Projecao(json.loads(row['inicial']),json.loads(row['planta']),json.loads(row['corpo']).get('pausa','execucao'))
+
     def projetar(con,row):
-        p=Projecao(json.loads(row['inicial']))
+        p=nova_projecao(row)
         return p,list(avancar(con,row,p))
 
     def cabecalho(row):
         corpo,planta=json.loads(row['corpo']),json.loads(row['planta'])
         return dict(run_id=row['run_id'],id=corpo['id'],situacao=row['situacao'],semente=corpo['semente'],modo=corpo['modo'],
                     motor_versao=corpo['motor_versao'],parametros=corpo['parametros'],loja=planta['id'],
-                    planta_versao=planta['versao'])
+                    planta_versao=planta['versao'],pausa=corpo.get('pausa','execucao'))
+
+    def horario(con,row,cursor):
+        return utc(con.execute('SELECT ts FROM run_records WHERE store=? AND run_id=? AND cursor=?',
+                               (row['store'],row['run_id'],cursor)).fetchone()[0])
+
+    def agora():
+        return datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
     def snapshot(con,row):
         p,_=projetar(con,row)
@@ -169,7 +289,7 @@ def rotas(identity,db):
 
     @api.get('')
     def listar(user=Depends(identity)):
-        loja=exigir(user,'edge','revisor')
+        loja=exigir(user,'edge','revisor','gestor','repositor')
         with closing(conectar()) as con:
             return [dict(**cabecalho(r),cursor=r['ultimo'],criada_em=r['ts']) for r in con.execute(
                 '''SELECT r.*,(SELECT COUNT(*) FROM run_records x WHERE x.store=r.store AND x.run_id=r.run_id) ultimo
@@ -192,6 +312,8 @@ def rotas(identity,db):
             planta=json.loads(row['planta'])
             if (corpo.quadro is None)!=(e.kind=='revisar'):
                 raise HTTPException(422,'quadro: obrigatório para edge e proibido em revisar')
+            if corpo.justificativa and e.kind!='revisar':
+                raise HTTPException(422,'justificativa: só em revisar')
             quadro=corpo.quadro and corpo.quadro.model_dump()
             if quadro:
                 anterior=0
@@ -202,7 +324,8 @@ def rotas(identity,db):
             p,registros=projetar(con,row)
             prior=con.execute('SELECT * FROM run_records WHERE store=? AND run_id=? AND event_id=?',(loja,run_id,e.id)).fetchone()
             if prior:
-                if Event.model_validate_json(prior['payload'])!=e or json.loads(prior['quadro'])!=quadro:
+                if (prior['tipo']!='evento' or Event.model_validate_json(prior['payload'])!=e
+                        or json.loads(prior['quadro'])!=quadro or prior['justificativa']!=corpo.justificativa):
                     raise HTTPException(409,'ID reutilizado com conteúdo diferente')
                 r=registros[prior['cursor']-1]
             else:
@@ -210,13 +333,102 @@ def rotas(identity,db):
                     raise HTTPException(409,'Execução encerrada')
                 precos=PRICE.copy()
                 try:
-                    r=p.aplicar(e,quadro,precos)
+                    r=p.aplicar(e,quadro,precos,corpo.justificativa)
                 except ValueError as err:
                     raise HTTPException(409,str(err))
-                con.execute('''INSERT INTO run_records(store,run_id,cursor,event_id,payload,quadro,precos,actor)
-                               VALUES(?,?,?,?,?,?,?,?)''',(loja,run_id,r['cursor'],e.id,e.model_dump_json(),
-                               json.dumps(quadro),json.dumps(p.precos[e.session]),user[1]))
+                con.execute('''INSERT INTO run_records(store,run_id,cursor,event_id,payload,quadro,precos,actor,justificativa)
+                               VALUES(?,?,?,?,?,?,?,?,?)''',(loja,run_id,r['cursor'],e.id,e.model_dump_json(),
+                               json.dumps(quadro),json.dumps(p.precos[e.session]),user[1],corpo.justificativa))
             return dict(duplicado=bool(prior),**{k:r[k] for k in ('cursor','estado','estoque')})
+
+    @api.get('/{run_id}/queue')
+    def fila(run_id:Name,user=Depends(identity)):
+        loja=exigir(user,'revisor')
+        with closing(conectar()) as con:
+            con.execute('BEGIN')
+            row=achar(con,loja,run_id)
+            p,_=projetar(con,row)
+            zona={v:k for k,v in p.zonas.items() if v}
+            pendencias=[]
+            for c,s in sorted((c,s) for s,c in p.leitura.items()):
+                v=p.sessoes[s]
+                x=v['pending']
+                pendencias.append(dict(
+                    sessao=s,seq=v['seq'],cursor=c,motivo=x['motivo'],sku=x['sku'],zona=zona[x['sku']],camera=x['camera'],
+                    balanca=x['balanca'],confianca=x['confianca'],saldo=p.estoque[x['sku']]['saldo'],
+                    no_carrinho=v['cart'].get(x['sku'],0),conferida=p.conferida(s),aberta_em=horario(con,row,c)))
+            return dict(cursor=p.cursor,situacao=row['situacao'],lida_em=agora(),pendencias=pendencias)
+
+    @api.get('/{run_id}/shelf')
+    def prateleiras(run_id:Name,user=Depends(identity)):
+        loja=exigir(user,'repositor','revisor')
+        with closing(conectar()) as con:
+            con.execute('BEGIN')
+            row=achar(con,loja,run_id)
+            p,_=projetar(con,row)
+            zonas=[]
+            for g in json.loads(row['planta'])['gondolas']:
+                z,sku=g['id'],g['sku']
+                e=p.estoque[sku] if sku else dict(saldo=None,contagem=None)
+                tarefa,contagem=p.tarefas.get(z),p.contagens.get(z)
+                zonas.append(dict(
+                    zona=z,sku=sku,**e,minimo=g['minimo'],repostos=p.repostos.get(sku),ajustes=p.ajustes.get(sku),
+                    sugerida=bool(sku) and (e['saldo']<g['minimo'] or e['contagem']=='incerta'),
+                    tarefa=tarefa and dict(id=tarefa['id'],reservada_em=horario(con,row,tarefa['cursor'])),
+                    ultima_contagem=contagem and contagem|dict(em=horario(con,row,contagem['cursor']))))
+            return dict(cursor=p.cursor,situacao=row['situacao'],lida_em=agora(),zonas=zonas)
+
+    @api.post('/{run_id}/shelf')
+    def operar(run_id:Name,corpo:Operacao,user=Depends(identity)):
+        o=corpo.root
+        loja=exigir(user,'repositor')
+        with closing(conectar()) as con,con:
+            con.execute('BEGIN IMMEDIATE')
+            row=achar(con,loja,run_id)
+            p,registros=projetar(con,row)
+            prior=con.execute('SELECT * FROM run_records WHERE store=? AND run_id=? AND event_id=?',(loja,run_id,o.id)).fetchone()
+            if prior:
+                if prior['tipo']!='operacao' or Operacao.model_validate_json(prior['payload'])!=corpo:
+                    raise HTTPException(409,'ID reutilizado com conteúdo diferente')
+                r=registros[prior['cursor']-1]
+            else:
+                if row['situacao']!='aberta':
+                    raise HTTPException(409,'Execução encerrada')
+                try:
+                    r=p.operar(o)
+                except ValueError as err:
+                    raise HTTPException(409,str(err))
+                con.execute('''INSERT INTO run_records(store,run_id,cursor,event_id,payload,quadro,precos,actor,tipo)
+                               VALUES(?,?,?,?,?,'null','null',?,'operacao')''',
+                            (loja,run_id,r['cursor'],o.id,corpo.model_dump_json(),user[1]))
+            return dict(duplicado=bool(prior),**{k:r[k] for k in ('cursor','operacao','estoque')})
+
+    @api.get('/{run_id}/analytics')
+    def analisar(run_id:Name,de_ms:Annotated[int,Query(ge=0)]=0,ate_ms:Annotated[int|None,Query(ge=1)]=None,
+                 zona:Zona|None=None,user=Depends(identity)):
+        loja=exigir(user,'gestor')
+        if ate_ms is not None and ate_ms<=de_ms:
+            raise HTTPException(422,'ate_ms: deve ser maior que de_ms')
+        with closing(conectar()) as con:
+            con.execute('BEGIN')
+            row=achar(con,loja,run_id)
+            p,registros=projetar(con,row)
+            skus={k for z,k in p.zonas.items() if zona in (None,z)}
+            abertas=sorted((c,x['motivo']) for s,c in p.leitura.items() for x in [p.sessoes[s]['pending']] if x['sku'] in skus)
+            primeira=horario(con,row,abertas[0][0]) if abertas else None
+        a=agregar(registros,json.loads(row['planta']),json.loads(row['inicial']),de_ms,ate_ms,zona)
+        cab=cabecalho(row)
+        origem=dict(**{k:cab[k] for k in ('run_id','id','loja','modo','semente','parametros','pausa','situacao')},
+                    cursor=p.cursor,lida_em=agora(),periodo=dict(de_ms=de_ms,ate_ms=ate_ms),zona=zona,
+                    **{k:a.pop(k) for k in ('visitas_abertas','visitas_encerradas','duracao_ms')})
+        avisos=[]
+        if cab['pausa']=='visita':
+            avisos.append('A espera pelo revisor está incluída na permanência e no mapa.')
+        if origem['visitas_abertas']:
+            avisos.append('Visitas abertas ficam fora do funil. No mapa, contam até o último registro recebido.')
+        return dict(origem=origem,avisos=avisos,fila=dict(
+            abertas=len(abertas),por_motivo={m:sum(x==m for _,x in abertas) for m in MOTIVOS},
+            mais_antiga_em=primeira),**a)
 
     @api.post('/{run_id}/finish')
     def encerrar(run_id:Name,user=Depends(identity)):
@@ -240,7 +452,7 @@ def rotas(identity,db):
                 con.execute('BEGIN')
                 row=achar(con,loja,run_id)
                 if p is None:
-                    p=Projecao(json.loads(row['inicial']))
+                    p=nova_projecao(row)
                 return p,list(avancar(con,row,p)),row['situacao']=='encerrada'
 
         primeiro=await run_in_threadpool(novos,None)

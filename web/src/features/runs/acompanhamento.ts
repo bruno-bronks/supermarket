@@ -1,7 +1,9 @@
 // Acompanha uma execução: snapshot, stream com retomada e decisão do revisor.
 // Nunca calcula carrinho nem estoque; cada registro já traz o estado confirmado pela API.
 import { ApiError, type RetailApi } from '../../services/retailApi';
-import { lerRegistro, lerSnapshot, type Motivo, type Registro, type Snapshot } from './contrato';
+import { lerRegistro, lerSnapshot, type Motivo, type Registro, type RegistroVisita, type Snapshot } from './contrato';
+import type { Justificativa } from './Decisao';
+import { ultimosPorVisita } from './linhaDoTempo';
 import { criarLeitorSse } from './sse';
 
 export type Conexao = 'conectando' | 'ao_vivo' | 'reconectando' | 'encerrada' | 'erro';
@@ -16,13 +18,17 @@ export interface Pendencia {
   motivo: Motivo;
   saldo: number;
   noCarrinho: number;
+  /** A prateleira foi contada depois desta leitura. */
+  conferida: boolean;
 }
 export interface Acompanhamento {
   runId: string;
   conexao: Conexao;
   cabecalho: Snapshot | null;
   registros: readonly Registro[];
+  /** A mais antiga em aberto. Com pausa por visita pode haver outras. */
   pendencia: Pendencia | null;
+  pendentes: number;
   /** Comando de revisão em andamento ou sem retorno. */
   revisao: 'livre' | 'enviando' | 'sem_retorno';
   /** Ao fim: o que foi montado pelo stream é igual ao snapshot? */
@@ -41,7 +47,7 @@ function canonico(v: unknown): string {
   );
 }
 
-function pendenciaDe(r: Registro | undefined): Pendencia | null {
+function pendenciaDe(r: RegistroVisita | undefined, registros: readonly Registro[]): Pendencia | null {
   const p = r?.estado.pending;
   if (!r || !p) return null;
   const texto = (v: unknown) => (typeof v === 'string' ? v : null);
@@ -54,8 +60,9 @@ function pendenciaDe(r: Registro | undefined): Pendencia | null {
     balanca: texto(p.balanca),
     confianca: typeof p.confianca === 'number' ? p.confianca : null,
     motivo: p.motivo as Motivo,
-    saldo: r.estoque[sku]?.saldo ?? 0,
+    saldo: registros[registros.length - 1].estoque[sku]?.saldo ?? 0,
     noCarrinho: r.estado.cart[sku] ?? 0,
+    conferida: registros.some((x) => x.operacao?.tipo === 'confirmar' && x.operacao.sku === sku && x.operacao.base! >= r.cursor),
   };
 }
 
@@ -71,7 +78,7 @@ export class ControleAcompanhamento {
     private readonly esperar: (ms: number) => Promise<void> = (ms) => new Promise((r) => setTimeout(r, ms)),
   ) {
     this.atual = {
-      runId, conexao: 'conectando', cabecalho: null, registros: [], pendencia: null, revisao: 'livre', conferido: null, mensagem: 'Conectando…',
+      runId, conexao: 'conectando', cabecalho: null, registros: [], pendencia: null, pendentes: 0, revisao: 'livre', conferido: null, mensagem: 'Conectando…',
     };
   }
 
@@ -173,21 +180,24 @@ export class ControleAcompanhamento {
   }
 
   private mensagemAoVivo(p: Pendencia | null = this.atual.pendencia) {
-    return p ? `${p.sessao} aguarda decisão. A simulação está pausada.` : 'Acompanhando ao vivo.';
+    if (!p) return 'Acompanhando ao vivo.';
+    return this.atual.cabecalho?.pausa === 'visita'
+      ? `${p.sessao} aguarda decisão. Os outros clientes continuam.`
+      : `${p.sessao} aguarda decisão. A simulação está pausada.`;
   }
 
   private aplicar(novos: Registro[]) {
     const registros = [...this.atual.registros, ...novos];
-    // A API admite uma pendência por vez (D4), sempre no último registro.
-    const pendencia = pendenciaDe(registros.at(-1));
+    const abertas = [...ultimosPorVisita(registros, registros.length).values()].filter((r) => r.estado.pending).sort((a, b) => a.cursor - b.cursor);
+    const pendencia = pendenciaDe(abertas[0], registros);
     const mudou = pendencia?.sessao !== this.atual.pendencia?.sessao || pendencia?.seq !== this.atual.pendencia?.seq;
     if (mudou) this.corpoRevisao = null;
-    this.mudar({ registros, pendencia, ...(mudou && { revisao: 'livre', mensagem: this.mensagemAoVivo(pendencia) }) });
+    this.mudar({ registros, pendencia, pendentes: abertas.length, ...(mudou && { revisao: 'livre', mensagem: this.mensagemAoVivo(pendencia) }) });
   }
 
   private async conferir() {
     const s = await this.snapshot();
-    const sessoes = Object.fromEntries(this.atual.registros.map((r) => [r.evento.session, r.estado]));
+    const sessoes = Object.fromEntries([...ultimosPorVisita(this.atual.registros, this.atual.registros.length)].map(([id, r]) => [id, r.estado]));
     const estoque = this.atual.registros.at(-1)?.estoque ?? s.estoque;
     const conferido = s.cursor === this.atual.registros.length && canonico([sessoes, estoque]) === canonico([s.sessoes, s.estoque]);
     this.mudar({
@@ -199,11 +209,11 @@ export class ControleAcompanhamento {
   }
 
   /** Só por ação de uma pessoa. Sem retorno, apenas a mesma decisão pode ser reenviada. */
-  async decidir(decisao: Decisao): Promise<void> {
+  async decidir(decisao: Decisao, justificativa: Justificativa): Promise<void> {
     const p = this.atual.pendencia;
     if (!p || this.atual.revisao !== 'livre') return;
     const seq = p.seq + 1;
-    this.corpoRevisao = JSON.stringify({ evento: { id: `${p.sessao}-${seq}`, session: p.sessao, seq, kind: 'revisar', decisao } });
+    this.corpoRevisao = JSON.stringify({ evento: { id: `${p.sessao}-${seq}`, session: p.sessao, seq, kind: 'revisar', decisao }, justificativa });
     await this.enviarRevisao();
   }
 

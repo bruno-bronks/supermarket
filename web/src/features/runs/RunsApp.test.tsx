@@ -37,6 +37,9 @@ it('pendência sem saldo: retirada bloqueada, decisão só por clique', async ()
   expect(botao('Confirmar retirada').disabled).toBe(true);
   expect(botao('Confirmar devolução').disabled).toBe(true);
   expect(a.posts).toEqual([]);
+  expect(botao('Ignorar leitura').disabled).toBe(true);
+  fireEvent.change(screen.getByLabelText('Justificativa'), { target: { value: 'leitura_invalida' } });
+  expect(botao('Confirmar retirada').disabled).toBe(true);
   fireEvent.click(botao('Ignorar leitura'));
   await waitFor(() => expect(a.posts).toHaveLength(1));
 });

@@ -169,3 +169,31 @@ ul, ol { margin: 0; padding-left: 1.2rem; }
 .command { overflow-x: auto; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 0.7rem 0.9rem; margin: 0.5rem 0 0; }
 .table-wrap.scroll { max-height: 320px; overflow: auto; }
 .hash { overflow-wrap: anywhere; }
+
+/* S4: operações */
+.ops { padding: 1rem 1.25rem 2rem; display: flex; flex-direction: column; gap: 1rem; }
+.ops-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem 1.25rem; }
+.ops-head .field { min-width: 0; }
+.field input[type='text'] { font: inherit; font-size: 0.95rem; color: var(--text); background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 0.45rem 0.6rem; min-height: 40px; width: 8rem; max-width: 100%; }
+.ops-filtros { align-items: flex-end; }
+.ops-retorno:has(p:empty) p { margin: 0; }
+.ops-cards { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); align-items: start; }
+.ops-cards .panel { background: var(--bg); }
+.ops-grade { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(540px, 100%), 1fr)); align-items: start; }
+.ops-grade > * { min-width: 0; }
+.ops-larga { grid-column: 1 / -1; }
+.replay-table tbody th { font-weight: 500; }
+.heat-par { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); }
+.heat { margin: 0; min-width: 0; max-width: 760px; }
+.heat figcaption { font-weight: 600; margin-bottom: 0.4rem; }
+.heat svg { display: block; width: 100%; height: auto; }
+.heat-piso { fill: var(--bg); stroke: var(--line); stroke-width: 0.04; }
+.heat-sobre { stroke: var(--text); stroke-width: 0.06; }
+.heat-gondola { fill: #343944; stroke: var(--muted); stroke-width: 0.04; }
+.heat-zona { fill: var(--text); font-size: 0.6px; font-weight: 700; text-anchor: middle; }
+.heat-porta { fill: var(--text); font-size: 0.32px; text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 0.12px; }
+.heat-leitura { min-height: 1.5em; margin: 0.4rem 0; font-size: 0.9rem; color: var(--muted); }
+.heat-leitura strong { color: var(--text); }
+.heat-legenda { list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; padding: 0; margin: 0.6rem 0 1rem; font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.heat-legenda span { display: inline-block; width: 0.9rem; height: 0.9rem; border-radius: 3px; vertical-align: -0.1rem; }
+@media (max-width: 900px) { .ops { padding: 0.75rem; } .ops-cards .panel { padding: 0.75rem; } }

@@ -4,6 +4,7 @@ const MODOS = {
   replay: { icone: '▶', texto: 'Replay • somente leitura' },
   conectado: { icone: '⇄', texto: 'Conectado • grava na API local' },
   clientes: { icone: '◉', texto: 'Vários clientes • acompanha e revisa' },
+  operacoes: { icone: '▦', texto: 'Operações • fila, prateleiras e análise' },
 };
 
 interface Props {

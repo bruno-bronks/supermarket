@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "RetailSense • Simulador local",
-    "version": "0.3.0"
+    "version": "0.4.0"
   },
   "paths": {
     "/v1/events": {
@@ -422,6 +422,251 @@
         }
       }
     },
+    "/v1/runs/{run_id}/queue": {
+      "get": {
+        "summary": "Fila",
+        "operationId": "fila_v1_runs__run_id__queue_get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "x-demo-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "X-Demo-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/runs/{run_id}/shelf": {
+      "get": {
+        "summary": "Prateleiras",
+        "operationId": "prateleiras_v1_runs__run_id__shelf_get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "x-demo-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "X-Demo-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Operar",
+        "operationId": "operar_v1_runs__run_id__shelf_post",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "x-demo-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "X-Demo-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Operacao"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/runs/{run_id}/analytics": {
+      "get": {
+        "summary": "Analisar",
+        "operationId": "analisar_v1_runs__run_id__analytics_get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "de_ms",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "De Ms"
+            }
+          },
+          {
+            "name": "ate_ms",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Ate Ms"
+            }
+          },
+          {
+            "name": "zona",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "A",
+                    "B",
+                    "M"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Zona"
+            }
+          },
+          {
+            "name": "x-demo-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "X-Demo-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/runs/{run_id}/finish": {
       "post": {
         "summary": "Encerrar",
@@ -525,6 +770,54 @@
   },
   "components": {
     "schemas": {
+      "Confirmar": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+            "title": "Id"
+          },
+          "tipo": {
+            "type": "string",
+            "const": "confirmar",
+            "title": "Tipo"
+          },
+          "tarefa": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+            "title": "Tarefa"
+          },
+          "contado": {
+            "type": "integer",
+            "maximum": 999.0,
+            "minimum": 0.0,
+            "title": "Contado"
+          },
+          "reposto": {
+            "type": "integer",
+            "maximum": 999.0,
+            "minimum": 0.0,
+            "title": "Reposto"
+          },
+          "base": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Base"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "tipo",
+          "tarefa",
+          "contado",
+          "reposto",
+          "base"
+        ],
+        "title": "Confirmar",
+        "description": "contado: unidades vistas antes de repor. base: último cursor conhecido ao contar."
+      },
       "Event": {
         "properties": {
           "id": {
@@ -652,6 +945,33 @@
         "type": "object",
         "title": "HTTPValidationError"
       },
+      "Liberar": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+            "title": "Id"
+          },
+          "tipo": {
+            "type": "string",
+            "const": "liberar",
+            "title": "Tipo"
+          },
+          "tarefa": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+            "title": "Tarefa"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "tipo",
+          "tarefa"
+        ],
+        "title": "Liberar"
+      },
       "NovaExecucao": {
         "properties": {
           "id": {
@@ -678,6 +998,15 @@
           },
           "parametros": {
             "$ref": "#/components/schemas/Parametros"
+          },
+          "pausa": {
+            "type": "string",
+            "enum": [
+              "execucao",
+              "visita"
+            ],
+            "title": "Pausa",
+            "default": "execucao"
           }
         },
         "additionalProperties": false,
@@ -690,6 +1019,28 @@
           "parametros"
         ],
         "title": "NovaExecucao"
+      },
+      "Operacao": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Reservar"
+          },
+          {
+            "$ref": "#/components/schemas/Liberar"
+          },
+          {
+            "$ref": "#/components/schemas/Confirmar"
+          }
+        ],
+        "title": "Operacao",
+        "discriminator": {
+          "propertyName": "tipo",
+          "mapping": {
+            "confirmar": "#/components/schemas/Confirmar",
+            "liberar": "#/components/schemas/Liberar",
+            "reservar": "#/components/schemas/Reservar"
+          }
+        }
       },
       "Parametros": {
         "properties": {
@@ -813,6 +1164,23 @@
                 "type": "null"
               }
             ]
+          },
+          "justificativa": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "evidencia_conferida",
+                  "contagem_fisica",
+                  "leitura_invalida",
+                  "outro"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Justificativa"
           }
         },
         "additionalProperties": false,
@@ -821,6 +1189,37 @@
           "evento"
         ],
         "title": "Registro"
+      },
+      "Reservar": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+            "title": "Id"
+          },
+          "tipo": {
+            "type": "string",
+            "const": "reservar",
+            "title": "Tipo"
+          },
+          "zona": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "M"
+            ],
+            "title": "Zona"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "tipo",
+          "zona"
+        ],
+        "title": "Reservar"
       },
       "Sample": {
         "properties": {

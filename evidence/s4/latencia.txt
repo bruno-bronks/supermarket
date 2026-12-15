@@ -1,0 +1,4 @@
+453 gravações: média das 50 primeiras 21 ms, das 50 últimas 72 ms, p95 86 ms
+GET queue: mediana 64 ms, máximo 120 ms
+GET shelf: mediana 86 ms, máximo 148 ms
+GET analytics: mediana 143 ms, máximo 177 ms

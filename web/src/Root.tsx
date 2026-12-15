@@ -7,19 +7,21 @@ const ConnectedApp = lazy(() => import('./features/connected/ConnectedApp').then
 
 const RunsApp = lazy(() => import('./features/runs/RunsApp').then((m) => ({ default: m.RunsApp })));
 
-const MODOS = { replay: 'Replay V01', conectado: 'Simulador conectado', clientes: 'Vários clientes' };
+const OperacoesApp = lazy(() => import('./features/operations/OperacoesApp').then((m) => ({ default: m.OperacoesApp })));
+
+const MODOS = { replay: 'Replay V01', conectado: 'Simulador conectado', clientes: 'Vários clientes', operacoes: 'Operações' };
 type Modo = keyof typeof MODOS;
 
 export function Root({ data }: { data: LoadResult }) {
   const [modo, setModo] = useState<Modo>(() => {
     const m = new URLSearchParams(location.search).get('modo');
-    return m === 'conectado' || m === 'clientes' ? m : 'replay';
+    return m === 'conectado' || m === 'clientes' || m === 'operacoes' ? m : 'replay';
   });
   const trocar = (m: Modo) => {
     const url = new URL(location.href);
     if (m === 'replay') url.searchParams.delete('modo');
     else url.searchParams.set('modo', m);
-    if (m !== 'clientes') url.searchParams.delete('execucao');
+    if (m !== 'clientes' && m !== 'operacoes') url.searchParams.delete('execucao');
     history.replaceState(null, '', url);
     setModo(m);
   };
@@ -32,7 +34,7 @@ export function Root({ data }: { data: LoadResult }) {
       </nav>
       {modo !== 'replay' && data.ok ? (
         <Suspense fallback={<p className="scene-fallback">Carregando simulador…</p>}>
-          {modo === 'conectado' ? <ConnectedApp store={data.replay.loja} /> : <RunsApp />}
+          {modo === 'conectado' ? <ConnectedApp store={data.replay.loja} /> : modo === 'clientes' ? <RunsApp /> : <OperacoesApp />}
         </Suspense>
       ) : (
         <App data={data} />

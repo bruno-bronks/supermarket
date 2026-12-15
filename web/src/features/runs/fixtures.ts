@@ -1,7 +1,7 @@
 // Execução mínima de teste: dois clientes disputam o último arroz.
 import lojaRaw from '../../../../examples/loja.json';
 import type { VisitState } from '../../replay/types';
-import type { Estoque, Ponto, Registro, Snapshot } from './contrato';
+import type { Estoque, Ponto, Registro, RegistroVisita, Snapshot } from './contrato';
 
 const est = (arroz: number, contagem: 'confirmada' | 'incerta' = 'confirmada'): Estoque => ({
   cafe: { saldo: 20, contagem: 'confirmada' }, arroz: { saldo: arroz, contagem },
@@ -20,10 +20,10 @@ const linhas: [string, number, object, Ponto[] | null, VisitState, Estoque][] = 
   ['c001', 3, { kind: 'sair' }, [[6000, 5, 4], [12000, 11, 8]], v(3, { ...com, closed: true }), est(0, 'incerta')],
   ['c002', 4, { kind: 'sair' }, [[7000, 5, 5], [13000, 11, 8]], v(4, { closed: true }), est(0, 'incerta')],
 ];
-export const REGISTROS: Registro[] = linhas.map(([session, seq, e, caminho, estado, estoque], i) => ({
+export const REGISTROS: RegistroVisita[] = linhas.map(([session, seq, e, caminho, estado, estoque], i) => ({
   cursor: i + 1,
   perfil: caminho ? 'edge' : 'revisor',
-  evento: { id: `${session}-${seq}`, session, seq, ...e } as Registro['evento'],
+  evento: { id: `${session}-${seq}`, session, seq, ...e } as RegistroVisita['evento'],
   quadro: caminho && { zona: 'sku' in e ? 'B' : null, caminho },
   estado,
   estoque,

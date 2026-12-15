@@ -15,6 +15,8 @@ def main():
     a.add_argument('--itens',type=int,default=2)
     a.add_argument('--devolucao',type=float,default=.2,help='probabilidade de devolver, 0 a 1')
     a.add_argument('--divergencia',type=float,default=0,help='probabilidade de câmera e balança divergirem, 0 a 1')
+    a.add_argument('--pausa',choices=('execucao','visita'),default='execucao',
+                   help='o que para durante uma revisão; com visita há fila, mas a semente não garante o mesmo resumo')
     a.add_argument('--cafe',type=int,help='estoque inicial de café (até 20)')
     a.add_argument('--arroz',type=int,help='estoque inicial de arroz (até 12)')
     a.add_argument('--velocidade',type=float,default=4,help='vezes o tempo real; 0 envia sem esperar')
@@ -24,11 +26,12 @@ def main():
     sys.stdout.reconfigure(encoding='utf8')
     id=a.id or f"s{a.semente}-{datetime.now():%Y%m%d-%H%M%S}"
     inicial={k:v for k,v in (('cafe',a.cafe),('arroz',a.arroz)) if v is not None}
-    corpo=dict(id=id,semente=a.semente,modo='simulado',motor_versao=VERSAO,parametros=dict(
+    corpo=dict(id=id,semente=a.semente,modo='simulado',motor_versao=VERSAO,pausa=a.pausa,parametros=dict(
         clientes=a.clientes,intervalo_chegada_ms=a.intervalo,itens_por_cliente=a.itens,
         prob_devolucao=a.devolucao,prob_divergencia=a.divergencia,estoque_inicial=inicial))
     avisar=lambda texto:print(texto,flush=True)
     relogio=dict(t=0)
+    retomar='' if a.pausa=='visita' else f'\nPara retomar, repita o comando com --id {id}'
 
     def ritmo(t):
         if a.velocidade>0:
@@ -40,17 +43,19 @@ def main():
         try:
             r=porta.criar(corpo)
             avisar(f"Execução {id} ({r['run_id']}){' retomada' if r['duplicado'] else ''}")
+            if a.pausa=='visita' and r['cursor']:
+                sys.exit('Execuções com --pausa visita não podem ser retomadas. Use outro --id.')
             # A verdade de referência fica só neste arquivo e nunca vai para a API.
             arquivo=Path(__file__).parent/'saida'/f"{r['run_id']}.jsonl"
             arquivo.parent.mkdir(exist_ok=True)
             with arquivo.open('w',encoding='utf8') as f:
                 Motor(r['planta'],a.semente,corpo['parametros'],porta,
-                      lambda linha:f.write(json.dumps(linha,ensure_ascii=False)+'\n'),ritmo).rodar()
+                      lambda linha:f.write(json.dumps(linha,ensure_ascii=False)+'\n'),ritmo,a.pausa).rodar()
             s=porta.encerrar()
         except Recusa as e:
-            sys.exit(f'Simulação interrompida: {e}\nPara retomar, repita o comando com --id {id}')
+            sys.exit(f'Simulação interrompida: {e}{retomar}')
         except KeyboardInterrupt:
-            sys.exit(f'\nInterrompida. Para retomar, repita o comando com --id {id}')
+            sys.exit(f'\nInterrompida.{retomar}')
     avisar(f"Encerrada: {s['cursor']} registros, {len(s['sessoes'])} visitas")
     for sku,e in s['estoque'].items():
         avisar(f"  {sku}: saldo {e['saldo']}, contagem {e['contagem']}")

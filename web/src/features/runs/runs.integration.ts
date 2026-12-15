@@ -41,9 +41,9 @@ describe('S3 contra a API real', () => {
     expect(conexoes).toBeGreaterThan(1);
     await expect(ev('c1', 3, { kind: 'sair' })).rejects.toMatchObject({ status: 409 }); // pausa global
 
-    await c.decidir('pegar');
+    await c.decidir('pegar', 'outro');
     expect(c.ler().mensagem).toMatch(/409/);
-    await c.decidir('ignorar');
+    await c.decidir('ignorar', 'outro');
     await ate((x) => x.pendencia === null);
     await ev('c1', 3, { kind: 'sair' });
     await ev('c2', 4, { kind: 'sair' });

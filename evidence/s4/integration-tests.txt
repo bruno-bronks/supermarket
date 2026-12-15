@@ -1,0 +1,16 @@
+
+> retailsense-web@0.1.0 test:integration
+> vitest run --config vitest.integration.config.ts
+
+
+ RUN  v5.1.2 C:/Users/bruno.antunes/Documents/Projetos/SmartMarket/web
+
+
+ Test Files  3 passed (3)
+      Tests  9 passed (9)
+   Start at  13:44:49
+   Duration  4.47s (tests 88%, import 6%, transform 5%, worker 1%)
+
+    Isolate  3 workers spawned · ~347ms startup each (spawn + environment, per file)
+             at least ~694ms faster with isolate: false — reuses workers across files instead of one per file
+

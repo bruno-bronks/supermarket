@@ -1,0 +1,71 @@
+{
+ "erros": [],
+ "escritas": {
+  "rio-repositor reservar": 1,
+  "rio-repositor confirmar": 1,
+  "rio-revisor revisar": 18
+ },
+ "filaMaxima": 3,
+ "bloqueadaAntesDeContar": true,
+ "contagem": {
+  "antes": 0,
+  "reservada": true,
+  "depois": 12,
+  "repostos": 10,
+  "ajustes": 2
+ },
+ "motorA": {
+  "codigo": 0,
+  "saida": "Execução fila-mxoxmlom (r-508bbecdd15f)\r\nc001 entrou na fila de revisão: divergencia\r\nc002 entrou na fila de revisão: divergencia\r\nc003 entrou na fila de revisão: divergencia\r\nc005 entrou na fila de revisão: divergencia\r\nc006 entrou na fila de revisão: divergencia\r\nc007 entrou na fila de revisão: divergencia\r\nc008 entrou na fila de revisão: sem_saldo\r\nc009 entrou na fila de revisão: sem_saldo\r\nc010 entrou na fila de revisão: sem_saldo\r\nc012 entrou na fila de revisão: divergencia\r\nc011 entrou na fila de revisão: divergencia\r\nc009 entrou na fila de revisão: divergencia\r\nc012 entrou na fila de revisão: divergencia\r\nEncerrada: 63 registros, 12 visitas\r\n  cafe: saldo 14, contagem confirmada\r\n  arroz: saldo 11, contagem incerta\r\nResumo sha256:bed4b34d29646056a9c9bca4d0e6b9649778b45c6c280291eacdd05397115568"
+ },
+ "cena": "Execução encerrada. A tela confere com o estado final da API.",
+ "totais": [
+  {
+   "sku": "cafe",
+   "inicial": 20,
+   "repostos": 0,
+   "ajustes": 0,
+   "prateleira": 14,
+   "carrinhos": 6,
+   "fecha": true
+  },
+  {
+   "sku": "arroz",
+   "inicial": 4,
+   "repostos": 10,
+   "ajustes": 3,
+   "prateleira": 11,
+   "carrinhos": 6,
+   "fecha": true
+  }
+ ],
+ "motorB": {
+  "codigo": 0,
+  "saida": "Execução fila-mxoxmlom-b (r-fd19f0ecaf17)\r\nEncerrada: 79 registros, 25 visitas\r\n  cafe: saldo 11, contagem confirmada\r\n  arroz: saldo 0, contagem confirmada\r\nResumo sha256:3a51f124a3586a7c6c1d6080c4c5d52f5e2900bf82450271d91a9b861d29e2ef"
+ },
+ "dicaDoMapa": "0,7 pessoa-segundos • x 4,5 a 5,0 m, z 3,0 a 3,5 m",
+ "comparacao": "⚖ Execuções lado a lado, nunca somadas. Condições diferentes: clientes, intervalo_chegada_ms, itens_por_cliente, prob_divergencia, estoque_inicial, semente, pausa. A comparação não prova causa.",
+ "csv": {
+  "nome": "analytics-fila-mxoxmlom-x-fila-mxoxmlom-b.csv",
+  "linhas": 205,
+  "coortes": [
+   "fila-mxoxmlom",
+   "fila-mxoxmlom-b"
+  ]
+ },
+ "celular": {
+  "fila": [
+   390,
+   390
+  ],
+  "prateleiras": [
+   390,
+   390
+  ],
+  "analytics": [
+   390,
+   390
+  ]
+ },
+ "teclado": "prateleiras"
+}

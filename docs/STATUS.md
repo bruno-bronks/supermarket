@@ -82,3 +82,26 @@ Requisito: docs/twin/07-entregas.md S3 (“semente repetível, estoque compartil
 .\.venv\Scripts\python.exe -m simulator --semente 42 --clientes 8 --arroz 1
 ```
 Acompanhe em http://127.0.0.1:5173/?modo=clientes. Use `--help` para as opções. Repetir o comando com o mesmo `--id` retoma uma execução interrompida.
+
+## Entrega S4 • 15/12/2026 — operações e analytics
+Requisito: docs/twin/07-entregas.md S4 (“coortes separadas, fila por motivo, reposição, mapa com escala e fonte explícitas”). Contrato aprovado em docs/twin/10-contrato-s4.md, decisão em ADR-014, requisitos RF18 a RF22. API 0.4.0: quatro operações novas em `/v1/runs/{run_id}` (queue, shelf em GET e POST, analytics). Nenhuma rota anterior mudou; `pausa` e `justificativa` são campos opcionais novos.
+
+**Arquivos.** Novos: `analytics.py`, `test_ops.py`, `web/src/features/operations/`, `web/src/features/runs/Decisao.tsx`. Alterados: `runs.py`, `app.py` (versão e perfil), `simulator/` (versão 1.1.0, `--pausa`), `contracts/openapi.json` (gerado) e, no frontend, Root, TopBar, retailApi, styles e a aba “Vários clientes”, que agora entende várias pendências e registros de prateleira.
+
+**Comandos e resultados** (evidence/s4/).
+- `python -m unittest` com `PYTHONUTF8=1` → 68 testes OK (44 anteriores e 24 novos). Antes do código, 22 dos 24 novos falhavam (before-ops.txt). `demo.py` mantém a saída anterior.
+- Compatibilidade: uma execução feita na API 0.3.0 antes das mudanças tem o mesmo resumo na 0.4.0, e um banco sem as colunas novas é lido sem alteração de resumo.
+- `npm test` → 14 arquivos, 119 testes. Tipos e build sem erros. `npm run test:integration` → 9 testes contra a API real.
+- Chrome headless com o build de produção (s4.mjs, browser-report.json): motor com `--pausa visita`, fila com várias pendências, retirada sem saldo bloqueada até a contagem, saldo 0 → 12 com 10 repostos e +2 de ajuste, totais de café e arroz fechados, cena igual ao snapshot, comparação de duas execuções, CSV, 390 px sem rolagem horizontal, troca de área por teclado e telas utilizáveis sem WebGL. Nenhum erro de console.
+
+**Desempenho** (latencia.txt, 50 clientes e 6 itens, 453 gravações, nesta máquina). Gravação: 21 ms nas 50 primeiras e 72 ms nas 50 últimas, p95 de 86 ms. Mediana de leitura ao final: fila 64 ms, prateleiras 86 ms, analytics 143 ms.
+
+**Falhas encontradas e corrigidas.** Depois de uma revisão com pausa por visita, o trajeto do cliente ficaria parado no instante da pendência e faria o relógio da cena voltar; ele agora conta como parado até a decisão. Tabela de comparação cortada em três colunas. Aviso de espera sem indicar a execução.
+
+**Limitações.** A contagem é digitada e não é comparada à verdade do motor (S5). As chaves identificam perfis, não pessoas: qualquer repositor pode confirmar a tarefa reservada por outro. Com `--pausa visita`, a semente não garante o mesmo resumo e a execução não pode ser retomada. A diferença de contagem nos agregados é a do momento da confirmação; correções posteriores, feitas ao decidir uma revisão já contada, aparecem nos ajustes da prateleira. Agregado de poucas visitas pode revelar uma visita; definir amostra mínima antes do piloto. A tela não inicia execuções. FPS em placa de vídeo não medido.
+
+**Executar localmente.** Com API e Vite no ar como em S2, em outro terminal na raiz:
+```powershell
+.\.venv\Scripts\python.exe -m simulator --clientes 12 --divergencia 0.3 --arroz 4 --pausa visita
+```
+Acompanhe em http://127.0.0.1:5173/?modo=operacoes. Antes de abrir um banco anterior com a API 0.4.0, faça uma cópia do arquivo.
