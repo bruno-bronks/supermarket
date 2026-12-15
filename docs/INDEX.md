@@ -10,6 +10,7 @@
 - [06 • Dados, agentes e avaliação](twin/06-inteligencia.md)
 - [07 • Backlog para o Antigravity](twin/07-entregas.md)
 - [08 • Plano de validação e operação](twin/08-validacao.md)
+- [09 • Contrato de S3](twin/09-contrato-s3.md)
 
 ## Laboratório e engenharia
 

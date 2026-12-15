@@ -1,0 +1,120 @@
+"""Motor determinístico: o resultado depende só de semente, parâmetros, planta e respostas da API.
+
+Um evento é enviado por vez, em ordem de instante virtual e número do cliente. Como o motor
+espera a resposta, uma pendência pausa todos os clientes (D4 do contrato)."""
+import hashlib,heapq,random
+from math import ceil
+from .grade import Grade,distancia
+
+PASSO_MS=50
+VELOCIDADE_M_S=1.2
+ESCOLHA_MS=800
+ESPERA_VAGA_MS=500
+
+def em_passos(ms):
+    return ceil(ms/PASSO_MS-1e-9)*PASSO_MS
+
+def gerador(semente,i):
+    """Gerador próprio por cliente: acrescentar clientes não altera os sorteios dos anteriores."""
+    return random.Random(int.from_bytes(hashlib.sha256(f'{semente}:{i}'.encode()).digest()[:8],'big'))
+
+class Motor:
+    def __init__(self,planta,semente,parametros,porta,verdade=lambda linha:None,ritmo=lambda t:None):
+        """porta.enviar(evento,quadro) devolve o estado confirmado da visita, já sem pendência."""
+        self.planta,self.semente,self.p=planta,semente,parametros
+        self.porta,self.verdade,self.ritmo=porta,verdade,ritmo
+        self.grade=Grade(planta)
+        self.gondolas={g['sku']:g for g in planta['gondolas'] if g['sku']}
+        self.vagas={sku:self._pontos(g) for sku,g in self.gondolas.items()}
+        self.ocupadas={}
+
+    def _pontos(self,g):
+        """Cinco pontos por face, o mais perto que o corpo chega da gôndola."""
+        x,z=g['centro']
+        pontos=[]
+        for lado in (-1,1):
+            borda=x+lado*(g['largura']/2+.3)
+            px=(borda//.25)*.25 if lado<0 else -((-borda)//.25)*.25
+            for k in (-2,-1,0,1,2):
+                p=(px,z+k*.75)
+                if self.grade.cabe(*p):
+                    pontos.append(p)
+        return pontos
+
+    def rodar(self):
+        fila=[]
+        visitas=[self._visita(i) for i in range(1,self.p['clientes']+1)]
+        for i,v in enumerate(visitas):
+            heapq.heappush(fila,(next(v),i))
+        while fila:
+            t,i=heapq.heappop(fila)
+            self.ritmo(t)
+            try:
+                heapq.heappush(fila,(visitas[i].send(t),i))
+            except StopIteration:
+                pass
+
+    def _visita(self,i):
+        """Corrotina: cede o próximo instante em que precisa agir e recebe a vez nesse instante."""
+        rng=gerador(self.semente,i)
+        sorteio=lambda n:int(rng.random()*n)
+        sessao=f'c{i:03d}'
+        # Todos os sorteios saem antes das respostas, para não dependerem delas.
+        chegada=em_passos((i-1)*self.p['intervalo_chegada_ms']+sorteio(self.p['intervalo_chegada_ms']))
+        skus=list(self.gondolas)
+        lista=[dict(sku=skus[sorteio(len(skus))],devolve=rng.random()<self.p['prob_devolucao'],
+                    reflete=em_passos(1500+sorteio(1500)),confianca=[.97,.98,.99][sorteio(3)],
+                    ruido=[rng.random()<self.p['prob_divergencia'] for _ in range(2)])
+               for _ in range(self.p['itens_por_cliente'])]
+        pos=list(self.planta['entrada'])
+        trecho=[]
+        estado=dict(seq=0,cart={})
+
+        def emitir(t,kind,zona=None,real=None,**campos):
+            nonlocal trecho,estado
+            if trecho[-1]!=[t,*pos]:
+                trecho.append([t,*pos])
+            seq=estado['seq']+1
+            evento=dict(id=f'{sessao}-{seq}',session=sessao,seq=seq,kind=kind,**campos)
+            self.verdade(dict(t_ms=t,evento=evento['id'],cliente=sessao,acao_real=real or kind,sku=campos.get('sku')))
+            estado=self.porta.enviar(evento,dict(zona=zona,caminho=trecho))
+            trecho=[[t,*pos]]
+
+        def andar(t,destino):
+            nonlocal pos
+            pontos=self.grade.caminho(pos,destino)
+            if trecho[-1]!=[t,*pos]:
+                trecho.append([t,*pos])
+            percorrido=0
+            for a,b in zip(pontos,pontos[1:]):
+                percorrido+=distancia(a,b)
+                trecho.append([t+em_passos(percorrido/VELOCIDADE_M_S*1000),*b])
+            pos=list(destino)
+            return trecho[-1][0]
+
+        def observar(t,item,acao,ruido):
+            outra='devolver' if acao=='pegar' else 'pegar'
+            emitir(t,'observar',self.gondolas[item['sku']]['id'],acao,sku=item['sku'],camera=acao,
+                   balanca=outra if ruido else acao,confianca=item['confianca'])
+
+        t=yield chegada
+        trecho=[[t,*pos]]
+        emitir(t,'abrir')
+        for item in lista:
+            while True:
+                livres=[v for v in self.vagas[item['sku']] if v not in self.ocupadas]
+                if livres:
+                    break
+                t=yield t+ESPERA_VAGA_MS
+            vaga=min(livres,key=lambda v:(distancia(pos,v),v))
+            self.ocupadas[vaga]=sessao
+            t=yield andar(t,vaga)+ESCOLHA_MS
+            antes=estado['cart'].get(item['sku'],0)
+            observar(t,item,'pegar',item['ruido'][0])
+            # Só devolve o que a API confirmou no carrinho.
+            if item['devolve'] and estado['cart'].get(item['sku'],0)>antes:
+                t=yield t+item['reflete']
+                observar(t,item,'devolver',item['ruido'][1])
+            del self.ocupadas[vaga]
+        t=yield andar(t,self.planta['saida'])
+        emitir(t,'sair')

@@ -163,3 +163,9 @@ ul, ol { margin: 0; padding-left: 1.2rem; }
 .review { border-color: var(--warn); }
 .decisions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
 @media (max-width: 900px) { .modes { padding: 0.5rem 0.75rem; } }
+
+/* S3: vários clientes */
+.runs-list { padding: 1rem 1.25rem 2rem; }
+.command { overflow-x: auto; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 0.7rem 0.9rem; margin: 0.5rem 0 0; }
+.table-wrap.scroll { max-height: 320px; overflow: auto; }
+.hash { overflow-wrap: anywhere; }

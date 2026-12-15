@@ -1,10 +1,16 @@
 import { formatBRL } from '../replay/format';
 
+const MODOS = {
+  replay: { icone: '▶', texto: 'Replay • somente leitura' },
+  conectado: { icone: '⇄', texto: 'Conectado • grava na API local' },
+  clientes: { icone: '◉', texto: 'Vários clientes • acompanha e revisa' },
+};
+
 interface Props {
   storeId: string;
   clock: string;
   total: number | null;
-  modo?: 'replay' | 'conectado';
+  modo?: keyof typeof MODOS;
   visita?: string;
 }
 
@@ -20,7 +26,7 @@ export function TopBar({ storeId, clock, total, modo = 'replay', visita = 'V01' 
           <dt>Modo</dt>
           <dd>
             <span className="mode">
-              {modo === 'replay' ? <><span aria-hidden="true">▶</span> Replay • somente leitura</> : <><span aria-hidden="true">⇄</span> Conectado • grava na API local</>}
+              <span aria-hidden="true">{MODOS[modo].icone}</span> {MODOS[modo].texto}
             </span>
           </dd>
         </div>

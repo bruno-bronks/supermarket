@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "RetailSense • Simulador local",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "paths": {
     "/v1/events": {
@@ -235,6 +235,292 @@
           }
         }
       }
+    },
+    "/v1/runs": {
+      "post": {
+        "summary": "Criar",
+        "operationId": "criar_v1_runs_post",
+        "parameters": [
+          {
+            "name": "x-demo-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "X-Demo-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NovaExecucao"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Listar",
+        "operationId": "listar_v1_runs_get",
+        "parameters": [
+          {
+            "name": "x-demo-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "X-Demo-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/runs/{run_id}": {
+      "get": {
+        "summary": "Ler",
+        "operationId": "ler_v1_runs__run_id__get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "x-demo-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "X-Demo-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/runs/{run_id}/events": {
+      "post": {
+        "summary": "Gravar",
+        "operationId": "gravar_v1_runs__run_id__events_post",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "x-demo-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "X-Demo-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Registro"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/runs/{run_id}/finish": {
+      "post": {
+        "summary": "Encerrar",
+        "operationId": "encerrar_v1_runs__run_id__finish_post",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "x-demo-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "X-Demo-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/runs/{run_id}/stream": {
+      "get": {
+        "summary": "Acompanhar",
+        "operationId": "acompanhar_v1_runs__run_id__stream_get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "last-event-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Last-Event-Id"
+            }
+          },
+          {
+            "name": "x-demo-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "X-Demo-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -365,6 +651,176 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
+      },
+      "NovaExecucao": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+            "title": "Id"
+          },
+          "semente": {
+            "type": "integer",
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Semente"
+          },
+          "modo": {
+            "type": "string",
+            "const": "simulado",
+            "title": "Modo"
+          },
+          "motor_versao": {
+            "type": "string",
+            "maxLength": 20,
+            "minLength": 1,
+            "title": "Motor Versao"
+          },
+          "parametros": {
+            "$ref": "#/components/schemas/Parametros"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "semente",
+          "modo",
+          "motor_versao",
+          "parametros"
+        ],
+        "title": "NovaExecucao"
+      },
+      "Parametros": {
+        "properties": {
+          "clientes": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Clientes"
+          },
+          "intervalo_chegada_ms": {
+            "type": "integer",
+            "maximum": 600000.0,
+            "minimum": 50.0,
+            "title": "Intervalo Chegada Ms"
+          },
+          "itens_por_cliente": {
+            "type": "integer",
+            "maximum": 6.0,
+            "minimum": 1.0,
+            "title": "Itens Por Cliente"
+          },
+          "prob_devolucao": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Prob Devolucao",
+            "default": 0
+          },
+          "prob_divergencia": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Prob Divergencia",
+            "default": 0
+          },
+          "estoque_inicial": {
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0.0
+            },
+            "propertyNames": {
+              "enum": [
+                "cafe",
+                "leite",
+                "arroz"
+              ]
+            },
+            "type": "object",
+            "title": "Estoque Inicial",
+            "default": {}
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "clientes",
+          "intervalo_chegada_ms",
+          "itens_por_cliente"
+        ],
+        "title": "Parametros"
+      },
+      "Quadro": {
+        "properties": {
+          "zona": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "A",
+                  "B",
+                  "M"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Zona"
+          },
+          "caminho": {
+            "items": {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ]
+              },
+              "type": "array",
+              "maxItems": 3,
+              "minItems": 3
+            },
+            "type": "array",
+            "maxItems": 2000,
+            "minItems": 1,
+            "title": "Caminho"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "caminho"
+        ],
+        "title": "Quadro",
+        "description": "Apresentação da cena. Nunca participa das regras de carrinho ou estoque."
+      },
+      "Registro": {
+        "properties": {
+          "evento": {
+            "$ref": "#/components/schemas/Event"
+          },
+          "quadro": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Quadro"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "evento"
+        ],
+        "title": "Registro"
       },
       "Sample": {
         "properties": {

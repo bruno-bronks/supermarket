@@ -1,0 +1,54 @@
+{
+ "erros": [
+  "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+  "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+  "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+  "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+  "Failed to load resource: the server responded with a status of 502 (Bad Gateway)"
+ ],
+ "escritas": [
+  "revisar:ignorar"
+ ],
+ "pendencia": {
+  "aviso": "c002 aguarda decisão. A simulação está pausada.",
+  "retiradaBloqueada": true
+ },
+ "queda": "Sem conexão com a API. A tela mostra o último registro recebido.",
+ "motorComQueda": {
+  "codigo": 0,
+  "saida": "Execução queda (r-f851d086e85f)\r\nc002 aguarda o revisor: sem_saldo\r\nSem conexão com a API. Tentando de novo a cada segundo.\r\nAPI de volta.\r\nc002 aguarda o revisor: sem_saldo\r\nc004 aguarda o revisor: sem_saldo\r\nc006 aguarda o revisor: sem_saldo\r\nc005 aguarda o revisor: sem_saldo\r\nc006 aguarda o revisor: sem_saldo\r\nc008 aguarda o revisor: sem_saldo\r\nc008 aguarda o revisor: sem_saldo\r\nEncerrada: 40 registros, 8 visitas\r\n  cafe: saldo 13, contagem confirmada\r\n  arroz: saldo 0, contagem incerta\r\nResumo sha256:d52f787e5dea4111a28d0216173b4d8b565cab48f7376fe1ed7d20722f62106a"
+ },
+ "final": {
+  "mensagem": "Execução encerrada. A tela confere com o estado final da API.",
+  "registros": "40",
+  "saldos": [
+   "13",
+   "0 • ⚠ contagem incerta",
+   "sem contagem"
+  ]
+ },
+ "cliqueNaCena": [
+  "M • Mista",
+  "B • Arroz",
+  "A • Café",
+  "c003",
+  "c002",
+  "c004",
+  "c005"
+ ],
+ "motorRepetido": {
+  "codigo": 0,
+  "saida": "Execução repete (r-3a123f54b480)\r\nc002 aguarda o revisor: sem_saldo\r\nc002 aguarda o revisor: sem_saldo\r\nc004 aguarda o revisor: sem_saldo\r\nc006 aguarda o revisor: sem_saldo\r\nc005 aguarda o revisor: sem_saldo\r\nc006 aguarda o revisor: sem_saldo\r\nc008 aguarda o revisor: sem_saldo\r\nc008 aguarda o revisor: sem_saldo\r\nEncerrada: 40 registros, 8 visitas\r\n  cafe: saldo 13, contagem confirmada\r\n  arroz: saldo 0, contagem incerta\r\nResumo sha256:d52f787e5dea4111a28d0216173b4d8b565cab48f7376fe1ed7d20722f62106a"
+ },
+ "resumosIguais": true,
+ "mobile": {
+  "scrollWidth": 390,
+  "innerWidth": 390
+ },
+ "motorMovel": 0,
+ "motorCheio": 0,
+ "cheia": {
+  "maximoNaCena": 22,
+  "naCenaEmZero": 0
+ }
+}

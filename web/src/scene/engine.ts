@@ -13,6 +13,15 @@ export interface SceneEngineOptions {
   onSelect(id: string | null): void;
   /** Texto sobre o avatar; o ID de seleção continua V01. */
   rotuloAvatar?: string;
+  /** Sem o avatar V01: os clientes chegam por setVisitantes. */
+  multiplos?: boolean;
+}
+
+export interface VisitanteCena {
+  id: string;
+  /** Trajeto do cliente; trocar a referência só quando houver pontos novos. */
+  frames: readonly Frame[];
+  cart: Record<string, number>;
 }
 
 const COR_GRAFITE = 0x2b2f36;
@@ -48,6 +57,7 @@ const BAIXO = new THREE.Vector3(0, -1, 0);
 const NOMES_SKU: Record<string, string> = { cafe: 'Café', arroz: 'Arroz', leite: 'Leite' };
 const COR_SKU: Record<string, number> = { cafe: 0x7a4a2a, arroz: 0xe8dcc0, leite: 0x7fb6e6 };
 const COR_SKU_PADRAO = 0xb0b6c0;
+const CAMISAS = [0x2e7d9a, 0x7b4fa3, 0x3a7d44, 0xa33b4f, 0x8a6d1f, 0x46536b];
 
 const naoSelecionavel = (o: THREE.Object3D): void => {
   o.raycast = () => undefined;
@@ -109,6 +119,15 @@ interface PartesAvatar {
   materiais: THREE.MeshStandardMaterial[];
 }
 
+interface Visitante {
+  partes: PartesAvatar;
+  pose: AvatarPose | null;
+  yawAtual: number;
+  yawIniciado: boolean;
+  amplitudeAndar: number;
+  cart: Record<string, number> | null;
+}
+
 const MAX_CAIXAS_CESTA = 8;
 
 export class SceneEngine {
@@ -129,17 +148,14 @@ export class SceneEngine {
   private readonly gondolas: GondolaView[] = [];
   private readonly materialSku = new Map<string, THREE.MeshStandardMaterial>();
   private readonly materialCaixaNeutra = new THREE.MeshStandardMaterial({ color: COR_SKU_PADRAO, roughness: 0.8 });
-  private readonly avatar: PartesAvatar;
+  private readonly visitantes = new Map<string, Visitante>();
   private readonly pickables: THREE.Object3D[] = [];
 
   private view: ViewMode = 'orbita';
   private reduced = false;
   /** Verdadeiro até o operador mover a câmera: o redimensionamento reenquadra a visão geral. */
   private emCasa = true;
-  private pose: AvatarPose | null = null;
-  private yawAtual = 0;
-  private yawIniciado = false;
-  private amplitudeAndar = 0;
+  private selecionado: string | null = null;
   private transicao: Transicao | null = null;
   private pointerDown: { x: number; y: number } | null = null;
   private rafId = 0;
@@ -212,9 +228,8 @@ export class SceneEngine {
     this.construirMarcadores();
     for (const g of store.gondolas) this.gondolas.push(this.construirGondola(g));
     for (const c of store.cameras) this.construirCamera(c.id, c.xyz);
-    this.avatar = this.construirAvatar();
-    this.scene.add(this.avatar.root);
-    this.pickables.push(...this.gondolas.map((g) => g.group), this.avatar.root);
+    this.pickables.push(...this.gondolas.map((g) => g.group));
+    if (!opts.multiplos) this.criarVisitante(ID_AVATAR, this.rotuloAvatar);
 
     dom.addEventListener('pointerdown', this.aoPressionar);
     dom.addEventListener('pointerup', this.aoSoltar);
@@ -234,7 +249,20 @@ export class SceneEngine {
   /** Aplica a pose do avatar no instante t (ms) do replay. */
   update(frames: readonly Frame[], t: number): void {
     if (this.disposed || frames.length === 0) return;
-    this.pose = avatarPose(frames, t, this.store);
+    const v = this.visitantes.get(ID_AVATAR);
+    if (v) v.pose = avatarPose(frames, t, this.store);
+  }
+
+  /** Vários clientes: cria quem entrou, remove quem saiu e atualiza pose e cesta dos demais. */
+  setVisitantes(lista: readonly VisitanteCena[], t: number): void {
+    if (this.disposed) return;
+    const presentes = new Set(lista.map((v) => v.id));
+    for (const id of [...this.visitantes.keys()]) if (!presentes.has(id)) this.removerVisitante(id);
+    for (const { id, frames, cart } of lista) {
+      const v = this.visitantes.get(id) ?? this.criarVisitante(id, id);
+      v.pose = avatarPose(frames, t, this.store);
+      if (v.cart !== cart) this.encherCesta(v, cart);
+    }
   }
 
   /** Mostra só as N primeiras embalagens de cada gôndola com SKU; mexe apenas nas instâncias alteradas. */
@@ -261,11 +289,17 @@ export class SceneEngine {
 
   /** Mostra 0..n caixas na cesta, n = soma do carrinho. */
   setCart(cart: Record<string, number>): void {
+    const v = this.visitantes.get(ID_AVATAR);
+    if (v) this.encherCesta(v, cart);
+  }
+
+  private encherCesta(v: Visitante, cart: Record<string, number>): void {
+    v.cart = cart;
     const unidades: string[] = [];
     for (const [sku, qtd] of Object.entries(cart)) {
       for (let i = 0; i < Math.floor(qtd) && unidades.length < MAX_CAIXAS_CESTA; i++) unidades.push(sku);
     }
-    this.avatar.caixas.forEach((caixa, i) => {
+    v.partes.caixas.forEach((caixa, i) => {
       const sku = unidades[i];
       caixa.visible = sku !== undefined;
       if (sku !== undefined) caixa.material = this.materialSku.get(sku) ?? this.materialCaixaNeutra;
@@ -281,11 +315,15 @@ export class SceneEngine {
         m.emissiveIntensity = ativo ? 0.4 : 0;
       }
     }
-    const av = id === ID_AVATAR;
-    this.avatar.anel.visible = av;
-    for (const m of this.avatar.materiais) {
-      m.emissive.setHex(av ? COR_LARANJA : 0x000000);
-      m.emissiveIntensity = av ? 0.35 : 0;
+    this.selecionado = id;
+    for (const [vid, v] of this.visitantes) this.realcar(v, vid === id);
+  }
+
+  private realcar(v: Visitante, ativo: boolean): void {
+    v.partes.anel.visible = ativo;
+    for (const m of v.partes.materiais) {
+      m.emissive.setHex(ativo ? COR_LARANJA : 0x000000);
+      m.emissiveIntensity = ativo ? 0.35 : 0;
     }
   }
 
@@ -305,7 +343,7 @@ export class SceneEngine {
     this.emCasa = false;
     if (this.view === 'orbita') {
       const desloc = this.persp.position.clone().sub(this.controls.target);
-      desloc.setLength(clamp(id === ID_AVATAR ? 6.5 : 9.5, this.controls.minDistance, this.controls.maxDistance));
+      desloc.setLength(clamp(this.visitantes.has(id) ? 6.5 : 9.5, this.controls.minDistance, this.controls.maxDistance));
       this.moverCamera(alvo.clone().add(desloc), alvo, this.persp.zoom);
     } else {
       this.moverCamera(new THREE.Vector3(alvo.x, ALTURA_TOP, alvo.z), alvo, 2);
@@ -588,15 +626,42 @@ export class SceneEngine {
     this.rotulo(`${id} • câmera`, new THREE.Vector3(x + 0.75, y, z + 1.2)).element.classList.add('scene-label-sec');
   }
 
-  private construirAvatar(): PartesAvatar {
+  private criarVisitante(id: string, rotulo: string): Visitante {
+    const n = id === ID_AVATAR ? 0 : Number(id.replace(/\D/g, '')) || 0;
+    const partes = this.construirAvatar(id, rotulo, CAMISAS[n % CAMISAS.length]);
+    const v: Visitante = { partes, pose: null, yawAtual: 0, yawIniciado: false, amplitudeAndar: 0, cart: null };
+    this.visitantes.set(id, v);
+    this.scene.add(partes.root);
+    this.pickables.push(partes.root);
+    if (this.selecionado === id) this.realcar(v, true);
+    return v;
+  }
+
+  private removerVisitante(id: string): void {
+    const root = this.visitantes.get(id)?.partes.root;
+    if (!root) return;
+    this.visitantes.delete(id);
+    this.pickables.splice(this.pickables.indexOf(root), 1);
+    this.scene.remove(root);
+    const compartilhados = new Set<unknown>([...this.materialSku.values(), this.materialCaixaNeutra]);
+    root.traverse((o) => {
+      if (o instanceof CSS2DObject) o.element.remove();
+      const m = o as THREE.Mesh;
+      m.geometry?.dispose();
+      const mat = m.material as THREE.Material | undefined;
+      if (mat && !compartilhados.has(mat)) mat.dispose();
+    });
+  }
+
+  private construirAvatar(id: string, rotulo: string, corCamisa: number): PartesAvatar {
     const pele = this.mat(0xe0b48f, 0.8);
-    const camisa = this.mat(0x2e7d9a, 0.8);
+    const camisa = this.mat(corCamisa, 0.8);
     const calca = this.mat(0x34495e, 0.8);
     const sapato = this.mat(0x1d1f23, 0.7);
     const materiais = [pele, camisa, calca, sapato];
 
     const root = new THREE.Group();
-    root.userData.selId = ID_AVATAR;
+    root.userData.selId = id;
     const body = new THREE.Group();
     root.add(body);
 
@@ -690,7 +755,7 @@ export class SceneEngine {
     naoSelecionavel(anel);
     root.add(anel);
 
-    this.rotulo(this.rotuloAvatar, new THREE.Vector3(0, 2.05, 0), root);
+    this.rotulo(rotulo, new THREE.Vector3(0, 2.05, 0), root);
 
     return {
       root,
@@ -713,21 +778,21 @@ export class SceneEngine {
 
   // ───────────────────────── avatar a cada quadro ─────────────────────────
 
-  private aplicarAvatar(dt: number): void {
-    const p = this.pose;
+  private aplicarAvatar(v: Visitante, dt: number): void {
+    const p = v.pose;
     if (!p) return;
-    const a = this.avatar;
+    const a = v.partes;
 
     a.root.position.set(p.x, 0, p.z);
-    if (this.reduced || !this.yawIniciado) this.yawAtual = p.yaw;
-    else this.yawAtual += difAngulo(this.yawAtual, p.yaw) * (1 - Math.exp(-14 * dt));
-    this.yawIniciado = true;
-    a.root.rotation.y = this.yawAtual;
+    if (this.reduced || !v.yawIniciado) v.yawAtual = p.yaw;
+    else v.yawAtual += difAngulo(v.yawAtual, p.yaw) * (1 - Math.exp(-14 * dt));
+    v.yawIniciado = true;
+    a.root.rotation.y = v.yawAtual;
 
     // Amplitude da passada: some suavemente quando o cliente para (a fase `stride` fica congelada).
     const alvoAmp = p.walking ? 1 : 0;
-    this.amplitudeAndar += (alvoAmp - this.amplitudeAndar) * (this.reduced ? 1 : 1 - Math.exp(-12 * dt));
-    const ang = 0.55 * this.amplitudeAndar * p.stride;
+    v.amplitudeAndar += (alvoAmp - v.amplitudeAndar) * (this.reduced ? 1 : 1 - Math.exp(-12 * dt));
+    const ang = 0.55 * v.amplitudeAndar * p.stride;
 
     a.coxaE.rotation.x = -ang;
     a.coxaD.rotation.x = ang;
@@ -780,9 +845,10 @@ export class SceneEngine {
   }
 
   private pontoDeFoco(id: string): THREE.Vector3 | null {
-    if (id === ID_AVATAR) {
+    const v = this.visitantes.get(id);
+    if (v) {
       const [ex, ez] = this.store.entrada;
-      return new THREE.Vector3(this.pose?.x ?? ex, 0.9, this.pose?.z ?? ez);
+      return new THREE.Vector3(v.pose?.x ?? ex, 0.9, v.pose?.z ?? ez);
     }
     const gv = this.gondolas.find((g) => g.id === id);
     return gv ? new THREE.Vector3(gv.data.centro[0], 0.8, gv.data.centro[1]) : null;
@@ -897,7 +963,7 @@ export class SceneEngine {
     } else {
       this.controlesAtivos.update();
     }
-    this.aplicarAvatar(dt);
+    for (const v of this.visitantes.values()) this.aplicarAvatar(v, dt);
     const cam = this.camera;
     this.renderer.render(this.scene, cam);
     this.labelRenderer.render(this.scene, cam);

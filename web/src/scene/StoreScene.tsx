@@ -2,7 +2,7 @@
 import { useEffect, useRef } from 'react';
 import type { JSX } from 'react';
 import type { Frame, Store } from '../replay/types';
-import { SceneEngine } from './engine';
+import { SceneEngine, type VisitanteCena } from './engine';
 import './scene.css';
 
 export interface StoreSceneProps {
@@ -20,10 +20,12 @@ export interface StoreSceneProps {
   onWebGLError(msg: string): void;
   /** Rótulo do avatar, fixado na criação da cena. */
   rotuloCliente?: string;
+  /** Vários clientes no lugar do avatar único. Definir desde a criação da cena. */
+  visitantes?: readonly VisitanteCena[];
 }
 
 export function StoreScene(props: StoreSceneProps): JSX.Element {
-  const { store, frames, t, estoque, cart, selection, view, focusToken, resetToken, reducedMotion, rotuloCliente = 'V01' } = props;
+  const { store, frames, t, estoque, cart, selection, view, focusToken, resetToken, reducedMotion, rotuloCliente = 'V01', visitantes } = props;
   const containerRef = useRef<HTMLDivElement>(null);
   const engineRef = useRef<SceneEngine | null>(null);
 
@@ -44,6 +46,7 @@ export function StoreScene(props: StoreSceneProps): JSX.Element {
       engine = new SceneEngine(container, store, {
         onSelect: (id) => latest.current.onSelect(id),
         rotuloAvatar: latest.current.rotuloCliente,
+        multiplos: !!latest.current.visitantes,
       });
     } catch (e) {
       latest.current.onWebGLError(e instanceof Error ? e.message : String(e));
@@ -57,6 +60,7 @@ export function StoreScene(props: StoreSceneProps): JSX.Element {
     engine.setCart(p.cart);
     engine.setSelection(p.selection);
     if (p.frames.length > 0) engine.update(p.frames, p.t);
+    if (p.visitantes) engine.setVisitantes(p.visitantes, p.t);
     return () => {
       engine.dispose();
       if (engineRef.current === engine) engineRef.current = null;
@@ -74,6 +78,10 @@ export function StoreScene(props: StoreSceneProps): JSX.Element {
   useEffect(() => {
     if (frames.length > 0) engineRef.current?.update(frames, t);
   }, [frames, t]);
+
+  useEffect(() => {
+    if (visitantes) engineRef.current?.setVisitantes(visitantes, t);
+  }, [visitantes, t]);
 
   useEffect(() => {
     engineRef.current?.setStock(estoque);
@@ -105,7 +113,7 @@ export function StoreScene(props: StoreSceneProps): JSX.Element {
       ref={containerRef}
       className="scene-canvas"
       role="img"
-      aria-label={`Planta 3D da loja ${store.id} com gôndolas ${ids} e o cliente ${rotuloCliente}`}
+      aria-label={`Planta 3D da loja ${store.id} com gôndolas ${ids} e ${visitantes ? 'clientes simulados' : `o cliente ${rotuloCliente}`}`}
     />
   );
 }

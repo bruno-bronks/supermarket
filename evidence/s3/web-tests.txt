@@ -1,0 +1,16 @@
+
+> retailsense-web@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/Users/bruno.antunes/Documents/Projetos/SmartMarket/web
+
+
+ Test Files  13 passed (13)
+      Tests  107 passed (107)
+   Start at  12:55:57
+   Duration  81.85s (environment 60%, tests 20%, import 17%, transform 3%, worker 1%)
+
+    Isolate  13 workers spawned · ~4.00s startup each (spawn + environment, per file)
+             at least ~48.01s faster with isolate: false — reuses workers across files instead of one per file
+

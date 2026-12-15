@@ -60,3 +60,25 @@ $env:RETAIL_DB="s2-lab.sqlite"; .\.venv\Scripts\python.exe -m uvicorn app:app --
 cd web; npm ci; npm run dev      # http://127.0.0.1:5173/?modo=conectado
 ```
 Com a API no ar, `npm run test:integration` grava visitas no banco indicado em RETAIL_DB. Use um banco descartável. Para outra porta, defina RETAIL_API_PORT no terminal do Vite.
+
+## Entrega S3 • 15/12/2026 — vários clientes e estoque compartilhado
+Requisito: docs/twin/07-entregas.md S3 (“semente repetível, estoque compartilhado e eventos concorrentes sem saldo negativo”). Contrato aprovado em docs/twin/09-contrato-s3.md, decisão em ADR-013, requisitos RF14 a RF17. API 0.3.0: cinco rotas novas em `/v1/runs`; rotas e schemas anteriores idênticos em contracts/openapi.json.
+
+**Arquivos.** Novos: `runs.py`, `simulator/`, `test_runs.py`, `test_simulator.py`, `web/src/features/runs/`. Alterados: `app.py` (registro das rotas e versão), `contracts/openapi.json` (gerado por export.py), `.gitignore`, e no frontend Root, TopBar, retailApi, StoreScene, engine (vários avatares) e styles.
+
+**Comandos e resultados** (evidence/s3/).
+- `python -m unittest` com `PYTHONUTF8=1` → 44 testes OK (17 anteriores e 27 novos). Antes do código, 16 de 16 de test_runs falhavam (before-runs.txt). `demo.py` mantém a saída anterior.
+- `npm test` → 13 arquivos, 107 testes. Tipos e build sem erros. `npm run test:integration` → 8 testes contra a API real.
+- Chrome headless com o build de produção (s3.mjs, browser-report.json): 8 clientes disputando 1 arroz; API desligada de fato com pendência aberta, motor e tela retomaram sozinhos; 40 registros e tela igual ao snapshot; segunda execução sem queda e em outra velocidade com o mesmo resumo; até 22 clientes simultâneos na cena entre os 50 simulados; celular de 390 px sem rolagem horizontal; clique direto na cena selecionou gôndolas e clientes. Os erros de console são os 502 da queda provocada. A única escrita do navegador é a decisão do revisor.
+
+**Lacuna comprovada antes.** A v0.2 vendeu 13 pacotes de uma prateleira com 12. `/v1/events` continua sem estoque, por compatibilidade; a proteção vale em `/v1/runs`.
+
+**Desempenho.** Cada gravação reconstrói a execução: 26 ms nas 50 primeiras e 119 ms nas 50 últimas de uma execução de 668 registros (50 clientes, 6 itens), p95 de 168 ms nesta máquina. FPS em placa de vídeo não medido.
+
+**Limitações.** Uma pendência pausa toda a simulação (D4). Sem saldo, o revisor só pode ignorar a leitura, e a contagem segue incerta até existir conferência (S4). A cena pode parar um pouco antes do instante da pendência, enquanto o painel do revisor já mostra o caso. Clientes podem se cruzar fora dos pontos de interação. A tela não inicia execuções. Iniciar o motor com outra versão ou outros parâmetros e o mesmo `--id` responde 409. Só a loja rio tem planta.
+
+**Executar localmente.** Com API e Vite no ar como em S2, em outro terminal na raiz:
+```powershell
+.\.venv\Scripts\python.exe -m simulator --semente 42 --clientes 8 --arroz 1
+```
+Acompanhe em http://127.0.0.1:5173/?modo=clientes. Use `--help` para as opções. Repetir o comando com o mesmo `--id` retoma uma execução interrompida.

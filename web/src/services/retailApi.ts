@@ -130,6 +130,27 @@ export class RetailApi {
     return r;
   }
 
+  /** Pedido com as mesmas regras de repetição; quem chama valida o conteúdo. */
+  async pedirJson(rota: string, perfil: Perfil, corpo?: string): Promise<unknown> {
+    return (await this.pedir(rota, perfil, corpo)).json;
+  }
+
+  /** SSE por fetch: EventSource não envia X-Demo-Key. Uma tentativa só; quem chama reconecta. */
+  async abrirStream(rota: string, perfil: Perfil, cursor: number, sinal: AbortSignal): Promise<ReadableStream<Uint8Array>> {
+    const res = await this.buscar(this.base + rota, {
+      headers: { 'X-Demo-Key': PERFIS[perfil], 'Last-Event-ID': String(cursor), Accept: 'text/event-stream' },
+      cache: 'no-store',
+      signal: sinal,
+    });
+    if (!res.ok) {
+      const json: unknown = await res.json().catch(() => undefined);
+      throw new ApiError(tipoDoStatus(res.status), res.status, lerDetalhe(json, res.status));
+    }
+    if (!res.body || !res.headers.get('content-type')?.includes('text/event-stream'))
+      throw new ApiError('resposta', res.status, 'A API não respondeu com um stream');
+    return res.body;
+  }
+
   private async pedir(rota: string, perfil: Perfil, corpo?: string, aoTentar?: (n: number) => void) {
     for (let n = 1; ; n++) {
       aoTentar?.(n);

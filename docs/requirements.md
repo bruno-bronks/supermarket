@@ -14,3 +14,7 @@
 | RF11 | Estimar unidades por peso e exigir hipótese única com sinais alinhados | test_shadow |
 | RF12 | Consolidar permanência sem duplicar intervalos sobrepostos | test_shadow |
 | RF13 | Reenvios simultâneos e backup preservam catálogo | test_retail |
+| RF14 | Estoque compartilhado por execução, sem saldo negativo, inclusive com escritas paralelas | test_runs.Estoque |
+| RF15 | Retirada sem saldo preserva a evidência, vai para revisão e torna a contagem incerta | test_ultima_unidade |
+| RF16 | Mesma semente, parâmetros e decisões produzem o mesmo resumo | test_simulator |
+| RF17 | Stream retoma do cursor, sem lacuna nem repetição, e confere com o snapshot | test_runs.Stream, acompanhamento.test.ts, runs.integration.ts |
