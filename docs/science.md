@@ -1,0 +1,6 @@
+# Protocolo de validação no varejo
+Pergunta inicial: o sistema reconstrói corretamente o carrinho observado por conferente independente? Começar em uma gôndola com itens embalados e peso estável, em modo sombra. Comparar unidades por SKU e sessão com inventário manual e registro do caixa. Resolver divergências de anotação por segundo avaliador.
+
+Separar dias e lojas de ajuste e avaliação. Incluir oclusão, reposição, embalagens semelhantes, duas mãos, cliente que devolve e pega de novo e indisponibilidade de sensor. Medir acerto do carrinho inteiro, itens extras por mil sessões, itens omitidos, fração revisada e latência p95. Reportar denominadores e intervalos de confiança. Definir limites de aceite antes de abrir o conjunto de avaliação.
+
+Conversão de retirada por SKU = sessões encerradas com saldo positivo do SKU / sessões encerradas com ao menos uma retirada aceita do SKU. Denominador zero produz null. Repetições aumentam contagem de movimentos, sem duplicar visitas. A regra de 20 sessões e conversão abaixo de 50% apenas aciona sugestão demonstrativa. Para testar exposição, alternar posições em períodos comparáveis, manter preço e disponibilidade e comparar a conversão com controle. A POC não detecta olhar nem explica intenção.

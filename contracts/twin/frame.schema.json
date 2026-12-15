@@ -1,0 +1,17 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "title":"RetailSense • Quadro de reprodução sintética v1",
+ "type":"object","additionalProperties":false,
+ "required":["t_ms","xz","estado","estoque"],
+ "properties":{
+  "t_ms":{"type":"integer","minimum":0},
+  "xz":{"type":"array","items":{"type":"number"},"minItems":2,"maxItems":2},
+  "zona":{"enum":["A","B","M"]},
+  "evento":{"type":"object","required":["id","session","seq","kind"]},
+  "estado":{"type":"object","required":["cart","closed","seq","pending","total_centavos"],"properties":{
+   "seq":{"type":"integer","minimum":1},"cart":{"$ref":"#/$defs/inventory"},"closed":{"type":"boolean"},
+   "pending":{"type":["null","object"]},"total_centavos":{"type":"integer","minimum":0}}},
+  "estoque":{"$ref":"#/$defs/inventory"}
+ },
+ "$defs":{"inventory":{"type":"object","additionalProperties":{"type":"integer","minimum":0}}}
+}

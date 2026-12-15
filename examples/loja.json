@@ -1,0 +1,9 @@
+{
+ "id":"rio-lab-01","versao":1,"unidade":"m","largura":12,"profundidade":9,
+ "entrada":[1,8],"saida":[11,8],
+ "gondolas":[
+ {"id":"A","centro":[3,4],"largura":1,"profundidade":4,"sku":"cafe","estoque":20,"minimo":5,"peso_g":500},
+ {"id":"B","centro":[6,4],"largura":1,"profundidade":4,"sku":"arroz","estoque":12,"minimo":3,"peso_g":1000},
+ {"id":"M","centro":[9,4],"largura":1,"profundidade":4,"sku":null,"estoque":null,"minimo":null,"peso_g":null}],
+ "cameras":[{"id":"C1","xyz":[3,3.5,4]},{"id":"C2","xyz":[7.5,3.5,4]}]
+}

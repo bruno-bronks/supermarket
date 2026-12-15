@@ -1,0 +1,23 @@
+# 2026-12-15T09:39:02-03:00 • node v24.14.1 • npm 11.11.0
+
+ RUN  v5.1.2 C:/Users/bruno.antunes/Documents/Projetos/SmartMarket/web
+
+
+ Test Files  6 passed (6)
+      Tests  59 passed (59)
+   Start at  09:39:20
+   Duration  49.72s (environment 69%, import 15%, tests 12%, transform 3%, worker 1%)
+
+    Isolate  6 workers spawned · ~5.88s startup each (spawn + environment, per file)
+             at least ~29.38s faster with isolate: false — reuses workers across files instead of one per file
+
+tsc: 0 erros
+rendering chunks...
+computing gzip size...
+dist/index.html                        0.71 kB │ gzip:   0.48 kB
+dist/assets/StoreScene-CNBMaCRA.css    0.47 kB │ gzip:   0.32 kB
+dist/assets/index-DsOFjkOV.css         7.07 kB │ gzip:   2.28 kB
+dist/assets/index-B1AIo52e.js        380.98 kB │ gzip: 116.36 kB
+dist/assets/StoreScene-DBSuN8YQ.js   587.12 kB │ gzip: 147.22 kB
+
+[32m✓ built in 1.46s[39m

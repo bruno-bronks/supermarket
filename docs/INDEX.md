@@ -1,0 +1,32 @@
+# Documentação
+
+## Gêmeo digital e implementação
+
+- [01 • Visão de produto](twin/01-produto.md)
+- [02 • Arquitetura de referência](twin/02-arquitetura.md)
+- [03 • Especificação do supermercado 3D](twin/03-cena.md)
+- [04 • Contratos e integração](twin/04-integracao.md)
+- [05 • Interfaces e experiência de uso](twin/05-interfaces.md)
+- [06 • Dados, agentes e avaliação](twin/06-inteligencia.md)
+- [07 • Backlog para o Antigravity](twin/07-entregas.md)
+- [08 • Plano de validação e operação](twin/08-validacao.md)
+
+## Laboratório e engenharia
+
+- [Estado atual e histórico](STATUS.md)
+- [Catálogo de 31 papéis lógicos](agents.md)
+- [Exercício no Swagger](api.md)
+- [Arquitetura e decisões](architecture.md)
+- [Contexto e custo](context.md)
+- [Dados e proveniência](data.md)
+- [Invariantes preliminares](formal.md)
+- [Três grafos previstos](graphify.md)
+- [Operação](operations.md)
+- [O que veio de cada projeto](origem.md)
+- [Rastreabilidade](requirements.md)
+- [Plano incremental](roadmap.md)
+- [Protocolo de validação no varejo](science.md)
+- [Fronteiras de confiança](security.md)
+- [Testes e critérios](testing.md)
+- [Modo sombra e piloto de gôndola](piloto.md)
+

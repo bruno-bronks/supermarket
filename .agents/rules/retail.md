@@ -1,0 +1,2 @@
+# RetailSense
+Consulte AGENTS.md e docs/STATUS.md. Identifique requisito, etapa e método de teste. Conserve valores monetários inteiros em centavos e dados de demonstração separados dos dados operacionais. O renderizador só apresenta estados confirmados. Não dispare novas compras durante replay. Não derive acesso da loja selecionada pelo navegador. Anote decisões de arquitetura em docs/twin/02-arquitetura.md e resultados em docs/STATUS.md.

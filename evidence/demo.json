@@ -1,0 +1,35 @@
+{
+  "funil": [
+    {
+      "sku": "cafe",
+      "sessoes_com_retirada": 20,
+      "retiradas": 20,
+      "devolucoes": 12,
+      "sessoes_com_compra_simulada": 8,
+      "conversao": 0.4
+    },
+    {
+      "sku": "leite",
+      "sessoes_com_retirada": 0,
+      "retiradas": 0,
+      "devolucoes": 0,
+      "sessoes_com_compra_simulada": 0,
+      "conversao": null
+    },
+    {
+      "sku": "arroz",
+      "sessoes_com_retirada": 0,
+      "retiradas": 0,
+      "devolucoes": 0,
+      "sessoes_com_compra_simulada": 0,
+      "conversao": null
+    }
+  ],
+  "sugestoes": [
+    {
+      "sku": "cafe",
+      "amostra": 20,
+      "acao": "Conferir etiqueta e exposição. Testar uma alteração por vez."
+    }
+  ]
+}

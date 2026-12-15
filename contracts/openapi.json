@@ -1,0 +1,554 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "RetailSense • Simulador local",
+    "version": "0.2.0"
+  },
+  "paths": {
+    "/v1/events": {
+      "post": {
+        "summary": "Ingest",
+        "operationId": "ingest_v1_events_post",
+        "parameters": [
+          {
+            "name": "x-demo-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "X-Demo-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Event"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sessions/{session}": {
+      "get": {
+        "summary": "Inspect Session",
+        "operationId": "inspect_session_v1_sessions__session__get",
+        "parameters": [
+          {
+            "name": "session",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+              "title": "Session"
+            }
+          },
+          {
+            "name": "x-demo-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "X-Demo-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/insights": {
+      "get": {
+        "summary": "Report",
+        "operationId": "report_v1_insights_get",
+        "parameters": [
+          {
+            "name": "x-demo-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "X-Demo-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/shadow/fusion": {
+      "post": {
+        "summary": "Analyze",
+        "operationId": "analyze_v1_shadow_fusion_post",
+        "parameters": [
+          {
+            "name": "x-demo-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "X-Demo-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Sample"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/shadow/zones": {
+      "post": {
+        "summary": "Zones",
+        "operationId": "zones_v1_shadow_zones_post",
+        "parameters": [
+          {
+            "name": "x-demo-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "X-Demo-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Stay"
+                },
+                "minItems": 1,
+                "maxItems": 5000,
+                "title": "Rows"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Event": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+            "title": "Id"
+          },
+          "session": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+            "title": "Session"
+          },
+          "seq": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": 1.0,
+            "title": "Seq"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "abrir",
+              "observar",
+              "revisar",
+              "sair"
+            ],
+            "title": "Kind"
+          },
+          "sku": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "cafe",
+                  "leite",
+                  "arroz"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sku"
+          },
+          "camera": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "pegar",
+                  "devolver"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Camera"
+          },
+          "balanca": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "pegar",
+                  "devolver"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Balanca"
+          },
+          "confianca": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confianca"
+          },
+          "decisao": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "pegar",
+                  "devolver",
+                  "ignorar"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decisao"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "session",
+          "seq",
+          "kind"
+        ],
+        "title": "Event"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Sample": {
+        "properties": {
+          "zona": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "M",
+              "padaria"
+            ],
+            "title": "Zona"
+          },
+          "pessoas": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Pessoas"
+          },
+          "sku_visual": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "cafe",
+                  "leite",
+                  "arroz"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sku Visual"
+          },
+          "acao": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "pegar",
+                  "devolver"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acao"
+          },
+          "confianca": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confianca"
+          },
+          "delta_g": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100000.0,
+                "minimum": -100000.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delta G"
+          },
+          "desvio_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Desvio Ms"
+          },
+          "estavel": {
+            "type": "boolean",
+            "title": "Estavel"
+          },
+          "oclusao": {
+            "type": "boolean",
+            "title": "Oclusao"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "zona",
+          "pessoas",
+          "sku_visual",
+          "acao",
+          "confianca",
+          "delta_g",
+          "desvio_ms",
+          "estavel",
+          "oclusao"
+        ],
+        "title": "Sample"
+      },
+      "Stay": {
+        "properties": {
+          "visita": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+            "title": "Visita"
+          },
+          "zona": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "M",
+              "padaria"
+            ],
+            "title": "Zona"
+          },
+          "inicio": {
+            "type": "integer",
+            "exclusiveMaximum": 86400.0,
+            "minimum": 0.0,
+            "title": "Inicio"
+          },
+          "fim": {
+            "type": "integer",
+            "maximum": 86400.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Fim"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "visita",
+          "zona",
+          "inicio",
+          "fim"
+        ],
+        "title": "Stay"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

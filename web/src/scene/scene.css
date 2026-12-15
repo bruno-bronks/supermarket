@@ -1,0 +1,37 @@
+/* Contêiner da cena 3D e rótulos CSS2D. */
+.scene-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  overflow: hidden;
+}
+
+.scene-canvas canvas {
+  display: block;
+}
+
+/* Contraste: #F7F8FA sobre #15171A (≈ 17:1), borda laranja da sinalização. */
+.scene-label {
+  color: #f7f8fa;
+  background: #15171a;
+  border: 1px solid #ff792f;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font: 600 12px/1.35 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Telas estreitas: rótulos menores; rótulos das câmeras (secundários) ocultos,
+   os dispositivos C1 e C2 continuam visíveis na cena. */
+@media (max-width: 600px) {
+  .scene-label {
+    font-size: 10px;
+    padding: 1px 5px;
+  }
+  .scene-label-sec {
+    display: none;
+  }
+}

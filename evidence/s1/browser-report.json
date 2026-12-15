@@ -1,0 +1,833 @@
+{
+  "consoleMessages": [
+    {
+      "tag": "desktop",
+      "type": "debug",
+      "text": "[vite] connecting..."
+    },
+    {
+      "tag": "desktop",
+      "type": "debug",
+      "text": "[vite] connected."
+    },
+    {
+      "tag": "desktop",
+      "type": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    },
+    {
+      "tag": "desktop",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "tag": "desktop",
+      "type": "warning",
+      "text": "[.WebGL-0x244003d0800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "tag": "desktop",
+      "type": "warning",
+      "text": "[.WebGL-0x244003d0800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "tag": "desktop",
+      "type": "warning",
+      "text": "[.WebGL-0x244003d0800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "tag": "desktop",
+      "type": "warning",
+      "text": "[.WebGL-0x244003d0800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    },
+    {
+      "tag": "mobile",
+      "type": "debug",
+      "text": "[vite] connecting..."
+    },
+    {
+      "tag": "mobile",
+      "type": "debug",
+      "text": "[vite] connected."
+    },
+    {
+      "tag": "mobile",
+      "type": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    },
+    {
+      "tag": "nowebgl",
+      "type": "debug",
+      "text": "[vite] connecting..."
+    },
+    {
+      "tag": "nowebgl",
+      "type": "debug",
+      "text": "[vite] connected."
+    },
+    {
+      "tag": "nowebgl",
+      "type": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    }
+  ],
+  "consoleErrorsWarnings": [
+    {
+      "tag": "desktop",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "tag": "desktop",
+      "type": "warning",
+      "text": "[.WebGL-0x244003d0800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "tag": "desktop",
+      "type": "warning",
+      "text": "[.WebGL-0x244003d0800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "tag": "desktop",
+      "type": "warning",
+      "text": "[.WebGL-0x244003d0800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "tag": "desktop",
+      "type": "warning",
+      "text": "[.WebGL-0x244003d0800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    }
+  ],
+  "pageErrors": [],
+  "requests": [
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/@vite/client"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/main.tsx"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/@react-refresh"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react.js?v=170a011c"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=170a011c"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/App.tsx"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/data.ts"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/styles.css"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=170a011c"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react-BGmjL7Fo.js?v=170a011c"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/rolldown-runtime-B8NLbhFH.js?v=170a011c"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react-dom-B5foxx3p.js?v=170a011c"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/node_modules/vite/dist/client/env.mjs"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/replay/clock.ts"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/replay/format.ts"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/replay/usePlayback.ts"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/components/PlaybackBar.tsx"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/components/VisitCart.tsx"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/components/ShelfInspector.tsx"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/components/EventLog.tsx"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/components/AccessibleReplay.tsx"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/components/SummaryPanel.tsx"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/@fs/C:/Users/bruno.antunes/Documents/Projetos/SmartMarket/examples/loja.json?import"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/@fs/C:/Users/bruno.antunes/Documents/Projetos/SmartMarket/examples/replay.json?import"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/replay/reader.ts"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/replay/types.ts"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/replay/playback.ts"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/ajv_dist_2020.js?v=170a011c"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/@fs/C:/Users/bruno.antunes/Documents/Projetos/SmartMarket/contracts/twin/frame.schema.json?import"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/@fs/C:/Users/bruno.antunes/Documents/Projetos/SmartMarket/contracts/event.json?import"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/scene/StoreScene.tsx"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/scene/engine.ts"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/scene/scene.css"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/three.js?v=170a011c"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/three_examples_jsm_controls_OrbitControls__js.js?v=170a011c"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/three_examples_jsm_renderers_CSS2DRenderer__js.js?v=170a011c"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/scene/pose.ts"
+    },
+    {
+      "tag": "desktop",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/three.module-C7xdA_t5.js?v=170a011c"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/@vite/client"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/main.tsx"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/@react-refresh"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react.js?v=170a011c"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=170a011c"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/App.tsx"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/data.ts"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/styles.css"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=170a011c"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/node_modules/vite/dist/client/env.mjs"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react-BGmjL7Fo.js?v=170a011c"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/@fs/C:/Users/bruno.antunes/Documents/Projetos/SmartMarket/examples/loja.json?import"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/@fs/C:/Users/bruno.antunes/Documents/Projetos/SmartMarket/examples/replay.json?import"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/replay/reader.ts"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/replay/types.ts"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/replay/clock.ts"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/replay/format.ts"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/replay/usePlayback.ts"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/components/PlaybackBar.tsx"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/components/VisitCart.tsx"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/components/ShelfInspector.tsx"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/components/EventLog.tsx"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/components/AccessibleReplay.tsx"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/components/SummaryPanel.tsx"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/rolldown-runtime-B8NLbhFH.js?v=170a011c"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/ajv_dist_2020.js?v=170a011c"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/@fs/C:/Users/bruno.antunes/Documents/Projetos/SmartMarket/contracts/twin/frame.schema.json?import"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/@fs/C:/Users/bruno.antunes/Documents/Projetos/SmartMarket/contracts/event.json?import"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/replay/playback.ts"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react-dom-B5foxx3p.js?v=170a011c"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/scene/StoreScene.tsx"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/scene/engine.ts"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/scene/scene.css"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/three.js?v=170a011c"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/three_examples_jsm_controls_OrbitControls__js.js?v=170a011c"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/three_examples_jsm_renderers_CSS2DRenderer__js.js?v=170a011c"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/scene/pose.ts"
+    },
+    {
+      "tag": "mobile",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/three.module-C7xdA_t5.js?v=170a011c"
+    },
+    {
+      "tag": "nowebgl",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/?webgl=0"
+    },
+    {
+      "tag": "nowebgl",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/@vite/client"
+    },
+    {
+      "tag": "nowebgl",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/main.tsx"
+    },
+    {
+      "tag": "nowebgl",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/@react-refresh"
+    },
+    {
+      "tag": "nowebgl",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react.js?v=170a011c"
+    },
+    {
+      "tag": "nowebgl",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=170a011c"
+    },
+    {
+      "tag": "nowebgl",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/App.tsx"
+    },
+    {
+      "tag": "nowebgl",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/data.ts"
+    },
+    {
+      "tag": "nowebgl",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/styles.css"
+    },
+    {
+      "tag": "nowebgl",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=170a011c"
+    },
+    {
+      "tag": "nowebgl",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/node_modules/vite/dist/client/env.mjs"
+    },
+    {
+      "tag": "nowebgl",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react-BGmjL7Fo.js?v=170a011c"
+    },
+    {
+      "tag": "nowebgl",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/rolldown-runtime-B8NLbhFH.js?v=170a011c"
+    },
+    {
+      "tag": "nowebgl",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/@fs/C:/Users/bruno.antunes/Documents/Projetos/SmartMarket/examples/loja.json?import"
+    },
+    {
+      "tag": "nowebgl",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/@fs/C:/Users/bruno.antunes/Documents/Projetos/SmartMarket/examples/replay.json?import"
+    },
+    {
+      "tag": "nowebgl",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/replay/reader.ts"
+    },
+    {
+      "tag": "nowebgl",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/replay/types.ts"
+    },
+    {
+      "tag": "nowebgl",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/replay/clock.ts"
+    },
+    {
+      "tag": "nowebgl",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/replay/format.ts"
+    },
+    {
+      "tag": "nowebgl",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/replay/usePlayback.ts"
+    },
+    {
+      "tag": "nowebgl",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/components/PlaybackBar.tsx"
+    },
+    {
+      "tag": "nowebgl",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/components/VisitCart.tsx"
+    },
+    {
+      "tag": "nowebgl",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/components/ShelfInspector.tsx"
+    },
+    {
+      "tag": "nowebgl",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/components/EventLog.tsx"
+    },
+    {
+      "tag": "nowebgl",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/components/AccessibleReplay.tsx"
+    },
+    {
+      "tag": "nowebgl",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/components/SummaryPanel.tsx"
+    },
+    {
+      "tag": "nowebgl",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/ajv_dist_2020.js?v=170a011c"
+    },
+    {
+      "tag": "nowebgl",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/@fs/C:/Users/bruno.antunes/Documents/Projetos/SmartMarket/contracts/twin/frame.schema.json?import"
+    },
+    {
+      "tag": "nowebgl",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/@fs/C:/Users/bruno.antunes/Documents/Projetos/SmartMarket/contracts/event.json?import"
+    },
+    {
+      "tag": "nowebgl",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/src/replay/playback.ts"
+    },
+    {
+      "tag": "nowebgl",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react-dom-B5foxx3p.js?v=170a011c"
+    }
+  ],
+  "suspiciousRequests": [],
+  "scenarios": {
+    "desktop": {
+      "events": [
+        {
+          "n": 1,
+          "total": "R$ 0,00",
+          "status": "● Visita Aberta",
+          "slider": "0"
+        },
+        {
+          "n": 2,
+          "total": "R$ 24,90",
+          "status": "● Visita Aberta",
+          "slider": "5000"
+        },
+        {
+          "n": 3,
+          "total": "R$ 0,00",
+          "status": "● Visita Aberta",
+          "slider": "8500"
+        },
+        {
+          "n": 4,
+          "total": "R$ 29,90",
+          "status": "● Visita Aberta",
+          "slider": "17500"
+        },
+        {
+          "n": 5,
+          "total": "R$ 29,90",
+          "status": "✔ Visita Encerrada",
+          "slider": "27500"
+        }
+      ],
+      "selections": {
+        "A": "Detalhe da seleçãoZona A • CaféSKUcafeSaldo20Mínimo5Último movimentoDevolveu café em 8,5 s (r3)",
+        "B": "Detalhe da seleçãoZona B • ArrozSKUarrozSaldo11Mínimo3Último movimentoPegou arroz em 17,5 s (r4)",
+        "M": "Detalhe da seleçãoZona M • Prateleira mista de testeSaldo◌ sem contagemMínimoindefinidoZona mista: estoque desconhecido por definição; nenhum alerta é gerado.",
+        "V01": "Detalhe da seleçãoCliente V01Situação✔ EncerradaTotalR$ 29,90Saldo por produtoArroz: 1Linha temporal0,0 s Abriu a visita5,0 s Pegou café8,5 s Devolveu café17,5 s Pegou arroz27,5 s Saiu da loja"
+      },
+      "playback": {
+        "afterReset": {
+          "total": "R$ 0,00",
+          "status": "● Visita Aberta",
+          "slider": "0"
+        },
+        "speedLabelCount": 1,
+        "speed4xChecked": true,
+        "fps": {
+          "frames": 18,
+          "fps": 5.81,
+          "ms": 3097
+        },
+        "sliderWhilePlaying": "27500",
+        "totalWhilePlaying": "R$ 29,90",
+        "pausedA": "3800",
+        "pausedB": "10400"
+      },
+      "keyboard": {
+        "afterArrowRight": {
+          "total": "R$ 29,90",
+          "status": "✔ Visita Encerrada",
+          "slider": "27500"
+        }
+      },
+      "canvas": {
+        "exists": true,
+        "box": {
+          "x": 19.75,
+          "y": 117.640625,
+          "width": 923,
+          "height": 520
+        },
+        "attrs": {
+          "width": 923,
+          "height": 520
+        }
+      }
+    },
+    "mobile": {
+      "tabOrder": [
+        {
+          "i": 1,
+          "tag": "BUTTON",
+          "label": "↺ Reiniciar"
+        },
+        {
+          "i": 2,
+          "tag": "INPUT",
+          "label": ""
+        },
+        {
+          "i": 3,
+          "tag": "INPUT",
+          "label": ""
+        },
+        {
+          "i": 4,
+          "tag": "BUTTON",
+          "label": "0,0 s"
+        },
+        {
+          "i": 5,
+          "tag": "BUTTON",
+          "label": "5,0 s"
+        },
+        {
+          "i": 6,
+          "tag": "BUTTON",
+          "label": "8,5 s"
+        },
+        {
+          "i": 7,
+          "tag": "BUTTON",
+          "label": "Mostrar tabela"
+        },
+        {
+          "i": 8,
+          "tag": "BODY",
+          "label": "Ir para os controles◆ Bronk’s "
+        },
+        {
+          "i": 9,
+          "tag": "A",
+          "label": "Ir para os controles"
+        },
+        {
+          "i": 10,
+          "tag": "BUTTON",
+          "label": "A • Café"
+        },
+        {
+          "i": 11,
+          "tag": "BUTTON",
+          "label": "B • Arroz"
+        },
+        {
+          "i": 12,
+          "tag": "BUTTON",
+          "label": "M • Mista"
+        }
+      ],
+      "width": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "horizontalScroll": false
+      },
+      "order": [
+        {
+          "selector": ".scene-area",
+          "top": 139.28125
+        },
+        {
+          "selector": ".controls-area",
+          "top": 722.15625
+        },
+        {
+          "selector": ".side-area",
+          "top": 967.046875
+        },
+        {
+          "selector": ".events-area",
+          "top": 1279.40625
+        },
+        {
+          "selector": ".table-area",
+          "top": 1423.15625
+        }
+      ]
+    },
+    "noWebgl": {
+      "indisponivelVisible": true,
+      "tableRows": 11,
+      "canvasCount": 0
+    }
+  },
+  "stepErrors": [],
+  "summary": {
+    "consoleErrorsWarningsCount": 5,
+    "pageErrorsCount": 0,
+    "suspiciousRequestsCount": 0,
+    "stepErrorsCount": 0
+  }
+}

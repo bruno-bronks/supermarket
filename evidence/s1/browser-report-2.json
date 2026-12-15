@@ -1,0 +1,20 @@
+{
+ "notFound": [],
+ "errors": [],
+ "writes": [],
+ "pause": {
+  "p1": "3400",
+  "p2": "3400",
+  "congelou": true
+ },
+ "teclado": {
+  "total": "R$ 24,90"
+ },
+ "espaco": {
+  "botao": "❚❚ Pausar"
+ },
+ "mobile": {
+  "scrollWidth": 390,
+  "innerWidth": 390
+ }
+}

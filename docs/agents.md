@@ -1,0 +1,33 @@
+# Catálogo de 31 papéis lógicos
+Orquestrador documental — selecionar o menor conjunto de especialidades, verificar escopo, pedir revisão independente e registrar evidência. Sem delegação automática. As únicas ferramentas analíticas implementadas são funções Python locais, insights.funnel e insights.suggest. Não existe servidor MCP ativo.
+
+- [ai-security](../.agents/skills/ai-security/SKILL.md) — testar injection e abuso de ferramentas
+- [appsec](../.agents/skills/appsec/SKILL.md) — analisar código e APIs
+- [audit](../.agents/skills/audit/SKILL.md) — rastrear decisões e evidências
+- [carrinho](../.agents/skills/carrinho/SKILL.md) — Reproduzir movimentos por sessão e apontar diferença em centavos
+- [code-review](../.agents/skills/code-review/SKILL.md) — revisar diffs e riscos
+- [compliance](../.agents/skills/compliance/SKILL.md) — licenças e requisitos regulatórios
+- [data-engineering](../.agents/skills/data-engineering/SKILL.md) — ingestão idempotente e qualidade
+- [developer](../.agents/skills/developer/SKILL.md) — implementar mudanças com TDD
+- [devops](../.agents/skills/devops/SKILL.md) — CI e deploy autorizado
+- [documentation](../.agents/skills/documentation/SKILL.md) — manter documentação e handoff
+- [estoque](../.agents/skills/estoque/SKILL.md) — Conciliar retiradas, devoluções e reposição com contagem manual
+- [finops](../.agents/skills/finops/SKILL.md) — controlar orçamento
+- [fusao](../.agents/skills/fusao/SKILL.md) — Confrontar câmera, peso e instante. Encaminhar conflito para revisão
+- [graphrag](../.agents/skills/graphrag/SKILL.md) — recuperar evidências relevantes
+- [knowledge-graph](../.agents/skills/knowledge-graph/SKILL.md) — validar ontologia e arestas
+- [machine-learning](../.agents/skills/machine-learning/SKILL.md) — baseline e validação sem leakage
+- [merchandising](../.agents/skills/merchandising/SKILL.md) — Comparar conversão por SKU e propor experimento controlado sem atribuir causa
+- [performance](../.agents/skills/performance/SKILL.md) — benchmarks reproduzíveis
+- [privacidade](../.agents/skills/privacidade/SKILL.md) — Mapear finalidade e descarte por campo e bloquear evidência identificável na demo
+- [requirements](../.agents/skills/requirements/SKILL.md) — requisitos e critérios de aceitação
+- [security-architect](../.agents/skills/security-architect/SKILL.md) — políticas e fronteiras de confiança
+- [sensores](../.agents/skills/sensores/SKILL.md) — Comparar variação de peso e tolerância por embalagem, registrando deriva
+- [simulation](../.agents/skills/simulation/SKILL.md) — cenários com premissas explícitas
+- [software-architect](../.agents/skills/software-architect/SKILL.md) — ADRs e limites de componentes
+- [supply-chain-security](../.agents/skills/supply-chain-security/SKILL.md) — verificar dependências e SBOM
+- [test-engineering](../.agents/skills/test-engineering/SKILL.md) — testes positivos e negativos
+- [threat-modeling](../.agents/skills/threat-modeling/SKILL.md) — mapear ameaças e mitigação
+- [token-optimization](../.agents/skills/token-optimization/SKILL.md) — medir e reduzir contexto
+- [validacao](../.agents/skills/validacao/SKILL.md) — Comparar carrinho inteiro com conferência independente e registrar itens extras
+- [vision](../.agents/skills/vision/SKILL.md) — Avaliar oclusão e associação de mão ao SKU com amostra anotada

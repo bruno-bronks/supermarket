@@ -1,0 +1,12 @@
+[
+ {"t_ms":0,"xz":[1,8],"evento":{"id":"r1","session":"V01","seq":1,"kind":"abrir"}},
+ {"t_ms":1500,"xz":[2,7]},
+ {"t_ms":5000,"xz":[2,4],"zona":"A","evento":{"id":"r2","session":"V01","seq":2,"kind":"observar","sku":"cafe","camera":"pegar","balanca":"pegar","confianca":0.99}},
+ {"t_ms":8500,"xz":[2,4],"zona":"A","evento":{"id":"r3","session":"V01","seq":3,"kind":"observar","sku":"cafe","camera":"devolver","balanca":"devolver","confianca":0.99}},
+ {"t_ms":11500,"xz":[2,7]},
+ {"t_ms":14500,"xz":[5,7]},
+ {"t_ms":17500,"xz":[5,4],"zona":"B","evento":{"id":"r4","session":"V01","seq":4,"kind":"observar","sku":"arroz","camera":"pegar","balanca":"pegar","confianca":0.99}},
+ {"t_ms":20500,"xz":[5,7]},
+ {"t_ms":26500,"xz":[11,7]},
+ {"t_ms":27500,"xz":[11,8],"evento":{"id":"r5","session":"V01","seq":5,"kind":"sair"}}
+]

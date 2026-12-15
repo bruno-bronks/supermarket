@@ -1,0 +1,119 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "session": {
+      "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+      "title": "Session",
+      "type": "string"
+    },
+    "seq": {
+      "maximum": 100000,
+      "minimum": 1,
+      "title": "Seq",
+      "type": "integer"
+    },
+    "kind": {
+      "enum": [
+        "abrir",
+        "observar",
+        "revisar",
+        "sair"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "sku": {
+      "anyOf": [
+        {
+          "enum": [
+            "cafe",
+            "leite",
+            "arroz"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sku"
+    },
+    "camera": {
+      "anyOf": [
+        {
+          "enum": [
+            "pegar",
+            "devolver"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Camera"
+    },
+    "balanca": {
+      "anyOf": [
+        {
+          "enum": [
+            "pegar",
+            "devolver"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Balanca"
+    },
+    "confianca": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Confianca"
+    },
+    "decisao": {
+      "anyOf": [
+        {
+          "enum": [
+            "pegar",
+            "devolver",
+            "ignorar"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Decisao"
+    }
+  },
+  "required": [
+    "id",
+    "session",
+    "seq",
+    "kind"
+  ],
+  "title": "Event",
+  "type": "object"
+}

@@ -1,0 +1,352 @@
+{
+  "loja": {
+    "id": "rio-lab-01",
+    "versao": 1,
+    "unidade": "m",
+    "largura": 12,
+    "profundidade": 9,
+    "entrada": [
+      1,
+      8
+    ],
+    "saida": [
+      11,
+      8
+    ],
+    "gondolas": [
+      {
+        "id": "A",
+        "centro": [
+          3,
+          4
+        ],
+        "largura": 1,
+        "profundidade": 4,
+        "sku": "cafe",
+        "estoque": 20,
+        "minimo": 5,
+        "peso_g": 500
+      },
+      {
+        "id": "B",
+        "centro": [
+          6,
+          4
+        ],
+        "largura": 1,
+        "profundidade": 4,
+        "sku": "arroz",
+        "estoque": 12,
+        "minimo": 3,
+        "peso_g": 1000
+      },
+      {
+        "id": "M",
+        "centro": [
+          9,
+          4
+        ],
+        "largura": 1,
+        "profundidade": 4,
+        "sku": null,
+        "estoque": null,
+        "minimo": null,
+        "peso_g": null
+      }
+    ],
+    "cameras": [
+      {
+        "id": "C1",
+        "xyz": [
+          3,
+          3.5,
+          4
+        ]
+      },
+      {
+        "id": "C2",
+        "xyz": [
+          7.5,
+          3.5,
+          4
+        ]
+      }
+    ]
+  },
+  "frames": [
+    {
+      "t_ms": 0,
+      "xz": [
+        1,
+        8
+      ],
+      "evento": {
+        "id": "r1",
+        "session": "V01",
+        "seq": 1,
+        "kind": "abrir"
+      },
+      "estado": {
+        "seq": 1,
+        "cart": {},
+        "pending": null,
+        "closed": false,
+        "total_centavos": 0
+      },
+      "estoque": {
+        "cafe": 20,
+        "arroz": 12
+      }
+    },
+    {
+      "t_ms": 1500,
+      "xz": [
+        2,
+        7
+      ],
+      "estado": {
+        "seq": 1,
+        "cart": {},
+        "pending": null,
+        "closed": false,
+        "total_centavos": 0
+      },
+      "estoque": {
+        "cafe": 20,
+        "arroz": 12
+      }
+    },
+    {
+      "t_ms": 5000,
+      "xz": [
+        2,
+        4
+      ],
+      "zona": "A",
+      "evento": {
+        "id": "r2",
+        "session": "V01",
+        "seq": 2,
+        "kind": "observar",
+        "sku": "cafe",
+        "camera": "pegar",
+        "balanca": "pegar",
+        "confianca": 0.99
+      },
+      "estado": {
+        "seq": 2,
+        "cart": {
+          "cafe": 1
+        },
+        "pending": null,
+        "closed": false,
+        "total_centavos": 2490
+      },
+      "estoque": {
+        "cafe": 19,
+        "arroz": 12
+      }
+    },
+    {
+      "t_ms": 8500,
+      "xz": [
+        2,
+        4
+      ],
+      "zona": "A",
+      "evento": {
+        "id": "r3",
+        "session": "V01",
+        "seq": 3,
+        "kind": "observar",
+        "sku": "cafe",
+        "camera": "devolver",
+        "balanca": "devolver",
+        "confianca": 0.99
+      },
+      "estado": {
+        "seq": 3,
+        "cart": {
+          "cafe": 0
+        },
+        "pending": null,
+        "closed": false,
+        "total_centavos": 0
+      },
+      "estoque": {
+        "cafe": 20,
+        "arroz": 12
+      }
+    },
+    {
+      "t_ms": 11500,
+      "xz": [
+        2,
+        7
+      ],
+      "estado": {
+        "seq": 3,
+        "cart": {
+          "cafe": 0
+        },
+        "pending": null,
+        "closed": false,
+        "total_centavos": 0
+      },
+      "estoque": {
+        "cafe": 20,
+        "arroz": 12
+      }
+    },
+    {
+      "t_ms": 14500,
+      "xz": [
+        5,
+        7
+      ],
+      "estado": {
+        "seq": 3,
+        "cart": {
+          "cafe": 0
+        },
+        "pending": null,
+        "closed": false,
+        "total_centavos": 0
+      },
+      "estoque": {
+        "cafe": 20,
+        "arroz": 12
+      }
+    },
+    {
+      "t_ms": 17500,
+      "xz": [
+        5,
+        4
+      ],
+      "zona": "B",
+      "evento": {
+        "id": "r4",
+        "session": "V01",
+        "seq": 4,
+        "kind": "observar",
+        "sku": "arroz",
+        "camera": "pegar",
+        "balanca": "pegar",
+        "confianca": 0.99
+      },
+      "estado": {
+        "seq": 4,
+        "cart": {
+          "cafe": 0,
+          "arroz": 1
+        },
+        "pending": null,
+        "closed": false,
+        "total_centavos": 2990
+      },
+      "estoque": {
+        "cafe": 20,
+        "arroz": 11
+      }
+    },
+    {
+      "t_ms": 20500,
+      "xz": [
+        5,
+        7
+      ],
+      "estado": {
+        "seq": 4,
+        "cart": {
+          "cafe": 0,
+          "arroz": 1
+        },
+        "pending": null,
+        "closed": false,
+        "total_centavos": 2990
+      },
+      "estoque": {
+        "cafe": 20,
+        "arroz": 11
+      }
+    },
+    {
+      "t_ms": 26500,
+      "xz": [
+        11,
+        7
+      ],
+      "estado": {
+        "seq": 4,
+        "cart": {
+          "cafe": 0,
+          "arroz": 1
+        },
+        "pending": null,
+        "closed": false,
+        "total_centavos": 2990
+      },
+      "estoque": {
+        "cafe": 20,
+        "arroz": 11
+      }
+    },
+    {
+      "t_ms": 27500,
+      "xz": [
+        11,
+        8
+      ],
+      "evento": {
+        "id": "r5",
+        "session": "V01",
+        "seq": 5,
+        "kind": "sair"
+      },
+      "estado": {
+        "seq": 5,
+        "cart": {
+          "cafe": 0,
+          "arroz": 1
+        },
+        "pending": null,
+        "closed": true,
+        "total_centavos": 2990
+      },
+      "estoque": {
+        "cafe": 20,
+        "arroz": 11
+      }
+    }
+  ],
+  "indicadores": {
+    "funil": [
+      {
+        "sku": "cafe",
+        "sessoes_com_retirada": 1,
+        "retiradas": 1,
+        "devolucoes": 1,
+        "sessoes_com_compra_simulada": 0,
+        "conversao": 0.0
+      },
+      {
+        "sku": "leite",
+        "sessoes_com_retirada": 0,
+        "retiradas": 0,
+        "devolucoes": 0,
+        "sessoes_com_compra_simulada": 0,
+        "conversao": null
+      },
+      {
+        "sku": "arroz",
+        "sessoes_com_retirada": 1,
+        "retiradas": 1,
+        "devolucoes": 0,
+        "sessoes_com_compra_simulada": 1,
+        "conversao": 1.0
+      }
+    ],
+    "sugestoes": []
+  }
+}
