@@ -1,0 +1,67 @@
+"""python -m simulator.bancada ensaios"""
+import argparse,json,sys
+from pathlib import Path
+import httpx
+from . import conferencia,ensaios,etapas,relatorio
+from .sensores import CENARIOS
+
+def pasta(nome):
+    """Um nome simples fica em simulator/saida/; um caminho é usado como está."""
+    p=Path(nome)
+    return p if p.is_absolute() or len(p.parts)>1 else etapas.SAIDA/p
+
+def main(argv=None):
+    a=argparse.ArgumentParser(prog='simulator.bancada',description='Bancada virtual: mede a fusão em arquivos, sem cobrança.')
+    sub=a.add_subparsers(dest='comando',required=True)
+    g=sub.add_parser('gerar',help='cria observações e anotação')
+    g.add_argument('--cenario',choices=tuple(CENARIOS),required=True)
+    g.add_argument('--semente',type=int,required=True,help='1 a 999 para ajuste, 1001 a 1999 para avaliação')
+    g.add_argument('--visitas',type=int,default=1000)
+    g.add_argument('--saida',type=pasta,required=True,help='nome em simulator/saida/ ou caminho')
+    for nome,ajuda in (('prever','lê só observacoes.jsonl'),('avaliar','compara previsões com a anotação')):
+        sub.add_parser(nome,help=ajuda).add_argument('pasta',type=pasta)
+    e=sub.add_parser('ensaios',help='piloto, RF10 simulado e todos os cenários')
+    e.add_argument('--visitas',type=int,default=1000,help='por semente')
+    e.add_argument('--relatorio',type=Path,help='pasta do relatório final; padrão simulator/saida/ensaios')
+    c=sub.add_parser('conferir',help='compara uma execução encerrada com a verdade do motor; só lê')
+    c.add_argument('run_id')
+    c.add_argument('--porta',type=int,default=8000,help='porta da API em 127.0.0.1')
+    a=a.parse_args(argv)
+    sys.stdout.reconfigure(encoding='utf8') if hasattr(sys.stdout,'reconfigure') else None
+    if getattr(a,'visitas',1)<1:
+        sys.exit('--visitas deve ser pelo menos 1')
+    try:
+        if a.comando=='gerar':
+            etapas.etapa_gerar(a.saida,a.cenario,a.semente,a.visitas)
+            print(f'Bancada {a.cenario} em {a.saida}, semente de {etapas.faixa(a.semente)}')
+        elif a.comando=='prever':
+            etapas.etapa_prever(a.pasta)
+            print(f"Previsões em {a.pasta/'previsoes.jsonl'}")
+        elif a.comando=='avaliar':
+            print(relatorio.uma_avaliacao(etapas.etapa_avaliar(a.pasta)[1]))
+        elif a.comando=='ensaios':
+            base=etapas.SAIDA/'ensaios'
+            destino=a.relatorio or base
+            destino.mkdir(parents=True,exist_ok=True)
+            d=ensaios.rodar(range(1001,1006),a.visitas,2000,base,lambda t:print(t,flush=True))
+            etapas.gravar_json(destino/'ensaios.json',d)
+            (destino/'ensaios.md').write_text(relatorio.ensaios(d),encoding='utf8',newline='\n')
+            print(f"Relatório em {destino/'ensaios.md'}")
+            if not all(x['igual'] for x in d['piloto']):
+                sys.exit('Há variação do piloto diferente do esperado')
+        else:
+            arquivo=etapas.SAIDA/f'{a.run_id}.jsonl'
+            if Path(a.run_id).name!=a.run_id or not arquivo.exists():
+                sys.exit(f'Sem arquivo da verdade para {a.run_id} em {etapas.SAIDA}')
+            verdade=[json.loads(x) for x in arquivo.read_text(encoding='utf8').splitlines()]
+            with httpx.Client(base_url=f'http://127.0.0.1:{a.porta}',timeout=30,trust_env=False) as http:
+                print(conferencia.texto(conferencia.conferir(*conferencia.buscar(http,a.run_id),verdade)))
+    except FileNotFoundError as erro:
+        sys.exit(f'Arquivo ausente: {erro.filename}')
+    except (ValueError,conferencia.SemDados) as erro:
+        sys.exit(str(erro))
+    except httpx.TransportError:
+        sys.exit(f'API sem resposta na porta {a.porta}')
+
+if __name__=='__main__':
+    main()

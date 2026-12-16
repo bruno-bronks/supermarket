@@ -1,0 +1,138 @@
+{
+  "additionalProperties": false,
+  "description": "O que câmera e balança informaram. Nenhum campo identifica a visita verdadeira.",
+  "properties": {
+    "zona": {
+      "enum": [
+        "A",
+        "B",
+        "M",
+        "padaria"
+      ],
+      "title": "Zona",
+      "type": "string"
+    },
+    "pessoas": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Pessoas",
+      "type": "integer"
+    },
+    "sku_visual": {
+      "anyOf": [
+        {
+          "enum": [
+            "cafe",
+            "leite",
+            "arroz"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Sku Visual"
+    },
+    "acao": {
+      "anyOf": [
+        {
+          "enum": [
+            "pegar",
+            "devolver"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Acao"
+    },
+    "confianca": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Confianca",
+      "type": "number"
+    },
+    "delta_g": {
+      "anyOf": [
+        {
+          "maximum": 100000,
+          "minimum": -100000,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Delta G"
+    },
+    "desvio_ms": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Desvio Ms"
+    },
+    "estavel": {
+      "title": "Estavel",
+      "type": "boolean"
+    },
+    "oclusao": {
+      "title": "Oclusao",
+      "type": "boolean"
+    },
+    "id": {
+      "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "t_ms": {
+      "description": "Peso estável, no relógio da balança",
+      "minimum": 0,
+      "title": "T Ms",
+      "type": "integer"
+    },
+    "disponivel_ms": {
+      "description": "Quando a observação ficou pronta para a previsão",
+      "minimum": 0,
+      "title": "Disponivel Ms",
+      "type": "integer"
+    },
+    "rastro": {
+      "anyOf": [
+        {
+          "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Rastro anônimo da câmera; nulo se ela não viu ninguém",
+      "title": "Rastro"
+    }
+  },
+  "required": [
+    "zona",
+    "pessoas",
+    "sku_visual",
+    "acao",
+    "confianca",
+    "delta_g",
+    "desvio_ms",
+    "estavel",
+    "oclusao",
+    "id",
+    "t_ms",
+    "disponivel_ms",
+    "rastro"
+  ],
+  "title": "Observacao",
+  "type": "object"
+}

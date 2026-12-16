@@ -1,0 +1,8 @@
+Commit 2020cad (S4)
+motor 1.1.0
+semente 42, 8 clientes: sha256:135f743a5a261a3bd59417277f8b10bbff00dc4c73ada67188a90d4894d7b3ae
+semente 7, 20 clientes: sha256:8a72fa40b8cb82c80ba42e39997cc63eb9432100c6c0710d259f7d75f9144ab5
+S5
+motor 1.2.0
+semente 42, 8 clientes: sha256:135f743a5a261a3bd59417277f8b10bbff00dc4c73ada67188a90d4894d7b3ae
+semente 7, 20 clientes: sha256:8a72fa40b8cb82c80ba42e39997cc63eb9432100c6c0710d259f7d75f9144ab5

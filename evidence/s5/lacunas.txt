@@ -1,0 +1,9 @@
+arroz devolvido em A, câmera reconhece arroz: revisao, unidades None, ['produto incompatível']
+arroz devolvido em A, câmera confunde com café: hipotese, unidades 2, []
+duas pessoas no alcance, câmera conta duas: revisao, unidades None, ['atribuição incerta']
+duas pessoas no alcance, câmera conta uma: hipotese, unidades 1, []
+retirada e devolução na mesma janela, peso volta ao início: revisao, unidades None, ['peso incompatível', 'sentido divergente']
+ruído de 3 g em retirada de 1 café: 0 de 20000 em revisão (0.0%)
+ruído de 5 g em retirada de 1 café: 42 de 20000 em revisão (0.2%)
+ruído de 10 g em retirada de 1 café: 2389 de 20000 em revisão (11.9%)
+ruído de 15 g em retirada de 1 café: 6057 de 20000 em revisão (30.3%)

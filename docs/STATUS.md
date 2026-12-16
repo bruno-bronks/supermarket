@@ -105,3 +105,32 @@ Requisito: docs/twin/07-entregas.md S4 (“coortes separadas, fila por motivo, r
 .\.venv\Scripts\python.exe -m simulator --clientes 12 --divergencia 0.3 --arroz 4 --pausa visita
 ```
 Acompanhe em http://127.0.0.1:5173/?modo=operacoes. Antes de abrir um banco anterior com a API 0.4.0, faça uma cópia do arquivo.
+
+## Entrega S5 • 16/12/2026 — sensores virtuais e bancada
+Requisito: docs/twin/07-entregas.md S5 (“comparar previsão com anotação independente, avaliar RF10 sem cobrança”). Contrato aprovado em docs/twin/11-contrato-s5.md, decisão em ADR-015, requisitos RF23 a RF26. A API segue em 0.4.0, sem mudança, e `shadow.py` não foi alterado.
+
+**Arquivos.** Novos: `simulator/bancada/`, `test_bancada.py`, `contracts/bancada/` (gerado por export.py). Alterados: `simulator/` (versão 1.2.0, `--fisico-cafe` e `--fisico-arroz`) e `export.py`.
+
+**Comandos e resultados** (evidence/s5/).
+- `python -m unittest` com `PYTHONUTF8=1` → 94 testes OK (68 anteriores e 26 novos). `demo.py` mantém a saída anterior.
+- `npm test` → 119 testes. Tipos e build sem erros. `npm run test:integration` → 9 testes contra a API real.
+- Compatibilidade (compatibilidade.txt): o motor da S4 e o atual geram os mesmos resumos em duas execuções sem as opções novas.
+- `python -m simulator.bancada ensaios` → ensaios.md, com 5 sementes e 1000 visitas em cada uma, por cenário. As seis variações do piloto saíram como esperado.
+- `conferir` em uma execução real de 12 clientes (conferencia.md): 12 de 12 carrinhos iguais, 11 desistências por prateleira vazia e a contagem digitada com 1 unidade a mais foi apontada.
+
+**O que os ensaios mostraram, sob erros fictícios.**
+- Oclusão, ruído, deriva, atraso, confusão de produto e devolução em outra prateleira, cada um sozinho, não causaram erro silencioso; viraram revisão. A deriva de até 3% levou 53,0% das interações à revisão.
+- Troca de identidade foi a maior fonte de erro silencioso: 106,8 por mil visitas. A regra não tem como perceber que o rastro mudou de pessoa.
+- Duas pessoas com falha de contagem: 21,8 por mil visitas.
+- Com tudo ligado: 37,8 erros por mil visitas e 77,3% em revisão. O número de erros cai em relação à troca de identidade sozinha porque a regra quase não decide.
+- Achado novo: 2 cafés devolvidos em B passam como 1 arroz se a câmera confundir o produto, o inverso do caso já conhecido em A.
+
+**Limitações.** As taxas de erro são inventadas; os números comparam causas, não preveem desempenho. RF10 continua pendente até a bancada com anotação humana, e o relatório lista o que falta. Hipóteses falsas não aparecem nos cenários, porque nenhum deles cria leitura sem interação; o avaliador as conta e isso foi testado à mão. Pegar e devolver na mesma janela da balança, pela mesma pessoa, não é simulado. Os intervalos supõem visitas independentes. Execuções com `--fisico-*` não podem ser retomadas.
+
+**Executar localmente.** Não precisa da API, exceto `conferir`:
+```powershell
+.\.venv\Scripts\python.exe -m simulator.bancada ensaios
+.\.venv\Scripts\python.exe -m simulator --clientes 12 --itens 3 --fisico-cafe 4
+.\.venv\Scripts\python.exe -m simulator.bancada conferir r-…
+```
+O identificador `r-…` aparece ao fim da simulação.

@@ -1,0 +1,100 @@
+"""Relatórios em Markdown. Toda taxa sai com numerador, denominador e intervalo de 95% (D20)."""
+INDICADORES=dict(
+    cobertura='Cobertura',acerto_quando_decide='Acerto quando decide',carrinho_completo='Carrinho completo, visitas sem revisão',
+    taxa_revisao='Taxa de revisão',erro_silencioso_por_mil='Erros silenciosos por mil visitas',
+    unidades_a_mais_por_mil='Unidades a mais por mil visitas',unidades_omitidas_por_mil='Unidades omitidas por mil visitas')
+COLUNAS=dict(cafe='café',arroz='arroz',abstencao='abstenção',nao_detectada='não detectada')
+AGUARDAM=('Calibração e peso bruto por embalagem','Deriva por temperatura','Sincronia entre dispositivos','Oclusão com pessoas reais',
+    'Acerto e calibração da confiança da câmera','Troca de identidade','Reorganização da gôndola','Concordância entre dois anotadores')
+AVISO=('Simulação com erros fictícios. Mede a regra de `shadow.py` sob essas hipóteses, não a qualidade de um equipamento. '
+       'Nenhum valor serve como meta ou calibração de campo.')
+
+def numero(x,casas=1):
+    return f'{x:.{casas}f}'.replace('.',',')
+
+def porcento(x):
+    # 99,97% não pode aparecer como 100,0%, nem 0,03% como 0,0%.
+    return numero(100*x,2 if 0<x<1 and round(100*x,1) in (0,100) else 1)+'%'
+
+def medida(i,curta=False):
+    if i['valor'] is None:
+        return 'Sem amostra'
+    f=numero if i.get('por_mil') else porcento
+    ic=f"{f(i['ic95'][0])} a {f(i['ic95'][1])}"
+    return f"{f(i['valor'])} ({ic})" if curta else f"{f(i['valor'])} | {i['numerador']} de {i['denominador']} | {ic}"
+
+def tabela(cabecalho,linhas):
+    return '\n'.join(['| '+' | '.join(cabecalho)+' |','|'+'---|'*len(cabecalho)]+['| '+' | '.join(map(str,l))+' |' for l in linhas])
+
+def indicadores(r):
+    linhas=[]
+    for k,nome in INDICADORES.items():
+        i=r['indicadores'][k]
+        linhas.append([nome,*(['Sem amostra','—','—'] if i['valor'] is None else medida(i|dict(por_mil=k.endswith('_por_mil'))).split(' | '))])
+    a=r['indicadores']['atraso_p95_ms']
+    linhas.append(['Atraso p95, tempo virtual','Sem amostra' if a['valor'] is None else f"{a['valor']} ms",f"{a['amostra']} pareadas",'—'])
+    return tabela(['Indicador','Valor','Contagem','Intervalo de 95%'],linhas)
+
+def matriz(r):
+    nomes=dict(cafe='café',arroz='arroz',nenhum='nenhuma interação')
+    return tabela(['Real ↓ / previsto →',*COLUNAS.values()],
+                  [[nomes[k],*(v[c] if k!='nenhum' or c in ('cafe','arroz') else '—' for c in COLUNAS)] for k,v in r['matriz'].items()])
+
+def resultado(r):
+    x=r['resultados']
+    return (f"{r['visitas']} visitas e {r['interacoes']} interações: {x['certa']} certas, {x['errada']} erradas, {x['abstencao']} abstenções "
+            f"e {x['nao_detectada']} não detectadas. Fora delas, {r['falsas']} hipóteses falsas e {r['revisoes_sem_interacao']} revisões sem interação. "
+            f"Unidades em revisão: {r['unidades_em_revisao']}.")
+
+def detalhe(r):
+    partes=[resultado(r),indicadores(r),'**Produto real × previsto, em interações**',matriz(r)]
+    if any(r['erros_por_campo'].values()):
+        partes.append('Campos incorretos nas erradas (uma pode ter vários): '+', '.join(
+            f'{k} {v}' for k,v in r['erros_por_campo'].items())+'.')
+    if r['motivos']:
+        partes.append('Motivos das abstenções (uma pode ter vários): '+', '.join(f'{k} {v}' for k,v in r['motivos'].items())+'.')
+    if r['por_zona']:
+        partes.append(tabela(['Zona','certas','erradas','abstenções','não detectadas'],[[z,*x.values()] for z,x in r['por_zona'].items()]))
+    return '\n\n'.join(partes)
+
+def parametros(c):
+    itens=[f'{k} {v}' for k,v in c['situacoes'].items()]+[f"{f} ({', '.join(f'{k} {v}' for k,v in p.items())})" for f,p in c['falhas'].items()]
+    return '; '.join(itens) or 'nenhuma falha'
+
+NOTAS=('**Como ler.** Par formado por zona e horário, até 1 s de diferença, sem olhar o conteúdo. Proporções usam o intervalo de Wilson; '
+    'taxas por mil visitas, reamostragem por visita. Com zero casos, o limite superior é 3 dividido pelo número de visitas. '
+    'Os intervalos supõem visitas independentes, e uma troca de identidade afeta duas: nesses cenários eles podem ser estreitos demais. '
+    'Na conta de unidades, o que foi para revisão fica fora, e erros opostos na mesma visita podem se cancelar.')
+
+def pendencias():
+    return '## Aguardam bancada real\nNenhum destes ensaios foi executado:\n'+'\n'.join('- '+x for x in AGUARDAM)
+
+def uma_avaliacao(r):
+    c=r['cenario']
+    if c:
+        titulo,aviso=f"# Bancada virtual • {c['cenario']}",AVISO
+        origem=f"Semente {c['semente']} (faixa de {c['faixa']}), versão {c['versao']}. Erros simulados: {parametros(c)}."
+    else:
+        titulo,aviso,origem='# Bancada','Sem cenario.json: origem dos dados não informada.',''
+    return '\n\n'.join(x for x in (titulo,aviso,origem,detalhe(r),NOTAS,pendencias()) if x)+'\n'
+
+def ensaios(d):
+    cen=d['cenarios']
+    partes=['# Ensaios da bancada virtual',AVISO,
+        f"Versão {d['versao']}. Sementes de avaliação {', '.join(map(str,d['sementes']))}, com {d['visitas']} visitas em cada uma.",
+        '## Seis variações do piloto',
+        tabela(['Variação','Esperado','Obtido','Igual'],[[x['nome'],x['esperado'],x['obtido'],'sim' if x['igual'] else '**não**'] for x in d['piloto']]),
+        '## RF10 simulado',
+        f"{d['repeticoes_rf10']} repetições por linha. Na coluna com falha, a câmera erra com as taxas do cenário `combinado`. RF10 continua pendente até a bancada real.",
+        tabela(['Situação','Câmera','Interações','Certas','Erradas','Abstenções','Não detectadas','Erradas sobre interações'],
+               [[x['nome'],x['camera'],x['interacoes'],*x['resultados'].values(),medida(x['erradas'],True)] for x in d['rf10']]),
+        'Na retirada cruzada, a balança junta as duas pessoas em uma só leitura quando elas estão a menos de 1 s: uma interação recebe essa leitura e a outra conta como não detectada. As unidades desta entram em omitidas, mesmo que a leitura conjunta tenha ido para revisão.',
+        '## Cenários',
+        tabela(['Cenário','Interações','Certas','Erradas','Abstenções','Não detectadas','Acerto quando decide','Erros silenciosos por mil visitas','Taxa de revisão'],
+               [[f'`{n}`',x['interacoes'],*x['resultados'].values(),medida(x['indicadores']['acerto_quando_decide'],True),
+                 medida(x['indicadores']['erro_silencioso_por_mil']|dict(por_mil=True),True),medida(x['indicadores']['taxa_revisao'],True)] for n,x in cen.items()]),
+        'Sem falha alguma, a regra já se abstém na zona M quando o peso serve para 1 arroz ou 2 cafés. Esse custo está em todos os cenários.',
+        NOTAS]
+    for n,x in cen.items():
+        partes+=[f'## Cenário `{n}`',f'Erros simulados: {parametros(x)}.',detalhe(x)]
+    return '\n\n'.join(partes+[pendencias()])+'\n'

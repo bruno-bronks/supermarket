@@ -16,6 +16,7 @@ class Porta:
         self.pausa='execucao'
         self.chegou=threading.Condition()
         self.decisoes_lidas={}
+        self.reposicoes={}  # SKU -> unidades repostas já vistas no stream
         self.falha=None
         self.leitor=None
 
@@ -56,15 +57,26 @@ class Porta:
 
     def decisao(self,sessao,esperando,bloquear):
         """Pausa por visita: estado após a revisão, ou None se ela ainda não chegou."""
-        if self.leitor is None:
-            self.leitor=threading.Thread(target=self._ler_decisoes,daemon=True)
-            self.leitor.start()
+        self.ler_stream()
         with self.chegou:
             while bloquear and not self.falha and not self.decisoes_lidas.keys()&esperando:
                 self.chegou.wait(.5)  # curto, para Ctrl+C funcionar no Windows
             if self.falha:
                 raise self.falha
             return self.decisoes_lidas.pop(sessao,None)
+
+    def ler_stream(self):
+        if self.leitor is None:
+            self.leitor=threading.Thread(target=self._ler_decisoes,daemon=True)
+            self.leitor.start()
+
+    def reposto(self,sku):
+        """Unidades que a reposição já pôs na prateleira, para o motor com estoque físico."""
+        self.ler_stream()
+        with self.chegou:
+            if self.falha:
+                raise self.falha
+            return self.reposicoes.get(sku,0)
 
     def _ler_decisoes(self):
         cursor=0
@@ -81,6 +93,10 @@ class Porta:
                             if linha.startswith('data: '):
                                 m=json.loads(linha[6:])
                                 cursor=m['cursor']
+                                o=m.get('operacao',{})
+                                if o.get('tipo')=='confirmar':
+                                    with self.chegou:
+                                        self.reposicoes[o['sku']]=self.reposicoes.get(o['sku'],0)+o['reposto']
                                 if m.get('evento',{}).get('kind')=='revisar':
                                     with self.chegou:
                                         self.decisoes_lidas[m['evento']['session']]=m['estado']

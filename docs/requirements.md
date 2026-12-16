@@ -10,7 +10,7 @@
 | RF07 | Vinte sessões, oito com café e uma sugestão | test_funil |
 | RF08 | Schemas exportados iguais aos da aplicação | test_contrato |
 | RF09 | Alterar catálogo não modifica histórico | test_preco_historico |
-| RF10 | Duas pessoas, retirada cruzada e devolução em outra prateleira exigem evidência independente | Piloto futuro |
+| RF10 | Duas pessoas, retirada cruzada e devolução em outra prateleira exigem evidência independente | Simulado em test_bancada.Ensaios; bancada real pendente |
 | RF11 | Estimar unidades por peso e exigir hipótese única com sinais alinhados | test_shadow |
 | RF12 | Consolidar permanência sem duplicar intervalos sobrepostos | test_shadow |
 | RF13 | Reenvios simultâneos e backup preservam catálogo | test_retail |
@@ -23,3 +23,7 @@
 | RF20 | Várias pendências por execução, com motivo, idade e justificativa de lista fechada | test_ops.Fila, test_ops.PausaPorVisita |
 | RF21 | Agregados com denominador, de uma só execução e iguais ao cálculo manual | test_ops.Agregados |
 | RF22 | Repositor e gestor sem acesso a visitas individuais. Loja isolada em todas as rotas | test_ops.Acesso |
+| RF23 | A previsão da bancada recebe só observações, sem ID comum com a anotação | test_bancada.Arquivos, test_rastro_nao_revela_visita |
+| RF24 | Cada interação anotada recebe um só resultado; toda taxa traz numerador, denominador e intervalo | test_bancada.Avaliador |
+| RF25 | Falhas de sensor independentes e repetíveis por semente; verdade física inalterada | test_bancada.Sensores |
+| RF26 | Conferir carrinhos e contagens de uma execução com a verdade do motor, sem escrever na API | test_bancada.Conferencia |

@@ -1,0 +1,112 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "t_ms": {
+      "minimum": 0,
+      "title": "T Ms",
+      "type": "integer"
+    },
+    "previsto_ms": {
+      "minimum": 0,
+      "title": "Previsto Ms",
+      "type": "integer"
+    },
+    "zona": {
+      "enum": [
+        "A",
+        "B",
+        "M",
+        "padaria"
+      ],
+      "title": "Zona",
+      "type": "string"
+    },
+    "rastro": {
+      "anyOf": [
+        {
+          "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Rastro"
+    },
+    "status": {
+      "enum": [
+        "hipotese",
+        "revisao"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "motivos": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Motivos",
+      "type": "array"
+    },
+    "sku": {
+      "anyOf": [
+        {
+          "enum": [
+            "cafe",
+            "arroz"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Sku"
+    },
+    "acao": {
+      "anyOf": [
+        {
+          "enum": [
+            "pegar",
+            "devolver"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Acao"
+    },
+    "unidades": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Unidades"
+    }
+  },
+  "required": [
+    "id",
+    "t_ms",
+    "previsto_ms",
+    "zona",
+    "rastro",
+    "status",
+    "motivos",
+    "sku",
+    "acao",
+    "unidades"
+  ],
+  "title": "Previsao",
+  "type": "object"
+}

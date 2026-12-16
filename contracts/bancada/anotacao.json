@@ -1,0 +1,117 @@
+{
+  "$defs": {
+    "Entrada": {
+      "additionalProperties": false,
+      "description": "Quem anota registra, na entrada, qual rastro a câmera deu à visita.",
+      "properties": {
+        "tipo": {
+          "const": "entrada",
+          "title": "Tipo",
+          "type": "string"
+        },
+        "visita": {
+          "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+          "title": "Visita",
+          "type": "string"
+        },
+        "rastro": {
+          "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+          "title": "Rastro",
+          "type": "string"
+        },
+        "t_ms": {
+          "minimum": 0,
+          "title": "T Ms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "tipo",
+        "visita",
+        "rastro",
+        "t_ms"
+      ],
+      "title": "Entrada",
+      "type": "object"
+    },
+    "Interacao": {
+      "additionalProperties": false,
+      "properties": {
+        "tipo": {
+          "const": "interacao",
+          "title": "Tipo",
+          "type": "string"
+        },
+        "visita": {
+          "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+          "title": "Visita",
+          "type": "string"
+        },
+        "t_ms": {
+          "minimum": 0,
+          "title": "T Ms",
+          "type": "integer"
+        },
+        "zona": {
+          "enum": [
+            "A",
+            "B",
+            "M",
+            "padaria"
+          ],
+          "title": "Zona",
+          "type": "string"
+        },
+        "sku": {
+          "enum": [
+            "cafe",
+            "arroz"
+          ],
+          "title": "Sku",
+          "type": "string"
+        },
+        "acao": {
+          "enum": [
+            "pegar",
+            "devolver"
+          ],
+          "title": "Acao",
+          "type": "string"
+        },
+        "unidades": {
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Unidades",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "tipo",
+        "visita",
+        "t_ms",
+        "zona",
+        "sku",
+        "acao",
+        "unidades"
+      ],
+      "title": "Interacao",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "entrada": "#/$defs/Entrada",
+      "interacao": "#/$defs/Interacao"
+    },
+    "propertyName": "tipo"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Entrada"
+    },
+    {
+      "$ref": "#/$defs/Interacao"
+    }
+  ],
+  "title": "Anotacao"
+}

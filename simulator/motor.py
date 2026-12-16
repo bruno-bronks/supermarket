@@ -21,9 +21,11 @@ def gerador(semente,i):
     return random.Random(int.from_bytes(hashlib.sha256(f'{semente}:{i}'.encode()).digest()[:8],'big'))
 
 class Motor:
-    def __init__(self,planta,semente,parametros,porta,verdade=lambda linha:None,ritmo=lambda t:None,pausa='execucao'):
+    def __init__(self,planta,semente,parametros,porta,verdade=lambda linha:None,ritmo=lambda t:None,pausa='execucao',fisico={}):
         """porta.enviar(evento,quadro) devolve o estado confirmado da visita, já sem pendência. Com pausa='visita',
-        ele pode voltar pendente, e a decisão vem depois por porta.decisao(sessao,esperando,bloquear)."""
+        ele pode voltar pendente, e a decisão vem depois por porta.decisao(sessao,esperando,bloquear).
+        fisico: unidades reais por SKU, que a API não conhece. Com a prateleira vazia, o cliente desiste do item."""
+        self.fisico=dict(fisico)
         self.pausa=pausa
         self.revisando=set()
         self.sem_vaga=set()
@@ -132,12 +134,20 @@ class Motor:
             vaga=min(livres,key=lambda v:(distancia(pos,v),v))
             self.ocupadas[vaga]=sessao
             t=yield andar(t,vaga)+ESCOLHA_MS
+            if item['sku'] in self.fisico:
+                if self.fisico[item['sku']]+self.porta.reposto(item['sku'])<1:
+                    self.verdade(dict(t_ms=t,evento=None,cliente=sessao,acao_real='desistir',sku=item['sku']))
+                    del self.ocupadas[vaga]
+                    continue
+                self.fisico[item['sku']]-=1
             antes=estado['cart'].get(item['sku'],0)
             observar(t,item,'pegar',item['ruido'][0])
             t=yield from aguardar(t)
             # Só devolve o que a API confirmou no carrinho.
             if item['devolve'] and estado['cart'].get(item['sku'],0)>antes:
                 t=yield t+item['reflete']
+                if item['sku'] in self.fisico:
+                    self.fisico[item['sku']]+=1
                 observar(t,item,'devolver',item['ruido'][1])
                 t=yield from aguardar(t)
             del self.ocupadas[vaga]

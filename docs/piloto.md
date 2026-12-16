@@ -23,6 +23,8 @@ pessoas conta candidatos à interação. delta_g = peso estável depois menos an
 
 As hipóteses ignoram combinações de SKUs, troca simultânea de itens e planograma desatualizado. A saída não identifica quem pegou o produto. Para testar RF10, anotar em paralelo sessão correta, SKU, quantidade, horário e zona. Medir falsos acréscimos, omissões, taxa de revisão e atraso. Separar amostra de calibração e dia de teste.
 
+A bancada virtual de S5 simula esses ensaios e mede acertos, erros e abstenções com erros fictícios. Rode `python -m simulator.bancada ensaios` e veja o [contrato](twin/11-contrato-s5.md). Para a bancada real, preencha `observacoes.jsonl` e `anotacao.jsonl` no formato de contracts/bancada/ e use `prever` e `avaliar`. Dois pesos coincidem e podem enganar a regra se a câmera também errar o produto: 1 arroz devolvido em A parece 2 cafés, e 2 cafés devolvidos em B parecem 1 arroz.
+
 ## Permanência
 POST /v1/shadow/zones com rio-gestor recebe um lote da mesma loja e do mesmo dia em segundos desde meia-noite. Usar identificadores temporários sintéticos.
 
