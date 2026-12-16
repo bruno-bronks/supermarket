@@ -1,11 +1,11 @@
-C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+C:\Users\usuario\Documents\Projetos\SmartMarket\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
   from starlette.testclient import TestClient as TestClient  # noqa
 F.EEEEEE.FEEEEEEEEEFEFEE
 ======================================================================
 ERROR: test_caso_manual (test_ops.Agregados.test_caso_manual)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 251, in test_caso_manual
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 251, in test_caso_manual
     o=a['origem']
       ~^^^^^^^^^^
 KeyError: 'origem'
@@ -14,7 +14,7 @@ KeyError: 'origem'
 ERROR: test_execucoes_nao_se_misturam (test_ops.Agregados.test_execucoes_nao_se_misturam)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 296, in test_execucoes_nao_se_misturam
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 296, in test_execucoes_nao_se_misturam
     for x in (antes,depois): x['origem'].pop('lida_em')
                              ~^^^^^^^^^^
 KeyError: 'origem'
@@ -23,7 +23,7 @@ KeyError: 'origem'
 ERROR: test_periodo_e_zona (test_ops.Agregados.test_periodo_e_zona)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 274, in test_periodo_e_zona
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 274, in test_periodo_e_zona
     self.assertEqual((a['origem']['visitas_encerradas'],a['origem']['visitas_abertas']),(1,0))
                       ~^^^^^^^^^^
 KeyError: 'origem'
@@ -32,13 +32,13 @@ KeyError: 'origem'
 ERROR: test_reposicao_e_sugestao (test_ops.Agregados.test_reposicao_e_sugestao)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 308, in test_reposicao_e_sugestao
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 308, in test_reposicao_e_sugestao
     t,c=self.reservar(run)
         ~~~~~~~~~~~~~^^^^^
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 27, in reservar
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 27, in reservar
     r.raise_for_status()
     ~~~~~~~~~~~~~~~~~~^^
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\.venv\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\.venv\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
     raise HTTPStatusError(message, request=request, response=self)
 httpx.HTTPStatusError: Client error '404 Not Found' for url 'http://testserver/v1/runs/r-fa80c62a96c2/shelf'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
@@ -47,7 +47,7 @@ For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/St
 ERROR: test_vazio_sem_divisao_por_zero (test_ops.Agregados.test_vazio_sem_divisao_por_zero)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 287, in test_vazio_sem_divisao_por_zero
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 287, in test_vazio_sem_divisao_por_zero
     self.assertTrue(all(x['conversao']==dict(numerador=0,denominador=0,valor=None) for x in a['funil']))
                                                                                             ~^^^^^^^^^
 KeyError: 'funil'
@@ -57,7 +57,7 @@ ERROR: test_banco_de_s3 (test_ops.Compatibilidade.test_banco_de_s3)
 Tabelas no formato da 0.3.0, sem as colunas novas.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 323, in test_banco_de_s3
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 323, in test_banco_de_s3
     con.execute('ALTER TABLE run_records DROP COLUMN tipo')
     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 sqlite3.OperationalError: no such column: "tipo"
@@ -66,12 +66,12 @@ sqlite3.OperationalError: no such column: "tipo"
 ERROR: test_varias_pendencias (test_ops.Fila.test_varias_pendencias)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 173, in test_varias_pendencias
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 173, in test_varias_pendencias
     run=self.criar(pausa='visita',clientes=3,estoque_inicial=dict(arroz=1))
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 18, in criar
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 18, in criar
     r.raise_for_status()
     ~~~~~~~~~~~~~~~~~~^^
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\.venv\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\.venv\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
     raise HTTPStatusError(message, request=request, response=self)
 httpx.HTTPStatusError: Client error '422 Unprocessable Entity' for url 'http://testserver/v1/runs'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422
@@ -80,11 +80,11 @@ For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/St
 ERROR: test_cinquenta_clientes (test_ops.PausaPorVisita.test_cinquenta_clientes)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 355, in test_cinquenta_clientes
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 355, in test_cinquenta_clientes
     r=porta.criar(c)
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\simulator\porta.py", line 34, in criar
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\simulator\porta.py", line 34, in criar
     r=self.pedir('POST','/v1/runs',corpo)
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\simulator\porta.py", line 31, in pedir
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\simulator\porta.py", line 31, in pedir
     raise Recusa(f'{metodo} {rota} • {falha}')
 simulator.porta.Recusa: POST /v1/runs • HTTP 422: {"detail":[{"type":"extra_forbidden","loc":["body","pausa"],"msg":"Extra inputs are not permitted","input":"visita"}]}
 
@@ -93,12 +93,12 @@ ERROR: test_porta_com_stream_real (test_ops.PausaPorVisita.test_porta_com_stream
 Decisões chegam pelo stream enquanto outros clientes seguem; sem trabalho, o motor espera.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 378, in test_porta_com_stream_real
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 378, in test_porta_com_stream_real
     run=p.criar(c)['run_id']
         ~~~~~~~^^^
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\simulator\porta.py", line 34, in criar
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\simulator\porta.py", line 34, in criar
     r=self.pedir('POST','/v1/runs',corpo)
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\simulator\porta.py", line 31, in pedir
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\simulator\porta.py", line 31, in pedir
     raise Recusa(f'{metodo} {rota} • {falha}')
 simulator.porta.Recusa: POST /v1/runs • HTTP 422: {"detail":[{"type":"extra_forbidden","loc":["body","pausa"],"msg":"Extra inputs are not permitted","input":"visita"}]}
 
@@ -107,13 +107,13 @@ ERROR: test_decisao_entre_contagem_e_confirmacao (test_ops.Prateleira.test_decis
 A unidade já fora da prateleira na contagem não é descontada, mesmo se a decisão veio antes da confirmação.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 106, in test_decisao_entre_contagem_e_confirmacao
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 106, in test_decisao_entre_contagem_e_confirmacao
     t,_=self.reservar(run)
         ~~~~~~~~~~~~~^^^^^
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 27, in reservar
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 27, in reservar
     r.raise_for_status()
     ~~~~~~~~~~~~~~~~~~^^
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\.venv\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\.venv\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
     raise HTTPStatusError(message, request=request, response=self)
 httpx.HTTPStatusError: Client error '404 Not Found' for url 'http://testserver/v1/runs/r-08ee15db0e93/shelf'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
@@ -122,13 +122,13 @@ For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/St
 ERROR: test_devolucao_pendente_ja_contada (test_ops.Prateleira.test_devolucao_pendente_ja_contada)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 76, in test_devolucao_pendente_ja_contada
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 76, in test_devolucao_pendente_ja_contada
     t,c=self.reservar(run)
         ~~~~~~~~~~~~~^^^^^
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 27, in reservar
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 27, in reservar
     r.raise_for_status()
     ~~~~~~~~~~~~~~~~~~^^
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\.venv\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\.venv\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
     raise HTTPStatusError(message, request=request, response=self)
 httpx.HTTPStatusError: Client error '404 Not Found' for url 'http://testserver/v1/runs/r-425af4c0eb7d/shelf'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
@@ -137,12 +137,12 @@ For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/St
 ERROR: test_exemplo_do_contrato (test_ops.Prateleira.test_exemplo_do_contrato)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 49, in test_exemplo_do_contrato
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 49, in test_exemplo_do_contrato
     self.assertEqual(self.totais(run),(0,1,0,0))
                      ~~~~~~~~~~~^^^^^
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 39, in totais
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 39, in totais
     z=self.zona(run)
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 34, in zona
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 34, in zona
     return next(x for x in self.ver(run,'shelf','rio-repositor').json()['zonas'] if x['zona']==z)
                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
 KeyError: 'zonas'
@@ -151,13 +151,13 @@ KeyError: 'zonas'
 ERROR: test_movimento_depois_da_contagem (test_ops.Prateleira.test_movimento_depois_da_contagem)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 85, in test_movimento_depois_da_contagem
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 85, in test_movimento_depois_da_contagem
     t,c=self.reservar(run)
         ~~~~~~~~~~~~~^^^^^
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 27, in reservar
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 27, in reservar
     r.raise_for_status()
     ~~~~~~~~~~~~~~~~~~^^
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\.venv\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\.venv\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
     raise HTTPStatusError(message, request=request, response=self)
 httpx.HTTPStatusError: Client error '404 Not Found' for url 'http://testserver/v1/runs/r-63157936de7b/shelf'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
@@ -166,13 +166,13 @@ For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/St
 ERROR: test_pendencia_contada_com_saldo_zero (test_ops.Prateleira.test_pendencia_contada_com_saldo_zero)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 66, in test_pendencia_contada_com_saldo_zero
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 66, in test_pendencia_contada_com_saldo_zero
     t,c=self.reservar(run)
         ~~~~~~~~~~~~~^^^^^
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 27, in reservar
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 27, in reservar
     r.raise_for_status()
     ~~~~~~~~~~~~~~~~~~^^
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\.venv\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\.venv\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
     raise HTTPStatusError(message, request=request, response=self)
 httpx.HTTPStatusError: Client error '404 Not Found' for url 'http://testserver/v1/runs/r-75d5866c324c/shelf'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
@@ -181,13 +181,13 @@ For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/St
 ERROR: test_pendencia_depois_da_contagem (test_ops.Prateleira.test_pendencia_depois_da_contagem)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 94, in test_pendencia_depois_da_contagem
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 94, in test_pendencia_depois_da_contagem
     t,c=self.reservar(run)
         ~~~~~~~~~~~~~^^^^^
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 27, in reservar
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 27, in reservar
     r.raise_for_status()
     ~~~~~~~~~~~~~~~~~~^^
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\.venv\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\.venv\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
     raise HTTPStatusError(message, request=request, response=self)
 httpx.HTTPStatusError: Client error '404 Not Found' for url 'http://testserver/v1/runs/r-dd6bc0931e9c/shelf'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
@@ -196,13 +196,13 @@ For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/St
 ERROR: test_reenvio (test_ops.Prateleira.test_reenvio)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 129, in test_reenvio
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 129, in test_reenvio
     t,c=self.reservar(run)
         ~~~~~~~~~~~~~^^^^^
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 27, in reservar
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 27, in reservar
     r.raise_for_status()
     ~~~~~~~~~~~~~~~~~~^^
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\.venv\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\.venv\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
     raise HTTPStatusError(message, request=request, response=self)
 httpx.HTTPStatusError: Client error '404 Not Found' for url 'http://testserver/v1/runs/r-d2b39b81922b/shelf'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
@@ -211,13 +211,13 @@ For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/St
 ERROR: test_sem_saldo_depois_da_base_segue_incerta (test_ops.Prateleira.test_sem_saldo_depois_da_base_segue_incerta)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 115, in test_sem_saldo_depois_da_base_segue_incerta
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 115, in test_sem_saldo_depois_da_base_segue_incerta
     t,c=self.reservar(run)
         ~~~~~~~~~~~~~^^^^^
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 27, in reservar
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 27, in reservar
     r.raise_for_status()
     ~~~~~~~~~~~~~~~~~~^^
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\.venv\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\.venv\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
     raise HTTPStatusError(message, request=request, response=self)
 httpx.HTTPStatusError: Client error '404 Not Found' for url 'http://testserver/v1/runs/r-f44d181001a4/shelf'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
@@ -226,9 +226,9 @@ For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/St
 ERROR: test_sugestao_e_encerramento (test_ops.Prateleira.test_sugestao_e_encerramento)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 161, in test_sugestao_e_encerramento
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 161, in test_sugestao_e_encerramento
     z=self.zona(run)
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 34, in zona
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 34, in zona
     return next(x for x in self.ver(run,'shelf','rio-repositor').json()['zonas'] if x['zona']==z)
                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
 KeyError: 'zonas'
@@ -237,7 +237,7 @@ KeyError: 'zonas'
 FAIL: test_perfis_e_isolamento (test_ops.Acesso.test_perfis_e_isolamento)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 210, in test_perfis_e_isolamento
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 210, in test_perfis_e_isolamento
     self.assertEqual(r.status_code,200 if rota in pode else 403,(papel,rota))
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 404 != 403 : ('repositor', 'queue')
@@ -246,7 +246,7 @@ AssertionError: 404 != 403 : ('repositor', 'queue')
 FAIL: test_justificativa (test_ops.Fila.test_justificativa)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 197, in test_justificativa
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 197, in test_justificativa
     self.assertEqual(rev('outro').status_code,200)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 422 != 200
@@ -255,7 +255,7 @@ AssertionError: 422 != 200
 FAIL: test_recusas (test_ops.Prateleira.test_recusas)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 141, in test_recusas
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 141, in test_recusas
     self.assertEqual(self.op(run,'reservar',zona='M').status_code,409)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 404 != 409
@@ -264,7 +264,7 @@ AssertionError: 404 != 409
 FAIL: test_reservas_paralelas (test_ops.Prateleira.test_reservas_paralelas)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_ops.py", line 124, in test_reservas_paralelas
+  File "C:\Users\usuario\Documents\Projetos\SmartMarket\test_ops.py", line 124, in test_reservas_paralelas
     self.assertEqual(sorted(x.status_code for x in r),[200,409])
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: Lists differ: [404, 404] != [200, 409]

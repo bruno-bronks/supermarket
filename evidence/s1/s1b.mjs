@@ -1,5 +1,5 @@
 import { chromium } from 'playwright-core';
-const OUT = 'C:/Users/bruno.antunes/Documents/Projetos/SmartMarket/evidence/s1/';
+const OUT = import.meta.dirname + '/';
 const URL = 'http://127.0.0.1:5173/';
 const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const r = { notFound: [], errors: [], writes: [] };

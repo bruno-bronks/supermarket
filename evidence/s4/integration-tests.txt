@@ -3,7 +3,7 @@
 > vitest run --config vitest.integration.config.ts
 
 
- RUN  v5.1.2 C:/Users/bruno.antunes/Documents/Projetos/SmartMarket/web
+ RUN  v5.1.2 C:/Users/usuario/Documents/Projetos/SmartMarket/web
 
 
  Test Files  3 passed (3)

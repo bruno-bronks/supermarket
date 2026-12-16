@@ -218,12 +218,12 @@
     {
       "tag": "desktop",
       "method": "GET",
-      "url": "http://127.0.0.1:5173/@fs/C:/Users/bruno.antunes/Documents/Projetos/SmartMarket/examples/loja.json?import"
+      "url": "http://127.0.0.1:5173/@fs/C:/Users/usuario/Documents/Projetos/SmartMarket/examples/loja.json?import"
     },
     {
       "tag": "desktop",
       "method": "GET",
-      "url": "http://127.0.0.1:5173/@fs/C:/Users/bruno.antunes/Documents/Projetos/SmartMarket/examples/replay.json?import"
+      "url": "http://127.0.0.1:5173/@fs/C:/Users/usuario/Documents/Projetos/SmartMarket/examples/replay.json?import"
     },
     {
       "tag": "desktop",
@@ -248,12 +248,12 @@
     {
       "tag": "desktop",
       "method": "GET",
-      "url": "http://127.0.0.1:5173/@fs/C:/Users/bruno.antunes/Documents/Projetos/SmartMarket/contracts/twin/frame.schema.json?import"
+      "url": "http://127.0.0.1:5173/@fs/C:/Users/usuario/Documents/Projetos/SmartMarket/contracts/twin/frame.schema.json?import"
     },
     {
       "tag": "desktop",
       "method": "GET",
-      "url": "http://127.0.0.1:5173/@fs/C:/Users/bruno.antunes/Documents/Projetos/SmartMarket/contracts/event.json?import"
+      "url": "http://127.0.0.1:5173/@fs/C:/Users/usuario/Documents/Projetos/SmartMarket/contracts/event.json?import"
     },
     {
       "tag": "desktop",
@@ -358,12 +358,12 @@
     {
       "tag": "mobile",
       "method": "GET",
-      "url": "http://127.0.0.1:5173/@fs/C:/Users/bruno.antunes/Documents/Projetos/SmartMarket/examples/loja.json?import"
+      "url": "http://127.0.0.1:5173/@fs/C:/Users/usuario/Documents/Projetos/SmartMarket/examples/loja.json?import"
     },
     {
       "tag": "mobile",
       "method": "GET",
-      "url": "http://127.0.0.1:5173/@fs/C:/Users/bruno.antunes/Documents/Projetos/SmartMarket/examples/replay.json?import"
+      "url": "http://127.0.0.1:5173/@fs/C:/Users/usuario/Documents/Projetos/SmartMarket/examples/replay.json?import"
     },
     {
       "tag": "mobile",
@@ -433,12 +433,12 @@
     {
       "tag": "mobile",
       "method": "GET",
-      "url": "http://127.0.0.1:5173/@fs/C:/Users/bruno.antunes/Documents/Projetos/SmartMarket/contracts/twin/frame.schema.json?import"
+      "url": "http://127.0.0.1:5173/@fs/C:/Users/usuario/Documents/Projetos/SmartMarket/contracts/twin/frame.schema.json?import"
     },
     {
       "tag": "mobile",
       "method": "GET",
-      "url": "http://127.0.0.1:5173/@fs/C:/Users/bruno.antunes/Documents/Projetos/SmartMarket/contracts/event.json?import"
+      "url": "http://127.0.0.1:5173/@fs/C:/Users/usuario/Documents/Projetos/SmartMarket/contracts/event.json?import"
     },
     {
       "tag": "mobile",
@@ -558,12 +558,12 @@
     {
       "tag": "nowebgl",
       "method": "GET",
-      "url": "http://127.0.0.1:5173/@fs/C:/Users/bruno.antunes/Documents/Projetos/SmartMarket/examples/loja.json?import"
+      "url": "http://127.0.0.1:5173/@fs/C:/Users/usuario/Documents/Projetos/SmartMarket/examples/loja.json?import"
     },
     {
       "tag": "nowebgl",
       "method": "GET",
-      "url": "http://127.0.0.1:5173/@fs/C:/Users/bruno.antunes/Documents/Projetos/SmartMarket/examples/replay.json?import"
+      "url": "http://127.0.0.1:5173/@fs/C:/Users/usuario/Documents/Projetos/SmartMarket/examples/replay.json?import"
     },
     {
       "tag": "nowebgl",
@@ -628,12 +628,12 @@
     {
       "tag": "nowebgl",
       "method": "GET",
-      "url": "http://127.0.0.1:5173/@fs/C:/Users/bruno.antunes/Documents/Projetos/SmartMarket/contracts/twin/frame.schema.json?import"
+      "url": "http://127.0.0.1:5173/@fs/C:/Users/usuario/Documents/Projetos/SmartMarket/contracts/twin/frame.schema.json?import"
     },
     {
       "tag": "nowebgl",
       "method": "GET",
-      "url": "http://127.0.0.1:5173/@fs/C:/Users/bruno.antunes/Documents/Projetos/SmartMarket/contracts/event.json?import"
+      "url": "http://127.0.0.1:5173/@fs/C:/Users/usuario/Documents/Projetos/SmartMarket/contracts/event.json?import"
     },
     {
       "tag": "nowebgl",

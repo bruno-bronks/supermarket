@@ -1,6 +1,6 @@
 # 2026-12-15T09:39:02-03:00 • node v24.14.1 • npm 11.11.0
 
- RUN  v5.1.2 C:/Users/bruno.antunes/Documents/Projetos/SmartMarket/web
+ RUN  v5.1.2 C:/Users/usuario/Documents/Projetos/SmartMarket/web
 
 
  Test Files  6 passed (6)

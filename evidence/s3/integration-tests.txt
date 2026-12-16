@@ -3,7 +3,7 @@
 > vitest run --config vitest.integration.config.ts --reporter=verbose
 
 
- RUN  v5.1.2 C:/Users/bruno.antunes/Documents/Projetos/SmartMarket/web
+ RUN  v5.1.2 C:/Users/usuario/Documents/Projetos/SmartMarket/web
 
  ✓ src/features/connected/api.integration.ts > S2 contra a API real > retorno perdido após gravar: uma unidade só, também no funil 317ms
  ✓ src/features/connected/api.integration.ts > S2 contra a API real > três retornos perdidos: fora de sincronia e recuperação com o mesmo ID 131ms

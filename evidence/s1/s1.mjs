@@ -2,7 +2,7 @@ import { chromium } from 'playwright-core';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const OUT = 'C:/Users/bruno.antunes/Documents/Projetos/SmartMarket/evidence/s1';
+const OUT = import.meta.dirname;
 const BASE = 'http://127.0.0.1:5173/';
 fs.mkdirSync(OUT, { recursive: true });
 
