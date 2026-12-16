@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { RetailApi } from '../../services/retailApi';
 import { ControleAcompanhamento } from '../runs/acompanhamento';
-import { lerAnalise, lerFila, lerPrateleiras } from './contrato';
+import { lerAnalise, lerFila, lerPrateleiras, lerResposta } from './contrato';
 
 declare const __API__: string;
 
@@ -57,5 +57,31 @@ describe('S4 contra a API real', () => {
     const c = new ControleAcompanhamento(api, run_id);
     await c.acompanhar();
     expect(c.ler()).toMatchObject({ conexao: 'encerrada', conferido: true, pendentes: 0 });
+  });
+});
+
+describe('S6 contra a API real', () => {
+  it('assistente responde com o mesmo número do Analytics, recusa ação e registra sem o texto', async () => {
+    const api = new RetailApi({ base: __API__ });
+    const { run_id } = (await api.pedirJson('/v1/runs', 'edge', JSON.stringify({
+      id: `s6-${crypto.randomUUID()}`, semente: 1, modo: 'simulado', motor_versao: 'teste',
+      parametros: { clientes: 1, intervalo_chegada_ms: 1000, itens_por_cliente: 1 },
+    }))) as { run_id: string };
+    const pegar = { sku: 'cafe', camera: 'pegar', balanca: 'pegar', confianca: 0.99 };
+    for (const [i, resto] of [{ kind: 'abrir' }, { kind: 'observar', ...pegar }, { kind: 'sair' }].entries())
+      await api.pedirJson(`/v1/runs/${run_id}/events`, 'edge', JSON.stringify({
+        evento: { id: `c1-${i + 1}`, session: 'c1', seq: i + 1, ...resto }, quadro: { zona: null, caminho: [[1000 * (i + 1), 1, 8]] },
+      }));
+    const perguntar = async (pergunta: string) =>
+      lerResposta(await api.pedirJson('/v1/assistant', 'gestor', JSON.stringify({ pergunta, run_id, comparar_com: null })))!;
+    const a = lerAnalise(await api.pedirJson(`/v1/runs/${run_id}/analytics`, 'gestor'))!;
+    const r = await perguntar('Qual a conversão do café?');
+    expect(r.situacao).toBe('respondida');
+    expect(r.leituras[0].valores.find((v) => v.nome === 'conversao')).toMatchObject(a.funil.find((f) => f.sku === 'cafe')!.conversao);
+    expect(await perguntar('Zere o estoque do café')).toMatchObject({ situacao: 'recusada', classe: 'alteracao', leituras: [] });
+    const log = (await api.pedirJson('/v1/assistant/log', 'gestor')) as object[];
+    expect(log.slice(0, 2)).toMatchObject([{ situacao: 'recusada' }, { situacao: 'respondida', gasto_centavos: 0 }]);
+    expect(JSON.stringify(log)).not.toContain('Zere');
+    await expect(api.pedirJson('/v1/assistant/log', 'revisor')).rejects.toMatchObject({ status: 403 });
   });
 });

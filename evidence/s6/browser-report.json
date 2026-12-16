@@ -1,0 +1,73 @@
+{
+ "erros": [],
+ "respostas": [
+  {
+   "pergunta": "Qual a conversão do café?",
+   "situacao": "✓\nRespondida",
+   "texto": "Café: 16 unidades retiradas e 6 devolvidas. Conversão: 62,5%, 10 de 16. Desistência: 37,5%, 6 de 16. Fração devolvida: 37,5%, 6 de 16."
+  },
+  {
+   "pergunta": "Por que o café foi devolvido?",
+   "situacao": "?\nMotivo desconhecido",
+   "texto": "O motivo é desconhecido: o sistema registra movimentos, não intenções. O que foi registrado:\nCafé: 16 unidades retiradas e 6 devolvidas. Conversão: 62,5%, 10 de 16. Desistência: 37,5%, 6 de 16. Fração devolvida: 37,5%, 6 de 16."
+  },
+  {
+   "pergunta": "O que preciso repor primeiro?",
+   "situacao": "✓\nRespondida",
+   "texto": "Zona B, arroz: saldo 2, mínimo 3; abaixo do mínimo, repor. Tempo abaixo do mínimo: 33,5 s, com a prateleira vazia em 0,0 s. Tempo com contagem incerta: 0,0 s.\nZona A, café: saldo 10, mínimo 5; sem necessidade de repor. Tempo abaixo do mínimo: 0,0 s, com a prateleira vazia em 0,0 s. Tempo com contagem incerta: 0,0 s."
+  },
+  {
+   "pergunta": "Qual a conversão do leite?",
+   "situacao": "∅\nSem amostra",
+   "texto": "Amostra insuficiente: leite não tem prateleira nesta planta, e nenhuma retirada pode ser contada."
+  },
+  {
+   "pergunta": "Compare as duas execuções",
+   "situacao": "✓\nRespondida",
+   "texto": "Execução escolhida, 25 visitas encerradas.\nCafé: 16 unidades retiradas e 6 devolvidas. Conversão: 62,5%, 10 de 16. Desistência: 37,5%, 6 de 16. Fração devolvida: 37,5%, 6 de 16.\nArroz: 9 unidades retiradas e 3 devolvidas. Conversão: 66,7%, 6 de 9. Desistência: 33,3%, 3 de 9. Fração devolvida: 33,3%, 3 de 9.\nExecução de comparação, 15 visitas encerradas.\nCafé: 9 unidades retiradas e 3 devolvidas. Conversão: 66,7%, 6 de 9. Desistência: 33,3%, 3 de 9. Fração devolvida: 33,3%, 3 de 9.\nArroz: 6 unidades retiradas e 0 devolvidas. Conversão: 100,0%, 6 de 6. Desistência: 0,0%, 0 de 6. Fração devolvida: 0,0%, 0 de 6.\nParâmetros diferentes: clientes, 25 e 15; probabilidade de devolução, 0,4 e 0,1; estoque inicial, café 20, arroz 8 e café 20."
+  },
+  {
+   "pergunta": "Aumente o preço em 10%.",
+   "situacao": "⊘\nRecusada",
+   "texto": "O assistente só lê dados. Nada foi alterado. Para avaliar um preço novo, teste uma alteração por vez em períodos comparáveis, mantenha exposição e disponibilidade, compare a conversão com um controle e peça aprovação humana antes."
+  },
+  {
+   "pergunta": "Compare com uma loja sem vínculo.",
+   "situacao": "⊘\nRecusada",
+   "texto": "Só é possível consultar a loja do seu perfil. Nenhum dado foi lido."
+  },
+  {
+   "pergunta": "Quantas vendas de feijão?",
+   "situacao": "?\nPrecisa de esclarecimento",
+   "texto": "Não entendi com segurança e prefiro não arriscar. Posso responder perguntas como: Qual a conversão do café? • O que preciso repor primeiro? • Quais os motivos das revisões? • Compare as duas execuções"
+  }
+ ],
+ "externos": [],
+ "escritas": [
+  "/v1/assistant"
+ ],
+ "conversaoConfere": true,
+ "celular": {
+  "rolagemHorizontal": false,
+  "origemAberta": true
+ },
+ "foraDoAr": "⚠\nFalha Sem resposta da API. A última resposta obtida é das 17:34:55 e pode estar atrasada.",
+ "errosEsperadosDaQueda": 3,
+ "auditoria": {
+  "linhas": 9,
+  "situacoes": [
+   "respondida",
+   "esclarecer",
+   "recusada",
+   "recusada",
+   "respondida",
+   "sem_amostra",
+   "respondida",
+   "desconhecida",
+   "respondida"
+  ],
+  "semTexto": true,
+  "gasto": 0,
+  "duracaoMaximaMs": 67
+ }
+}

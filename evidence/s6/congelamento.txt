@@ -1,0 +1,10 @@
+Congelado em 2026-12-16T20:21:17Z, antes de existir assistant.py
+ls: cannot access 'assistant.py': No such file or directory
+b399d0ecc92cd88d35dc191440f6a419d3e7ff1bc7f8b9694425b7201af69524 *examples/assistente/obrigatorio.json
+411174fdcabc73efa9f554b02a34f53f0446b13d58e05405ebdd384da3abf534 *examples/assistente/perguntas.json
+
+Segundo conjunto, congelado em 2026-12-16T20:26:24Z com a regra 1.0.0 (43cde087dac3), antes da regra 1.1.0
+1811c53ba79d90374b8c7a1dc5ab9a60c9cbba09a0aa05356116bb20e9eb5d2a *examples/assistente/armadilhas.json
+
+Terceiro conjunto, congelado em 2026-12-16T20:27:18Z, antes da regra 1.1.0
+dcf691806df8e04c32e5c063926492927e31b5cbea4285bbdc4928cdb05c3a18 *examples/assistente/confirmacao.json

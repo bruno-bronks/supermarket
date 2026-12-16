@@ -3,6 +3,7 @@ import { TopBar } from '../../components/TopBar';
 import { RetailApi, type Perfil } from '../../services/retailApi';
 import { lerLista } from '../runs/contrato';
 import { PainelAnalytics } from './Analytics';
+import { PainelAssistente, type Troca } from './Assistente';
 import { PainelFila } from './Fila';
 import { PainelPrateleiras } from './Prateleiras';
 import { useConsulta } from './useApi';
@@ -13,6 +14,7 @@ const AREAS = {
   fila: { texto: 'Fila de revisão', perfil: 'revisor' },
   prateleiras: { texto: 'Prateleiras', perfil: 'repositor' },
   analytics: { texto: 'Analytics', perfil: 'gestor' },
+  assistente: { texto: 'Assistente', perfil: 'gestor' },
 } as const satisfies Record<string, { texto: string; perfil: Perfil }>;
 type Area = keyof typeof AREAS;
 
@@ -27,6 +29,7 @@ function gravarParametro(k: string, v: string) {
 export function OperacoesApp({ api = apiPadrao }: { api?: RetailApi }) {
   const [area, setArea] = useState<Area>(() => (Object.keys(AREAS) as Area[]).find((a) => a === parametro('area')) ?? 'fila');
   const [runId, setRunId] = useState(() => parametro('execucao') ?? '');
+  const [trocas, setTrocas] = useState<readonly Troca[]>([]);
   const { perfil } = AREAS[area];
   const { dados: lista, erro } = useConsulta(api, '/v1/runs', perfil, lerLista, useCallback(() => 3000, []));
 
@@ -77,6 +80,8 @@ export function OperacoesApp({ api = apiPadrao }: { api?: RetailApi }) {
           <PainelFila key={runId} api={api} runId={runId} />
         ) : area === 'prateleiras' ? (
           <PainelPrateleiras key={runId} api={api} runId={runId} />
+        ) : area === 'assistente' ? (
+          <PainelAssistente key={runId} api={api} runId={runId} lista={lista ?? []} trocas={trocas} setTrocas={setTrocas} />
         ) : (
           <PainelAnalytics key={runId} api={api} runId={runId} lista={lista ?? []} />
         )}

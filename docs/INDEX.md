@@ -13,6 +13,7 @@
 - [09 • Contrato de S3](twin/09-contrato-s3.md)
 - [10 • Contrato de S4](twin/10-contrato-s4.md)
 - [11 • Contrato de S5](twin/11-contrato-s5.md)
+- [12 • Contrato de S6](twin/12-contrato-s6.md)
 
 ## Laboratório e engenharia
 

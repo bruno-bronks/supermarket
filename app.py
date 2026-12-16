@@ -9,8 +9,9 @@ from fastapi import FastAPI,HTTPException,Header,Depends
 from domain import Event,replay,apply,Name
 from insights import funnel,suggest
 from runs import rotas
+from assistant import rotas_assistente
 
-app=FastAPI(title='RetailSense • Simulador local',version='0.4.0')
+app=FastAPI(title='RetailSense • Simulador local',version='0.5.0')
 # Apenas identidades sintéticas para laboratório em loopback.
 profiles={f'{t}-{r}':(t,r) for t in ('rio','sul') for r in ('edge','gestor','revisor','repositor')}
 
@@ -96,4 +97,6 @@ def zones(rows:Annotated[list[Stay],Body(min_length=1,max_length=5000)],user=Dep
         raise HTTPException(403)
     return summarize(rows)
 
-app.include_router(rotas(identity,db))
+execucoes,consultar=rotas(identity,db)
+app.include_router(execucoes)
+app.include_router(rotas_assistente(identity,db,consultar))

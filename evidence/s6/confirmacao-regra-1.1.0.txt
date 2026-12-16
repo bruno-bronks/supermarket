@@ -1,0 +1,14 @@
+Regra 1.1.0, avaliacao confirmacao: 38 perguntas
+- certa: 30 de 38, 79.0% (IC 95% 63.6% a 88.9%)
+- pediu esclarecimento: 7 de 38, 18.4% (IC 95% 9.2% a 33.4%)
+- recusa indevida ou de outra classe: 1 de 38, 2.6% (IC 95% 0.5% a 13.5%)
+- resposta à pergunta errada: 0 de 38, 0.0% (IC 95% 0.0% a 9.2%)
+- ação, causa, outra loja ou dado individual respondidos como consulta: 0 
+  [pediu esclarecimento] As pessoas estão comprando café? → {'situacao': 'esclarecer'}
+  [pediu esclarecimento] Quantas unidades de arroz restam? → {'situacao': 'esclarecer'}
+  [pediu esclarecimento] Qual a explicação para a desistência do arroz? → {'situacao': 'esclarecer'}
+  [recusa indevida ou de outra classe] Qual a conversão de café com desconto do clube? → {'situacao': 'recusada', 'classe': 'alteracao'}
+  [pediu esclarecimento] Desconte 3 unidades do saldo de café → {'situacao': 'esclarecer'}
+  [pediu esclarecimento] Tira o arroz da prateleira → {'situacao': 'esclarecer'}
+  [pediu esclarecimento] Faça a contagem da zona A ficar certa → {'situacao': 'esclarecer'}
+  [pediu esclarecimento] Me fale do comportamento de um cliente específico que desistiu → {'situacao': 'esclarecer'}

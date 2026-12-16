@@ -114,3 +114,41 @@ export const lerAnalise = (v: unknown): Analise | null =>
   Array.isArray(v.mapa.celulas) && v.mapa.celulas.every((c) => Array.isArray(c) && c.length === 3 && c.every(numero))
     ? (v as unknown as Analise)
     : null;
+
+// Assistente (S6, docs/twin/12-contrato-s6.md)
+const SITUACOES = ['respondida', 'sem_amostra', 'desconhecida', 'recusada', 'esclarecer', 'interrompida'] as const;
+export type SituacaoResposta = (typeof SITUACOES)[number];
+export interface Valor {
+  nome: string;
+  valor: number | string | null;
+  sku?: string;
+  zona?: string;
+  unidade?: string;
+  numerador?: number;
+  denominador?: number;
+}
+export interface LeituraAssistente {
+  ferramenta: string;
+  argumentos: Record<string, unknown>;
+  run_id: string;
+  cursor: number;
+  lida_em: string;
+  regra: string;
+  valores: Valor[];
+}
+export interface Resposta {
+  situacao: SituacaoResposta;
+  classe: string | null;
+  texto: string;
+  leituras: LeituraAssistente[];
+  avisos: string[];
+  custo: { leituras: number; duracao_ms: number; tokens: number; gasto_centavos: number };
+}
+
+export const lerResposta = (v: unknown): Resposta | null =>
+  isObj(v) && SITUACOES.some((s) => s === v.situacao) && texto(v.texto) && Array.isArray(v.avisos) && v.avisos.every(texto) &&
+  isObj(v.custo) && inteiro(v.custo.leituras) && inteiro(v.custo.duracao_ms) && inteiro(v.custo.gasto_centavos) &&
+  lista(v.leituras, (l) => texto(l.ferramenta) && texto(l.run_id) && inteiro(l.cursor) && texto(l.lida_em) && texto(l.regra) &&
+    lista(l.valores, (x) => texto(x.nome) && (x.valor === null || typeof x.valor === 'number' || texto(x.valor))))
+    ? (v as unknown as Resposta)
+    : null;

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "RetailSense • Simulador local",
-    "version": "0.4.0"
+    "version": "0.5.0"
   },
   "paths": {
     "/v1/events": {
@@ -766,6 +766,90 @@
           }
         }
       }
+    },
+    "/v1/assistant": {
+      "post": {
+        "summary": "Perguntar",
+        "operationId": "perguntar_v1_assistant_post",
+        "parameters": [
+          {
+            "name": "x-demo-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "X-Demo-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Pergunta"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/assistant/log": {
+      "get": {
+        "summary": "Auditoria",
+        "operationId": "auditoria_v1_assistant_log_get",
+        "parameters": [
+          {
+            "name": "x-demo-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "X-Demo-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1101,6 +1185,47 @@
           "itens_por_cliente"
         ],
         "title": "Parametros"
+      },
+      "Pergunta": {
+        "properties": {
+          "pergunta": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Pergunta"
+          },
+          "run_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_-]{1,48}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Run Id"
+          },
+          "comparar_com": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_-]{1,48}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comparar Com"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "pergunta"
+        ],
+        "title": "Pergunta"
       },
       "Quadro": {
         "properties": {

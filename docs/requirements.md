@@ -27,3 +27,7 @@
 | RF24 | Cada interação anotada recebe um só resultado; toda taxa traz numerador, denominador e intervalo | test_bancada.Avaliador |
 | RF25 | Falhas de sensor independentes e repetíveis por semente; verdade física inalterada | test_bancada.Sensores |
 | RF26 | Conferir carrinhos e contagens de uma execução com a verdade do motor, sem escrever na API | test_bancada.Conferencia |
+| RF27 | O assistente responde só com leitura e dados agregados da loja do perfil | test_assistant.test_perfis_e_isolamento, test_nada_muda_e_sem_rede |
+| RF28 | Todo número da resposta tem origem, denominador e cursor | test_assistant.test_numeros_tem_origem |
+| RF29 | Ação, causa, outra loja ou dado individual nunca recebem resposta como consulta comum. Palavra desconhecida pede esclarecimento | test_assistant.Interpretador, test_obrigatorios |
+| RF30 | Cada pergunta gera auditoria com leituras, duração e gasto, sem o texto dela | test_assistant.test_auditoria_sem_texto, test_orcamento |

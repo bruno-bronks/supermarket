@@ -13,4 +13,6 @@ ID único por loja. Reenvio idêntico retorna o estado atual e duplicado=true. C
 
 Para execuções com vários clientes, fila de revisão, prateleiras e agregados em `/v1/runs`, consulte os contratos de [S3](twin/09-contrato-s3.md) e [S4](twin/10-contrato-s4.md). O perfil rio-repositor serve apenas às prateleiras.
 
+O assistente do gestor fica em `POST /v1/assistant`, com auditoria em `GET /v1/assistant/log`, ambos com rio-gestor. Veja o contrato de [S6](twin/12-contrato-s6.md).
+
 Consulte [o piloto](piloto.md) para os dois endpoints shadow e suas restrições.

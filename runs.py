@@ -403,12 +403,8 @@ def rotas(identity,db):
                             (loja,run_id,r['cursor'],o.id,corpo.model_dump_json(),user[1]))
             return dict(duplicado=bool(prior),**{k:r[k] for k in ('cursor','operacao','estoque')})
 
-    @api.get('/{run_id}/analytics')
-    def analisar(run_id:Name,de_ms:Annotated[int,Query(ge=0)]=0,ate_ms:Annotated[int|None,Query(ge=1)]=None,
-                 zona:Zona|None=None,user=Depends(identity)):
-        loja=exigir(user,'gestor')
-        if ate_ms is not None and ate_ms<=de_ms:
-            raise HTTPException(422,'ate_ms: deve ser maior que de_ms')
+    def consultar(loja,run_id,de_ms=0,ate_ms=None,zona=None):
+        """Agregados e saldo por zona, lidos no mesmo cursor. Sem visitas nem tarefas."""
         with closing(conectar()) as con:
             con.execute('BEGIN')
             row=achar(con,loja,run_id)
@@ -428,7 +424,17 @@ def rotas(identity,db):
             avisos.append('Visitas abertas ficam fora do funil. No mapa, contam até o último registro recebido.')
         return dict(origem=origem,avisos=avisos,fila=dict(
             abertas=len(abertas),por_motivo={m:sum(x==m for _,x in abertas) for m in MOTIVOS},
-            mais_antiga_em=primeira),**a)
+            mais_antiga_em=primeira),**a),[
+                dict(zona=g['id'],sku=g['sku'],minimo=g['minimo'],**(p.estoque[g['sku']] if g['sku'] else dict(saldo=None,contagem=None)))
+                for g in json.loads(row['planta'])['gondolas']]
+
+    @api.get('/{run_id}/analytics')
+    def analisar(run_id:Name,de_ms:Annotated[int,Query(ge=0)]=0,ate_ms:Annotated[int|None,Query(ge=1)]=None,
+                 zona:Zona|None=None,user=Depends(identity)):
+        loja=exigir(user,'gestor')
+        if ate_ms is not None and ate_ms<=de_ms:
+            raise HTTPException(422,'ate_ms: deve ser maior que de_ms')
+        return consultar(loja,run_id,de_ms,ate_ms,zona)[0]
 
     @api.post('/{run_id}/finish')
     def encerrar(run_id:Name,user=Depends(identity)):
@@ -479,4 +485,4 @@ def rotas(identity,db):
 
         return StreamingResponse(mensagens(),media_type='text/event-stream',headers={'Cache-Control':'no-store'})
 
-    return api
+    return api,consultar

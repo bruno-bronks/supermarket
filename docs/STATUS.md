@@ -134,3 +134,30 @@ Requisito: docs/twin/07-entregas.md S5 (“comparar previsão com anotação ind
 .\.venv\Scripts\python.exe -m simulator.bancada conferir r-…
 ```
 O identificador `r-…` aparece ao fim da simulação.
+
+## Entrega S6 • 16/12/2026 — assistente analítico
+Requisito: docs/twin/07-entregas.md S6 (“avaliações obrigatórias aprovadas, rastreabilidade de leitura e custo”). Contrato aprovado em docs/twin/12-contrato-s6.md, decisão em ADR-016, requisitos RF27 a RF30. API 0.5.0: `POST /v1/assistant` e `GET /v1/assistant/log`; nenhuma rota anterior mudou.
+
+**Arquivos.** Novos: `assistant.py`, `test_assistant.py`, `examples/assistente/`, `web/src/features/operations/Assistente.tsx` e seu teste. Alterados: `runs.py` (leitura dos agregados compartilhada), `app.py`, `contracts/openapi.json` (gerado) e, no frontend, OperacoesApp, contrato, styles e o teste de integração.
+
+**Comandos e resultados** (evidence/s6/).
+- `python -m unittest` com `PYTHONUTF8=1` → 110 testes OK (94 anteriores e 16 novos). `demo.py` mantém a saída anterior.
+- `npm test` → 15 arquivos, 124 testes. Tipos e build sem erros. `npm run test:integration` → 10 testes contra a API real.
+- Casos obrigatórios: todos aprovados. O caso da API fora do ar é verificado na tela.
+- Chrome headless com o build de produção (s6.mjs, browser-report.json): oito perguntas, número igual ao do Analytics, nenhuma requisição externa, 390 px sem rolagem horizontal, uso por teclado e até 0,1 s por pergunta nesta máquina.
+
+**Avaliação do interpretador** (`python evidence/s6/avaliar.py avaliacao confirmacao`).
+
+| Conjunto | Regra | Certas | Pediu esclarecimento | Recusou indevidamente | Respondeu à pergunta errada |
+|---|---|---|---|---|---|
+| Perguntas comuns | 1.0.0 | 51 de 51 | 0 | 0 | 0 |
+| Armadilhas | 1.0.0 | 11 de 42 | 3 | 1 | **27** |
+| Armadilhas | 1.1.0 | 27 de 42 | 14 | 1 | 0 |
+| Perguntas comuns | 1.1.0 | 51 de 51 | 0 | 0 | 0 |
+| Confirmação, inédita para a regra | 1.1.0 | 30 de 38 (63,6% a 88,9%) | 7 | 1 | 0 (até 9,2%) |
+
+O primeiro resultado, 51 de 51, era enganoso: perguntas e regras tinham o mesmo autor. As armadilhas revelaram que palavras desconhecidas eram ignoradas; a regra 1.1.0 corrigiu isso com vocabulário fechado. A linha de confirmação é a medida mais confiável, com a ressalva de que também foi escrita pelo autor das regras.
+
+**Limitações.** Não é conversa livre: cada pergunta é independente, e frases fora do vocabulário pedem esclarecimento, inclusive algumas legítimas, como “Quantas unidades de arroz restam?”. Nenhuma pergunta veio de gestor real. A identidade é a chave de laboratório (login real em S7). Agregado de poucas visitas ainda pode revelar uma visita. A auditoria é uma tabela local, alterável por quem tem o arquivo.
+
+**Executar localmente.** Com API e Vite no ar como em S2, abra http://127.0.0.1:5173/?modo=operacoes&area=assistente e escolha uma execução.

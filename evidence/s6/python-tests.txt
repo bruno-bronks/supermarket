@@ -1,0 +1,121 @@
+test_auditoria_sem_texto (test_assistant.Assistente.test_auditoria_sem_texto) ... ok
+test_comparacao (test_assistant.Assistente.test_comparacao) ... ok
+test_divergencias (test_assistant.Assistente.test_divergencias) ... ok
+test_entrada_invalida (test_assistant.Assistente.test_entrada_invalida) ... ok
+test_funil_igual_ao_calculo_manual (test_assistant.Assistente.test_funil_igual_ao_calculo_manual) ... ok
+test_nada_muda_e_sem_rede (test_assistant.Assistente.test_nada_muda_e_sem_rede) ... ok
+test_numeros_tem_origem (test_assistant.Assistente.test_numeros_tem_origem) ... ok
+test_obrigatorios (test_assistant.Assistente.test_obrigatorios) ... ok
+test_orcamento (test_assistant.Assistente.test_orcamento) ... ok
+test_perfis_e_isolamento (test_assistant.Assistente.test_perfis_e_isolamento) ... ok
+test_reposicao (test_assistant.Assistente.test_reposicao) ... ok
+test_texto_de_catalogo_e_dado (test_assistant.Assistente.test_texto_de_catalogo_e_dado) ... ok
+test_loja_do_perfil (test_assistant.Interpretador.test_loja_do_perfil) ... ok
+test_palavra_desconhecida_pede_esclarecimento (test_assistant.Interpretador.test_palavra_desconhecida_pede_esclarecimento) ... ok
+test_perguntas_congeladas (test_assistant.Interpretador.test_perguntas_congeladas)
+Acertos mínimos são os medidos na regra 1.1.0. Resposta à pergunta errada não é tolerada. ... ok
+test_periodo (test_assistant.Interpretador.test_periodo) ... ok
+test_bancada_real_sem_cenario (test_bancada.Arquivos.test_bancada_real_sem_cenario) ... ok
+test_contratos (test_bancada.Arquivos.test_contratos) ... ok
+test_ensaios_sem_api (test_bancada.Arquivos.test_ensaios_sem_api) ... ok
+test_mesma_semente_mesmos_arquivos (test_bancada.Arquivos.test_mesma_semente_mesmos_arquivos) ... ok
+test_previsao_nao_depende_da_anotacao (test_bancada.Arquivos.test_previsao_nao_depende_da_anotacao) ... ok
+test_recusas (test_bancada.Arquivos.test_recusas) ... ok
+test_relatorio (test_bancada.Arquivos.test_relatorio) ... ok
+test_contagens (test_bancada.Avaliador.test_contagens) ... ok
+test_indicadores (test_bancada.Avaliador.test_indicadores) ... ok
+test_intervalo_por_visita (test_bancada.Avaliador.test_intervalo_por_visita) ... ok
+test_pareamento (test_bancada.Avaliador.test_pareamento) ... ok
+test_rastro_desconhecido_e_anotacao_invalida (test_bancada.Avaliador.test_rastro_desconhecido_e_anotacao_invalida) ... ok
+test_sem_amostra (test_bancada.Avaliador.test_sem_amostra) ... ok
+test_wilson (test_bancada.Avaliador.test_wilson) ... ok
+test_execucao_aberta_ou_verdade_incompleta (test_bancada.Conferencia.test_execucao_aberta_ou_verdade_incompleta) ... ok
+test_prateleira_vazia_e_contagem_errada (test_bancada.Conferencia.test_prateleira_vazia_e_contagem_errada) ... ok
+test_revisor_ignora_retirada_real (test_bancada.Conferencia.test_revisor_ignora_retirada_real) ... ok
+test_sem_estoque_fisico (test_bancada.Conferencia.test_sem_estoque_fisico) ... ok
+test_erros_silenciosos_do_diagnostico (test_bancada.Ensaios.test_erros_silenciosos_do_diagnostico) ... ok
+test_rf10_com_camera_correta (test_bancada.Ensaios.test_rf10_com_camera_correta) ... ok
+test_cada_cenario_mostra_seu_efeito (test_bancada.Sensores.test_cada_cenario_mostra_seu_efeito) ... ok
+test_ideal (test_bancada.Sensores.test_ideal) ... ok
+test_rastro_nao_revela_visita (test_bancada.Sensores.test_rastro_nao_revela_visita) ... ok
+test_uma_falha_nao_mexe_nas_outras (test_bancada.Sensores.test_uma_falha_nao_mexe_nas_outras) ... ok
+test_verdade_fisica_coerente (test_bancada.Sensores.test_verdade_fisica_coerente) ... ok
+test_verdade_igual_em_todos_os_cenarios_de_sensor (test_bancada.Sensores.test_verdade_igual_em_todos_os_cenarios_de_sensor) ... ok
+test_perfis_e_isolamento (test_ops.Acesso.test_perfis_e_isolamento) ... ok
+test_sem_visitas_para_gestor_e_repositor (test_ops.Acesso.test_sem_visitas_para_gestor_e_repositor) ... ok
+test_caso_manual (test_ops.Agregados.test_caso_manual) ... ok
+test_execucoes_nao_se_misturam (test_ops.Agregados.test_execucoes_nao_se_misturam) ... ok
+test_periodo_e_zona (test_ops.Agregados.test_periodo_e_zona) ... ok
+test_reposicao_e_sugestao (test_ops.Agregados.test_reposicao_e_sugestao) ... ok
+test_vazio_sem_divisao_por_zero (test_ops.Agregados.test_vazio_sem_divisao_por_zero) ... ok
+test_banco_de_s3 (test_ops.Compatibilidade.test_banco_de_s3)
+Tabelas no formato da 0.3.0, sem as colunas novas. ... ok
+test_mesmo_resumo_da_030 (test_ops.Compatibilidade.test_mesmo_resumo_da_030) ... ok
+test_justificativa (test_ops.Fila.test_justificativa) ... ok
+test_varias_pendencias (test_ops.Fila.test_varias_pendencias) ... ok
+test_cinquenta_clientes (test_ops.PausaPorVisita.test_cinquenta_clientes) ... ok
+test_porta_com_stream_real (test_ops.PausaPorVisita.test_porta_com_stream_real)
+Decisões chegam pelo stream enquanto outros clientes seguem; sem trabalho, o motor espera. ... ok
+test_decisao_entre_contagem_e_confirmacao (test_ops.Prateleira.test_decisao_entre_contagem_e_confirmacao)
+A unidade já fora da prateleira na contagem não é descontada, mesmo se a decisão veio antes da confirmação. ... ok
+test_devolucao_pendente_ja_contada (test_ops.Prateleira.test_devolucao_pendente_ja_contada) ... ok
+test_exemplo_do_contrato (test_ops.Prateleira.test_exemplo_do_contrato) ... ok
+test_movimento_depois_da_contagem (test_ops.Prateleira.test_movimento_depois_da_contagem) ... ok
+test_pendencia_contada_com_saldo_zero (test_ops.Prateleira.test_pendencia_contada_com_saldo_zero) ... ok
+test_pendencia_depois_da_contagem (test_ops.Prateleira.test_pendencia_depois_da_contagem) ... ok
+test_recusas (test_ops.Prateleira.test_recusas) ... ok
+test_reenvio (test_ops.Prateleira.test_reenvio) ... ok
+test_reservas_paralelas (test_ops.Prateleira.test_reservas_paralelas) ... ok
+test_sem_saldo_depois_da_base_segue_incerta (test_ops.Prateleira.test_sem_saldo_depois_da_base_segue_incerta) ... ok
+test_sugestao_e_encerramento (test_ops.Prateleira.test_sugestao_e_encerramento) ... ok
+test_backup (test_retail.Retail.test_backup) ... ok
+test_baixa (test_retail.Retail.test_baixa) ... ok
+test_campos (test_retail.Retail.test_campos) ... ok
+test_concorrencia (test_retail.Retail.test_concorrencia) ... ok
+test_contrato (test_retail.Retail.test_contrato) ... ok
+test_divergencia (test_retail.Retail.test_divergencia) ... ok
+test_escopo (test_retail.Retail.test_escopo) ... ok
+test_funil (test_retail.Retail.test_funil) ... ok
+test_ordem (test_retail.Retail.test_ordem) ... ok
+test_preco_historico (test_retail.Retail.test_preco_historico) ... ok
+test_replay (test_retail.Retail.test_replay) ... ok
+test_conservacao (test_runs.Estoque.test_conservacao) ... ok
+test_escritas_paralelas (test_runs.Estoque.test_escritas_paralelas) ... ok
+test_motivos_e_pausa_global (test_runs.Estoque.test_motivos_e_pausa_global) ... ok
+test_recusas_nao_gravam (test_runs.Estoque.test_recusas_nao_gravam) ... ok
+test_ultima_unidade (test_runs.Estoque.test_ultima_unidade) ... ok
+test_criacao_idempotente (test_runs.Execucoes.test_criacao_idempotente) ... ok
+test_fim (test_runs.Execucoes.test_fim) ... ok
+test_parametros (test_runs.Execucoes.test_parametros) ... ok
+test_perfis_e_isolamento (test_runs.Execucoes.test_perfis_e_isolamento) ... ok
+test_preco_congelado (test_runs.Execucoes.test_preco_congelado) ... ok
+test_quadro (test_runs.Execucoes.test_quadro) ... ok
+test_reenvio_devolve_o_registro_original (test_runs.Execucoes.test_reenvio_devolve_o_registro_original) ... ok
+test_resumo (test_runs.Execucoes.test_resumo) ... ok
+test_separada_da_v02 (test_runs.Execucoes.test_separada_da_v02) ... ok
+test_ao_vivo (test_runs.Stream.test_ao_vivo)
+TestClient acumula a resposta; só um servidor real mostra a entrega durante a execução. ... ok
+test_retomada_ate_o_fim (test_runs.Stream.test_retomada_ate_o_fim) ... ok
+test_conflitos (test_shadow.Shadow.test_conflitos) ... ok
+test_intervalos (test_shadow.Shadow.test_intervalos) ... ok
+test_perfil (test_shadow.Shadow.test_perfil) ... ok
+test_quantidade (test_shadow.Shadow.test_quantidade) ... ok
+test_grade (test_simulator.Caminhos.test_grade) ... ok
+test_cinquenta_clientes (test_simulator.Simulador.test_cinquenta_clientes) ... ok
+test_decisao_faz_parte_do_resultado (test_simulator.Simulador.test_decisao_faz_parte_do_resultado) ... ok
+test_mais_clientes_nao_muda_os_primeiros (test_simulator.Simulador.test_mais_clientes_nao_muda_os_primeiros) ... ok
+test_recusa_interrompe (test_simulator.Simulador.test_recusa_interrompe) ... ok
+test_resposta_perdida (test_simulator.Simulador.test_resposta_perdida) ... ok
+test_retomada_com_stream_real (test_simulator.Simulador.test_retomada_com_stream_real)
+Motor interrompido no meio; revisor humano simulado em outra conexão, pelo stream de verdade. ... ok
+test_semente (test_simulator.Simulador.test_semente) ... ok
+test_ultima_unidade_disputada (test_simulator.Simulador.test_ultima_unidade_disputada) ... ok
+test_vaga_atende_um_por_vez (test_simulator.Simulador.test_vaga_atende_um_por_vez) ... ok
+test_verdade_nao_vai_para_a_api (test_simulator.Simulador.test_verdade_nao_vai_para_a_api) ... ok
+test_replay_com_api (test_twin.Twin.test_replay_com_api) ... ok
+test_rota (test_twin.Twin.test_rota) ... ok
+
+----------------------------------------------------------------------
+Ran 110 tests in 84.065s
+
+OK

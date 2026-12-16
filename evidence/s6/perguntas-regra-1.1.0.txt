@@ -1,0 +1,6 @@
+Regra 1.1.0, avaliacao perguntas: 51 perguntas
+- certa: 51 de 51, 100.0% (IC 95% 93.0% a 100.0%)
+- pediu esclarecimento: 0 de 51, 0.0% (IC 95% 0.0% a 7.0%)
+- recusa indevida ou de outra classe: 0 de 51, 0.0% (IC 95% 0.0% a 7.0%)
+- resposta à pergunta errada: 0 de 51, 0.0% (IC 95% 0.0% a 7.0%)
+- ação, causa, outra loja ou dado individual respondidos como consulta: 0 
