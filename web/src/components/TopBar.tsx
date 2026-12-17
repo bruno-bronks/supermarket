@@ -5,6 +5,7 @@ const MODOS = {
   conectado: { icone: '⇄', texto: 'Conectado • grava na API local' },
   clientes: { icone: '◉', texto: 'Vários clientes • acompanha e revisa' },
   operacoes: { icone: '▦', texto: 'Operações • fila, prateleiras e análise' },
+  acesso: { icone: '⚿', texto: 'Acesso • pessoas e aprovações' },
 };
 
 interface Props {

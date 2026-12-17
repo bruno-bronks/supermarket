@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "RetailSense • Simulador local",
-    "version": "0.5.0"
+    "version": "0.6.0"
   },
   "paths": {
     "/v1/events": {
@@ -13,11 +13,20 @@
           {
             "name": "x-demo-key",
             "in": "header",
-            "required": true,
+            "required": false,
             "schema": {
-              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obrigatório no modo laboratorio e recusado no modo piloto",
               "title": "X-Demo-Key"
-            }
+            },
+            "description": "Obrigatório no modo laboratorio e recusado no modo piloto"
           }
         ],
         "requestBody": {
@@ -70,11 +79,20 @@
           {
             "name": "x-demo-key",
             "in": "header",
-            "required": true,
+            "required": false,
             "schema": {
-              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obrigatório no modo laboratorio e recusado no modo piloto",
               "title": "X-Demo-Key"
-            }
+            },
+            "description": "Obrigatório no modo laboratorio e recusado no modo piloto"
           }
         ],
         "responses": {
@@ -107,11 +125,20 @@
           {
             "name": "x-demo-key",
             "in": "header",
-            "required": true,
+            "required": false,
             "schema": {
-              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obrigatório no modo laboratorio e recusado no modo piloto",
               "title": "X-Demo-Key"
-            }
+            },
+            "description": "Obrigatório no modo laboratorio e recusado no modo piloto"
           }
         ],
         "responses": {
@@ -144,11 +171,20 @@
           {
             "name": "x-demo-key",
             "in": "header",
-            "required": true,
+            "required": false,
             "schema": {
-              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obrigatório no modo laboratorio e recusado no modo piloto",
               "title": "X-Demo-Key"
-            }
+            },
+            "description": "Obrigatório no modo laboratorio e recusado no modo piloto"
           }
         ],
         "requestBody": {
@@ -191,11 +227,20 @@
           {
             "name": "x-demo-key",
             "in": "header",
-            "required": true,
+            "required": false,
             "schema": {
-              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obrigatório no modo laboratorio e recusado no modo piloto",
               "title": "X-Demo-Key"
-            }
+            },
+            "description": "Obrigatório no modo laboratorio e recusado no modo piloto"
           }
         ],
         "requestBody": {
@@ -244,11 +289,20 @@
           {
             "name": "x-demo-key",
             "in": "header",
-            "required": true,
+            "required": false,
             "schema": {
-              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obrigatório no modo laboratorio e recusado no modo piloto",
               "title": "X-Demo-Key"
-            }
+            },
+            "description": "Obrigatório no modo laboratorio e recusado no modo piloto"
           }
         ],
         "requestBody": {
@@ -289,11 +343,20 @@
           {
             "name": "x-demo-key",
             "in": "header",
-            "required": true,
+            "required": false,
             "schema": {
-              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obrigatório no modo laboratorio e recusado no modo piloto",
               "title": "X-Demo-Key"
-            }
+            },
+            "description": "Obrigatório no modo laboratorio e recusado no modo piloto"
           }
         ],
         "responses": {
@@ -336,11 +399,20 @@
           {
             "name": "x-demo-key",
             "in": "header",
-            "required": true,
+            "required": false,
             "schema": {
-              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obrigatório no modo laboratorio e recusado no modo piloto",
               "title": "X-Demo-Key"
-            }
+            },
+            "description": "Obrigatório no modo laboratorio e recusado no modo piloto"
           }
         ],
         "responses": {
@@ -383,11 +455,20 @@
           {
             "name": "x-demo-key",
             "in": "header",
-            "required": true,
+            "required": false,
             "schema": {
-              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obrigatório no modo laboratorio e recusado no modo piloto",
               "title": "X-Demo-Key"
-            }
+            },
+            "description": "Obrigatório no modo laboratorio e recusado no modo piloto"
           }
         ],
         "requestBody": {
@@ -440,11 +521,20 @@
           {
             "name": "x-demo-key",
             "in": "header",
-            "required": true,
+            "required": false,
             "schema": {
-              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obrigatório no modo laboratorio e recusado no modo piloto",
               "title": "X-Demo-Key"
-            }
+            },
+            "description": "Obrigatório no modo laboratorio e recusado no modo piloto"
           }
         ],
         "responses": {
@@ -487,11 +577,20 @@
           {
             "name": "x-demo-key",
             "in": "header",
-            "required": true,
+            "required": false,
             "schema": {
-              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obrigatório no modo laboratorio e recusado no modo piloto",
               "title": "X-Demo-Key"
-            }
+            },
+            "description": "Obrigatório no modo laboratorio e recusado no modo piloto"
           }
         ],
         "responses": {
@@ -532,11 +631,20 @@
           {
             "name": "x-demo-key",
             "in": "header",
-            "required": true,
+            "required": false,
             "schema": {
-              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obrigatório no modo laboratorio e recusado no modo piloto",
               "title": "X-Demo-Key"
-            }
+            },
+            "description": "Obrigatório no modo laboratorio e recusado no modo piloto"
           }
         ],
         "requestBody": {
@@ -638,11 +746,20 @@
           {
             "name": "x-demo-key",
             "in": "header",
-            "required": true,
+            "required": false,
             "schema": {
-              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obrigatório no modo laboratorio e recusado no modo piloto",
               "title": "X-Demo-Key"
-            }
+            },
+            "description": "Obrigatório no modo laboratorio e recusado no modo piloto"
           }
         ],
         "responses": {
@@ -685,11 +802,20 @@
           {
             "name": "x-demo-key",
             "in": "header",
-            "required": true,
+            "required": false,
             "schema": {
-              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obrigatório no modo laboratorio e recusado no modo piloto",
               "title": "X-Demo-Key"
-            }
+            },
+            "description": "Obrigatório no modo laboratorio e recusado no modo piloto"
           }
         ],
         "responses": {
@@ -743,11 +869,20 @@
           {
             "name": "x-demo-key",
             "in": "header",
-            "required": true,
+            "required": false,
             "schema": {
-              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obrigatório no modo laboratorio e recusado no modo piloto",
               "title": "X-Demo-Key"
-            }
+            },
+            "description": "Obrigatório no modo laboratorio e recusado no modo piloto"
           }
         ],
         "responses": {
@@ -775,11 +910,20 @@
           {
             "name": "x-demo-key",
             "in": "header",
-            "required": true,
+            "required": false,
             "schema": {
-              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obrigatório no modo laboratorio e recusado no modo piloto",
               "title": "X-Demo-Key"
-            }
+            },
+            "description": "Obrigatório no modo laboratorio e recusado no modo piloto"
           }
         ],
         "requestBody": {
@@ -822,11 +966,503 @@
           {
             "name": "x-demo-key",
             "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obrigatório no modo laboratorio e recusado no modo piloto",
+              "title": "X-Demo-Key"
+            },
+            "description": "Obrigatório no modo laboratorio e recusado no modo piloto"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/session": {
+      "get": {
+        "summary": "Sessao",
+        "operationId": "sessao_v1_auth_session_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/login": {
+      "get": {
+        "summary": "Entrar",
+        "operationId": "entrar_v1_auth_login_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/callback": {
+      "get": {
+        "summary": "Retorno",
+        "operationId": "retorno_v1_auth_callback_get",
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "State"
+            }
+          },
+          {
+            "name": "code",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Code"
+            }
+          },
+          {
+            "name": "error",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Error"
+            }
+          },
+          {
+            "name": "iss",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Iss"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/logout": {
+      "post": {
+        "summary": "Sair",
+        "operationId": "sair_v1_auth_logout_post",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          }
+        }
+      }
+    },
+    "/v1/auth/vinculo": {
+      "post": {
+        "summary": "Escolher",
+        "operationId": "escolher_v1_auth_vinculo_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Escolha"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/access": {
+      "get": {
+        "summary": "Listar",
+        "description": "Quem tem vínculo nesta loja e quem entrou e ainda não tem vínculo algum.",
+        "operationId": "listar_v1_access_get",
+        "parameters": [
+          {
+            "name": "x-demo-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obrigatório no modo laboratorio e recusado no modo piloto",
+              "title": "X-Demo-Key"
+            },
+            "description": "Obrigatório no modo laboratorio e recusado no modo piloto"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Criar",
+        "operationId": "criar_v1_access_post",
+        "parameters": [
+          {
+            "name": "x-demo-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obrigatório no modo laboratorio e recusado no modo piloto",
+              "title": "X-Demo-Key"
+            },
+            "description": "Obrigatório no modo laboratorio e recusado no modo piloto"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NovoVinculo"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/access/{vinculo}/revoke": {
+      "post": {
+        "summary": "Retirar",
+        "operationId": "retirar_v1_access__vinculo__revoke_post",
+        "parameters": [
+          {
+            "name": "vinculo",
+            "in": "path",
             "required": true,
             "schema": {
               "type": "string",
-              "title": "X-Demo-Key"
+              "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+              "title": "Vinculo"
             }
+          },
+          {
+            "name": "x-demo-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obrigatório no modo laboratorio e recusado no modo piloto",
+              "title": "X-Demo-Key"
+            },
+            "description": "Obrigatório no modo laboratorio e recusado no modo piloto"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/approvals": {
+      "get": {
+        "summary": "Consultar",
+        "operationId": "consultar_v1_approvals_get",
+        "parameters": [
+          {
+            "name": "x-demo-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obrigatório no modo laboratorio e recusado no modo piloto",
+              "title": "X-Demo-Key"
+            },
+            "description": "Obrigatório no modo laboratorio e recusado no modo piloto"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Decidir",
+        "operationId": "decidir_v1_approvals_post",
+        "parameters": [
+          {
+            "name": "x-demo-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obrigatório no modo laboratorio e recusado no modo piloto",
+              "title": "X-Demo-Key"
+            },
+            "description": "Obrigatório no modo laboratorio e recusado no modo piloto"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Decisao"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/approvals/documents/{escopo}/{area}": {
+      "get": {
+        "summary": "Documento",
+        "operationId": "documento_v1_approvals_documents__escopo___area__get",
+        "parameters": [
+          {
+            "name": "escopo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "bancada",
+                "loja"
+              ],
+              "type": "string",
+              "title": "Escopo"
+            }
+          },
+          {
+            "name": "area",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "operacao",
+                "privacidade",
+                "qualidade"
+              ],
+              "type": "string",
+              "title": "Area"
+            }
+          },
+          {
+            "name": "x-demo-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obrigatório no modo laboratorio e recusado no modo piloto",
+              "title": "X-Demo-Key"
+            },
+            "description": "Obrigatório no modo laboratorio e recusado no modo piloto"
           }
         ],
         "responses": {
@@ -901,6 +1537,92 @@
         ],
         "title": "Confirmar",
         "description": "contado: unidades vistas antes de repor. base: último cursor conhecido ao contar."
+      },
+      "Decisao": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+            "title": "Id"
+          },
+          "escopo": {
+            "type": "string",
+            "enum": [
+              "bancada",
+              "loja"
+            ],
+            "title": "Escopo"
+          },
+          "area": {
+            "type": "string",
+            "enum": [
+              "operacao",
+              "privacidade",
+              "qualidade"
+            ],
+            "title": "Area"
+          },
+          "decisao": {
+            "type": "string",
+            "enum": [
+              "aprovar",
+              "recusar"
+            ],
+            "title": "Decisao"
+          },
+          "justificativa": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 10,
+            "pattern": "\\S",
+            "title": "Justificativa"
+          },
+          "validade_dias": {
+            "type": "integer",
+            "maximum": 90.0,
+            "minimum": 1.0,
+            "title": "Validade Dias"
+          },
+          "documento": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Documento",
+            "description": "Hash do documento que a pessoa leu"
+          },
+          "regra": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Regra"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "escopo",
+          "area",
+          "decisao",
+          "justificativa",
+          "validade_dias",
+          "documento",
+          "regra"
+        ],
+        "title": "Decisao"
+      },
+      "Escolha": {
+        "properties": {
+          "vinculo": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+            "title": "Vinculo"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "vinculo"
+        ],
+        "title": "Escolha"
       },
       "Event": {
         "properties": {
@@ -1103,6 +1825,50 @@
           "parametros"
         ],
         "title": "NovaExecucao"
+      },
+      "NovoVinculo": {
+        "properties": {
+          "pessoa": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+            "title": "Pessoa"
+          },
+          "papel": {
+            "type": "string",
+            "enum": [
+              "gestor",
+              "revisor",
+              "repositor",
+              "administrador",
+              "aprovador"
+            ],
+            "title": "Papel"
+          },
+          "area": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "operacao",
+                  "privacidade",
+                  "qualidade"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Area"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "pessoa",
+          "papel"
+        ],
+        "title": "NovoVinculo",
+        "description": "A loja não é aceita aqui: vem do vínculo de quem administra."
       },
       "Operacao": {
         "oneOf": [

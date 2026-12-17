@@ -15,4 +15,6 @@ Para execuções com vários clientes, fila de revisão, prateleiras e agregados
 
 O assistente do gestor fica em `POST /v1/assistant`, com auditoria em `GET /v1/assistant/log`, ambos com rio-gestor. Veja o contrato de [S6](twin/12-contrato-s6.md).
 
+No modo `piloto`, a chave `X-Demo-Key` é recusada e o acesso é por login: `/v1/auth/*`, `/v1/access` e `/v1/approvals`. Veja o contrato de [S7](twin/14-contrato-s7.md) e [operação](operations.md).
+
 Consulte [o piloto](piloto.md) para os dois endpoints shadow e suas restrições.

@@ -182,3 +182,20 @@ Requisito: correção prevista em D17 de S5, antes do piloto em modo sombra. Con
 .\.venv\Scripts\python.exe -m simulator.bancada prever teste --regra nova
 .\.venv\Scripts\python.exe -m simulator.bancada avaliar teste
 ```
+
+## Entrega S7A • 17/12/2026 — acesso e aprovações
+Requisito: primeira parte de S7 em docs/twin/07-entregas.md. Contrato aprovado em docs/twin/14-contrato-s7.md, decisão em ADR-018, requisitos RF35 a RF39. API 0.6.0. **S7 continua aberta:** faltam a bancada (S7B) e a loja (S7C).
+
+**Arquivos.** Novos: `acesso.py`, `aprovacoes.py`, `simulator/provedor_falso.py`, `test_acesso.py`, `web/src/features/access/` e `web/src/services/sessao.ts`. Alterados: `app.py`, `runs.py`, `assistant.py` (código da pessoa no histórico e fim do acompanhamento), `requirements.txt`, `contracts/openapi.json` (gerado) e, no frontend, Root, TopBar, OperacoesApp, retailApi e styles.
+
+**Comandos e resultados** (evidence/s7/).
+- `python -m unittest` com `PYTHONUTF8=1` → 158 testes OK (131 anteriores e 27 novos). `demo.py` executa sem erro.
+- `npm test` → 16 arquivos, 134 testes. Tipos e build sem erros. `npm run test:integration` → 10 testes contra a API real em modo laboratorio.
+- Contrato da API comparado ao da 0.5.0 (compatibilidade.txt): só rotas novas, e `X-Demo-Key` passou a opcional no esquema.
+- Chrome com o build de produção (s7a.mjs, browser-report.json): login, vínculo pela tela, aprovação pelo teclado em 390 px, retirada do acesso, escrita de outra origem recusada e provedor fora do ar. Nenhuma requisição externa, e a chave pública não foi enviada.
+
+**O que não foi testado.** Nenhum provedor real. O login foi verificado só com o provedor falso, escrito pelo mesmo autor. Cookie `Secure` em endereço local foi conferido só no Chrome.
+
+**Limitações.** Sem equipamento, o modo piloto não recebe execuções e as telas de operação ficam vazias. Quem administra a máquina pode alterar o banco. Outros programas no mesmo computador e endereço local compartilham os cookies. Sair não encerra a conta no provedor. Os documentos a aprovar ainda não existem; seus rascunhos fazem parte do que falta em S7.
+
+**Executar localmente.** Comandos em docs/operations.md, seção “Modo piloto”. Sem variáveis, tudo funciona como antes.

@@ -1,0 +1,4 @@
+0.5.0 → 0.6.0
+Rotas e esquemas anteriores: iguais
+X-Demo-Key passou de obrigatório a opcional em 17 operações
+Rotas novas: /v1/access, /v1/access/{vinculo}/revoke, /v1/approvals, /v1/approvals/documents/{escopo}/{area}, /v1/auth/callback, /v1/auth/login, /v1/auth/logout, /v1/auth/session, /v1/auth/vinculo

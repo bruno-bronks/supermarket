@@ -1,0 +1,26 @@
+{
+ "erros": [],
+ "externos": [],
+ "chavePublicaEnviada": 0,
+ "semVinculo": "Você ainda não tem acesso a nenhuma loja. Informe o código acima a quem administra.",
+ "cookie": {
+  "httpOnly": true,
+  "secure": true,
+  "sameSite": "Lax",
+  "visivelNaPagina": false
+ },
+ "guardadoNoNavegador": 0,
+ "bancada": "Bancada \n⛔\nBloqueado",
+ "celular": {
+  "rolagemHorizontal": false
+ },
+ "verificador": "Bloqueado. operacao: sem decisão; privacidade: provedor de teste; qualidade: sem decisão",
+ "outraOrigem": {
+  "status": 403,
+  "cookieFoiEnviado": false
+ },
+ "sessaoResistiu": true,
+ "retiradaMs": 10100,
+ "semAcesso": "⛔ Sem acesso a esta área",
+ "provedorFora": "⚠ O provedor de login não respondeu como esperado. Nenhum acesso foi dado."
+}

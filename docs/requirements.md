@@ -35,3 +35,8 @@
 | RF32 | Devolução que não combina com o histórico do rastro vai para revisão | test_fusao.Historico |
 | RF33 | O ganho da balança usa só leituras anteriores e exige a conferência na saída | test_fusao.Ganho, test_regra_escolhida |
 | RF34 | Nenhuma correção da fusão reatribui compra; cada versão da regra é avaliada uma vez em sementes inéditas | test_fusao.test_nunca_reatribui, test_avaliacao_unica_por_versao |
+| RF35 | No modo piloto, só entra quem passou pelo provedor, e a chave pública é recusada em todas as rotas | test_acesso.Login, test_chave_publica_recusada_em_todas_as_rotas |
+| RF36 | Loja e papel vêm do servidor; vínculo retirado vale na chamada seguinte e encerra o acompanhamento | test_acesso.Vinculos |
+| RF37 | Banco de laboratório e de piloto não se misturam | test_acesso.test_bancos_nao_se_misturam |
+| RF38 | Aprovação é de uma pessoa, por área, e perde efeito se o documento, a regra ou o prazo mudar | test_acesso.Aprovacoes |
+| RF39 | O histórico guarda só o código da pessoa; nome e e-mail podem ser apagados | test_historico_guarda_so_o_codigo |

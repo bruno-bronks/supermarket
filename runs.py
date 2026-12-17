@@ -12,6 +12,7 @@ from fastapi import APIRouter,Depends,Header,HTTPException,Query
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel,ConfigDict,Field,RootModel
+from acesso import acrescentar_coluna,ainda_vale
 from analytics import MOTIVOS,agregar
 from domain import PRICE,SKU,Event,Name,apply,empty
 
@@ -19,6 +20,7 @@ from domain import PRICE,SKU,Event,Name,apply,empty
 PLANTAS={'rio':Path(__file__).resolve().parent/'examples'/'loja.json'}
 INTERVALO_LEITURA=.25
 ATIVIDADE_S=15
+CONFERENCIA_S=5        # acesso retirado encerra o acompanhamento
 Prob=Annotated[float,Field(ge=0,le=1)]
 
 class Fechado(BaseModel):
@@ -196,14 +198,8 @@ def tabelas(con):
        (store TEXT, run_id TEXT, cursor INTEGER, event_id TEXT, payload TEXT, quadro TEXT, precos TEXT,
         actor TEXT, ts TEXT DEFAULT CURRENT_TIMESTAMP,
         PRIMARY KEY(store,run_id,cursor), UNIQUE(store,run_id,event_id))''')
-    existentes={x[1] for x in con.execute('PRAGMA table_info(run_records)')}
-    for coluna,tipo in (('tipo',"TEXT DEFAULT 'evento'"),('justificativa','TEXT')):
-        if coluna not in existentes:
-            try:
-                con.execute(f'ALTER TABLE run_records ADD COLUMN {coluna} {tipo}')
-            except sqlite3.OperationalError as e:
-                if 'duplicate column' not in str(e):  # outra conexão migrou antes
-                    raise
+    for coluna,tipo in (('tipo',"TEXT DEFAULT 'evento'"),('justificativa','TEXT'),('pessoa','TEXT')):
+        acrescentar_coluna(con,'run_records',coluna,tipo)
 
 def utc(ts):
     return ts.replace(' ','T')+'Z'
@@ -336,9 +332,9 @@ def rotas(identity,db):
                     r=p.aplicar(e,quadro,precos,corpo.justificativa)
                 except ValueError as err:
                     raise HTTPException(409,str(err))
-                con.execute('''INSERT INTO run_records(store,run_id,cursor,event_id,payload,quadro,precos,actor,justificativa)
-                               VALUES(?,?,?,?,?,?,?,?,?)''',(loja,run_id,r['cursor'],e.id,e.model_dump_json(),
-                               json.dumps(quadro),json.dumps(p.precos[e.session]),user[1],corpo.justificativa))
+                con.execute('''INSERT INTO run_records(store,run_id,cursor,event_id,payload,quadro,precos,actor,justificativa,pessoa)
+                               VALUES(?,?,?,?,?,?,?,?,?,?)''',(loja,run_id,r['cursor'],e.id,e.model_dump_json(),
+                               json.dumps(quadro),json.dumps(p.precos[e.session]),user[1],corpo.justificativa,user.pessoa))
             return dict(duplicado=bool(prior),**{k:r[k] for k in ('cursor','estado','estoque')})
 
     @api.get('/{run_id}/queue')
@@ -398,9 +394,9 @@ def rotas(identity,db):
                     r=p.operar(o)
                 except ValueError as err:
                     raise HTTPException(409,str(err))
-                con.execute('''INSERT INTO run_records(store,run_id,cursor,event_id,payload,quadro,precos,actor,tipo)
-                               VALUES(?,?,?,?,?,'null','null',?,'operacao')''',
-                            (loja,run_id,r['cursor'],o.id,corpo.model_dump_json(),user[1]))
+                con.execute('''INSERT INTO run_records(store,run_id,cursor,event_id,payload,quadro,precos,actor,tipo,pessoa)
+                               VALUES(?,?,?,?,?,'null','null',?,'operacao',?)''',
+                            (loja,run_id,r['cursor'],o.id,corpo.model_dump_json(),user[1],user.pessoa))
             return dict(duplicado=bool(prior),**{k:r[k] for k in ('cursor','operacao','estoque')})
 
     def consultar(loja,run_id,de_ms=0,ate_ms=None,zona=None):
@@ -467,7 +463,7 @@ def rotas(identity,db):
 
         async def mensagens():
             p,registros,fim=primeiro
-            parado=0
+            parado=desde=0
             while True:
                 for r in registros:
                     if r['cursor']>last_event_id:
@@ -481,6 +477,11 @@ def rotas(identity,db):
                     yield ': ativo\n\n'
                 await asyncio.sleep(INTERVALO_LEITURA)
                 parado+=INTERVALO_LEITURA
+                desde+=INTERVALO_LEITURA
+                if desde>=CONFERENCIA_S:
+                    desde=0
+                    if not await ainda_vale(user):
+                        return
                 p,registros,fim=await run_in_threadpool(novos,p)
 
         return StreamingResponse(mensagens(),media_type='text/event-stream',headers={'Cache-Control':'no-store'})

@@ -9,6 +9,7 @@ from typing import Annotated
 from fastapi import APIRouter,Depends,HTTPException
 from pydantic import BaseModel,ConfigDict,Field
 from analytics import MOTIVOS
+from acesso import acrescentar_coluna
 from domain import Name
 from runs import PLANTAS,utc
 
@@ -329,6 +330,7 @@ def rotas_assistente(identity,db,consultar):
         con.execute('''CREATE TABLE IF NOT EXISTS assistant_log
            (id INTEGER PRIMARY KEY, store TEXT, perfil TEXT, situacao TEXT, classe TEXT, leituras TEXT, regra TEXT,
             duracao_ms INTEGER, gasto_centavos INTEGER, ts TEXT DEFAULT CURRENT_TIMESTAMP)''')
+        acrescentar_coluna(con,'assistant_log','pessoa','TEXT')
         return con
 
     def gestor(user):
@@ -336,13 +338,13 @@ def rotas_assistente(identity,db,consultar):
             raise HTTPException(403)
         return user[0]
 
-    def registrar(leitor,perfil,situacao,classe):
+    def registrar(leitor,user,situacao,classe):
         """Nunca o texto da pergunta: ele é livre e pode conter dado pessoal (D27)."""
         ms=round((time.monotonic()-leitor.inicio)*1000)
         leituras=[{k:x[k] for k in ('ferramenta','argumentos','run_id','cursor')} for x in leitor.leituras]
         with closing(conectar()) as con,con:
-            con.execute('''INSERT INTO assistant_log(store,perfil,situacao,classe,leituras,regra,duracao_ms,gasto_centavos)
-                           VALUES(?,?,?,?,?,?,?,0)''',(leitor.loja,perfil,situacao,classe,json.dumps(leituras),REGRA,ms))
+            con.execute('''INSERT INTO assistant_log(store,perfil,situacao,classe,leituras,regra,duracao_ms,gasto_centavos,pessoa)
+                           VALUES(?,?,?,?,?,?,?,0,?)''',(leitor.loja,user[1],situacao,classe,json.dumps(leituras),REGRA,ms,user.pessoa))
         return ms
 
     @api.post('')
@@ -351,11 +353,11 @@ def rotas_assistente(identity,db,consultar):
         try:
             i,situacao,texto,avisos=responder(p.pergunta,p.run_id,p.comparar_com,leitor)
         except Exception as e:
-            registrar(leitor,user[1],'nao_encontrada' if getattr(e,'status_code',None)==404 else 'falha',None)
+            registrar(leitor,user,'nao_encontrada' if getattr(e,'status_code',None)==404 else 'falha',None)
             raise
         if leitor.leituras:
             avisos=['Dados simulados. Não representam taxa comercial medida.']+avisos
-        ms=registrar(leitor,user[1],situacao,i.get('classe'))
+        ms=registrar(leitor,user,situacao,i.get('classe'))
         return dict(situacao=situacao,classe=i.get('classe'),texto=texto,leituras=leitor.leituras,avisos=avisos,
                     custo=dict(leituras=len(leitor.leituras),duracao_ms=ms,tokens=0,gasto_centavos=0))
 

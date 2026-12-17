@@ -1,30 +1,32 @@
 from shadow import Sample,Stay,assess,summarize
 from typing import Annotated
 from fastapi import Body
-import sqlite3,os,json
+import json
 from domain import PRICE
-from contextlib import closing
+from contextlib import asynccontextmanager,closing
 from collections import defaultdict
-from fastapi import FastAPI,HTTPException,Header,Depends
+from fastapi import FastAPI,HTTPException,Depends
 from domain import Event,replay,apply,Name
 from insights import funnel,suggest
 from runs import rotas
 from assistant import rotas_assistente
+from acesso import Portaria,abrir,acrescentar_coluna,conferir_inicio,identity,rotas_acesso
+from aprovacoes import rotas_aprovacoes
 
-app=FastAPI(title='RetailSense • Simulador local',version='0.5.0')
-# Apenas identidades sintéticas para laboratório em loopback.
-profiles={f'{t}-{r}':(t,r) for t in ('rio','sul') for r in ('edge','gestor','revisor','repositor')}
+@asynccontextmanager
+async def inicio(_):
+    conferir_inicio()
+    yield
 
-def identity(x_demo_key:str=Header()):
-    if x_demo_key not in profiles:
-        raise HTTPException(403)
-    return profiles[x_demo_key]
+app=FastAPI(title='RetailSense • Simulador local',version='0.6.0',lifespan=inicio)
+app.add_middleware(Portaria)
 
 def db():
-    con=sqlite3.connect(os.getenv('RETAIL_DB','demo.sqlite'))
+    con=abrir()
     con.execute('''CREATE TABLE IF NOT EXISTS events
        (store TEXT, id TEXT, session TEXT, seq INTEGER, payload TEXT, actor TEXT,
         ts TEXT DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(store,id), UNIQUE(store,session,seq))''')
+    acrescentar_coluna(con,'events','pessoa','TEXT')
     con.execute("CREATE TABLE IF NOT EXISTS catalogs(store TEXT, session TEXT, prices TEXT, PRIMARY KEY(store,session))")
     return con
 
@@ -58,8 +60,8 @@ def ingest(e:Event,user=Depends(identity)):
                 raise HTTPException(409,str(err))
             if not events:
                 con.execute("INSERT INTO catalogs VALUES(?,?,?)",(t,e.session,json.dumps(prices)))
-            con.execute('INSERT INTO events(store,id,session,seq,payload,actor) VALUES(?,?,?,?,?,?)',
-                        (t,e.id,e.session,e.seq,e.model_dump_json(),r))
+            con.execute('INSERT INTO events(store,id,session,seq,payload,actor,pessoa) VALUES(?,?,?,?,?,?,?)',
+                        (t,e.id,e.session,e.seq,e.model_dump_json(),r,user.pessoa))
         return dict(duplicado=bool(prior),estado=state)
 
 @app.get('/v1/sessions/{session}')
@@ -100,3 +102,5 @@ def zones(rows:Annotated[list[Stay],Body(min_length=1,max_length=5000)],user=Dep
 execucoes,consultar=rotas(identity,db)
 app.include_router(execucoes)
 app.include_router(rotas_assistente(identity,db,consultar))
+app.include_router(rotas_acesso())
+app.include_router(rotas_aprovacoes())

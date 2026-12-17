@@ -207,3 +207,15 @@ ul, ol { margin: 0; padding-left: 1.2rem; }
 .as-lista h3 { margin: 0; overflow-wrap: anywhere; }
 .as-lista details { margin-top: 0.75rem; }
 .as-texto { white-space: pre-line; max-width: 75ch; overflow-wrap: anywhere; }
+
+/* S7A: acesso e aprovações */
+a.btn { text-decoration: none; }
+.ac-escopo { margin-top: 1rem; }
+.ac-dados { overflow-wrap: anywhere; }
+.ac-form { align-items: flex-end; }
+.ac-doc { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 24rem; overflow-y: auto; font-family: inherit; }
+.ac-lido { display: flex; gap: 0.5rem; align-items: center; min-height: 40px; }
+.field.ac-justificativa { display: flex; max-width: 60ch; margin: 0.5rem 0; }
+.ac-justificativa textarea { font: inherit; color: var(--text); background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 0.45rem 0.6rem; width: 100%; }
+.replay-table td.ac-livre { white-space: normal; min-width: 14rem; overflow-wrap: anywhere; }
+.cart-items li { gap: 0.75rem; }

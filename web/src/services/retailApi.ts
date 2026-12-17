@@ -2,13 +2,18 @@
 // O corpo de um comando é serializado uma única vez: toda nova tentativa reenvia
 // exatamente os mesmos bytes, com o mesmo ID, e a API responde duplicado=true.
 import type { FunnelRow, ReplayEvent, VisitState } from '../replay/types';
+import { emPiloto, SESSAO_MUDOU, usoRecente } from './sessao';
 
 /** Chaves públicas do laboratório (docs/api.md). Nunca colocar credencial real aqui. */
 export const PERFIS = { edge: 'rio-edge', revisor: 'rio-revisor', gestor: 'rio-gestor', repositor: 'rio-repositor' } as const;
 export type Perfil = keyof typeof PERFIS;
 
+/** No piloto, a identidade vem do cookie da sessão e a chave pública nunca é enviada. */
+const identificacao = (perfil: Perfil): Record<string, string> =>
+  !emPiloto() ? { 'X-Demo-Key': PERFIS[perfil] } : usoRecente() ? { 'X-Atividade': '1' } : {};
+
 /**
- * acesso: 403/404 • conflito: 409 • invalido: 422 e demais 4xx
+ * acesso: 401/403/404 • conflito: 409 • invalido: 422 e demais 4xx
  * transitoria: rede, prazo, 408, 429 e 5xx • resposta: 2xx fora do contrato
  */
 export type TipoFalha = 'acesso' | 'conflito' | 'invalido' | 'transitoria' | 'resposta';
@@ -82,7 +87,9 @@ function lerDetalhe(corpo: unknown, status: number): string {
 }
 
 function tipoDoStatus(s: number): TipoFalha {
-  if (s === 403 || s === 404) return 'acesso';
+  // Sessão encerrada ou vínculo retirado: quem mostra a tela relê o acesso.
+  if (emPiloto() && (s === 401 || s === 403)) dispatchEvent(new Event(SESSAO_MUDOU));
+  if (s === 401 || s === 403 || s === 404) return 'acesso';
   if (s === 409) return 'conflito';
   if (s === 408 || s === 429 || s >= 500) return 'transitoria';
   return 'invalido';
@@ -138,7 +145,7 @@ export class RetailApi {
   /** SSE por fetch: EventSource não envia X-Demo-Key. Uma tentativa só; quem chama reconecta. */
   async abrirStream(rota: string, perfil: Perfil, cursor: number, sinal: AbortSignal): Promise<ReadableStream<Uint8Array>> {
     const res = await this.buscar(this.base + rota, {
-      headers: { 'X-Demo-Key': PERFIS[perfil], 'Last-Event-ID': String(cursor), Accept: 'text/event-stream' },
+      headers: { ...identificacao(perfil), 'Last-Event-ID': String(cursor), Accept: 'text/event-stream' },
       cache: 'no-store',
       signal: sinal,
     });
@@ -172,7 +179,7 @@ export class RetailApi {
       const res = await this.buscar(this.base + rota, {
         method: corpo === undefined ? 'GET' : 'POST',
         headers: {
-          'X-Demo-Key': PERFIS[perfil],
+          ...identificacao(perfil),
           ...(corpo === undefined ? {} : { 'Content-Type': 'application/json' }),
         },
         body: corpo,

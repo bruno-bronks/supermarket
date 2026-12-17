@@ -52,7 +52,7 @@ describe('modo conectado', () => {
   });
 
   it('alternar para o simulador não grava nada e o replay segue sem rede', async () => {
-    const rede = vi.fn();
+    const rede = vi.fn(async () => Response.json({ modo: 'laboratorio' }));
     vi.stubGlobal('fetch', rede);
     render(<Root data={dados} />);
     expect(screen.getByText(/somente leitura/i)).toBeTruthy();
@@ -62,7 +62,8 @@ describe('modo conectado', () => {
     clicar('Replay V01');
     expect(screen.getByText(/somente leitura/i)).toBeTruthy();
     expect(location.search).not.toContain('modo');
-    expect(rede).not.toHaveBeenCalled();
+    // Uma leitura do modo de acesso, e nenhum comando.
+    expect(rede.mock.calls).toEqual([['/v1/auth/session', { cache: 'no-store' }]]);
   });
 });
 
