@@ -10,7 +10,7 @@ from simulator.bancada.__main__ import main
 from simulator.motor import Motor
 from simulator.porta import Porta
 from test_runs import Base,corpo
-from simulator.bancada.modelos import Anotacao,Entrada,Interacao,Observacao,Previsao
+from simulator.bancada.modelos import Anotacao,Entrada,Interacao,Observacao,Previsao,Saida
 from simulator.bancada.previsor import prever
 from simulator.bancada.sensores import CENARIOS,FALHAS,anotar,observar,rastros
 
@@ -143,11 +143,12 @@ class Sensores(unittest.TestCase):
         campos=dict(oclusao={'pessoas','sku_visual','acao','confianca','rastro','oclusao','desvio_ms','disponivel_ms'},
             ruido={'delta_g','estavel','desvio_ms'},deriva={'delta_g'},atraso={'desvio_ms','disponivel_ms'},
             confusao={'sku_visual','acao','confianca'},identidade={'rastro'},contagem={'pessoas','rastro'})
-        self.assertEqual(set(campos),set(FALHAS))
+        self.assertEqual(set(campos)|{'saida'},set(FALHAS))
         # Sem a falha X, tudo que X não toca fica idêntico. Id e observações sem sinal algum ficam fora.
         por_t=lambda f:{(o.t_ms,o.zona):o.model_dump(exclude={'id'}) for o in observar(1001,v,f)}
         todas=por_t(FALHAS)
-        for x in FALHAS:
+        self.assertEqual(por_t({k:p for k,p in FALHAS.items() if k!='saida'}),todas)  # o leitor da saída não toca nas observações
+        for x in campos:
             sem=por_t({k:p for k,p in FALHAS.items() if k!=x})
             comum=todas.keys()&sem.keys()
             self.assertGreaterEqual(len(comum),len(todas)-2)
@@ -220,7 +221,7 @@ class Arquivos(unittest.TestCase):
         a,b,c=self.gerar('a'),self.gerar('b'),self.gerar('c',1002)
         for p in (a,b,c): self.comando('prever',p); self.comando('avaliar',p)
         nomes={x.name for x in a.iterdir()}
-        self.assertEqual(nomes,{'observacoes.jsonl','previsoes.jsonl','anotacao.jsonl','cenario.json','relatorio.json','relatorio.md'})
+        self.assertEqual(nomes,{'observacoes.jsonl','saidas.jsonl','previsoes.jsonl','regra.json','anotacao.jsonl','cenario.json','relatorio.json','relatorio.md'})
         for n in nomes: self.assertEqual((a/n).read_bytes(),(b/n).read_bytes(),n)
         self.assertNotEqual((a/'previsoes.jsonl').read_bytes(),(c/'previsoes.jsonl').read_bytes())
 
@@ -265,7 +266,7 @@ class Arquivos(unittest.TestCase):
         self.assertEqual([relatorio.porcento(x) for x in (1,.9997,.5,.0003,0)],['100,0%','99,97%','50,0%','0,03%','0,0%'])
 
     def test_contratos(self):
-        for m in (Observacao,Anotacao,Previsao):
+        for m in (Observacao,Anotacao,Previsao,Saida):
             self.assertEqual(json.loads(Path(f'contracts/bancada/{m.__name__.lower()}.json').read_text(encoding='utf8')),m.model_json_schema())
         self.assertFalse(set(etapas.AJUSTE)&set(etapas.AVALIACAO))
 

@@ -31,3 +31,7 @@
 | RF28 | Todo número da resposta tem origem, denominador e cursor | test_assistant.test_numeros_tem_origem |
 | RF29 | Ação, causa, outra loja ou dado individual nunca recebem resposta como consulta comum. Palavra desconhecida pede esclarecimento | test_assistant.Interpretador, test_obrigatorios |
 | RF30 | Cada pergunta gera auditoria com leituras, duração e gasto, sem o texto dela | test_assistant.test_auditoria_sem_texto, test_orcamento |
+| RF31 | Na regra nova, a hipótese só fica definitiva na saída; rastro trocado ou saída não lida vai para revisão | test_fusao.NaSaida |
+| RF32 | Devolução que não combina com o histórico do rastro vai para revisão | test_fusao.Historico |
+| RF33 | O ganho da balança usa só leituras anteriores e exige a conferência na saída | test_fusao.Ganho, test_regra_escolhida |
+| RF34 | Nenhuma correção da fusão reatribui compra; cada versão da regra é avaliada uma vez em sementes inéditas | test_fusao.test_nunca_reatribui, test_avaliacao_unica_por_versao |

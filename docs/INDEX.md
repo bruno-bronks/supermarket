@@ -14,6 +14,7 @@
 - [10 • Contrato de S4](twin/10-contrato-s4.md)
 - [11 • Contrato de S5](twin/11-contrato-s5.md)
 - [12 • Contrato de S6](twin/12-contrato-s6.md)
+- [13 • Contrato da correção da fusão](twin/13-contrato-fusao.md)
 
 ## Laboratório e engenharia
 

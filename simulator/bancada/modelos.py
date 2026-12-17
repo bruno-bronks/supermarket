@@ -36,6 +36,12 @@ class Interacao(Fechado):
 class Anotacao(RootModel):
     root:Annotated[Entrada|Interacao,Field(discriminator='tipo')]
 
+class Saida(Fechado):
+    """Leitura na saída: a visita se identifica de novo. Não traz a visita, para a previsão não receber a resposta."""
+    t_ms:Instante
+    rastro_entrada:Name=Field(description='Rastro que a câmera deu a esta identificação na entrada')
+    rastro_saida:Name|None=Field(description='Rastro visto na saída; nulo se a leitura falhou')
+
 class Previsao(Fechado):
     id:Name
     t_ms:Instante

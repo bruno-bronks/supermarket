@@ -4,7 +4,8 @@ Cada falha usa gerador próprio por interação: ligar uma não altera os sortei
 from math import pi,sin
 from shadow import WEIGHT
 from ..motor import gerador
-from .modelos import Entrada,Interacao,Observacao
+from .fisica import ANDAR_MS
+from .modelos import Entrada,Interacao,Observacao,Saida
 
 JANELA_BALANCA_MS=1000   # interações mais próximas que isso viram uma só variação de peso
 PERIODO_DERIVA_MS=6*3600*1000
@@ -18,16 +19,18 @@ FALHAS={
     'atraso':dict(fixo_ms=250,desvio_padrao_ms=150),
     'confusao':dict(produto=.05,acao=.02,confianca_alta_no_erro=.7,confianca_baixa_no_acerto=.05),
     'identidade':dict(troca_ao_cruzar=.05),
-    'contagem':dict(pessoa_nao_contada=.1)}
+    'contagem':dict(pessoa_nao_contada=.1),
+    'saida':dict(nao_lida=.05)}
 
 def _c(situacoes=(),falhas=()):
     return dict(situacoes={k:v for s in situacoes for k,v in SITUACOES[s].items()},falhas={f:FALHAS[f] for f in falhas})
 
 CENARIOS=dict(
     ideal=_c(),
-    **{f:_c(falhas=[f]) for f in ('oclusao','ruido','deriva','atraso','confusao','identidade')},
+    **{f:_c(falhas=[f]) for f in ('oclusao','ruido','deriva','atraso','confusao','identidade','saida')},
     duas_pessoas=_c(['duas_pessoas'],['contagem']),   # não contar alguém só importa com duas pessoas
     prateleira_errada=_c(['prateleira_errada']),
+    prateleira_confusao=_c(['prateleira_errada'],['confusao']),
     combinado=_c(SITUACOES,FALHAS))
 
 def rastros(semente,visitas):
@@ -55,14 +58,33 @@ def _janelas(interacoes):
             todas.append(j)
     return todas
 
+def _trocas(semente,verdade,falhas):
+    """Cruzamentos em que a câmera trocou os dois rastros, em ordem de instante."""
+    f=falhas.get('identidade')
+    return [(x['t_ms'],x['visitas']) for c,x in enumerate(verdade['cruzamentos'])
+            if f and gerador(semente,f'identidade:{c}').random()<f['troca_ao_cruzar']]
+
+def sair(semente,verdade,falhas):
+    """Leitor da saída: compara o rastro da entrada com o que a câmera vê ao sair. Não muda nenhuma observação."""
+    inicial=rastros(semente,[x['visita'] for x in verdade['entradas']])
+    atual,trocas=dict(inicial),_trocas(semente,verdade,falhas)
+    fim={x['visita']:x['t_ms']+ANDAR_MS for x in verdade['entradas']}
+    for x in verdade['interacoes']:
+        fim[x['visita']]=x['t_ms']+ANDAR_MS
+    saida=[]
+    for t,v in sorted((t,v) for v,t in fim.items()):
+        while trocas and trocas[0][0]<=t:
+            a,b=trocas.pop(0)[1]
+            atual[a],atual[b]=atual[b],atual[a]
+        f=falhas.get('saida')
+        falhou=f and gerador(semente,f'saida:{v}').random()<f['nao_lida']
+        saida.append(Saida(t_ms=t,rastro_entrada=inicial[v],rastro_saida=None if falhou else atual[v]))
+    return saida
+
 def observar(semente,verdade,falhas):
     """Devolve as observações em ordem de instante. A verdade não sai daqui."""
     atual=rastros(semente,[x['visita'] for x in verdade['entradas']])
-    trocas=[]
-    if 'identidade' in falhas:
-        for c,x in enumerate(verdade['cruzamentos']):
-            if gerador(semente,f'identidade:{c}').random()<falhas['identidade']['troca_ao_cruzar']:
-                trocas.append((x['t_ms'],x['visitas']))
+    trocas=_trocas(semente,verdade,falhas)
     saida=[]
     for janela in _janelas(verdade['interacoes']):
         k,x=janela[0]

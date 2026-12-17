@@ -1,0 +1,79 @@
+Sementes de ajuste (101, 102, 103, 104, 105), 1000 visitas cada. Erros fictícios. G ganho, P peso de outro produto, H histórico, Q histórico mais peso, X cruzou, S saída conferida, s saída com 10% de falha de leitura.
+
+ideal
+  atual  erros/mil    0.0 (0 a 0.6)  revisão   6.7%  campos {'visita': 0, 'produto': 0, 'acao': 0, 'unidades': 0}
+  G      erros/mil    0.0 (0 a 0.6)  revisão   6.7%  campos {'visita': 0, 'produto': 0, 'acao': 0, 'unidades': 0}
+  P      erros/mil    0.0 (0 a 0.6)  revisão  18.1%  campos {'visita': 0, 'produto': 0, 'acao': 0, 'unidades': 0}
+  H      erros/mil    0.0 (0 a 0.6)  revisão   6.7%  campos {'visita': 0, 'produto': 0, 'acao': 0, 'unidades': 0}
+  Q      erros/mil    0.0 (0 a 0.6)  revisão  11.1%  campos {'visita': 0, 'produto': 0, 'acao': 0, 'unidades': 0}
+  X      erros/mil    0.0 (0 a 0.6)  revisão  60.6%  campos {'visita': 0, 'produto': 0, 'acao': 0, 'unidades': 0}
+  S      erros/mil    0.0 (0 a 0.6)  revisão   6.7%  campos {'visita': 0, 'produto': 0, 'acao': 0, 'unidades': 0}
+  s      erros/mil    0.0 (0 a 0.6)  revisão   6.7%  campos {'visita': 0, 'produto': 0, 'acao': 0, 'unidades': 0}
+  QS     erros/mil    0.0 (0 a 0.6)  revisão  11.1%  campos {'visita': 0, 'produto': 0, 'acao': 0, 'unidades': 0}
+  GQ     erros/mil    0.0 (0 a 0.6)  revisão  11.1%  campos {'visita': 0, 'produto': 0, 'acao': 0, 'unidades': 0}
+  GQS    erros/mil    0.0 (0 a 0.6)  revisão  11.1%  campos {'visita': 0, 'produto': 0, 'acao': 0, 'unidades': 0}
+
+deriva
+  atual  erros/mil    0.0 (0 a 0.6)  revisão  52.3%  campos {'visita': 0, 'produto': 0, 'acao': 0, 'unidades': 0}
+  G      erros/mil    0.0 (0 a 0.6)  revisão   7.0%  campos {'visita': 0, 'produto': 0, 'acao': 0, 'unidades': 0}
+  P      erros/mil    0.0 (0 a 0.6)  revisão  55.9%  campos {'visita': 0, 'produto': 0, 'acao': 0, 'unidades': 0}
+  H      erros/mil    0.0 (0 a 0.6)  revisão  52.3%  campos {'visita': 0, 'produto': 0, 'acao': 0, 'unidades': 0}
+  Q      erros/mil    0.0 (0 a 0.6)  revisão  54.3%  campos {'visita': 0, 'produto': 0, 'acao': 0, 'unidades': 0}
+  X      erros/mil    0.0 (0 a 0.6)  revisão  80.4%  campos {'visita': 0, 'produto': 0, 'acao': 0, 'unidades': 0}
+  S      erros/mil    0.0 (0 a 0.6)  revisão  52.3%  campos {'visita': 0, 'produto': 0, 'acao': 0, 'unidades': 0}
+  s      erros/mil    0.0 (0 a 0.6)  revisão  52.3%  campos {'visita': 0, 'produto': 0, 'acao': 0, 'unidades': 0}
+  QS     erros/mil    0.0 (0 a 0.6)  revisão  54.3%  campos {'visita': 0, 'produto': 0, 'acao': 0, 'unidades': 0}
+  GQ     erros/mil    0.0 (0 a 0.6)  revisão  11.4%  campos {'visita': 0, 'produto': 0, 'acao': 0, 'unidades': 0}
+  GQS    erros/mil    0.0 (0 a 0.6)  revisão  11.4%  campos {'visita': 0, 'produto': 0, 'acao': 0, 'unidades': 0}
+
+identidade
+  atual  erros/mil  106.4 (92.4 a 122.2)  revisão   6.7%  campos {'visita': 532, 'produto': 0, 'acao': 0, 'unidades': 0}
+  G      erros/mil  106.4 (92.4 a 122.2)  revisão   6.7%  campos {'visita': 532, 'produto': 0, 'acao': 0, 'unidades': 0}
+  P      erros/mil   87.2 (75.2 a 100.4)  revisão  18.1%  campos {'visita': 436, 'produto': 0, 'acao': 0, 'unidades': 0}
+  H      erros/mil   97.0 (83.8 a 111.4)  revisão   7.0%  campos {'visita': 485, 'produto': 0, 'acao': 0, 'unidades': 0}
+  Q      erros/mil   89.2 (77.0 a 103.0)  revisão  11.4%  campos {'visita': 446, 'produto': 0, 'acao': 0, 'unidades': 0}
+  X      erros/mil    0.0 (0 a 0.6)  revisão  60.6%  campos {'visita': 0, 'produto': 0, 'acao': 0, 'unidades': 0}
+  S      erros/mil    1.4 (0.2 a 2.8)  revisão  13.0%  campos {'visita': 7, 'produto': 0, 'acao': 0, 'unidades': 0}
+  s      erros/mil    2.0 (0.4 a 3.8)  revisão  12.9%  campos {'visita': 10, 'produto': 0, 'acao': 0, 'unidades': 0}
+  QS     erros/mil    1.2 (0.2 a 2.4)  revisão  17.0%  campos {'visita': 6, 'produto': 0, 'acao': 0, 'unidades': 0}
+  GQ     erros/mil   89.2 (77.0 a 103.0)  revisão  11.4%  campos {'visita': 446, 'produto': 0, 'acao': 0, 'unidades': 0}
+  GQS    erros/mil    1.2 (0.2 a 2.4)  revisão  17.0%  campos {'visita': 6, 'produto': 0, 'acao': 0, 'unidades': 0}
+
+duas_pessoas
+  atual  erros/mil   18.2 (14.8 a 21.8)  revisão  18.8%  campos {'visita': 78, 'produto': 1, 'acao': 2, 'unidades': 21}
+  G      erros/mil   18.2 (14.8 a 21.8)  revisão  18.8%  campos {'visita': 78, 'produto': 1, 'acao': 2, 'unidades': 21}
+  P      erros/mil   16.0 (12.6 a 19.2)  revisão  28.3%  campos {'visita': 67, 'produto': 1, 'acao': 0, 'unidades': 19}
+  H      erros/mil   15.6 (12.4 a 18.8)  revisão  19.0%  campos {'visita': 65, 'produto': 1, 'acao': 2, 'unidades': 21}
+  Q      erros/mil   15.4 (12.2 a 18.6)  revisão  23.6%  campos {'visita': 64, 'produto': 1, 'acao': 2, 'unidades': 21}
+  X      erros/mil    2.0 (1.0 a 3.2)  revisão  69.3%  campos {'visita': 10, 'produto': 0, 'acao': 0, 'unidades': 0}
+  S      erros/mil   18.2 (14.8 a 21.8)  revisão  18.8%  campos {'visita': 78, 'produto': 1, 'acao': 2, 'unidades': 21}
+  s      erros/mil   18.2 (14.8 a 21.8)  revisão  18.8%  campos {'visita': 78, 'produto': 1, 'acao': 2, 'unidades': 21}
+  QS     erros/mil   15.4 (12.2 a 18.6)  revisão  23.6%  campos {'visita': 64, 'produto': 1, 'acao': 2, 'unidades': 21}
+  GQ     erros/mil   15.4 (12.2 a 18.6)  revisão  23.6%  campos {'visita': 64, 'produto': 1, 'acao': 2, 'unidades': 21}
+  GQS    erros/mil   15.4 (12.2 a 18.6)  revisão  23.6%  campos {'visita': 64, 'produto': 1, 'acao': 2, 'unidades': 21}
+
+combinado
+  atual  erros/mil   36.8 (30.8 a 42.6)  revisão  77.0%  campos {'visita': 173, 'produto': 8, 'acao': 0, 'unidades': 11}
+  G      erros/mil   79.2 (70.2 a 88.4)  revisão  52.3%  campos {'visita': 371, 'produto': 18, 'acao': 0, 'unidades': 32}
+  P      erros/mil   32.2 (26.6 a 37.2)  revisão  78.0%  campos {'visita': 158, 'produto': 0, 'acao': 0, 'unidades': 3}
+  H      erros/mil   35.0 (29.2 a 40.8)  revisão  77.0%  campos {'visita': 164, 'produto': 8, 'acao': 0, 'unidades': 11}
+  Q      erros/mil   30.6 (25.2 a 35.8)  revisão  78.0%  campos {'visita': 150, 'produto': 0, 'acao': 0, 'unidades': 3}
+  X      erros/mil    0.6 (0.0 a 1.4)  revisão  89.6%  campos {'visita': 1, 'produto': 2, 'acao': 0, 'unidades': 2}
+  S      erros/mil    2.8 (1.4 a 4.4)  revisão  79.1%  campos {'visita': 6, 'produto': 7, 'acao': 0, 'unidades': 8}
+  s      erros/mil    2.8 (1.4 a 4.4)  revisão  79.1%  campos {'visita': 6, 'produto': 7, 'acao': 0, 'unidades': 8}
+  QS     erros/mil    1.0 (0.2 a 2.0)  revisão  79.9%  campos {'visita': 4, 'produto': 0, 'acao': 0, 'unidades': 1}
+  GQ     erros/mil   67.2 (58.6 a 75.4)  revisão  54.7%  campos {'visita': 329, 'produto': 0, 'acao': 0, 'unidades': 14}
+  GQS    erros/mil    6.8 (4.6 a 9.0)  revisão  58.6%  campos {'visita': 29, 'produto': 0, 'acao': 0, 'unidades': 10}
+
+prateleira+confusao
+  atual  erros/mil    4.6 (2.8 a 6.6)  revisão  26.2%  campos {'visita': 0, 'produto': 23, 'acao': 0, 'unidades': 23}
+  G      erros/mil    4.6 (2.8 a 6.6)  revisão  26.2%  campos {'visita': 0, 'produto': 23, 'acao': 0, 'unidades': 23}
+  P      erros/mil    0.0 (0 a 0.6)  revisão  31.3%  campos {'visita': 0, 'produto': 0, 'acao': 0, 'unidades': 0}
+  H      erros/mil    2.0 (0.8 a 3.4)  revisão  26.3%  campos {'visita': 0, 'produto': 10, 'acao': 0, 'unidades': 10}
+  Q      erros/mil    0.0 (0 a 0.6)  revisão  28.9%  campos {'visita': 0, 'produto': 0, 'acao': 0, 'unidades': 0}
+  X      erros/mil    0.6 (0.0 a 1.2)  revisão  67.5%  campos {'visita': 0, 'produto': 3, 'acao': 0, 'unidades': 3}
+  S      erros/mil    4.6 (2.8 a 6.6)  revisão  26.2%  campos {'visita': 0, 'produto': 23, 'acao': 0, 'unidades': 23}
+  s      erros/mil    4.6 (2.8 a 6.6)  revisão  26.2%  campos {'visita': 0, 'produto': 23, 'acao': 0, 'unidades': 23}
+  QS     erros/mil    0.0 (0 a 0.6)  revisão  28.9%  campos {'visita': 0, 'produto': 0, 'acao': 0, 'unidades': 0}
+  GQ     erros/mil    0.0 (0 a 0.6)  revisão  28.9%  campos {'visita': 0, 'produto': 0, 'acao': 0, 'unidades': 0}
+  GQS    erros/mil    0.0 (0 a 0.6)  revisão  28.9%  campos {'visita': 0, 'produto': 0, 'acao': 0, 'unidades': 0}

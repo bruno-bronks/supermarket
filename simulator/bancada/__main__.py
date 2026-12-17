@@ -2,7 +2,7 @@
 import argparse,json,sys
 from pathlib import Path
 import httpx
-from . import conferencia,ensaios,etapas,relatorio
+from . import conferencia,ensaios,etapas,fusao,relatorio
 from .sensores import CENARIOS
 
 def pasta(nome):
@@ -18,11 +18,14 @@ def main(argv=None):
     g.add_argument('--semente',type=int,required=True,help='1 a 999 para ajuste, 1001 a 1999 para avaliação')
     g.add_argument('--visitas',type=int,default=1000)
     g.add_argument('--saida',type=pasta,required=True,help='nome em simulator/saida/ ou caminho')
-    for nome,ajuda in (('prever','lê só observacoes.jsonl'),('avaliar','compara previsões com a anotação')):
-        sub.add_parser(nome,help=ajuda).add_argument('pasta',type=pasta)
-    e=sub.add_parser('ensaios',help='piloto, RF10 simulado e todos os cenários')
+    r=sub.add_parser('prever',help='lê só observacoes.jsonl e, na regra nova, saidas.jsonl')
+    r.add_argument('pasta',type=pasta)
+    r.add_argument('--regra',choices=etapas.REGRAS,default='atual')
+    sub.add_parser('avaliar',help='compara previsões com a anotação').add_argument('pasta',type=pasta)
+    e=sub.add_parser('ensaios',help='piloto, RF10 simulado, todos os cenários e comparação das regras')
     e.add_argument('--visitas',type=int,default=1000,help='por semente')
     e.add_argument('--relatorio',type=Path,help='pasta do relatório final; padrão simulator/saida/ensaios')
+    e.add_argument('--comparar',choices=tuple(ensaios.COMPARACAO),default='ajuste',help='sementes da comparação; avaliacao roda uma vez por versão da regra')
     c=sub.add_parser('conferir',help='compara uma execução encerrada com a verdade do motor; só lê')
     c.add_argument('run_id')
     c.add_argument('--porta',type=int,default=8000,help='porta da API em 127.0.0.1')
@@ -35,15 +38,22 @@ def main(argv=None):
             etapas.etapa_gerar(a.saida,a.cenario,a.semente,a.visitas)
             print(f'Bancada {a.cenario} em {a.saida}, semente de {etapas.faixa(a.semente)}')
         elif a.comando=='prever':
-            etapas.etapa_prever(a.pasta)
+            etapas.etapa_prever(a.pasta,a.regra)
             print(f"Previsões em {a.pasta/'previsoes.jsonl'}")
         elif a.comando=='avaliar':
             print(relatorio.uma_avaliacao(etapas.etapa_avaliar(a.pasta)[1]))
         elif a.comando=='ensaios':
             base=etapas.SAIDA/'ensaios'
             destino=a.relatorio or base
+            registro=destino/f'avaliacao-regra-{fusao.VERSAO}.json'
+            if a.comparar=='avaliacao' and registro.exists():
+                sys.exit(f'A regra {fusao.VERSAO} já foi avaliada: {registro}. Uma nova avaliação exige outra versão e outra faixa')
             destino.mkdir(parents=True,exist_ok=True)
-            d=ensaios.rodar(range(1001,1006),a.visitas,2000,base,lambda t:print(t,flush=True))
+            avisar=lambda t:print(t,flush=True)
+            d=ensaios.rodar(range(1001,1006),a.visitas,2000,base,avisar)
+            d['comparacao']=ensaios.comparar(a.comparar,a.visitas,base,avisar)
+            if a.comparar=='avaliacao':
+                etapas.gravar_json(registro,d['comparacao'])
             etapas.gravar_json(destino/'ensaios.json',d)
             (destino/'ensaios.md').write_text(relatorio.ensaios(d),encoding='utf8',newline='\n')
             print(f"Relatório em {destino/'ensaios.md'}")

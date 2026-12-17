@@ -46,6 +46,27 @@ def resultado(r):
             f"e {x['nao_detectada']} não detectadas. Fora delas, {r['falsas']} hipóteses falsas e {r['revisoes_sem_interacao']} revisões sem interação. "
             f"Unidades em revisão: {r['unidades_em_revisao']}.")
 
+def comparacao(d):
+    """Regra atual × regra nova, nas mesmas observações."""
+    cen=d['cenarios']
+    ind=lambda x,k:medida(x['indicadores'][k]|dict(por_mil=k.endswith('_por_mil')),True)
+    linhas=[[f'`{n}`',*(ind(x[r],k) for k in ('erro_silencioso_por_mil','taxa_revisao') for r in ('atual','nova')),
+             x['criterio']['exigido'],'sim' if x['criterio']['cumprido'] else '**não**'] for n,x in cen.items()]
+    ideal=cen['ideal']
+    motivos=sorted({m for r in ('atual','nova') for m in ideal[r]['motivos']})
+    parte=lambda r,m:f"{ideal[r]['motivos'].get(m,0)} ({porcento(ideal[r]['motivos'].get(m,0)/ideal[r]['interacoes'])})"
+    espera=lambda x:'—' if (v:=x['indicadores']['atraso_p95_ms']['valor']) is None else numero(v/1000)+' s'
+    nome=dict(ajuste='ajuste',avaliacao='avaliação')[d['faixa']]
+    return '\n\n'.join(['## Regra atual × regra nova',
+        f"Regra nova {d['versao_regra']}, com as três correções. Sementes de {nome} {', '.join(map(str,d['sementes']))}, {d['visitas']} visitas em cada uma.",
+        tabela(['Cenário','Erros silenciosos por mil, atual','nova','Taxa de revisão, atual','nova','Exigido para os erros','Cumprido'],linhas),
+        '**Custo sem falha alguma: motivos de revisão no cenário `ideal`, sobre todas as interações**',
+        tabela(['Motivo','Atual','Nova'],[[m,parte('atual',m),parte('nova',m)] for m in motivos]),
+        '**Outros efeitos**',
+        tabela(['Cenário','Carrinho completo sem revisão, atual','nova','Espera p95 até ficar definitiva, atual','nova'],
+               [[f'`{n}`',*(ind(x[r],'carrinho_completo') for r in ('atual','nova')),*(espera(x[r]) for r in ('atual','nova'))] for n,x in cen.items()]),
+        'Na regra nova, a hipótese só fica definitiva na saída; por isso a espera vai até o fim da visita.'])
+
 def detalhe(r):
     partes=[resultado(r),indicadores(r),'**Produto real × previsto, em interações**',matriz(r)]
     if any(r['erros_por_campo'].values()):
@@ -76,7 +97,9 @@ def uma_avaliacao(r):
         origem=f"Semente {c['semente']} (faixa de {c['faixa']}), versão {c['versao']}. Erros simulados: {parametros(c)}."
     else:
         titulo,aviso,origem='# Bancada','Sem cenario.json: origem dos dados não informada.',''
-    return '\n\n'.join(x for x in (titulo,aviso,origem,detalhe(r),NOTAS,pendencias()) if x)+'\n'
+    g=r.get('regra')
+    regra=f"Regra da fusão: {g['regra']}{' '+g['versao'] if g['versao'] else ''}." if g else ''
+    return '\n\n'.join(x for x in (titulo,aviso,origem,regra,detalhe(r),NOTAS,pendencias()) if x)+'\n'
 
 def ensaios(d):
     cen=d['cenarios']
@@ -94,6 +117,7 @@ def ensaios(d):
                [[f'`{n}`',x['interacoes'],*x['resultados'].values(),medida(x['indicadores']['acerto_quando_decide'],True),
                  medida(x['indicadores']['erro_silencioso_por_mil']|dict(por_mil=True),True),medida(x['indicadores']['taxa_revisao'],True)] for n,x in cen.items()]),
         'Sem falha alguma, a regra já se abstém na zona M quando o peso serve para 1 arroz ou 2 cafés. Esse custo está em todos os cenários.',
+        *([comparacao(d['comparacao'])] if 'comparacao' in d else []),
         NOTAS]
     for n,x in cen.items():
         partes+=[f'## Cenário `{n}`',f'Erros simulados: {parametros(x)}.',detalhe(x)]

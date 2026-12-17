@@ -1,6 +1,6 @@
-"""Tabela fixa do piloto, RF10 simulado e todos os cenários com as sementes de avaliação."""
+"""Tabela fixa do piloto, RF10 simulado e todos os cenários com as sementes de avaliação. Compara também as duas regras."""
 from shadow import Sample,assess
-from . import VERSAO,etapas,fisica
+from . import VERSAO,etapas,fisica,fusao
 from .avaliador import julgar,proporcao,resumir
 from .previsor import prever
 from .sensores import CENARIOS,FALHAS,anotar,observar
@@ -33,6 +33,32 @@ def rf10(semente,n):
             saida.append(dict(nome=nome,camera=camera,interacoes=r['interacoes'],resultados=r['resultados'],
                               erros_por_campo=r['erros_por_campo'],erradas=proporcao(r['resultados']['errada'],r['interacoes'])))
     return saida
+
+# Sementes da comparação entre as regras (D35). As de avaliação rodam uma vez por versão da regra.
+COMPARACAO=dict(ajuste=range(101,106),avaliacao=range(1101,1106))
+EXIGEM_GANHO=('identidade','combinado')
+
+def criterio(nome,atual,nova):
+    a,n=(x['indicadores']['erro_silencioso_por_mil'] for x in (atual,nova))
+    if nome in EXIGEM_GANHO:
+        return dict(exigido='menor, sem sobreposição dos intervalos',cumprido=n['ic95'][1]<a['ic95'][0])
+    return dict(exigido='não maior',cumprido=n['numerador']<=a['numerador'])
+
+def comparar(faixa,visitas,pasta,avisar=lambda t:None):
+    sementes=COMPARACAO[faixa]
+    d=dict(faixa=faixa,versao_regra=fusao.VERSAO,sementes=list(sementes),visitas=visitas,cenarios={})
+    for nome,c in CENARIOS.items():
+        julgados={r:[] for r in etapas.REGRAS}
+        for s in sementes:
+            p=pasta/f'{nome}-{s}'
+            etapas.etapa_gerar(p,nome,s,visitas,sobrescrever=True)
+            for r in etapas.REGRAS:
+                etapas.etapa_prever(p,r)
+                julgados[r].append(etapas.etapa_avaliar(p)[0])
+        x={r:resumir(j) for r,j in julgados.items()}
+        d['cenarios'][nome]=x|dict(criterio=criterio(nome,**x))
+        avisar(f'{nome}: regras comparadas')
+    return d
 
 def rodar(sementes,visitas,repeticoes,pasta,avisar=lambda t:None):
     if any(s not in etapas.AVALIACAO for s in sementes):

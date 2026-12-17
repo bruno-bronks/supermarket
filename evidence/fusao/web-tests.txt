@@ -1,0 +1,16 @@
+
+> retailsense-web@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 ./web
+
+
+ Test Files  15 passed (15)
+      Tests  124 passed (124)
+   Start at  21:44:39
+   Duration  25.69s (environment 60%, tests 22%, import 16%, transform 2%)
+
+    Isolate  15 workers spawned · ~1.08s startup each (spawn + environment, per file)
+             at least ~15.12s faster with isolate: false — reuses workers across files instead of one per file
+

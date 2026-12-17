@@ -1,0 +1,37 @@
+{
+  "additionalProperties": false,
+  "description": "Leitura na saída: a visita se identifica de novo. Não traz a visita, para a previsão não receber a resposta.",
+  "properties": {
+    "t_ms": {
+      "minimum": 0,
+      "title": "T Ms",
+      "type": "integer"
+    },
+    "rastro_entrada": {
+      "description": "Rastro que a câmera deu a esta identificação na entrada",
+      "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+      "title": "Rastro Entrada",
+      "type": "string"
+    },
+    "rastro_saida": {
+      "anyOf": [
+        {
+          "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Rastro visto na saída; nulo se a leitura falhou",
+      "title": "Rastro Saida"
+    }
+  },
+  "required": [
+    "t_ms",
+    "rastro_entrada",
+    "rastro_saida"
+  ],
+  "title": "Saida",
+  "type": "object"
+}

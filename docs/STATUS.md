@@ -161,3 +161,24 @@ O primeiro resultado, 51 de 51, era enganoso: perguntas e regras tinham o mesmo 
 **Limitações.** Não é conversa livre: cada pergunta é independente, e frases fora do vocabulário pedem esclarecimento, inclusive algumas legítimas, como “Quantas unidades de arroz restam?”. Nenhuma pergunta veio de gestor real. A identidade é a chave de laboratório (login real em S7). Agregado de poucas visitas ainda pode revelar uma visita. A auditoria é uma tabela local, alterável por quem tem o arquivo.
 
 **Executar localmente.** Com API e Vite no ar como em S2, abra http://127.0.0.1:5173/?modo=operacoes&area=assistente e escolha uma execução.
+
+## Correção da fusão • 16/12/2026
+Requisito: correção prevista em D17 de S5, antes do piloto em modo sombra. Contrato aprovado em docs/twin/13-contrato-fusao.md, decisão em ADR-017, requisitos RF31 a RF34. Só a bancada virtual mudou (versão 1.1.0): a API segue em 0.5.0 e `shadow.py` não foi alterado.
+
+**Arquivos.** Novos: `simulator/bancada/fusao.py`, `test_fusao.py`, `contracts/bancada/saida.json` (gerado). Alterados: `simulator/bancada/`, `export.py` e `test_bancada.py` (arquivos e falha novos).
+
+**Comandos e resultados** (evidence/fusao/).
+- `python -m unittest` com `PYTHONUTF8=1` → 131 testes OK (110 anteriores e 21 novos). `demo.py` executa sem erro.
+- `npm test` → 124 testes. `npm run test:integration` → 10 testes contra a API real.
+- Regra atual: resultados iguais aos de evidence/s5/ensaios.json nos dez cenários, no piloto e no RF10 simulado (compatibilidade.txt).
+- `python -m simulator.bancada ensaios --comparar avaliacao --relatorio evidence/fusao` → avaliação única da regra 1.0.0, congelada antes (regra-congelada.sha256). Todos os critérios do contrato cumpridos.
+- Troca de identidade: 123,4 → 0,6 erros silenciosos por mil visitas, com a revisão de 6,5% para 17,9%. Tudo ligado: 43,4 → 6,6, com a revisão de 75,3% para 60,2%.
+
+**Limitações.** As taxas são inventadas, e a regra e o simulador têm o mesmo autor: o resultado vale para essas hipóteses, não para uma loja. Duas pessoas com falha de contagem seguem sem melhora demonstrada (16,2 → 14,2, com intervalos sobrepostos). Sem falha alguma, a revisão sobe de 6,5% para 10,7%. A regra depende de um leitor na saída, que não existe. A trava de avaliação única vale por pasta de relatório; é um lembrete, não uma proteção.
+
+**Executar localmente.** Não precisa da API:
+```powershell
+.\.venv\Scripts\python.exe -m simulator.bancada gerar --cenario combinado --semente 7 --saida teste
+.\.venv\Scripts\python.exe -m simulator.bancada prever teste --regra nova
+.\.venv\Scripts\python.exe -m simulator.bancada avaliar teste
+```
