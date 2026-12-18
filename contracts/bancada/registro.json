@@ -1,0 +1,147 @@
+{
+  "$defs": {
+    "Anular": {
+      "additionalProperties": false,
+      "properties": {
+        "tipo": {
+          "const": "anular",
+          "title": "Tipo",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "alvo": {
+          "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+          "title": "Alvo",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tipo",
+        "id",
+        "alvo"
+      ],
+      "title": "Anular",
+      "type": "object"
+    },
+    "Marco": {
+      "additionalProperties": false,
+      "properties": {
+        "tipo": {
+          "const": "marco",
+          "title": "Tipo",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "t_ms": {
+          "minimum": 0,
+          "title": "T Ms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "tipo",
+        "id",
+        "t_ms"
+      ],
+      "title": "Marco",
+      "type": "object"
+    },
+    "Visto": {
+      "additionalProperties": false,
+      "properties": {
+        "tipo": {
+          "const": "interacao",
+          "title": "Tipo",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "t_ms": {
+          "minimum": 0,
+          "title": "T Ms",
+          "type": "integer"
+        },
+        "zona": {
+          "enum": [
+            "A",
+            "B",
+            "M",
+            "padaria"
+          ],
+          "title": "Zona",
+          "type": "string"
+        },
+        "cartao": {
+          "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+          "title": "Cartao",
+          "type": "string"
+        },
+        "sku": {
+          "enum": [
+            "cafe",
+            "arroz"
+          ],
+          "title": "Sku",
+          "type": "string"
+        },
+        "acao": {
+          "enum": [
+            "pegar",
+            "devolver"
+          ],
+          "title": "Acao",
+          "type": "string"
+        },
+        "unidades": {
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Unidades",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "tipo",
+        "id",
+        "t_ms",
+        "zona",
+        "cartao",
+        "sku",
+        "acao",
+        "unidades"
+      ],
+      "title": "Visto",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "anular": "#/$defs/Anular",
+      "interacao": "#/$defs/Visto",
+      "marco": "#/$defs/Marco"
+    },
+    "propertyName": "tipo"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Marco"
+    },
+    {
+      "$ref": "#/$defs/Visto"
+    },
+    {
+      "$ref": "#/$defs/Anular"
+    }
+  ],
+  "title": "Registro"
+}

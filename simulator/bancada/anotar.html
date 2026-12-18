@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anotador {{n}}</title>
+<style nonce="{{nonce}}">
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:640px;padding:16px;font:16px/1.4 system-ui,sans-serif;color:#1b1f23;background:#fff}
+h1{font-size:1.25rem;margin:0 0 12px}h2{font-size:1rem;margin:24px 0 8px}
+button,input,select{font:inherit;min-height:44px;border:1px solid #6b7280;border-radius:6px;padding:8px 12px;background:#fff;color:inherit}
+button{cursor:pointer}:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+.acoes{display:flex;gap:8px;flex-wrap:wrap}
+#agora{flex:2 1 220px;min-height:88px;font-size:1.25rem;font-weight:600;background:#14532d;color:#fff;border-color:#14532d}
+#marco{flex:1 1 120px}
+form{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border:1px solid #6b7280;border-radius:6px;padding:12px;margin-bottom:8px}
+form strong{grid-column:1/-1}label{display:grid;gap:4px;font-size:.875rem}form select,form input{width:100%}
+form .acoes{grid-column:1/-1}
+ul{list-style:none;padding:0;margin:0}li{display:flex;gap:8px;justify-content:space-between;align-items:center;border-top:1px solid #d1d5db;padding:6px 0}
+.anulado{text-decoration:line-through;color:#4b5563}
+#aviso{min-height:1.5em;margin:8px 0;font-weight:600}
+</style>
+<h1>Anotador {{n}}</h1>
+<div class="acoes">
+<button id="agora" type="button">Alguém pegou ou devolveu (espaço)</button>
+<button id="marco" type="button">Vi o marco (M)</button>
+</div>
+<p id="aviso" role="status"></p>
+<h2>A preencher</h2>
+<div id="abertos"></div>
+<h2>Registrados</h2>
+<ul id="feitos"></ul>
+<script nonce="{{nonce}}">
+'use strict'
+const el=(nome,attrs={},...filhos)=>{const e=document.createElement(nome);for(const [k,v] of Object.entries(attrs)){k==='onclick'||k==='onsubmit'?e[k]=v:e.setAttribute(k,v)}e.append(...filhos);return e}
+const $=id=>document.getElementById(id),hora=t=>new Date(t).toLocaleTimeString('pt-BR'),novo=()=>crypto.randomUUID()
+const CHAVE='abertos-{{n}}'
+let abertos=JSON.parse(sessionStorage.getItem(CHAVE)||'[]'),feitos=[]
+const avisar=t=>{$('aviso').textContent=t}
+const guardar=()=>sessionStorage.setItem(CHAVE,JSON.stringify(abertos))
+async function enviar(r){
+  try{
+    const x=await fetch('/registros',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(r)})
+    if(!x.ok)throw Error()
+    if(!feitos.some(f=>f.id===r.id))feitos.push(r)
+    listar();return true
+  }catch{avisar('Não foi gravado. Tente de novo.');return false}
+}
+const opcoes=(nome,rotulo,itens)=>el('label',{},rotulo,el('select',{name:nome,required:''},el('option',{value:''},'Escolha'),...itens.map(([v,t])=>el('option',{value:v},t))))
+function formulario(a){
+  const f=el('form',{'aria-label':'Registro das '+hora(a.t_ms)},el('strong',{},hora(a.t_ms)),
+    opcoes('zona','Zona',[['A','A'],['B','B'],['M','M']]),
+    el('label',{},'Cartão',el('input',{name:'cartao',required:'',maxlength:'20',pattern:'\\s*[A-Za-z0-9_\\-]+\\s*',title:'Letras e números, sem espaço',autocomplete:'off'})),
+    opcoes('acao','Ação',[['pegar','Pegou'],['devolver','Devolveu']]),
+    opcoes('sku','Produto',[['cafe','Café'],['arroz','Arroz']]),
+    el('label',{},'Unidades',el('input',{name:'unidades',type:'number',min:'1',max:'20',value:'1',required:''})),
+    el('div',{class:'acoes'},el('button',{},'Gravar'),el('button',{type:'button',onclick:()=>fechar(a,f)},'Descartar')))
+  f.onsubmit=async e=>{
+    e.preventDefault();const d=new FormData(f)
+    const r={tipo:'interacao',id:a.id,t_ms:a.t_ms,zona:d.get('zona'),cartao:d.get('cartao').trim().toUpperCase(),sku:d.get('sku'),acao:d.get('acao'),unidades:Number(d.get('unidades'))}
+    if(await enviar(r)){fechar(a,f);avisar('Gravado')}
+  }
+  return f
+}
+function fechar(a,f){abertos=abertos.filter(x=>x!==a);guardar();f.remove()}
+function abrir(){const a={id:novo(),t_ms:Date.now()};abertos.push(a);guardar();$('abertos').append(formulario(a))}
+async function marcar(){const r={tipo:'marco',id:novo(),t_ms:Date.now()};if(await enviar(r))avisar('Marco das '+hora(r.t_ms)+' gravado')}
+function listar(){
+  const anulados=new Set(feitos.filter(r=>r.tipo==='anular').map(r=>r.alvo))
+  $('feitos').replaceChildren(...feitos.filter(r=>r.tipo!=='anular').slice(-30).reverse().map(r=>{
+    const texto=hora(r.t_ms)+(r.tipo==='marco'?' · marco':` · zona ${r.zona} · ${r.cartao} ${r.acao==='pegar'?'pegou':'devolveu'} ${r.unidades} ${r.sku==='cafe'?'café':'arroz'}`)
+    return el('li',{},el('span',{class:anulados.has(r.id)?'anulado':''},texto),
+      anulados.has(r.id)?'anulado':el('button',{type:'button','aria-label':'Anular '+texto,onclick:()=>enviar({tipo:'anular',id:novo(),alvo:r.id})},'Anular'))}))
+}
+$('agora').onclick=abrir;$('marco').onclick=marcar
+document.addEventListener('keydown',e=>{
+  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select'))return
+  if(e.code==='Space'&&!e.target.closest('button')){e.preventDefault();abrir()}else if(e.key.toLowerCase()==='m')marcar()
+})
+abertos.forEach(a=>$('abertos').append(formulario(a)))
+fetch('/registros').then(r=>r.json()).then(r=>{feitos=r;listar()}).catch(()=>avisar('Não foi possível ler os registros.'))
+</script>
+</html>

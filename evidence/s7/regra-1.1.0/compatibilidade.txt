@@ -1,0 +1,16 @@
+sementes: igual
+visitas: igual
+repeticoes_rf10: igual
+piloto: igual
+rf10: igual
+cenário ideal: igual
+cenário oclusao: igual
+cenário ruido: igual
+cenário deriva: igual
+cenário atraso: igual
+cenário confusao: igual
+cenário identidade: igual
+cenário duas_pessoas: igual
+cenário prateleira_errada: igual
+cenário combinado: igual (falha nova nos parâmetros: saida)
+Cenários novos: embalagem, embalagem_combinado, prateleira_confusao, saida

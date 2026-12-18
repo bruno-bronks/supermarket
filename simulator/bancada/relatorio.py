@@ -51,7 +51,7 @@ def comparacao(d):
     cen=d['cenarios']
     ind=lambda x,k:medida(x['indicadores'][k]|dict(por_mil=k.endswith('_por_mil')),True)
     linhas=[[f'`{n}`',*(ind(x[r],k) for k in ('erro_silencioso_por_mil','taxa_revisao') for r in ('atual','nova')),
-             x['criterio']['exigido'],'sim' if x['criterio']['cumprido'] else '**não**'] for n,x in cen.items()]
+             x['criterio']['exigido'],{True:'sim',False:'**não**',None:'—'}[x['criterio']['cumprido']]] for n,x in cen.items()]
     ideal=cen['ideal']
     motivos=sorted({m for r in ('atual','nova') for m in ideal[r]['motivos']})
     parte=lambda r,m:f"{ideal[r]['motivos'].get(m,0)} ({porcento(ideal[r]['motivos'].get(m,0)/ideal[r]['interacoes'])})"
@@ -80,9 +80,11 @@ def detalhe(r):
 
 def parametros(c):
     itens=[f'{k} {v}' for k,v in c['situacoes'].items()]+[f"{f} ({', '.join(f'{k} {v}' for k,v in p.items())})" for f,p in c['falhas'].items()]
+    if 'campanha' in c:
+        itens.append(f"pesos da campanha {c['campanha']}")
     return '; '.join(itens) or 'nenhuma falha'
 
-NOTAS=('**Como ler.** Par formado por zona e horário, até 1 s de diferença, sem olhar o conteúdo. Proporções usam o intervalo de Wilson; '
+NOTAS=('**Como ler.** Par formado por zona e horário, até 1 s de diferença se a campanha não disser outra, sem olhar o conteúdo. Proporções usam o intervalo de Wilson; '
     'taxas por mil visitas, reamostragem por visita. Com zero casos, o limite superior é 3 dividido pelo número de visitas. '
     'Os intervalos supõem visitas independentes, e uma troca de identidade afeta duas: nesses cenários eles podem ser estreitos demais. '
     'Na conta de unidades, o que foi para revisão fica fora, e erros opostos na mesma visita podem se cancelar.')
@@ -95,11 +97,35 @@ def uma_avaliacao(r):
     if c:
         titulo,aviso=f"# Bancada virtual • {c['cenario']}",AVISO
         origem=f"Semente {c['semente']} (faixa de {c['faixa']}), versão {c['versao']}. Erros simulados: {parametros(c)}."
+    elif k:=r.get('captura'):
+        titulo,aviso=f"# Bancada • equipamento {k['equipamento']}",AVISO+' Os anotadores também são simulados.'*bool(k['anotadores'])
+        origem=f"Semente {k['semente']}, {k['visitas']} visitas, defeito: {k['falha']}, versão {k['versao']}."
+        if k['avisos']:
+            origem+=' Avisos da captura: '+', '.join(f'{a} {n}' for a,n in k['avisos'].items())+'.'
     else:
         titulo,aviso,origem='# Bancada','Sem cenario.json: origem dos dados não informada.',''
     g=r.get('regra')
     regra=f"Regra da fusão: {g['regra']}{' '+g['versao'] if g['versao'] else ''}." if g else ''
+    if k:=r.get('campanha'):
+        regra+=f" Campanha {k['id']}, com pareamento de até {k['tolerancia_pareamento_ms']} ms."
+    if k:=r.get('conciliacao'):
+        regra+=f" Anotadores: {medida(k['concordancia'],True)} de concordância, {k['divergentes']} divergências decididas pela terceira pessoa."
     return '\n\n'.join(x for x in (titulo,aviso,origem,regra,detalhe(r),NOTAS,pendencias()) if x)+'\n'
+
+def conciliacao(r):
+    def lado(x):
+        return 'nada' if x is None else f"{x['cartao']} {x['acao']} {x['unidades']} {COLUNAS[x['sku']]}"
+    abertas=[d for d in r['divergencias'] if d['decisao'] is None]
+    c=r['concordancia']
+    partes=[f"Concordância: {medida(c,True)}, {c['numerador']} de {c['denominador']}. Divergências: {r['divergentes']}, {r['pendentes']} sem decisão."]
+    if r['sem_entrada']:
+        partes.append('Cartões sem entrada lida: '+', '.join(r['sem_entrada'])+'. As interações deles não têm rastro para conferir.')
+    if abertas:
+        partes.append(tabela(['Divergência','Instante','Zona','Anotador 1','Anotador 2'],
+                             [[d['id'],numero(d['t_ms']/1000)+' s',d['zona'],lado(d['anotador_1']),lado(d['anotador_2'])] for d in abertas]))
+    else:
+        partes.append('Anotação pronta.')
+    return '\n\n'.join(partes)
 
 def ensaios(d):
     cen=d['cenarios']

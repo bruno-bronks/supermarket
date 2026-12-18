@@ -33,6 +33,21 @@ Abra http://127.0.0.1:5173/?modo=acesso, entre e anote o código da pessoa. O pr
 .\.venv\Scripts\python.exe -m acesso vincular p-CODIGO rio administrador
 .\.venv\Scripts\python.exe -m aprovacoes rio bancada
 ```
-`acesso excluir` apaga nome, e-mail e acesso de uma pessoa; o histórico fica só com o código. `aprovacoes` apenas confere se o escopo está liberado.
+`acesso excluir` apaga nome, e-mail e acesso de uma pessoa; o histórico fica só com o código. `aprovacoes` apenas confere se o escopo está liberado. Para liberar a bancada, a pasta de documentos também precisa de um `campanha.json` real e válido.
 
 Com provedor real, registre o aplicativo nele com o retorno `RETAIL_ORIGEM` + `/v1/auth/callback`, remova `RETAIL_PROVEDOR_TESTE`, use um banco novo e informe `OIDC_SEGREDO` só como variável de ambiente. Nunca grave o segredo na pasta do projeto. No Microsoft Entra, use o emissor da sua organização, e não `common`.
+
+## Bancada com equipamento simulado
+Na raiz. O nome `ensaio` cria uma pasta em `simulator/saida/`, que não vai para o Git.
+
+```powershell
+$env:PYTHONUTF8=1
+.\.venv\Scripts\python.exe -m simulator.bancada capturar ensaio --equipamento simulado --falha troca --anotadores
+.\.venv\Scripts\python.exe -m simulator.bancada conciliar ensaio
+.\.venv\Scripts\python.exe -m simulator.bancada resolver ensaio CODIGO --escolha 1
+.\.venv\Scripts\python.exe -m simulator.bancada prever ensaio --regra nova
+.\.venv\Scripts\python.exe -m simulator.bancada avaliar ensaio
+```
+Repita `resolver` para cada divergência listada. Defeitos disponíveis: `nenhuma`, `camera`, `balanca`, `troca`, `saida` e `deriva`.
+
+Para ver a tela de um anotador, use `anotar teste --anotador 1` e abra http://127.0.0.1:8010. Para criar uma campanha com embalagens pesadas à mão, veja `calibrar --help`; o arquivo precisa ficar fora do projeto.

@@ -199,3 +199,23 @@ Requisito: primeira parte de S7 em docs/twin/07-entregas.md. Contrato aprovado e
 **Limitações.** Sem equipamento, o modo piloto não recebe execuções e as telas de operação ficam vazias. Quem administra a máquina pode alterar o banco. Outros programas no mesmo computador e endereço local compartilham os cookies. Sair não encerra a conta no provedor. Os documentos a aprovar ainda não existem; seus rascunhos fazem parte do que falta em S7.
 
 **Executar localmente.** Comandos em docs/operations.md, seção “Modo piloto”. Sem variáveis, tudo funciona como antes.
+
+## Entrega S7B, software • 17/12/2026 — bancada com equipamento simulado
+Requisito: segunda parte de S7. Contrato em docs/twin/14-contrato-s7.md, decisão em ADR-019, requisitos RF40 a RF45. **O ensaio real não foi feito.** Não houve equipamento, pessoas, compra ou provedor real.
+
+**Arquivos.** Novos em `simulator/bancada/`: `campanha.py`, `captura.py`, `equipamentos.py`, `anotar.py`, `anotar.html` e `conciliacao.py`. Novos na raiz: `test_campanha.py` e `test_captura.py`. Rascunhos em `docs/bancada/`. Alterados: `shadow.py` (pesos opcionais), `fusao.py` (regra 1.1.0), `aprovacoes.py` (campanha e captura no hash, recusa de rascunho), a tela de aprovações e os contratos em `contracts/bancada/`.
+
+**Comandos e resultados** (evidence/s7/).
+- `python -m unittest` com `PYTHONUTF8=1` → 188 testes OK (python-tests-s7b.txt).
+- `npm test` → 134 testes. Tipos e build sem erros. `npm run test:integration` → 10 testes contra a API real em modo laboratorio.
+- Regra 1.1.0 congelada (regra-congelada.sha256) e avaliada uma única vez nas sementes 1201 a 1205: todos os critérios cumpridos. A regra atual deu os mesmos resultados da S5 (regra-1.1.0/compatibilidade.txt).
+- Captura com equipamento simulado (captura.py, captura.txt): com câmera, balança ou leitor em falha, nenhuma decisão errada; as leituras foram para revisão. Com pulseiras trocadas, 149 erros na regra atual e 8 na nova, em 968 interações.
+- Chrome: tela do anotador em 390 px, pelo teclado, com recarga e queda do servidor (s7b.mjs, browser-report-s7b.json); fluxo de aprovação da S7A repetido (s7a.mjs).
+
+**Falhas encontradas e corrigidas.** Um teste do frontend falhava com a máquina ocupada, porque a tela sob demanda passava do prazo padrão de 1 s. É a provável causa da falha não identificada na S7A. O prazo agora é de 10 s (`web/src/test-setup.ts`). Depois de congelar a regra, `campanha.py` recebeu um acréscimo; ele foi movido para `etapas.py`, e os hashes voltaram a conferir.
+
+**Limitações.** Equipamento, anotadores e captura têm o mesmo autor: o resultado mede o programa, não a bancada. Duas trocas de pulseira que se desfazem antes da saída continuam sem aviso; `duas_pessoas` segue sem melhora demonstrada. Os rascunhos precisam de revisão jurídica. Aprovações registradas antes desta entrega perdem efeito, porque o hash mudou.
+
+**Para o ensaio real faltam** (em 18/12/2026 não há equipamento, e o login escolhido é Microsoft): escolher e cotar uma balança e uma câmera, escrever o programa que lê cada uma, registrar o aplicativo no Microsoft Entra e ligar o login, preencher e aprovar os três documentos e criar a campanha.
+
+**Executar localmente.** Comandos em docs/operations.md, seção “Bancada com equipamento simulado”.

@@ -13,7 +13,7 @@ class Fechado(BaseModel):
 class Observacao(Sample):
     """O que câmera e balança informaram. Nenhum campo identifica a visita verdadeira."""
     id:Name
-    t_ms:Instante=Field(description='Peso estável, no relógio da balança')
+    t_ms:Instante=Field(description='Variação de peso, no relógio da balança')
     disponivel_ms:Instante=Field(description='Quando a observação ficou pronta para a previsão')
     rastro:Name|None=Field(description='Rastro anônimo da câmera; nulo se ela não viu ninguém')
 
@@ -42,6 +42,12 @@ class Saida(Fechado):
     rastro_entrada:Name=Field(description='Rastro que a câmera deu a esta identificação na entrada')
     rastro_saida:Name|None=Field(description='Rastro visto na saída; nulo se a leitura falhou')
 
+class Referencia(Fechado):
+    """Pesagem do peso padrão, de massa conhecida, durante o ensaio."""
+    t_ms:Instante
+    zona:Zone
+    leitura_g:int=Field(ge=1,le=40000)
+
 class Previsao(Fechado):
     id:Name
     t_ms:Instante
@@ -53,3 +59,67 @@ class Previsao(Fechado):
     sku:Produto|None
     acao:Action|None
     unidades:int|None
+
+# Sinais dos equipamentos (S7B), todos no mesmo relógio. A câmera entrega só códigos lidos, nunca a imagem.
+class Peso(Fechado):
+    tipo:Literal['peso']
+    t_ms:Instante
+    zona:Zone
+    gramas:int=Field(ge=-1000000,le=1000000)
+
+class MarcaEmbalagem(Fechado):
+    codigo:Name
+    zona:Zone
+    lugar:Literal['prateleira','mao']
+
+class MarcaPulseira(Fechado):
+    codigo:Name
+    zona:Zone
+
+class Quadro(Fechado):
+    tipo:Literal['quadro']
+    t_ms:Instante
+    embalagens:list[MarcaEmbalagem]
+    pulseiras:list[MarcaPulseira]
+
+class Leitor(Fechado):
+    """O cartão identifica a visita; a pulseira é o que a câmera acompanha."""
+    tipo:Literal['leitor']
+    t_ms:Instante
+    ponto:Literal['entrada','saida']
+    cartao:Name
+    pulseira:Name|None=Field(description='Nula se a pulseira não foi lida')
+
+class Operador(Fechado):
+    """marco: sinal visível que os anotadores também registram, para acertar os relógios."""
+    tipo:Literal['operador']
+    t_ms:Instante
+    acao:Literal['marco','referencia_inicio','referencia_fim']
+    zona:Zone|None=None
+
+class Bruto(RootModel):
+    root:Annotated[Peso|Quadro|Leitor|Operador,Field(discriminator='tipo')]
+
+# Registros de cada anotador, no relógio do próprio computador.
+class Marco(Fechado):
+    tipo:Literal['marco']
+    id:Name
+    t_ms:Instante
+
+class Visto(Fechado):
+    tipo:Literal['interacao']
+    id:Name
+    t_ms:Instante
+    zona:Zone
+    cartao:Name
+    sku:Produto
+    acao:Action
+    unidades:int=Field(ge=1,le=20)
+
+class Anular(Fechado):
+    tipo:Literal['anular']
+    id:Name
+    alvo:Name
+
+class Registro(RootModel):
+    root:Annotated[Marco|Visto|Anular,Field(discriminator='tipo')]

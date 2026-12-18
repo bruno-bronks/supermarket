@@ -1,4 +1,5 @@
 import io,json,os,sqlite3,tempfile,time,unittest
+from datetime import date,timedelta
 from contextlib import closing,redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
@@ -9,6 +10,8 @@ from fastapi.testclient import TestClient
 import acesso,aprovacoes,runs
 from app import app
 from demo import client as laboratorio,headers
+from simulator.bancada import etapas
+from simulator.bancada.campanha import NOMINAL,Pesagem,calibrar
 from simulator.provedor_falso import criar
 from test_runs import corpo,sse
 
@@ -286,6 +289,8 @@ class Aprovacoes(Piloto):
     def setUp(self):
         super().setUp()
         for a in acesso.AREAS: (self.docs/f'bancada-{a}.md').write_text(f'# {a}\nTexto fictício.',encoding='utf8')
+        self.campanha=self.docs/'campanha.json'
+        etapas.gravar_campanha(self.campanha,calibrar([Pesagem(sku=s,peso_g=g) for s,g in (('cafe',512),('arroz',1020)) for _ in range(30)],'c1',date.today()+timedelta(days=60)))
         self.quem={a:self.com_papel(p,'aprovador',a)[0] for a,p in zip(acesso.AREAS,('ana','bia','caio'))}
 
     def decidir(self,area,n=None,id=None,**muda):
@@ -330,6 +335,38 @@ class Aprovacoes(Piloto):
             self.assertEqual(aprovacoes.situacao(con,'rio','bancada')['areas']['operacao']['situacao'],'vencida')
         self.decidir('operacao',decisao='recusar').raise_for_status(); self.assertEqual(estado('operacao'),'recusada')
         self.assertEqual(len(self.quem['operacao'].get('/v1/approvals').json()['historico']),4)  # a anterior continua registrada
+
+    def test_campanha_bloqueia(self):
+        self.liberar(); original=self.campanha.read_text(encoding='utf8'); estados=lambda:{x['situacao'] for x in self.bancada()['areas'].values()}
+        # Mudar um peso exige nova decisão das três áreas.
+        self.campanha.write_text(original.replace('512','513'),encoding='utf8'); self.assertEqual(estados(),{'regra alterada'})
+        self.campanha.unlink(); self.assertIn('campanha ausente',self.bancada()['motivos'])
+        self.campanha.write_text('{}',encoding='utf8'); self.assertIn('campanha inválida',self.bancada()['motivos'])
+        etapas.gravar_campanha(self.campanha,NOMINAL); self.assertIn('campanha simulada',self.bancada()['motivos'])
+        self.campanha.write_text(original,encoding='utf8'); self.assertTrue(self.bancada()['liberado'])
+        with closing(aprovacoes.conectar()) as con,patch.object(acesso,'agora',lambda:int(time.time())+62*86400):
+            self.assertIn('campanha vencida',aprovacoes.situacao(con,'rio','bancada')['motivos'])
+        self.assertEqual(self.quem['operacao'].get('/v1/approvals/documents/bancada/operacao').json()['campanha'],original)
+
+    def test_rascunho_nao_e_aprovado(self):
+        self.liberar(); (self.docs/'bancada-operacao.md').write_text('Responsável: [PREENCHER: nome]',encoding='utf8')
+        self.assertIn('operacao: documento incompleto',self.bancada()['motivos'])
+        self.assertEqual(self.decidir('operacao').status_code,409)
+        self.decidir('operacao',decisao='recusar').raise_for_status()
+
+    def test_equipamento_real(self):
+        """Aceite de S7B: sem aprovação, nenhum equipamento real. Com ela, ainda falta o programa do equipamento."""
+        from simulator.bancada.__main__ import main
+        fora=self.d/'ensaio'; rodar=lambda p=fora:main(['capturar',str(p),'--equipamento','real'])
+        with self.assertRaisesRegex(SystemExit,'Bancada bloqueada.*operacao: sem decisão'): rodar()
+        self.liberar()
+        with self.assertRaisesRegex(SystemExit,'nenhum equipamento real foi escolhido'): rodar()
+        with self.assertRaisesRegex(SystemExit,'fora da pasta do projeto'): rodar(acesso.RAIZ/'simulator'/'saida'/'x')
+        self.ambiente(RETAIL_PROVEDOR_TESTE='1')
+        with self.assertRaisesRegex(SystemExit,'provedor de teste'): rodar()
+        self.ambiente(RETAIL_MODO='laboratorio')
+        with self.assertRaisesRegex(SystemExit,'só no modo piloto'): rodar()
+        self.assertFalse(fora.exists())
 
     def test_decisao_exige_versao_atual(self):
         self.assertEqual(self.decidir('operacao',documento='0'*64).status_code,409)

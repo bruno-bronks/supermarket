@@ -1,0 +1,199 @@
+{
+  "$defs": {
+    "Embalagem": {
+      "additionalProperties": false,
+      "properties": {
+        "peso_g": {
+          "maximum": 10000,
+          "minimum": 50,
+          "title": "Peso G",
+          "type": "integer"
+        },
+        "desvio_padrao_g": {
+          "maximum": 200,
+          "minimum": 0,
+          "title": "Desvio Padrao G",
+          "type": "number"
+        },
+        "amostra": {
+          "minimum": 0,
+          "title": "Amostra",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "peso_g",
+        "desvio_padrao_g",
+        "amostra"
+      ],
+      "title": "Embalagem",
+      "type": "object"
+    },
+    "Equipamento": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "tipo": {
+          "enum": [
+            "balanca",
+            "camera",
+            "leitor_entrada",
+            "leitor_saida"
+          ],
+          "title": "Tipo",
+          "type": "string"
+        },
+        "zona": {
+          "anyOf": [
+            {
+              "enum": [
+                "A",
+                "B",
+                "M",
+                "padaria"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Zona"
+        }
+      },
+      "required": [
+        "id",
+        "tipo"
+      ],
+      "title": "Equipamento",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "simulada": {
+      "title": "Simulada",
+      "type": "boolean"
+    },
+    "valida_ate": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Nula só em campanha simulada",
+      "title": "Valida Ate"
+    },
+    "produtos": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Embalagem"
+      },
+      "propertyNames": {
+        "enum": [
+          "cafe",
+          "arroz"
+        ]
+      },
+      "title": "Produtos",
+      "type": "object"
+    },
+    "tolerancia_g": {
+      "maximum": 200,
+      "minimum": 1,
+      "title": "Tolerancia G",
+      "type": "integer"
+    },
+    "zonas": {
+      "additionalProperties": {
+        "items": {
+          "enum": [
+            "cafe",
+            "arroz"
+          ],
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "propertyNames": {
+        "enum": [
+          "A",
+          "B",
+          "M",
+          "padaria"
+        ]
+      },
+      "title": "Zonas",
+      "type": "object"
+    },
+    "peso_padrao_g": {
+      "maximum": 20000,
+      "minimum": 100,
+      "title": "Peso Padrao G",
+      "type": "integer"
+    },
+    "validade_referencia_ms": {
+      "description": "Por quanto tempo uma pesagem do peso padrão corrige a balança",
+      "maximum": 3600000,
+      "minimum": 60000,
+      "title": "Validade Referencia Ms",
+      "type": "integer"
+    },
+    "tolerancia_pareamento_ms": {
+      "description": "Diferença máxima entre observação e anotação",
+      "maximum": 3000,
+      "minimum": 100,
+      "title": "Tolerancia Pareamento Ms",
+      "type": "integer"
+    },
+    "equipamentos": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Equipamento"
+      },
+      "title": "Equipamentos",
+      "type": "array"
+    },
+    "marcadores": {
+      "default": {},
+      "description": "Marcador impresso em cada embalagem",
+      "patternProperties": {
+        "^[a-zA-Z0-9_-]{1,48}$": {
+          "enum": [
+            "cafe",
+            "arroz"
+          ],
+          "type": "string"
+        }
+      },
+      "title": "Marcadores",
+      "type": "object"
+    }
+  },
+  "required": [
+    "id",
+    "simulada",
+    "valida_ate",
+    "produtos",
+    "tolerancia_g",
+    "zonas",
+    "peso_padrao_g",
+    "validade_referencia_ms",
+    "tolerancia_pareamento_ms"
+  ],
+  "title": "Campanha",
+  "type": "object"
+}

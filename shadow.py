@@ -20,7 +20,8 @@ class Sample(BaseModel):
     estavel: bool
     oclusao: bool
 
-def assess(x:Sample):
+def assess(x:Sample,pesos=WEIGHT,tolerancia=15,layout=LAYOUT):
+    """Pesos, tolerância e zonas podem vir de uma campanha de calibração (D43); o padrão é fictício."""
     reasons=[]
     if x.pessoas!=1 or x.oclusao:
         reasons.append('atribuição incerta')
@@ -31,11 +32,11 @@ def assess(x:Sample):
     if x.confianca<.95 or not x.acao or not x.sku_visual:
         reasons.append('visão inconclusiva')
     candidates=[]
-    if not LAYOUT[x.zona]:
+    if not layout[x.zona]:
         reasons.append('peso variável fora do escopo')
     elif x.delta_g is not None:
-        candidates=[(sku,n) for sku in LAYOUT[x.zona] for n in range(1,7)
-                    if abs(abs(x.delta_g)-WEIGHT[sku]*n)<=15]
+        candidates=[(sku,n) for sku in layout[x.zona] for n in range(1,7)
+                    if abs(abs(x.delta_g)-pesos[sku]*n)<=tolerancia]
         if len(candidates)!=1:
             reasons.append('peso ambíguo' if candidates else 'peso incompatível')
         elif candidates[0][0]!=x.sku_visual:

@@ -1,8 +1,9 @@
 """python -m simulator.bancada ensaios"""
 import argparse,json,sys
+from datetime import date,timedelta
 from pathlib import Path
 import httpx
-from . import conferencia,ensaios,etapas,fusao,relatorio
+from . import anotar,campanha,conciliacao,conferencia,ensaios,equipamentos,etapas,fusao,relatorio
 from .sensores import CENARIOS
 
 def pasta(nome):
@@ -26,6 +27,33 @@ def main(argv=None):
     e.add_argument('--visitas',type=int,default=1000,help='por semente')
     e.add_argument('--relatorio',type=Path,help='pasta do relatório final; padrão simulator/saida/ensaios')
     e.add_argument('--comparar',choices=tuple(ensaios.COMPARACAO),default='ajuste',help='sementes da comparação; avaliacao roda uma vez por versão da regra')
+    k=sub.add_parser('calibrar',help='cria a campanha com as embalagens pesadas à mão')
+    k.add_argument('medidas',type=Path,help='uma linha por embalagem: {"sku":"cafe","peso_g":512.4}')
+    k.add_argument('--saida',type=Path,required=True,help='arquivo campanha.json a criar, fora do projeto')
+    k.add_argument('--id',required=True,help='nome da campanha, sem dados pessoais')
+    k.add_argument('--validade-dias',type=int,required=True)
+    k.add_argument('--detalhes',type=Path,help='JSON com marcadores, equipamentos, zonas, peso padrão e prazos')
+    k=sub.add_parser('capturar',help='lê os equipamentos e grava observações')
+    k.add_argument('pasta',type=pasta)
+    k.add_argument('--equipamento',choices=('simulado','real'),required=True)
+    k.add_argument('--loja',default='rio',help='loja das aprovações, para equipamento real')
+    k.add_argument('--semente',type=int,default=1)
+    k.add_argument('--visitas',type=int,default=60)
+    k.add_argument('--falha',choices=equipamentos.FALHAS,default='nenhuma')
+    k.add_argument('--anotadores',action='store_true',help='cria também dois anotadores simulados')
+    k=sub.add_parser('anotar',help='abre a tela de um anotador, só nesta máquina')
+    k.add_argument('pasta',type=pasta)
+    k.add_argument('--anotador',type=int,choices=(1,2),required=True)
+    k.add_argument('--porta',type=int,default=8010)
+    sub.add_parser('conciliar',help='compara os dois anotadores').add_argument('pasta',type=pasta)
+    k=sub.add_parser('resolver',help='registra a decisão da terceira pessoa sobre uma divergência')
+    k.add_argument('pasta',type=pasta)
+    k.add_argument('id')
+    k.add_argument('--escolha',choices=('1','2','nenhuma','outra'),required=True)
+    k.add_argument('--cartao')
+    k.add_argument('--sku',choices=('cafe','arroz'))
+    k.add_argument('--acao',choices=('pegar','devolver'))
+    k.add_argument('--unidades',type=int)
     c=sub.add_parser('conferir',help='compara uma execução encerrada com a verdade do motor; só lê')
     c.add_argument('run_id')
     c.add_argument('--porta',type=int,default=8000,help='porta da API em 127.0.0.1')
@@ -42,6 +70,37 @@ def main(argv=None):
             print(f"Previsões em {a.pasta/'previsoes.jsonl'}")
         elif a.comando=='avaliar':
             print(relatorio.uma_avaliacao(etapas.etapa_avaliar(a.pasta)[1]))
+        elif a.comando=='calibrar':
+            etapas.recusar_projeto(a.saida)
+            if a.saida.exists():
+                sys.exit(f'{a.saida} já existe. Uma campanha não é sobrescrita')
+            if not 1<=a.validade_dias<=90:
+                sys.exit('--validade-dias vai de 1 a 90')
+            extra=etapas.ler_detalhes(a.detalhes) if a.detalhes else {}
+            x=campanha.calibrar(etapas.ler(a.medidas,campanha.Pesagem),a.id,date.today()+timedelta(days=a.validade_dias),**extra)
+            etapas.gravar_campanha(a.saida,x)
+            print(f'Campanha em {a.saida}, tolerância de {x.tolerancia_g} g')
+            for p,n,q,m in campanha.ambiguidades(x):
+                print(f'A balança não separa {n} {p} de {m} {q}')
+        elif a.comando=='capturar':
+            if a.equipamento=='real':
+                etapas.conferir_real(a.pasta,a.loja)
+            d=etapas.etapa_capturar(a.pasta,a.semente,a.visitas,a.falha,a.anotadores)
+            print(f"{d['observacoes']} observações em {a.pasta}, de equipamento simulado")
+            for k,n in d['avisos'].items():
+                print(f'Aviso: {k}: {n}')
+        elif a.comando=='anotar':
+            etapas.recusar_projeto(a.pasta)
+            a.pasta.mkdir(parents=True,exist_ok=True)
+            with anotar.servidor(a.pasta,a.anotador,a.porta) as s:
+                print(f'Anotador {a.anotador} em http://127.0.0.1:{s.server_port}. Ctrl+C encerra',flush=True)
+                try:
+                    s.serve_forever()
+                except KeyboardInterrupt:
+                    pass
+        elif a.comando in ('conciliar','resolver'):
+            d=conciliacao.Decisao(**{k:getattr(a,k) for k in ('id','escolha','cartao','sku','acao','unidades')}) if a.comando=='resolver' else None
+            print(relatorio.conciliacao(etapas.etapa_conciliar(a.pasta,d)))
         elif a.comando=='ensaios':
             base=etapas.SAIDA/'ensaios'
             destino=a.relatorio or base

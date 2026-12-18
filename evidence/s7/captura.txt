@@ -1,0 +1,15 @@
+Sementes de ajuste 101 a 103, 120 visitas cada. As duas regras usam os pesos da campanha.
+| Defeito | Regra | Interações | Certas | Erradas | Abstenções | Não detectadas |
+|---|---|---|---|---|---|---|
+| nenhuma | atual | 968 | 675 | 0 | 276 | 17 |
+| nenhuma | nova | 968 | 647 | 0 | 304 | 17 |
+| camera | atual | 968 | 501 | 0 | 449 | 18 |
+| camera | nova | 968 | 482 | 0 | 468 | 18 |
+| balanca | atual | 968 | 587 | 0 | 364 | 17 |
+| balanca | nova | 968 | 562 | 0 | 389 | 17 |
+| troca | atual | 968 | 525 | 149 | 277 | 17 |
+| troca | nova | 968 | 431 | 8 | 512 | 17 |
+| saida | atual | 968 | 675 | 0 | 276 | 17 |
+| saida | nova | 968 | 594 | 0 | 357 | 17 |
+| deriva | atual | 968 | 582 | 0 | 369 | 17 |
+| deriva | nova | 968 | 646 | 0 | 305 | 17 |

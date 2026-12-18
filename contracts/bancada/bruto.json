@@ -1,0 +1,266 @@
+{
+  "$defs": {
+    "Leitor": {
+      "additionalProperties": false,
+      "description": "O cartão identifica a visita; a pulseira é o que a câmera acompanha.",
+      "properties": {
+        "tipo": {
+          "const": "leitor",
+          "title": "Tipo",
+          "type": "string"
+        },
+        "t_ms": {
+          "minimum": 0,
+          "title": "T Ms",
+          "type": "integer"
+        },
+        "ponto": {
+          "enum": [
+            "entrada",
+            "saida"
+          ],
+          "title": "Ponto",
+          "type": "string"
+        },
+        "cartao": {
+          "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+          "title": "Cartao",
+          "type": "string"
+        },
+        "pulseira": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Nula se a pulseira não foi lida",
+          "title": "Pulseira"
+        }
+      },
+      "required": [
+        "tipo",
+        "t_ms",
+        "ponto",
+        "cartao",
+        "pulseira"
+      ],
+      "title": "Leitor",
+      "type": "object"
+    },
+    "MarcaEmbalagem": {
+      "additionalProperties": false,
+      "properties": {
+        "codigo": {
+          "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+          "title": "Codigo",
+          "type": "string"
+        },
+        "zona": {
+          "enum": [
+            "A",
+            "B",
+            "M",
+            "padaria"
+          ],
+          "title": "Zona",
+          "type": "string"
+        },
+        "lugar": {
+          "enum": [
+            "prateleira",
+            "mao"
+          ],
+          "title": "Lugar",
+          "type": "string"
+        }
+      },
+      "required": [
+        "codigo",
+        "zona",
+        "lugar"
+      ],
+      "title": "MarcaEmbalagem",
+      "type": "object"
+    },
+    "MarcaPulseira": {
+      "additionalProperties": false,
+      "properties": {
+        "codigo": {
+          "pattern": "^[a-zA-Z0-9_-]{1,48}$",
+          "title": "Codigo",
+          "type": "string"
+        },
+        "zona": {
+          "enum": [
+            "A",
+            "B",
+            "M",
+            "padaria"
+          ],
+          "title": "Zona",
+          "type": "string"
+        }
+      },
+      "required": [
+        "codigo",
+        "zona"
+      ],
+      "title": "MarcaPulseira",
+      "type": "object"
+    },
+    "Operador": {
+      "additionalProperties": false,
+      "description": "marco: sinal visível que os anotadores também registram, para acertar os relógios.",
+      "properties": {
+        "tipo": {
+          "const": "operador",
+          "title": "Tipo",
+          "type": "string"
+        },
+        "t_ms": {
+          "minimum": 0,
+          "title": "T Ms",
+          "type": "integer"
+        },
+        "acao": {
+          "enum": [
+            "marco",
+            "referencia_inicio",
+            "referencia_fim"
+          ],
+          "title": "Acao",
+          "type": "string"
+        },
+        "zona": {
+          "anyOf": [
+            {
+              "enum": [
+                "A",
+                "B",
+                "M",
+                "padaria"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Zona"
+        }
+      },
+      "required": [
+        "tipo",
+        "t_ms",
+        "acao"
+      ],
+      "title": "Operador",
+      "type": "object"
+    },
+    "Peso": {
+      "additionalProperties": false,
+      "properties": {
+        "tipo": {
+          "const": "peso",
+          "title": "Tipo",
+          "type": "string"
+        },
+        "t_ms": {
+          "minimum": 0,
+          "title": "T Ms",
+          "type": "integer"
+        },
+        "zona": {
+          "enum": [
+            "A",
+            "B",
+            "M",
+            "padaria"
+          ],
+          "title": "Zona",
+          "type": "string"
+        },
+        "gramas": {
+          "maximum": 1000000,
+          "minimum": -1000000,
+          "title": "Gramas",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "tipo",
+        "t_ms",
+        "zona",
+        "gramas"
+      ],
+      "title": "Peso",
+      "type": "object"
+    },
+    "Quadro": {
+      "additionalProperties": false,
+      "properties": {
+        "tipo": {
+          "const": "quadro",
+          "title": "Tipo",
+          "type": "string"
+        },
+        "t_ms": {
+          "minimum": 0,
+          "title": "T Ms",
+          "type": "integer"
+        },
+        "embalagens": {
+          "items": {
+            "$ref": "#/$defs/MarcaEmbalagem"
+          },
+          "title": "Embalagens",
+          "type": "array"
+        },
+        "pulseiras": {
+          "items": {
+            "$ref": "#/$defs/MarcaPulseira"
+          },
+          "title": "Pulseiras",
+          "type": "array"
+        }
+      },
+      "required": [
+        "tipo",
+        "t_ms",
+        "embalagens",
+        "pulseiras"
+      ],
+      "title": "Quadro",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "leitor": "#/$defs/Leitor",
+      "operador": "#/$defs/Operador",
+      "peso": "#/$defs/Peso",
+      "quadro": "#/$defs/Quadro"
+    },
+    "propertyName": "tipo"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Peso"
+    },
+    {
+      "$ref": "#/$defs/Quadro"
+    },
+    {
+      "$ref": "#/$defs/Leitor"
+    },
+    {
+      "$ref": "#/$defs/Operador"
+    }
+  ],
+  "title": "Bruto"
+}

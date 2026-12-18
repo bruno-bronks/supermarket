@@ -35,11 +35,15 @@ def rf10(semente,n):
     return saida
 
 # Sementes da comparação entre as regras (D35). As de avaliação rodam uma vez por versão da regra.
-COMPARACAO=dict(ajuste=range(101,106),avaliacao=range(1101,1106))
+COMPARACAO=dict(ajuste=range(101,106),avaliacao=range(1201,1206))   # 1101 a 1105 já avaliaram a regra 1.0.0
 EXIGEM_GANHO=('identidade','combinado')
+# Aqui a regra atual quase não decide, por não conhecer os pesos: comparar erros não diria nada.
+SO_RELATADOS=('embalagem_combinado',)
 
 def criterio(nome,atual,nova):
     a,n=(x['indicadores']['erro_silencioso_por_mil'] for x in (atual,nova))
+    if nome in SO_RELATADOS:
+        return dict(exigido='só relatado',cumprido=None)
     if nome in EXIGEM_GANHO:
         return dict(exigido='menor, sem sobreposição dos intervalos',cumprido=n['ic95'][1]<a['ic95'][0])
     return dict(exigido='não maior',cumprido=n['numerador']<=a['numerador'])

@@ -93,7 +93,7 @@
       "type": "string"
     },
     "t_ms": {
-      "description": "Peso estável, no relógio da balança",
+      "description": "Variação de peso, no relógio da balança",
       "minimum": 0,
       "title": "T Ms",
       "type": "integer"

@@ -1,5 +1,5 @@
 # 14 • Contrato de S7
-**Situação: aprovado em 17/12/2026. S7A implementada** na API 0.6.0 (ADR-018), com provedor de login falso. S7B ainda não foi iniciada. Nenhum provedor real foi ligado, e nada foi comprado ou contratado.
+**Situação: aprovado em 17/12/2026. S7A implementada** na API 0.6.0 (ADR-018), com provedor de login falso. **Software da S7B implementado** com equipamento simulado (ADR-019). Nenhum provedor ou equipamento real foi ligado, nenhuma pessoa participou de ensaio, e nada foi comprado ou contratado.
 
 Requisito: S7 em [07-entregas.md](07-entregas.md) ("aprovação registrada de operação, privacidade e qualidade"), controles "antes do piloto" de [security.md](../security.md) e bancada proposta em [piloto.md](../piloto.md).
 
@@ -123,6 +123,39 @@ Proponho **60 repetições por situação**. Isso mostra se a regra falha de mod
 - Pulseira com número sorteado por sessão. A lista que liga nome a número fica em papel ou arquivo separado e é destruída ao fim do ensaio; o termo assinado segue o prazo definido pelo jurídico.
 - Mesmo sem gravação, filmar pessoas identificáveis é tratamento de dados pessoais sujeito à LGPD. Vou preparar **rascunhos** do termo, do aviso, do inventário de dados e do relatório de impacto. Eles precisam de revisão jurídica e do encarregado; não são parecer.
 
+### Detalhes definidos na implementação
+**Campanha** (`simulator/bancada/campanha.py`)
+- A tolerância sai das medidas: 5 g da balança mais três desvios de 6 embalagens. Com menos de 30 embalagens por produto, a campanha é recusada.
+- `calibrar` avisa quais quantidades a balança não consegue separar.
+- A campanha entra no hash da aprovação. Sem campanha real e dentro da validade, a bancada fica bloqueada.
+
+**Regra 1.1.0.** O peso padrão é pesado a cada 10 minutos, e uma pesagem vale por 30. Sem pesagem recente, o peso fica como foi lido. Avaliação única nas sementes 1201 a 1205, com 5.000 visitas por cenário; todos os critérios foram cumpridos:
+
+| Cenário | Erros silenciosos por mil, atual | nova | Revisão, atual | nova |
+|---|---|---|---|---|
+| `identidade` | 113,0 | 0,4 | 6,3% | 16,8% |
+| `combinado` | 43,4 | 10,8 | 74,7% | 59,7% |
+| `deriva` | 0 | 0 | 50,0% | 10,6% |
+| `embalagem`, com pesos que não são 500 e 1000 g | 0 | 0 | 93,5% | 10,6% |
+| `duas_pessoas` | 21,0 | 19,8 | 18,3% | 22,7% |
+| `ideal` | 0 | 0 | 6,3% | 10,6% |
+
+Em `duas_pessoas` os intervalos se sobrepõem: não há melhora demonstrada. Intervalos e demais cenários em [evidence/s7/regra-1.1.0](../../evidence/s7/regra-1.1.0/ensaios.md).
+
+**Captura** (`captura.py`)
+- Recebe só números e códigos: peso, marcadores lidos, leitores e avisos do operador. Nenhuma imagem chega a ela.
+- Sinal ausente vira campo nulo e a leitura vai para revisão. Uma embalagem que sumiu por mais de 1,5 s não gera movimento, porque o instante é desconhecido.
+- O cartão identifica a visita e nunca vai para a previsão. A pulseira é o rastro.
+- Equipamento real exige modo `piloto`, aprovações válidas e pasta fora do projeto. Mesmo com tudo isso, o comando recusa: não há modelo escolhido nem programa para lê-lo.
+
+**Anotação** (`anotar.py`, `conciliacao.py`)
+- Cada anotador usa um computador. O toque guarda o instante, e os detalhes são preenchidos depois.
+- Marcos em intervalos irregulares acertam os relógios. São necessários três em comum, com encaixe único.
+- A concordância é calculada antes das decisões e não muda com elas.
+- A previsão é recusada antes da conciliação, e a conciliação é recusada depois da previsão. Isso evita engano, não má-fé: quem tem acesso à pasta pode apagar arquivos.
+
+**Rascunhos** em [docs/bancada](../bancada/LEIA-ME.md). Enquanto houver um campo `[PREENCHER]`, a aprovação é recusada.
+
 ## Aceite
 | Ensaio | Resultado exigido |
 |---|---|
@@ -142,13 +175,13 @@ Proponho **60 repetições por situação**. Isso mostra se a regra falha de mod
 | Regressão | 131 testes Python, 124 de frontend e 10 de integração aprovados |
 
 ## Decisões que dependem de você
-| Pergunta | Recomendação | Trava |
-|---|---|---|
-| Qual provedor de login? | O que a equipe já usa, Google ou Microsoft | Só a ligação real |
-| Marcadores impressos na bancada (D41)? | Sim | S7B |
-| Ensaio sem gravação (D42)? | Sim | S7B |
-| Quem aprova operação, privacidade e qualidade? | Pessoas diferentes; qualidade, por quem não escreveu a regra | Execução de S7B |
-| Verba e local da bancada? | Começar com uma balança e uma câmera | Execução de S7B |
+| Pergunta | Recomendação | Trava | Resposta em 18/12/2026 |
+|---|---|---|---|
+| Qual provedor de login? | O que a equipe já usa, Google ou Microsoft | Só a ligação real | **Microsoft** (Entra ID). Falta registrar o aplicativo |
+| Marcadores impressos na bancada (D41)? | Sim | S7B | — |
+| Ensaio sem gravação (D42)? | Sim | S7B | — |
+| Quem aprova operação, privacidade e qualidade? | Pessoas diferentes; qualidade, por quem não escreveu a regra | Execução de S7B | — |
+| Verba e local da bancada? | Começar com uma balança e uma câmera | Execução de S7B | **Sem equipamento por ora.** O ensaio real fica parado |
 
 Se uma só pessoa acumular áreas, o sistema permitirá, mas mostrará isso no registro.
 
@@ -156,6 +189,9 @@ Se uma só pessoa acumular áreas, o sistema permitirá, mas mostrará isso no r
 - Marcadores facilitam a leitura. O resultado da bancada **não mede** reconhecimento de produto real nem acompanhamento de pessoas sem pulseira. Isso exigirá um modelo de visão, em decisão própria, antes de S7C.
 - SQLite continua, por ser uma máquina. PostgreSQL com isolamento por loja é condição para S7C.
 - Quem administra a máquina ainda pode alterar o banco. O registro de aprovações não é inviolável.
+- A câmera só conta pessoas com pulseira. Alguém sem ela ao lado da gôndola passa despercebido.
+- Os dois anotadores simulados e o equipamento simulado foram escritos por quem escreveu a captura. Os limites dela, como 25 g para detectar movimento e 3 s para assentar, precisam ser conferidos com equipamento real.
+- Dois anotadores podem deixar de ver a mesma ação. Ela aparece no resultado como leitura sem interação ou hipótese falsa.
 - Sem internet ninguém entra no modo `piloto` com provedor externo; sessões abertas seguem até expirar.
 
 ## Fora deste contrato

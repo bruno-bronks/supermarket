@@ -10,7 +10,8 @@ from simulator.bancada.__main__ import main
 from simulator.motor import Motor
 from simulator.porta import Porta
 from test_runs import Base,corpo
-from simulator.bancada.modelos import Anotacao,Entrada,Interacao,Observacao,Previsao,Saida
+from simulator.bancada.modelos import Anotacao,Bruto,Entrada,Interacao,Observacao,Previsao,Referencia,Registro,Saida
+from simulator.bancada.campanha import Campanha
 from simulator.bancada.previsor import prever
 from simulator.bancada.sensores import CENARIOS,FALHAS,anotar,observar,rastros
 
@@ -221,7 +222,7 @@ class Arquivos(unittest.TestCase):
         a,b,c=self.gerar('a'),self.gerar('b'),self.gerar('c',1002)
         for p in (a,b,c): self.comando('prever',p); self.comando('avaliar',p)
         nomes={x.name for x in a.iterdir()}
-        self.assertEqual(nomes,{'observacoes.jsonl','saidas.jsonl','previsoes.jsonl','regra.json','anotacao.jsonl','cenario.json','relatorio.json','relatorio.md'})
+        self.assertEqual(nomes,{'observacoes.jsonl','saidas.jsonl','referencias.jsonl','campanha.json','previsoes.jsonl','regra.json','anotacao.jsonl','cenario.json','relatorio.json','relatorio.md'})
         for n in nomes: self.assertEqual((a/n).read_bytes(),(b/n).read_bytes(),n)
         self.assertNotEqual((a/'previsoes.jsonl').read_bytes(),(c/'previsoes.jsonl').read_bytes())
 
@@ -266,7 +267,7 @@ class Arquivos(unittest.TestCase):
         self.assertEqual([relatorio.porcento(x) for x in (1,.9997,.5,.0003,0)],['100,0%','99,97%','50,0%','0,03%','0,0%'])
 
     def test_contratos(self):
-        for m in (Observacao,Anotacao,Previsao,Saida):
+        for m in (Observacao,Anotacao,Previsao,Saida,Campanha,Referencia,Bruto,Registro):
             self.assertEqual(json.loads(Path(f'contracts/bancada/{m.__name__.lower()}.json').read_text(encoding='utf8')),m.model_json_schema())
         self.assertFalse(set(etapas.AJUSTE)&set(etapas.AVALIACAO))
 

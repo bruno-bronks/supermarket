@@ -1,39 +1,35 @@
-"""Regra nova da fusão (D29 a D35). Chama shadow.assess, sem mudá-la, e só troca hipótese por revisão ou corrige o peso lido.
+"""Regra nova da fusão (D29 a D35). Chama shadow.assess e só troca hipótese por revisão ou corrige o peso lido.
 
 Só conhece observações e saídas. Nada aqui reatribui uma compra ou escreve em carrinho."""
-from collections import Counter,defaultdict,deque
-from math import gcd
-from statistics import median
-from shadow import LAYOUT,WEIGHT
-from .modelos import Observacao,Previsao,Saida
+from bisect import bisect_right
+from collections import Counter,defaultdict
+from .campanha import NOMINAL,UNIDADES,Campanha
+from .modelos import Observacao,Previsao,Referencia,Saida
 from .previsor import prever as regra_atual
 
-VERSAO='1.0.0'
+VERSAO='1.1.0'   # 1.0.0 estimava o ganho da balança por múltiplos de 500 g; 1.1.0 usa o peso padrão
 CORRECOES=('ganho','historico','saida')
-LEITURAS,MINIMO=15,5       # leituras anteriores da zona usadas no ganho, e o mínimo para corrigir
-BASE_G=gcd(*WEIGHT.values())
-FOLGA_G=60                 # acima disso a leitura não ensina o ganho
-TOLERANCIA_G=15            # a mesma de shadow.assess
 
 def revisar(p,motivo,quando=0):
     return p.model_copy(update=dict(status='revisao',motivos=p.motivos+[motivo],sku=None,acao=None,unidades=None,
                                     previsto_ms=max(p.previsto_ms,quando)))
 
-def corrigir_ganho(obs:list[Observacao]):
-    """G: divide o peso pela mediana do ganho nas leituras anteriores da mesma zona."""
-    anteriores=defaultdict(lambda:deque(maxlen=LEITURAS)); saida=[]
+def corrigir_ganho(obs:list[Observacao],referencias:list[Referencia],c:Campanha):
+    """G: divide o peso pelo ganho medido na última pesagem do peso padrão, na mesma zona e antes da leitura."""
+    por_zona=defaultdict(list)
+    for r in sorted(referencias,key=lambda r:r.t_ms):
+        por_zona[r.zona].append((r.t_ms,r.leitura_g/c.peso_padrao_g))
+    saida=[]
     for o in obs:
-        if o.delta_g:
-            h=anteriores[o.zona]
-            g=o.delta_g/(median(h) if len(h)>=MINIMO else 1)
-            n=round(abs(g)/BASE_G)
-            if n and o.estavel and abs(abs(g)-BASE_G*n)<FOLGA_G:
-                h.append(abs(o.delta_g)/(BASE_G*n))
-            o=o.model_copy(update=dict(delta_g=round(g)))
+        rs=por_zona[o.zona]
+        i=bisect_right(rs,(o.t_ms,float('inf')))
+        # Sem pesagem recente, o peso fica como foi lido.
+        if o.delta_g and i and o.t_ms-rs[i-1][0]<=c.validade_referencia_ms:
+            o=o.model_copy(update=dict(delta_g=round(o.delta_g/rs[i-1][1])))
         saida.append(o)
     return saida
 
-def conferir_historico(ps:list[Previsao],obs:list[Observacao]):
+def conferir_historico(ps:list[Previsao],obs:list[Observacao],c:Campanha=NOMINAL):
     """Q: a devolução precisa combinar com o que o rastro pegou. Uma revisão anterior deixa o histórico em dúvida."""
     peso={o.id:o.delta_g for o in obs}; tem,duvida,saida=Counter(),set(),[]
     for p in ps:
@@ -42,8 +38,8 @@ def conferir_historico(ps:list[Previsao],obs:list[Observacao]):
         elif p.acao=='pegar':
             tem[p.rastro,p.sku]+=p.unidades
         else:
-            outros=[s for s in WEIGHT if s not in LAYOUT[p.zona]
-                    and any(abs(abs(peso[p.id])-WEIGHT[s]*n)<=TOLERANCIA_G for n in range(1,7))]
+            outros=[s for s,g in c.pesos.items() if s not in c.zonas[p.zona]
+                    and any(abs(abs(peso[p.id])-g*n)<=c.tolerancia_g for n in UNIDADES)]
             if outros and (p.rastro in duvida or any(tem[p.rastro,s]>0 for s in outros)):
                 p=revisar(p,'peso de outro produto'); duvida.add(p.rastro)
             elif tem[p.rastro,p.sku]<p.unidades and p.rastro not in duvida:
@@ -76,7 +72,7 @@ def conferir_saida(ps:list[Previsao],saidas:list[Saida]):
         saida.append(p)
     return saida
 
-def prever(observacoes:list[Observacao],saidas:list[Saida]|None,correcoes=CORRECOES):
+def prever(observacoes:list[Observacao],saidas:list[Saida]|None,correcoes=CORRECOES,campanha=NOMINAL,referencias=()):
     if desconhecidas:=set(correcoes)-set(CORRECOES):
         raise ValueError(f"Correção desconhecida: {', '.join(sorted(desconhecidas))}")
     if 'saida' in correcoes and saidas is None:
@@ -85,10 +81,10 @@ def prever(observacoes:list[Observacao],saidas:list[Saida]|None,correcoes=CORREC
         raise ValueError('A correção do ganho da balança exige a conferência na saída: sozinha, ela aumenta os erros')
     obs=sorted(observacoes,key=lambda o:o.t_ms)
     if 'ganho' in correcoes:
-        obs=corrigir_ganho(obs)
-    ps=regra_atual(obs)
+        obs=corrigir_ganho(obs,referencias,campanha)
+    ps=regra_atual(obs,campanha.regra())
     if 'historico' in correcoes:
-        ps=conferir_historico(ps,obs)
+        ps=conferir_historico(ps,obs,campanha)
     if 'saida' in correcoes:
         ps=conferir_saida(ps,saidas)
     return ps

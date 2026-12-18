@@ -10,7 +10,7 @@ SKUS=('cafe','arroz')
 RESULTADOS=('certa','errada','abstencao','nao_detectada')
 CAMPOS=('visita','produto','acao','unidades')
 
-def parear(interacoes,previsoes):
+def parear(interacoes,previsoes,tolerancia=TOLERANCIA_MS):
     """Um para um, na mesma zona, do par mais próximo ao mais distante. Só usa zona e horário (D19)."""
     por_zona=defaultdict(list)
     for j,p in enumerate(previsoes):
@@ -22,10 +22,10 @@ def parear(interacoes,previsoes):
     for t,i in sorted((x.t_ms,i) for i,x in enumerate(interacoes)):
         z=interacoes[i].zona
         fila=por_zona[z]
-        while inicio[z]<len(fila) and fila[inicio[z]][0]<t-TOLERANCIA_MS:
+        while inicio[z]<len(fila) and fila[inicio[z]][0]<t-tolerancia:
             inicio[z]+=1
         for tp,j in fila[inicio[z]:]:
-            if tp>t+TOLERANCIA_MS:
+            if tp>t+tolerancia:
                 break
             pares.append((abs(tp-t),t,tp,i,j))
     de_i,de_j={},{}
@@ -34,7 +34,7 @@ def parear(interacoes,previsoes):
             de_i[i],de_j[j]=j,i
     return de_i,de_j
 
-def julgar(anotacao,previsoes):
+def julgar(anotacao,previsoes,tolerancia=TOLERANCIA_MS):
     """Classifica cada interação e acumula, por visita, o que o indicador por mil visitas precisa."""
     entradas=[x for x in anotacao if isinstance(x,Entrada)]
     interacoes=[x for x in anotacao if isinstance(x,Interacao)]
@@ -45,7 +45,7 @@ def julgar(anotacao,previsoes):
     if any(x.visita not in visitas for x in interacoes):
         raise ValueError('Interação de visita sem entrada na anotação')
     sem_visita=dict(erros=0,revisao=False,saldo=Counter())  # hipótese com rastro que não entrou
-    de_i,de_j=parear(interacoes,previsoes)
+    de_i,de_j=parear(interacoes,previsoes,tolerancia)
     sinal=lambda acao:1 if acao=='pegar' else -1
     casos=[]
     for i,x in enumerate(interacoes):

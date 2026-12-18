@@ -28,6 +28,7 @@ interface Documento {
   texto: string;
   documento: string;
   regra: string;
+  campanha: string | null;
 }
 const ESCOPOS = { bancada: 'Bancada', loja: 'Loja' };
 const CHAVES = Object.keys(AREAS) as Area[];
@@ -40,7 +41,7 @@ function lerEstado(v: unknown): Estado | null {
 }
 function lerDocumento(v: unknown): Documento | null {
   const x = v as Documento | null;
-  return x && typeof x.texto === 'string' && typeof x.documento === 'string' && typeof x.regra === 'string' ? x : null;
+  return x && typeof x.texto === 'string' && typeof x.documento === 'string' && typeof x.regra === 'string' && (x.campanha === null || typeof x.campanha === 'string') ? x : null;
 }
 
 export function PainelAprovacoes({ api, vinculo }: { api: RetailApi; vinculo: Vinculo }) {
@@ -50,7 +51,7 @@ export function PainelAprovacoes({ api, vinculo }: { api: RetailApi; vinculo: Vi
   return (
     <section className="panel" aria-labelledby="apr-title">
       <h2 id="apr-title">Aprovações</h2>
-      <p className="hint">Cada decisão é de uma pessoa e vale para a versão exata do documento e da regra de fusão. Nenhum programa aprova.</p>
+      <p className="hint">Cada decisão é de uma pessoa e vale para a versão exata do documento, da regra de fusão e da campanha de calibração. Nenhum programa aprova.</p>
       {q.erro && <p role="alert"><span aria-hidden="true">⚠</span> {q.erro}.</p>}
       {q.dados?.escopos.map((e) => (
         <div key={e.escopo} className="ac-escopo" data-testid={`escopo-${e.escopo}`}>
@@ -78,6 +79,7 @@ export function PainelAprovacoes({ api, vinculo }: { api: RetailApi; vinculo: Vi
                 ))}
               </ul>
               {e.mesma_pessoa && <p><span className="badge badge-warn"><span aria-hidden="true">!</span> Atenção</span> A mesma pessoa aprovou mais de uma área.</p>}
+              {!e.liberado && e.motivos.some((m) => m.startsWith('campanha')) && <p>Também falta: {e.motivos.filter((m) => m.startsWith('campanha')).join(', ')}.</p>}
               {lendo && <Leitura key={lendo} api={api} area={lendo} decide={minha === lendo} aoGravar={q.recarregar} />}
             </>
           )}
@@ -121,6 +123,9 @@ function Leitura({ api, area, decide, aoGravar }: { api: RetailApi; area: Area; 
     <div>
       <pre className="command ac-doc" tabIndex={0} aria-label={`Documento de ${AREAS[area]}`}>{d.texto}</pre>
       <p className="hint hash">Versão do documento: <code>{d.documento.slice(0, 16)}</code>. Regra de fusão: <code>{d.regra.slice(0, 16)}</code>.</p>
+      {d.campanha === null
+        ? <p><span className="badge badge-warn"><span aria-hidden="true">!</span> Atenção</span> Não há campanha de calibração válida. Quando ela for criada, a decisão precisará ser refeita.</p>
+        : <details><summary>Campanha de calibração</summary><pre className="command ac-doc" tabIndex={0} aria-label="Campanha de calibração">{d.campanha}</pre></details>}
       {decide ? (
         <form onSubmit={(e) => e.preventDefault()}>
           <label className="ac-lido"><input type="checkbox" checked={lido} onChange={(e) => setLido(e.currentTarget.checked)} /> Li esta versão do documento inteira.</label>

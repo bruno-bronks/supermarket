@@ -131,14 +131,16 @@ describe('acesso no piloto', () => {
   it('aprovador decide só na sua área, depois de ler, sobre a versão exibida', async () => {
     const pedidos = abrir('?modo=acesso', {
       ...sessao(piloto([V('v1', 'aprovador', 'privacidade')], 'v1')), 'GET /v1/approvals': () => Response.json(aprovacoes),
-      'GET /v1/approvals/documents/bancada/privacidade': () => Response.json({ texto: '<b>Termo</b> fictício', documento: 'a'.repeat(64), regra: 'b'.repeat(64) }),
-      'GET /v1/approvals/documents/bancada/operacao': () => Response.json({ texto: 'Roteiro', documento: 'c'.repeat(64), regra: 'b'.repeat(64) }),
+      'GET /v1/approvals/documents/bancada/privacidade': () => Response.json({ texto: '<b>Termo</b> fictício', documento: 'a'.repeat(64), regra: 'b'.repeat(64), campanha: '{"id": "c1"}' }),
+      'GET /v1/approvals/documents/bancada/operacao': () => Response.json({ texto: 'Roteiro', documento: 'c'.repeat(64), regra: 'b'.repeat(64), campanha: null }),
       'POST /v1/approvals': () => Response.json({ duplicado: false }),
     });
     fireEvent.click(await screen.findByRole('button', { name: 'Ler documento de Operação' }));
     await screen.findByText('Roteiro');
     expect(screen.queryByRole('button', { name: 'Aprovar' })).toBeNull();
+    await screen.findByText(/Não há campanha de calibração válida/);
     fireEvent.click(botao('Ler documento de Privacidade'));
+    await screen.findByText('{"id": "c1"}');
     expect((await screen.findByText('<b>Termo</b> fictício')).querySelector('b')).toBeNull(); // texto, nunca HTML
     expect(botao('Aprovar').disabled).toBe(true);
     fireEvent.change(screen.getByLabelText(/Justificativa/), { target: { value: 'Li e o descarte está definido.' } });

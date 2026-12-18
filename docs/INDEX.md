@@ -16,6 +16,7 @@
 - [12 • Contrato de S6](twin/12-contrato-s6.md)
 - [13 • Contrato da correção da fusão](twin/13-contrato-fusao.md)
 - [14 • Contrato de S7](twin/14-contrato-s7.md)
+- [Documentos da bancada, em rascunho](bancada/LEIA-ME.md)
 
 ## Laboratório e engenharia
 

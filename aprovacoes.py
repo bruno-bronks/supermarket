@@ -4,16 +4,19 @@ Cada decisão vale para uma versão exata do documento e da regra de fusão. Nad
 import argparse,hashlib,sys
 from collections import Counter
 from contextlib import closing
+from datetime import date
 from typing import Annotated,Literal
 from fastapi import APIRouter,Depends,HTTPException
-from pydantic import BaseModel,ConfigDict,Field
+from pydantic import BaseModel,ConfigDict,Field,ValidationError
 import acesso
 from acesso import AREAS,LOJAS,RAIZ,Area,ConfiguracaoInvalida,fora_do_projeto,identity,piloto,so_piloto,teste
 from domain import Name
+from simulator.bancada.campanha import Campanha
 
 ESCOPOS=('bancada','loja')
 Escopo=Literal['bancada','loja']
-REGRA=('shadow.py','simulator/bancada/previsor.py','simulator/bancada/fusao.py')
+REGRA=('shadow.py',*(f'simulator/bancada/{n}.py' for n in ('previsor','fusao','campanha','captura')))
+PREENCHER='[PREENCHER'   # marca dos rascunhos em docs/bancada/
 LIMITE_DOCUMENTO=200_000
 Resumo=Annotated[str,Field(pattern=r'^[0-9a-f]{64}$')]
 
@@ -37,11 +40,24 @@ def conectar():
             BEGIN SELECT RAISE(ABORT,'Aprovação não pode ser alterada'); END''')
     return con
 
+def ler_campanha():
+    """(texto, motivo de bloqueio). A campanha diz os pesos, as zonas e os equipamentos do ensaio."""
+    try:
+        texto=(fora_do_projeto('RETAIL_DOCUMENTOS')/'campanha.json').read_bytes().replace(b'\r\n',b'\n').decode('utf8')
+        c=Campanha.model_validate_json(texto)
+    except OSError:
+        return None,'campanha ausente'
+    except (UnicodeDecodeError,ValidationError):
+        return None,'campanha inválida'
+    return texto,'campanha simulada' if c.simulada else 'campanha vencida' if c.valida_ate<date.fromtimestamp(acesso.agora()) else None
+
 def resumo_regra():
+    """Hash do código da regra e da captura e da campanha: mudar qualquer um exige nova aprovação."""
     h=hashlib.sha256()
     for nome in REGRA:
         # O Git pode trocar o fim de linha; a regra continua a mesma.
         h.update(nome.encode()+b'\0'+(RAIZ/nome).read_bytes().replace(b'\r\n',b'\n')+b'\0')
+    h.update(b'campanha.json\0'+(ler_campanha()[0] or '').encode())
     return h.hexdigest()
 
 def ler_documento(escopo,area):
@@ -62,13 +78,15 @@ def situacao(con,loja,escopo):
         doc=ler_documento(escopo,area)
         x=con.execute('''SELECT a.*,p.nome FROM aprovacoes a LEFT JOIN pessoas p ON p.id=a.pessoa
             WHERE a.loja=? AND a.escopo=? AND a.area=? ORDER BY a.n DESC LIMIT 1''',(loja,escopo,area)).fetchone()
-        s=('documento ausente' if not doc else 'sem decisão' if not x else 'recusada' if x['decisao']=='recusar' else
+        s=('documento ausente' if not doc else 'documento incompleto' if PREENCHER in doc[0] else 'sem decisão' if not x else 'recusada' if x['decisao']=='recusar' else
            'documento alterado' if x['documento']!=doc[1] else 'regra alterada' if x['regra']!=regra else
            'vencida' if x['vence']<=t else 'provedor de teste' if x['teste'] or teste() else 'válida')
         areas[area]=dict(situacao=s,documento=doc and doc[1],
                          decisao=x and {k:x[k] for k in ('decisao','pessoa','nome','em','vence','justificativa')})
         if s!='válida':
             motivos.append(f'{area}: {s}')
+    if falta:=ler_campanha()[1]:
+        motivos.append(falta)
     if escopo=='loja':
         motivos.append('S7C ainda não tem contrato aprovado')
     quem=Counter(a['decisao']['pessoa'] for a in areas.values() if a['decisao'] and a['decisao']['decisao']=='aprovar')
@@ -96,7 +114,7 @@ def rotas_aprovacoes():
         doc=ler_documento(escopo,area)
         if not doc:
             raise HTTPException(404,'Documento ausente')
-        return dict(escopo=escopo,area=area,texto=doc[0],documento=doc[1],regra=resumo_regra())
+        return dict(escopo=escopo,area=area,texto=doc[0],documento=doc[1],regra=resumo_regra(),campanha=ler_campanha()[0])
 
     @api.post('')
     def decidir(d:Decisao,user=Depends(leitor)):
@@ -113,6 +131,8 @@ def rotas_aprovacoes():
                 doc=ler_documento(d.escopo,d.area)
                 if not doc or doc[1]!=d.documento or resumo_regra()!=d.regra:
                     raise HTTPException(409,'O documento ou a regra mudou. Leia a versão atual antes de decidir')
+                if d.decisao=='aprovar' and PREENCHER in doc[0]:
+                    raise HTTPException(409,'O documento ainda tem partes a preencher')
                 t=acesso.agora()
                 con.execute('''INSERT INTO aprovacoes(loja,id,escopo,area,decisao,pessoa,em,vence,documento,regra,justificativa,corpo,teste)
                     VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)''',(user[0],d.id,d.escopo,d.area,d.decisao,user.pessoa,t,t+86400*d.validade_dias,

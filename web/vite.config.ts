@@ -39,6 +39,7 @@ export default defineConfig({
     maxWorkers: 1,
     teardownTimeout: 30000,
     testTimeout: 30000,
+    setupFiles: ['src/test-setup.ts'],
     include: ['src/**/*.test.{ts,tsx}'],
   },
 });

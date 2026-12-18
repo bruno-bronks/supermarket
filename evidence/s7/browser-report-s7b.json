@@ -1,0 +1,27 @@
+{
+ "erros": [],
+ "externos": [],
+ "abertos": 2,
+ "abertosDepoisDeRecarregar": 2,
+ "vazioNaoGrava": true,
+ "cartaoInvalido": true,
+ "abertosNoFim": 0,
+ "rolagemHorizontal": false,
+ "alvoMinimoPx": 44,
+ "errosAntesDaQueda": 0,
+ "formularioMantido": true,
+ "arquivo": [
+  {
+   "tipo": "marco"
+  },
+  {
+   "tipo": "interacao",
+   "zona": "A",
+   "cartao": "C03",
+   "unidades": 2
+  },
+  {
+   "tipo": "anular"
+  }
+ ]
+}

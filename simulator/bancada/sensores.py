@@ -1,14 +1,16 @@
 """Câmera, balança e relógio virtuais. Os valores de erro são hipóteses, não medidas de equipamento (D21).
 
 Cada falha usa gerador próprio por interação: ligar uma não altera os sorteios das outras."""
-from math import pi,sin
-from shadow import WEIGHT
+from math import pi,sin,sqrt
+from shadow import LAYOUT,WEIGHT
 from ..motor import gerador
 from .fisica import ANDAR_MS
-from .modelos import Entrada,Interacao,Observacao,Saida
+from .modelos import Entrada,Interacao,Observacao,Referencia,Saida
 
 JANELA_BALANCA_MS=1000   # interações mais próximas que isso viram uma só variação de peso
 PERIODO_DERIVA_MS=6*3600*1000
+INTERVALO_REFERENCIA_MS=600000   # alguém coloca o peso padrão em cada balança a cada 10 minutos
+LEITURAS_REFERENCIA=10           # com o peso parado, a leitura é a média destas
 
 # Situações físicas mudam o que acontece; falhas mudam só o que os sensores informam.
 SITUACOES={'duas_pessoas':dict(duas_pessoas=.3),'prateleira_errada':dict(prateleira_errada=.5)}
@@ -31,7 +33,10 @@ CENARIOS=dict(
     duas_pessoas=_c(['duas_pessoas'],['contagem']),   # não contar alguém só importa com duas pessoas
     prateleira_errada=_c(['prateleira_errada']),
     prateleira_confusao=_c(['prateleira_errada'],['confusao']),
-    combinado=_c(SITUACOES,FALHAS))
+    combinado=_c(SITUACOES,FALHAS),
+    # Embalagens que não são múltiplos de 500 g: a regra atual só conhece os pesos fictícios de shadow.py.
+    embalagem=_c()|dict(campanha='ficticia'),
+    embalagem_combinado=_c(SITUACOES,FALHAS)|dict(campanha='ficticia'))
 
 def rastros(semente,visitas):
     """Número anônimo, em ordem embaralhada para não lembrar o número da visita."""
@@ -81,7 +86,19 @@ def sair(semente,verdade,falhas):
         saida.append(Saida(t_ms=t,rastro_entrada=inicial[v],rastro_saida=None if falhou else atual[v]))
     return saida
 
-def observar(semente,verdade,falhas):
+def _deriva(semente,falhas,zona,t):
+    f=falhas.get('deriva')
+    return 1+f['amplitude']*sin(2*pi*(t/PERIODO_DERIVA_MS+gerador(semente,f'deriva:{zona}').random())) if f else 1
+
+def referir(semente,verdade,falhas,campanha):
+    """Pesagens do peso padrão, com a mesma deriva e o mesmo ruído da balança."""
+    fim=max((x['t_ms'] for x in verdade['interacoes']),default=0)
+    sigma=falhas.get('ruido',{}).get('desvio_padrao_g',0)/sqrt(LEITURAS_REFERENCIA)
+    return [Referencia(t_ms=t,zona=z,leitura_g=round(campanha.peso_padrao_g*_deriva(semente,falhas,z,t)
+                                                    +gerador(semente,f'referencia:{z}:{t}').gauss(0,sigma)))
+            for t in range(0,fim+1,INTERVALO_REFERENCIA_MS) for z in LAYOUT if LAYOUT[z]]
+
+def observar(semente,verdade,falhas,campanha=None):
     """Devolve as observações em ordem de instante. A verdade não sai daqui."""
     atual=rastros(semente,[x['visita'] for x in verdade['entradas']])
     trocas=_trocas(semente,verdade,falhas)
@@ -121,11 +138,14 @@ def observar(semente,verdade,falhas):
             elif u<f['total']+f['parcial']:
                 oclusao=True
         # Balança: soma tudo o que mudou na janela.
-        delta=sum((-1 if i['acao']=='pegar' else 1)*i['unidades']*WEIGHT[i['sku']] for _,i in janela)
+        pesos=campanha.pesos if campanha else WEIGHT
+        delta=sum((-1 if i['acao']=='pegar' else 1)*i['unidades']*pesos[i['sku']] for _,i in janela)
+        if campanha:
+            r=rng('embalagem')
+            delta+=sum(r.gauss(0,campanha.produtos[i['sku']].desvio_padrao_g*sqrt(i['unidades'])) for _,i in janela)
         estavel=True
-        if f:=falhas.get('deriva'):
-            fase=gerador(semente,f"deriva:{x['zona']}").random()
-            delta*=1+f['amplitude']*sin(2*pi*(t/PERIODO_DERIVA_MS+fase))
+        if 'deriva' in falhas:
+            delta*=_deriva(semente,falhas,x['zona'],t)
         if f:=falhas.get('ruido'):
             r=rng('ruido'); g,u=r.gauss(0,f['desvio_padrao_g']),r.random()
             delta+=g

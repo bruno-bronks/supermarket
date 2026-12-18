@@ -5,8 +5,9 @@ from unittest.mock import patch
 from shadow import WEIGHT
 from simulator.bancada import ensaios,etapas,fisica,fusao,relatorio
 from simulator.bancada.__main__ import main
+from simulator.bancada.campanha import NOMINAL
 from simulator.bancada.avaliador import julgar,resumir
-from simulator.bancada.modelos import Observacao,Saida
+from simulator.bancada.modelos import Observacao,Referencia,Saida
 from simulator.bancada.previsor import prever as atual
 from simulator.bancada.sensores import CENARIOS,FALHAS,anotar,observar,rastros,sair
 
@@ -90,25 +91,32 @@ class NaSaida(unittest.TestCase):
         self.assertNotIn('V1',''.join(s.model_dump_json() for s in sair(1,v,{})))
 
 class Ganho(unittest.TestCase):
-    def serie(self,k,n=12): return [obs(i,'A',f'r{i}','pegar','cafe',delta=-round(1000*k)) for i in range(n)]
+    """Peso padrão de 2000 g, válido por 30 minutos."""
+    def ref(self,t,k,zona='A'): return Referencia(t_ms=t,zona=zona,leitura_g=round(2000*k))
+    def pesos(self,o,*r): return [x.delta_g for x in fusao.corrigir_ganho(o,list(r),NOMINAL)]
 
-    def test_corrige_depois_de_cinco_leituras(self):
-        o=self.serie(1.03); ps=atual(fusao.corrigir_ganho(o))
-        self.assertEqual([p.status for p in ps],['revisao']*5+['hipotese']*7)
+    def test_corrige_pela_ultima_pesagem(self):
+        o=[obs(t,'A','a','pegar','cafe',delta=-1030) for t in (10,20,30)]
         self.assertEqual({p.status for p in atual(o)},{'revisao'})
+        # A leitura 10 vem antes da primeira pesagem e fica como está.
+        self.assertEqual(self.pesos(o,self.ref(15,1.03),self.ref(25,1.0)),[-1030,-1000,-1030])
         # Cada zona tem a própria balança.
-        b=obs(99,'B','z','pegar','arroz'); self.assertEqual(fusao.corrigir_ganho(o+[b])[-1].delta_g,-1000)
+        self.assertEqual(self.pesos(o,self.ref(5,1.03,'B')),[-1030]*3)
+
+    def test_pesagem_vencida_nao_corrige(self):
+        v=NOMINAL.validade_referencia_ms
+        o=[obs(t,'A','a','pegar','cafe',delta=-1030) for t in (v,v+1)]
+        self.assertEqual(self.pesos(o,self.ref(0,1.03)),[-1000,-1030])
 
     def test_so_usa_o_passado(self):
-        o=self.serie(1.02); base=fusao.corrigir_ganho(o)
-        for corte in range(1,12):
-            outro=o[:corte]+[x.model_copy(update=dict(delta_g=-940)) for x in o[corte:]]
-            self.assertEqual(fusao.corrigir_ganho(outro)[:corte],base[:corte])
+        o=[obs(10,'A','a','pegar','cafe',delta=-1030)]
+        base=self.pesos(o,self.ref(5,1.03))
+        self.assertEqual(self.pesos(o,self.ref(5,1.03),self.ref(11,1.5)),base)
+        self.assertEqual(self.pesos(o,self.ref(11,1.03)),[-1030])
 
-    def test_leitura_estranha_nao_ensina(self):
-        ruins=[obs(i,'A','r','pegar','cafe',delta=d,estavel=e) for i,(d,e) in enumerate([(-750,True),(-1030,False),(0,True),(None,True)]*5)]
-        ruins=[x.model_copy(update=dict(delta_g=None)) if i%4==3 else x for i,x in enumerate(ruins)]
-        self.assertEqual(fusao.corrigir_ganho(ruins+[obs(99,'A','r','pegar','cafe')])[-1].delta_g,-500)
+    def test_sem_peso_continua_sem_peso(self):
+        o=[obs(10,'A','a','pegar','cafe').model_copy(update=dict(delta_g=None))]
+        self.assertEqual(self.pesos(o,self.ref(5,1.03)),[None])
 
     def test_exige_a_saida(self):
         with self.assertRaisesRegex(ValueError,'exige a conferência na saída'): fusao.prever([],[],['ganho','historico'])
@@ -166,7 +174,7 @@ class Comandos(unittest.TestCase):
 
     def test_comparacao(self):
         self.assertTrue(all(s in etapas.AJUSTE for s in ensaios.COMPARACAO['ajuste']))
-        self.assertTrue(all(s in etapas.AVALIACAO and s>1005 for s in ensaios.COMPARACAO['avaliacao']))
+        self.assertTrue(all(s in etapas.AVALIACAO and s>1105 for s in ensaios.COMPARACAO['avaliacao']))
         with patch('httpx.Client',side_effect=AssertionError('bancada não chama a API')):
             d=ensaios.comparar('ajuste',30,self.d)
         self.assertEqual(set(d['cenarios']),set(CENARIOS)); texto=relatorio.comparacao(d)

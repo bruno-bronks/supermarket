@@ -1,0 +1,34 @@
+{
+  "additionalProperties": false,
+  "description": "Pesagem do peso padrão, de massa conhecida, durante o ensaio.",
+  "properties": {
+    "t_ms": {
+      "minimum": 0,
+      "title": "T Ms",
+      "type": "integer"
+    },
+    "zona": {
+      "enum": [
+        "A",
+        "B",
+        "M",
+        "padaria"
+      ],
+      "title": "Zona",
+      "type": "string"
+    },
+    "leitura_g": {
+      "maximum": 40000,
+      "minimum": 1,
+      "title": "Leitura G",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "t_ms",
+    "zona",
+    "leitura_g"
+  ],
+  "title": "Referencia",
+  "type": "object"
+}
