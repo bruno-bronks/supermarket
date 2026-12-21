@@ -219,3 +219,12 @@ Requisito: segunda parte de S7. Contrato em docs/twin/14-contrato-s7.md, decisã
 **Para o ensaio real faltam** (em 18/12/2026 não há equipamento, e o login escolhido é Microsoft): escolher e cotar uma balança e uma câmera, escrever o programa que lê cada uma, registrar o aplicativo no Microsoft Entra e ligar o login, preencher e aprovar os três documentos e criar a campanha.
 
 **Executar localmente.** Comandos em docs/operations.md, seção “Bancada com equipamento simulado”.
+
+## Preparação do login Microsoft • 18/12/2026
+Requisito: decisão de usar Microsoft Entra, registrada no contrato da S7. **O Microsoft não foi contatado.** Nada foi registrado no portal, e nenhuma conta real entrou.
+
+**Mudanças.** `acesso.py` recusa emissor genérico do Microsoft (`common`, `organizations`, `consumers` ou nome do domínio), mostra o nome de usuário quando o token não traz e-mail e ganhou `python -m acesso conferir`, que lista o que falta sem imprimir o segredo; com `--provedor`, consulta o emissor e as chaves pela internet. Guia em docs/login-microsoft.md.
+
+**Comandos e resultados.** `python -m unittest test_acesso` → 33 testes OK (30 anteriores e 3 novos), inclusive um token no formato do Entra, sem e-mail e sem `azp`. O formato foi reproduzido pelo provedor falso, não obtido do Microsoft.
+
+**Falta.** O registro no portal, feito pelo administrador do Entra, e uma autorização para o primeiro login real. A forma exata dos menus e se o portal aceita `127.0.0.1` como retorno só serão confirmadas no registro.

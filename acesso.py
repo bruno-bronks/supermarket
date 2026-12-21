@@ -2,7 +2,7 @@
 
 laboratorio: chaves públicas, dados sintéticos, como sempre. piloto: só login, banco próprio, só nesta máquina.
 O provedor diz quem é a pessoa; loja e papel vêm da tabela vinculos (D37)."""
-import argparse,base64,hashlib,hmac,os,secrets,sqlite3,sys,time
+import argparse,base64,hashlib,hmac,os,re,secrets,sqlite3,sys,time
 from contextlib import closing
 from pathlib import Path
 from typing import Literal
@@ -25,6 +25,8 @@ COOKIE,COOKIE_LOGIN='__Host-sessao','__Host-login'
 OCIOSA_S,TOTAL_S,LOGIN_S=30*60,8*3600,600
 PENDENTE_S=7*86400       # quem entrou e nunca recebeu vínculo é apagado
 MARCA=0x52535031         # application_id do banco de piloto
+MICROSOFT='login.microsoftonline.com'
+LOCATARIO=re.compile(r'/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/v2\.0')
 
 class ConfiguracaoInvalida(Exception):
     """Impede a API de iniciar ou o banco de ser aberto."""
@@ -66,6 +68,9 @@ def configuracao():
     e,o=urlsplit(c['emissor']),urlsplit(c['origem'])
     if e.scheme!='https' and not (teste() and e.scheme=='http' and local(e.hostname)):
         raise ConfiguracaoInvalida('OIDC_EMISSOR deve usar https. Provedor local de teste exige RETAIL_PROVEDOR_TESTE=1')
+    if e.hostname==MICROSOFT and not LOCATARIO.fullmatch(e.path):
+        # common, organizations e o nome do domínio devolvem outro emissor no token: o login seria sempre recusado.
+        raise ConfiguracaoInvalida('No Microsoft Entra, OIDC_EMISSOR é https://login.microsoftonline.com/<ID do locatário>/v2.0, com o ID numérico')
     if o.scheme not in ('http','https') or not local(o.hostname) or c['origem']!=f'{o.scheme}://{o.netloc}':
         raise ConfiguracaoInvalida('RETAIL_ORIGEM deve ser um endereço desta máquina, como http://127.0.0.1:5173')
     return c
@@ -362,7 +367,7 @@ def rotas_acesso():
             pessoa=p['id'] if p else 'p-'+secrets.token_hex(6)
             con.execute('''INSERT INTO pessoas VALUES(?,?,?,?,?,?)
                 ON CONFLICT(id) DO UPDATE SET nome=excluded.nome,email=excluded.email,vista=excluded.vista''',
-                        (pessoa,c['emissor'],d['sub'],texto('name'),texto('email'),t))
+                        (pessoa,c['emissor'],d['sub'],texto('name'),texto('email') or texto('preferred_username'),t))  # o Entra pode não mandar e-mail
             con.execute('DELETE FROM sessoes WHERE hash=?',(resumo(request.cookies.get(COOKIE,'')),))
             ativos=con.execute('SELECT id FROM vinculos WHERE pessoa=? AND retirado IS NULL',(pessoa,)).fetchall()
             con.execute('INSERT INTO sessoes VALUES(?,?,?,?,?)',(resumo(token),pessoa,ativos[0]['id'] if len(ativos)==1 else None,t,t))
@@ -430,6 +435,39 @@ def rotas_acesso():
 
     return api
 
+def conferir(provedor=False):
+    """O que falta para o modo piloto. Nunca imprime o segredo, só se ele existe."""
+    try:
+        if not piloto():
+            raise ConfiguracaoInvalida('Defina RETAIL_MODO=piloto')
+        c=configuracao()
+        for v in ('RETAIL_DB','RETAIL_DOCUMENTOS'):
+            fora_do_projeto(v)
+    except ConfiguracaoInvalida as e:
+        sys.exit(f'Configuração incompleta: {e}')
+    avisos=[]
+    if teste():
+        avisos.append('RETAIL_PROVEDOR_TESTE=1: nenhuma aprovação libera a bancada')
+    if not c['segredo']:
+        avisos.append('OIDC_SEGREDO vazio. O Microsoft Entra exige o segredo em aplicativo Web')
+    print('Emissor:',c['emissor'])
+    print('Aplicativo:',c['cliente'])
+    print('Segredo:','definido' if c['segredo'] else 'ausente')
+    print('Endereço de retorno a registrar no provedor:',c['origem']+'/v1/auth/callback')
+    if provedor:
+        try:
+            with cliente_http() as http:
+                d=descobrir(http,c)
+                chaves=_json(http.get(d['jwks_uri'])).get('keys')
+            if not isinstance(chaves,list) or not chaves:
+                raise Recusa('provedor')
+            print(f'Provedor respondeu: emissor confere, {len(chaves)} chaves de assinatura')
+        except (Recusa,httpx.HTTPError,ValueError):
+            sys.exit('O provedor não respondeu como esperado. Confira OIDC_EMISSOR e a conexão')
+    for x in avisos:
+        print('Aviso:',x)
+    print('Pronto' if not avisos else 'Pronto para teste, não para aprovar')
+
 # Comandos de quem administra a máquina: o primeiro vínculo não pode vir de uma tela.
 
 def main(argv=None):
@@ -443,8 +481,12 @@ def main(argv=None):
     v.add_argument('--area',choices=AREAS)
     sub.add_parser('retirar',help='retira um vínculo').add_argument('vinculo')
     sub.add_parser('excluir',help='apaga nome, e-mail e acesso; o histórico fica só com o código').add_argument('pessoa')
+    sub.add_parser('conferir',help='confere a configuração sem mostrar o segredo').add_argument(
+        '--provedor',action='store_true',help='também consulta o provedor pela internet')
     a=a.parse_args(argv)
     sys.stdout.reconfigure(encoding='utf8') if hasattr(sys.stdout,'reconfigure') else None
+    if a.comando=='conferir':
+        return conferir(a.provedor)
     try:
         if not piloto():
             raise ConfiguracaoInvalida('Defina RETAIL_MODO=piloto')

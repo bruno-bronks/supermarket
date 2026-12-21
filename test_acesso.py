@@ -136,6 +136,31 @@ class Modos(Piloto):
             for rota in ('/v1/access','/v1/approvals'): self.assertIn(laboratorio.get(rota,headers=headers('rio-gestor')).status_code,(403,409))
             self.assertEqual(laboratorio.get('/v1/auth/login',follow_redirects=False).status_code,409)
 
+class Configuracao(Piloto):
+    def comando(self,*a):
+        with redirect_stdout(io.StringIO()) as s: acesso.main(['conferir',*a])
+        return s.getvalue()
+
+    def test_emissor_do_microsoft(self):
+        guid='0f8fad5b-d9cb-469f-a165-70867728950e'
+        for ruim in ('common','organizations','consumers','empresa.onmicrosoft.com',f'{guid}',f'{guid}/v2.0/x'):
+            self.ambiente(OIDC_EMISSOR=f'https://login.microsoftonline.com/{ruim}')
+            with self.assertRaisesRegex(acesso.ConfiguracaoInvalida,'ID do locatário'): acesso.configuracao()
+        self.ambiente(OIDC_EMISSOR=f'https://login.microsoftonline.com/{guid}/v2.0'); acesso.configuracao()
+        self.ambiente(OIDC_EMISSOR=f'https://login.microsoftonline.com/common/v2.0')
+        with self.assertRaisesRegex(SystemExit,'Configuração incompleta'): self.comando()
+
+    def test_conferir_sem_mostrar_segredo(self):
+        s=self.comando(); self.assertNotIn('s3',s.replace('/v1','')); self.assertIn('Segredo: definido',s)
+        self.assertIn(f'{ORIGEM}/v1/auth/callback',s); self.assertTrue(s.strip().endswith('Pronto'))
+        self.assertIn('Provedor respondeu: emissor confere, 1 chaves',self.comando('--provedor'))
+        self.ambiente(OIDC_SEGREDO='',RETAIL_PROVEDOR_TESTE='1'); s=self.comando()
+        self.assertIn('Segredo: ausente',s); self.assertIn('nenhuma aprovação libera',s); self.assertIn('não para aprovar',s)
+        with patch.object(acesso,'cliente_http',lambda:httpx.Client(transport=httpx.MockTransport(lambda r:httpx.Response(500)))):
+            with self.assertRaisesRegex(SystemExit,'não respondeu'): self.comando('--provedor')
+        self.ambiente(RETAIL_MODO='laboratorio')
+        with self.assertRaisesRegex(SystemExit,'RETAIL_MODO=piloto'): self.comando()
+
 class Login(Piloto):
     def test_sessao(self):
         n=self.navegador(); self.assertEqual(self.eu(n),dict(modo='piloto',teste=False,autenticado=False))
@@ -181,6 +206,12 @@ class Login(Piloto):
         n=self.navegador(cookies=dict(a.cookies)); r=n.get(volta); self.assertIn('erro=expirado',r.headers['location'])
         c=self.navegador(); volta=self.ida(c,'ana')
         with patch.object(acesso,'agora',lambda:int(time.time())+601): self.recusado('expirado',c,volta)
+
+    def test_token_do_microsoft(self):
+        """Como o Entra envia: sem e-mail, com tid, oid e preferred_username, sem azp."""
+        self.provedor(adulterar=lambda c:{k:v for k,v in c.items() if k!='email'}|dict(ver='2.0',tid='t1',oid='o1',preferred_username='ana@empresa.invalid'))
+        n=self.navegador(); n.get(self.ida(n,'ana'))
+        self.assertEqual(self.eu(n)['pessoa']['email'],'ana@empresa.invalid')
 
     def test_cancelado_e_provedor_fora(self):
         n=self.navegador(); estado=parse_qs(urlsplit(self.ida(n,'ana')).query)['state'][0]

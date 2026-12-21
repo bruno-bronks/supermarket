@@ -82,6 +82,7 @@ Rotas novas, sem mudar as anteriores (API 0.6.0): `/v1/auth/*` para entrar, sair
 - Retirar o vínculo de quem aprovou não anula o que a pessoa já aprovou; outra decisão da mesma área substitui.
 - No esquema da API, o cabeçalho `X-Demo-Key` passou a opcional, porque no modo `piloto` ele é proibido. No modo `laboratorio`, a ausência continua respondendo 422.
 - Sem `edge`, o modo `piloto` ainda não recebe execuções: as telas de operação abrem vazias.
+- Provedor escolhido em 18/12/2026: Microsoft Entra, um locatário, com atribuição obrigatória. Emissor genérico (`common`) é recusado ao iniciar. Sem e-mail no token, a tela mostra o nome de usuário. Passo a passo em [login-microsoft.md](../login-microsoft.md); `python -m acesso conferir` confere a configuração.
 
 ## S7B • Bancada
 ### Equipamentos
