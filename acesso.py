@@ -25,6 +25,7 @@ COOKIE,COOKIE_LOGIN='__Host-sessao','__Host-login'
 OCIOSA_S,TOTAL_S,LOGIN_S=30*60,8*3600,600
 PENDENTE_S=7*86400       # quem entrou e nunca recebeu vínculo é apagado
 MARCA=0x52535031         # application_id do banco de piloto
+GOOGLE='https://accounts.google.com'
 MICROSOFT='login.microsoftonline.com'
 LOCATARIO=re.compile(r'/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/v2\.0')
 
@@ -71,6 +72,8 @@ def configuracao():
     if e.hostname==MICROSOFT and not LOCATARIO.fullmatch(e.path):
         # common, organizations e o nome do domínio devolvem outro emissor no token: o login seria sempre recusado.
         raise ConfiguracaoInvalida('No Microsoft Entra, OIDC_EMISSOR é https://login.microsoftonline.com/<ID do locatário>/v2.0, com o ID numérico')
+    if e.hostname=='accounts.google.com' and c['emissor']!=GOOGLE:
+        raise ConfiguracaoInvalida(f'No Google, OIDC_EMISSOR é exatamente {GOOGLE}, sem barra no fim')
     if o.scheme not in ('http','https') or not local(o.hostname) or c['origem']!=f'{o.scheme}://{o.netloc}':
         raise ConfiguracaoInvalida('RETAIL_ORIGEM deve ser um endereço desta máquina, como http://127.0.0.1:5173')
     return c
@@ -158,7 +161,9 @@ def validar(token,chaves,c,nonce):
         candidatas=[k for k in jwt.PyJWKSet.from_dict(chaves).keys if k.key_id==kid]
         if len(candidatas)!=1:
             raise Recusa('token')
-        d=jwt.decode(token,candidatas[0],algorithms=['RS256','ES256'],audience=c['cliente'],issuer=c['emissor'],leeway=60,
+        # O Google documenta as duas formas do próprio emissor. A pessoa é gravada sempre com a configurada.
+        emissores=[GOOGLE,'accounts.google.com'] if c['emissor']==GOOGLE else [c['emissor']]
+        d=jwt.decode(token,candidatas[0],algorithms=['RS256','ES256'],audience=c['cliente'],issuer=emissores,leeway=60,
                      options=dict(require=['exp','iat','iss','aud','sub','nonce']))
     except jwt.PyJWTError:
         raise Recusa('token') from None
@@ -361,13 +366,15 @@ def rotas_acesso():
             return r
         token,t=secrets.token_urlsafe(32),agora()
         texto=lambda k:str(d.get(k) or '')[:200]
+        # Quem dá o vínculo reconhece a pessoa pelo e-mail: o que o provedor diz não ter verificado não aparece.
+        email='' if d.get('email_verified') in (False,'false') else texto('email') or texto('preferred_username')  # o Entra pode não mandar e-mail
         with closing(conectar()) as con,con:
             con.execute('BEGIN IMMEDIATE')
             p=con.execute('SELECT id FROM pessoas WHERE emissor=? AND sub=?',(c['emissor'],d['sub'])).fetchone()
             pessoa=p['id'] if p else 'p-'+secrets.token_hex(6)
             con.execute('''INSERT INTO pessoas VALUES(?,?,?,?,?,?)
                 ON CONFLICT(id) DO UPDATE SET nome=excluded.nome,email=excluded.email,vista=excluded.vista''',
-                        (pessoa,c['emissor'],d['sub'],texto('name'),texto('email') or texto('preferred_username'),t))  # o Entra pode não mandar e-mail
+                        (pessoa,c['emissor'],d['sub'],texto('name'),email,t))
             con.execute('DELETE FROM sessoes WHERE hash=?',(resumo(request.cookies.get(COOKIE,'')),))
             ativos=con.execute('SELECT id FROM vinculos WHERE pessoa=? AND retirado IS NULL',(pessoa,)).fetchall()
             con.execute('INSERT INTO sessoes VALUES(?,?,?,?,?)',(resumo(token),pessoa,ativos[0]['id'] if len(ativos)==1 else None,t,t))
@@ -449,7 +456,7 @@ def conferir(provedor=False):
     if teste():
         avisos.append('RETAIL_PROVEDOR_TESTE=1: nenhuma aprovação libera a bancada')
     if not c['segredo']:
-        avisos.append('OIDC_SEGREDO vazio. O Microsoft Entra exige o segredo em aplicativo Web')
+        avisos.append('OIDC_SEGREDO vazio. Google e Microsoft Entra exigem o segredo em aplicativo Web')
     print('Emissor:',c['emissor'])
     print('Aplicativo:',c['cliente'])
     print('Segredo:','definido' if c['segredo'] else 'ausente')

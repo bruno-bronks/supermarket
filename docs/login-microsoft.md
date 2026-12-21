@@ -1,4 +1,6 @@
 # Login com Microsoft Entra
+> Alternativa. Desde 21/12/2026, o provedor escolhido é o [Google](login-google.md). Use esta página se uma empresa com Microsoft Entra adotar o piloto.
+
 Passo a passo para trocar o provedor falso pelo login da empresa. Quem faz o registro precisa de acesso administrativo ao Microsoft Entra da organização. Nenhum valor desta página vai para o repositório, que é público.
 
 O RetailSense só recebe do Microsoft **quem é a pessoa**. Loja e papel continuam definidos aqui, pelo vínculo (D37). Entrar com uma conta da empresa, sem vínculo, não dá acesso a nada.

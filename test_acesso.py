@@ -150,6 +150,12 @@ class Configuracao(Piloto):
         self.ambiente(OIDC_EMISSOR=f'https://login.microsoftonline.com/common/v2.0')
         with self.assertRaisesRegex(SystemExit,'Configuração incompleta'): self.comando()
 
+    def test_emissor_do_google(self):
+        for ruim in ('https://accounts.google.com/','https://accounts.google.com/o/oauth2/v2/auth'):
+            self.ambiente(OIDC_EMISSOR=ruim)
+            with self.assertRaisesRegex(acesso.ConfiguracaoInvalida,'sem barra no fim'): acesso.configuracao()
+        self.ambiente(OIDC_EMISSOR=acesso.GOOGLE); acesso.configuracao()
+
     def test_conferir_sem_mostrar_segredo(self):
         s=self.comando(); self.assertNotIn('s3',s.replace('/v1','')); self.assertIn('Segredo: definido',s)
         self.assertIn(f'{ORIGEM}/v1/auth/callback',s); self.assertTrue(s.strip().endswith('Pronto'))
@@ -212,6 +218,26 @@ class Login(Piloto):
         self.provedor(adulterar=lambda c:{k:v for k,v in c.items() if k!='email'}|dict(ver='2.0',tid='t1',oid='o1',preferred_username='ana@empresa.invalid'))
         n=self.navegador(); n.get(self.ida(n,'ana'))
         self.assertEqual(self.eu(n)['pessoa']['email'],'ana@empresa.invalid')
+
+    def test_token_do_google(self):
+        """Formato documentado pelo Google, produzido pelo provedor falso: nada sai desta máquina."""
+        self.ambiente(OIDC_EMISSOR=acesso.GOOGLE); ids=set()
+        def google(**kw):
+            falso=criar(acesso.GOOGLE,CLIENTE,ORIGEM+'/v1/auth/callback',segredo='s3',
+                        adulterar=lambda c:c|dict(azp=CLIENTE,email_verified=True,given_name='Ana',picture='https://x.invalid/a')|kw)
+            self.idp=lambda:TestClient(falso,base_url=acesso.GOOGLE,follow_redirects=False)
+            p=patch.object(acesso,'cliente_http',self.idp); p.start(); self.addCleanup(p.stop)
+        for iss in (acesso.GOOGLE,'accounts.google.com'):
+            google(iss=iss); s=self.eu(self.entrar('ana')); ids.add(s['pessoa']['id'])
+            self.assertEqual((s['pessoa']['email'],s['vinculos'],s['ativo']),('ana@exemplo.invalid',[],None))
+        self.assertEqual(len(ids),1)                                        # as duas formas são a mesma pessoa
+        for falso in (False,'false'):
+            google(email_verified=falso); self.assertEqual(self.eu(self.entrar('ana'))['pessoa']['email'],'')
+        google(iss='https://accounts.google.com.mal.invalid'); self.recusado('token')
+        google(azp='outro'); self.recusado('token')
+
+    def test_forma_curta_do_emissor_so_no_google(self):
+        self.provedor(adulterar=lambda c:c|dict(iss='accounts.google.com')); self.recusado('token')
 
     def test_cancelado_e_provedor_fora(self):
         n=self.navegador(); estado=parse_qs(urlsplit(self.ida(n,'ana')).query)['state'][0]

@@ -35,7 +35,7 @@ Abra http://127.0.0.1:5173/?modo=acesso, entre e anote o código da pessoa. O pr
 ```
 `acesso excluir` apaga nome, e-mail e acesso de uma pessoa; o histórico fica só com o código. `aprovacoes` apenas confere se o escopo está liberado. Para liberar a bancada, a pasta de documentos também precisa de um `campanha.json` real e válido.
 
-O provedor escolhido é o Microsoft Entra: siga [login-microsoft.md](login-microsoft.md). `python -m acesso conferir` mostra o que falta, sem revelar o segredo. Nunca grave o segredo na pasta do projeto.
+O provedor escolhido é o Google: siga [login-google.md](login-google.md). Para uma empresa com Microsoft Entra, há [login-microsoft.md](login-microsoft.md). `python -m acesso conferir` mostra o que falta, sem revelar o segredo. Nunca grave o segredo na pasta do projeto.
 
 ## Bancada com equipamento simulado
 Na raiz. O nome `ensaio` cria uma pasta em `simulator/saida/`, que não vai para o Git.

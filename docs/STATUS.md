@@ -216,11 +216,13 @@ Requisito: segunda parte de S7. Contrato em docs/twin/14-contrato-s7.md, decisã
 
 **Limitações.** Equipamento, anotadores e captura têm o mesmo autor: o resultado mede o programa, não a bancada. Duas trocas de pulseira que se desfazem antes da saída continuam sem aviso; `duas_pessoas` segue sem melhora demonstrada. Os rascunhos precisam de revisão jurídica. Aprovações registradas antes desta entrega perdem efeito, porque o hash mudou.
 
-**Para o ensaio real faltam** (em 18/12/2026 não há equipamento, e o login escolhido é Microsoft): escolher e cotar uma balança e uma câmera, escrever o programa que lê cada uma, registrar o aplicativo no Microsoft Entra e ligar o login, preencher e aprovar os três documentos e criar a campanha.
+**Para o ensaio real faltam** (em 18/12/2026 não há equipamento; desde 21/12/2026, o login escolhido é Google): escolher e cotar uma balança e uma câmera, escrever o programa que lê cada uma, registrar o aplicativo no Google e ligar o login, preencher e aprovar os três documentos e criar a campanha.
 
 **Executar localmente.** Comandos em docs/operations.md, seção “Bancada com equipamento simulado”.
 
 ## Preparação do login Microsoft • 18/12/2026
+> Decisão substituída em 21/12/2026 pelo Google. O código e o guia continuam válidos como alternativa.
+
 Requisito: decisão de usar Microsoft Entra, registrada no contrato da S7. **O Microsoft não foi contatado.** Nada foi registrado no portal, e nenhuma conta real entrou.
 
 **Mudanças.** `acesso.py` recusa emissor genérico do Microsoft (`common`, `organizations`, `consumers` ou nome do domínio), mostra o nome de usuário quando o token não traz e-mail e ganhou `python -m acesso conferir`, que lista o que falta sem imprimir o segredo; com `--provedor`, consulta o emissor e as chaves pela internet. Guia em docs/login-microsoft.md.
@@ -228,3 +230,14 @@ Requisito: decisão de usar Microsoft Entra, registrada no contrato da S7. **O M
 **Comandos e resultados.** `python -m unittest test_acesso` → 33 testes OK (30 anteriores e 3 novos), inclusive um token no formato do Entra, sem e-mail e sem `azp`. O formato foi reproduzido pelo provedor falso, não obtido do Microsoft.
 
 **Falta.** O registro no portal, feito pelo administrador do Entra, e uma autorização para o primeiro login real. A forma exata dos menus e se o portal aceita `127.0.0.1` como retorno só serão confirmadas no registro.
+
+## Troca do login para Google • 21/12/2026
+Requisito: decisão de usar contas pessoais do Google no lugar do Microsoft Entra, registrada no contrato da S7. **O login do Google não foi contatado.** Só a documentação pública foi lida. Nada foi registrado, e nenhuma conta real entrou.
+
+**Mudanças.** `acesso.py` recusa emissor do Google diferente de `https://accounts.google.com`, aceita no token as duas formas que o Google documenta para ele e grava as duas como a mesma pessoa. Um e-mail que o provedor declara não verificado deixa de aparecer, porque é por ele que o administrador reconhece quem vai receber o vínculo. Guia em docs/login-google.md.
+
+**Comandos e resultados.** `python -m unittest test_acesso` → 36 testes OK (3 novos). `python -m unittest` → 194 testes OK. `python demo.py` OK. O frontend não mudou, e os testes dele não foram repetidos. O formato do token foi reproduzido pelo provedor falso, não obtido do Google.
+
+**Limitação.** Qualquer conta Google consegue se identificar, mesmo fora da lista de usuários de teste do Google, porque o aplicativo pede só nome e e-mail. Sem vínculo, não vê nada. Não há como conferir se a pessoa ativou a verificação em duas etapas.
+
+**Falta.** O registro no Google, feito por quem será responsável pelo aplicativo, e uma autorização para a primeira conexão real.

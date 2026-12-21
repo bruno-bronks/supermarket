@@ -82,7 +82,9 @@ Rotas novas, sem mudar as anteriores (API 0.6.0): `/v1/auth/*` para entrar, sair
 - Retirar o vínculo de quem aprovou não anula o que a pessoa já aprovou; outra decisão da mesma área substitui.
 - No esquema da API, o cabeçalho `X-Demo-Key` passou a opcional, porque no modo `piloto` ele é proibido. No modo `laboratorio`, a ausência continua respondendo 422.
 - Sem `edge`, o modo `piloto` ainda não recebe execuções: as telas de operação abrem vazias.
-- Provedor escolhido em 18/12/2026: Microsoft Entra, um locatário, com atribuição obrigatória. Emissor genérico (`common`) é recusado ao iniciar. Sem e-mail no token, a tela mostra o nome de usuário. Passo a passo em [login-microsoft.md](../login-microsoft.md); `python -m acesso conferir` confere a configuração.
+- Provedor escolhido em 21/12/2026: Google, com contas pessoais. Substitui o Microsoft Entra, escolhido em 18/12/2026, porque não há conta corporativa. Passo a passo em [login-google.md](../login-google.md); `python -m acesso conferir` confere a configuração.
+- No Google, qualquer conta consegue se identificar: não há empresa que filtre antes. A barreira é o vínculo (D37). Um e-mail que o provedor declara não verificado não aparece na tela.
+- O Microsoft Entra continua possível, com um locatário e atribuição obrigatória. Emissor genérico (`common`) é recusado ao iniciar. Sem e-mail no token, a tela mostra o nome de usuário. Guia em [login-microsoft.md](../login-microsoft.md).
 
 ## S7B • Bancada
 ### Equipamentos
@@ -176,13 +178,13 @@ Em `duas_pessoas` os intervalos se sobrepõem: não há melhora demonstrada. Int
 | Regressão | 131 testes Python, 124 de frontend e 10 de integração aprovados |
 
 ## Decisões que dependem de você
-| Pergunta | Recomendação | Trava | Resposta em 18/12/2026 |
+| Pergunta | Recomendação | Trava | Resposta |
 |---|---|---|---|
-| Qual provedor de login? | O que a equipe já usa, Google ou Microsoft | Só a ligação real | **Microsoft** (Entra ID). Falta registrar o aplicativo |
+| Qual provedor de login? | O que a equipe já usa, Google ou Microsoft | Só a ligação real | **Google**, em 21/12/2026. Antes, Microsoft, em 18/12/2026. Falta registrar o aplicativo |
 | Marcadores impressos na bancada (D41)? | Sim | S7B | — |
 | Ensaio sem gravação (D42)? | Sim | S7B | — |
 | Quem aprova operação, privacidade e qualidade? | Pessoas diferentes; qualidade, por quem não escreveu a regra | Execução de S7B | — |
-| Verba e local da bancada? | Começar com uma balança e uma câmera | Execução de S7B | **Sem equipamento por ora.** O ensaio real fica parado |
+| Verba e local da bancada? | Começar com uma balança e uma câmera | Execução de S7B | **Sem equipamento por ora**, em 18/12/2026. O ensaio real fica parado |
 
 Se uma só pessoa acumular áreas, o sistema permitirá, mas mostrará isso no registro.
 

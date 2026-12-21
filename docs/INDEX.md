@@ -29,7 +29,8 @@
 - [Invariantes preliminares](formal.md)
 - [Três grafos previstos](graphify.md)
 - [Operação](operations.md)
-- [Login com Microsoft Entra](login-microsoft.md)
+- [Login com Google](login-google.md), o provedor escolhido
+- [Login com Microsoft Entra](login-microsoft.md), alternativa para empresa
 - [O que veio de cada projeto](origem.md)
 - [Rastreabilidade](requirements.md)
 - [Plano incremental](roadmap.md)
