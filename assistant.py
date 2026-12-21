@@ -325,8 +325,10 @@ class Pergunta(BaseModel):
 def rotas_assistente(identity,db,consultar):
     api=APIRouter(prefix='/v1/assistant')
 
-    def conectar():
-        con=db()
+    def conectar(loja):
+        con=db(loja)
+        if con.postgres:
+            return con
         con.execute('''CREATE TABLE IF NOT EXISTS assistant_log
            (id INTEGER PRIMARY KEY, store TEXT, perfil TEXT, situacao TEXT, classe TEXT, leituras TEXT, regra TEXT,
             duracao_ms INTEGER, gasto_centavos INTEGER, ts TEXT DEFAULT CURRENT_TIMESTAMP)''')
@@ -342,7 +344,7 @@ def rotas_assistente(identity,db,consultar):
         """Nunca o texto da pergunta: ele é livre e pode conter dado pessoal (D27)."""
         ms=round((time.monotonic()-leitor.inicio)*1000)
         leituras=[{k:x[k] for k in ('ferramenta','argumentos','run_id','cursor')} for x in leitor.leituras]
-        with closing(conectar()) as con,con:
+        with closing(conectar(leitor.loja)) as con,con:
             con.execute('''INSERT INTO assistant_log(store,perfil,situacao,classe,leituras,regra,duracao_ms,gasto_centavos,pessoa)
                            VALUES(?,?,?,?,?,?,?,0,?)''',(leitor.loja,user[1],situacao,classe,json.dumps(leituras),REGRA,ms,user.pessoa))
         return ms
@@ -364,7 +366,7 @@ def rotas_assistente(identity,db,consultar):
     @api.get('/log')
     def auditoria(user=Depends(identity)):
         loja=gestor(user)
-        with closing(conectar()) as con:
+        with closing(conectar(loja)) as con:
             return [dict(em=utc(ts),perfil=perfil,situacao=s,classe=c,leituras=json.loads(l),regra=r,duracao_ms=ms,gasto_centavos=g)
                     for ts,perfil,s,c,l,r,ms,g in con.execute('''SELECT ts,perfil,situacao,classe,leituras,regra,duracao_ms,gasto_centavos
                         FROM assistant_log WHERE store=? ORDER BY id DESC LIMIT 100''',(loja,))]

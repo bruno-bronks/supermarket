@@ -1,10 +1,10 @@
 """S6: assistente analítico do gestor. Contrato em docs/twin/12-contrato-s6.md."""
-import json,os,re,sqlite3,unittest
-from contextlib import closing
+import json,re,unittest
 from unittest.mock import patch
 import assistant
 from app import consultar
 from assistant import interpretar
+from banco_teste import foto
 from demo import client,headers
 import test_ops
 
@@ -142,18 +142,14 @@ class Assistente(test_ops.Ops):
 
     def test_nada_muda_e_sem_rede(self):
         run,outra=self.caso(),self.caso('b')
-        def foto():
-            with closing(sqlite3.connect(os.environ['RETAIL_DB'])) as con:
-                tabelas=[x for x, in con.execute("SELECT name FROM sqlite_master WHERE type='table' AND name!='assistant_log' ORDER BY name")]
-                return {t:con.execute(f'SELECT * FROM {t}').fetchall() for t in tabelas}
-        antes=foto()
+        antes=foto('assistant_log')
         with patch('socket.socket.connect',side_effect=AssertionError('sem rede')),patch('socket.getaddrinfo',side_effect=AssertionError('sem rede')):
             for nome in ('perguntas','obrigatorio','armadilhas','confirmacao'):
                 for p in ler(nome):
                     if 'pergunta' in p:
                         s=assistant.responder(p['pergunta'],run,outra,assistant.Leitor(consultar,'rio'))[1]
                         self.assertNotEqual(s,'interrompida')
-        self.assertEqual(foto(),antes)
+        self.assertEqual(foto('assistant_log'),antes)
 
     def test_perfis_e_isolamento(self):
         run=self.caso()
@@ -174,8 +170,7 @@ class Assistente(test_ops.Ops):
         log=self.log()
         self.assertEqual([(x['situacao'],x['classe']) for x in log],[('esclarecer',None),('recusada','individual'),('respondida',None)])
         self.assertEqual(log[2]['leituras'],[dict(ferramenta='consultar_funil',argumentos=dict(sku='cafe'),run_id=run,cursor=11)])
-        with closing(sqlite3.connect(os.environ['RETAIL_DB'])) as con:
-            bruto=str(con.execute('SELECT * FROM assistant_log').fetchall())
+        bruto=str(foto()['assistant_log'])
         for x in ('12345678900','blablabla','conversão'): self.assertNotIn(x,bruto)
 
     def test_orcamento(self):

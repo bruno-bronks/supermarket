@@ -6,6 +6,8 @@ from domain import PRICE
 from contextlib import asynccontextmanager,closing
 from collections import defaultdict
 from fastapi import FastAPI,HTTPException,Depends
+from fastapi.responses import JSONResponse
+import banco
 from domain import Event,replay,apply,Name
 from insights import funnel,suggest
 from runs import rotas
@@ -16,13 +18,22 @@ from aprovacoes import rotas_aprovacoes
 @asynccontextmanager
 async def inicio(_):
     conferir_inicio()
-    yield
+    try:
+        yield
+    finally:
+        banco.fechar()
 
 app=FastAPI(title='RetailSense • Simulador local',version='0.6.0',lifespan=inicio)
 app.add_middleware(Portaria)
 
-def db():
-    con=abrir()
+@app.exception_handler(banco.Indisponivel)
+def sem_banco(_,erro):
+    return JSONResponse(dict(detail='Banco indisponível. Tente de novo com o mesmo identificador'),503,{'Retry-After':'2'})
+
+def db(loja):
+    con=abrir(loja)
+    if con.postgres:
+        return con
     con.execute('''CREATE TABLE IF NOT EXISTS events
        (store TEXT, id TEXT, session TEXT, seq INTEGER, payload TEXT, actor TEXT,
         ts TEXT DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(store,id), UNIQUE(store,session,seq))''')
@@ -45,8 +56,8 @@ def ingest(e:Event,user=Depends(identity)):
     t,r=user
     if r!=('revisor' if e.kind=='revisar' else 'edge'):
         raise HTTPException(403)
-    with closing(db()) as con,con:
-        con.execute('BEGIN IMMEDIATE')
+    with closing(db(t)) as con,con:
+        con.gravar((t,'visita',e.session),(t,'evento',e.id))
         prior=con.execute('SELECT payload FROM events WHERE store=? AND id=?',(t,e.id)).fetchone()
         if prior and Event.model_validate_json(prior[0])!=e:
             raise HTTPException(409,'ID reutilizado com conteúdo diferente')
@@ -69,7 +80,7 @@ def inspect_session(session:Name,user=Depends(identity)):
     t,r=user
     if r!='revisor':
         raise HTTPException(403)
-    with closing(db()) as con:
+    with closing(db(t)) as con:
         events=history(con,t,session)
         if not events:
             raise HTTPException(404)
@@ -81,7 +92,7 @@ def report(user=Depends(identity)):
     if r!='gestor':
         raise HTTPException(403)
     groups=defaultdict(list)
-    with closing(db()) as con:
+    with closing(db(t)) as con:
         for s,p in con.execute('SELECT session,payload FROM events WHERE store=? ORDER BY session,seq',(t,)):
             groups[s].append(Event.model_validate_json(p))
         rows=funnel([(events,catalog(con,t,s)) for s,events in groups.items()])

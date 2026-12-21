@@ -190,7 +190,7 @@ Se uma só pessoa acumular áreas, o sistema permitirá, mas mostrará isso no r
 
 ## Limites conhecidos
 - Marcadores facilitam a leitura. O resultado da bancada **não mede** reconhecimento de produto real nem acompanhamento de pessoas sem pulseira. Isso exigirá um modelo de visão, em decisão própria, antes de S7C.
-- SQLite continua, por ser uma máquina. PostgreSQL com isolamento por loja é condição para S7C.
+- SQLite continua, por ser uma máquina. PostgreSQL com isolamento por loja é condição para S7C; está pronto, com dados sintéticos, em [15-contrato-postgresql.md](15-contrato-postgresql.md).
 - Quem administra a máquina ainda pode alterar o banco. O registro de aprovações não é inviolável.
 - A câmera só conta pessoas com pulseira. Alguém sem ela ao lado da gôndola passa despercebido.
 - Os dois anotadores simulados e o equipamento simulado foram escritos por quem escreveu a captura. Os limites dela, como 25 g para detectar movimento e 3 s para assentar, precisam ser conferidos com equipamento real.

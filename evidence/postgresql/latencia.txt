@@ -1,0 +1,14 @@
+Volta 1
+SQLite, 1 ao mesmo tempo: 453 gravações em 175 s, 50 primeiras 234 ms, 50 últimas 515 ms, p95 690 ms, máximo 1947 ms; queue 360 ms, shelf 268 ms, analytics 597 ms
+SQLite, 2 ao mesmo tempo: 453 gravações em 277 s, 50 primeiras 255 ms, 50 últimas 709 ms, p95 1367 ms, máximo 3257 ms; queue 1352 ms, shelf 651 ms, analytics 401 ms
+SQLite, 2 ao mesmo tempo: 453 gravações em 299 s, 50 primeiras 260 ms, 50 últimas 1124 ms, p95 1481 ms, máximo 12225 ms; queue 985 ms, shelf 353 ms, analytics 519 ms
+PostgreSQL, 1 ao mesmo tempo: 453 gravações em 292 s, 50 primeiras 268 ms, 50 últimas 354 ms, p95 1743 ms, máximo 5525 ms; queue 312 ms, shelf 180 ms, analytics 303 ms
+PostgreSQL, 2 ao mesmo tempo: 453 gravações em 228 s, 50 primeiras 90 ms, 50 últimas 453 ms, p95 1154 ms, máximo 5819 ms; queue 638 ms, shelf 493 ms, analytics 649 ms
+PostgreSQL, 2 ao mesmo tempo: 453 gravações em 231 s, 50 primeiras 86 ms, 50 últimas 469 ms, p95 1163 ms, máximo 7978 ms; queue 593 ms, shelf 624 ms, analytics 445 ms
+Volta 2
+SQLite, 1 ao mesmo tempo: 453 gravações em 92 s, 50 primeiras 296 ms, 50 últimas 172 ms, p95 449 ms, máximo 1398 ms; queue 80 ms, shelf 76 ms, analytics 160 ms
+SQLite, 2 ao mesmo tempo: 453 gravações em 165 s, 50 primeiras 237 ms, 50 últimas 380 ms, p95 642 ms, máximo 3951 ms; queue 322 ms, shelf 275 ms, analytics 425 ms
+SQLite, 2 ao mesmo tempo: 453 gravações em 165 s, 50 primeiras 236 ms, 50 últimas 382 ms, p95 661 ms, máximo 3664 ms; queue 310 ms, shelf 277 ms, analytics 462 ms
+PostgreSQL, 1 ao mesmo tempo: 453 gravações em 52 s, 50 primeiras 47 ms, 50 últimas 133 ms, p95 242 ms, máximo 426 ms; queue 141 ms, shelf 187 ms, analytics 205 ms
+PostgreSQL, 2 ao mesmo tempo: 453 gravações em 105 s, 50 primeiras 54 ms, 50 últimas 382 ms, p95 465 ms, máximo 1645 ms; queue 281 ms, shelf 416 ms, analytics 688 ms
+PostgreSQL, 2 ao mesmo tempo: 453 gravações em 104 s, 50 primeiras 54 ms, 50 últimas 373 ms, p95 482 ms, máximo 1503 ms; queue 308 ms, shelf 394 ms, analytics 820 ms

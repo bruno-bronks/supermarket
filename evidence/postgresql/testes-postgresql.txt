@@ -1,0 +1,158 @@
+test_leitura_em_fotografia_unica (test_banco.Concorrencia.test_leitura_em_fotografia_unica) ... ok
+test_mesmo_identificador_em_visitas_diferentes (test_banco.Concorrencia.test_mesmo_identificador_em_visitas_diferentes) ... ok
+test_mesmo_resumo_nos_dois_bancos (test_banco.Concorrencia.test_mesmo_resumo_nos_dois_bancos) ... ok
+test_reenvio_simultaneo (test_banco.Concorrencia.test_reenvio_simultaneo) ... ok
+test_ultima_unidade (test_banco.Concorrencia.test_ultima_unidade) ... ok
+test_uma_loja_nao_espera_a_outra (test_banco.Concorrencia.test_uma_loja_nao_espera_a_outra) ... ok
+test_copia_e_restauracao (test_banco.Copia.test_copia_e_restauracao) ... ok
+test_recusa (test_banco.Endereco.test_recusa) ... ok
+test_sqlite_nao_carrega_o_postgresql (test_banco.Endereco.test_sqlite_nao_carrega_o_postgresql)
+Laboratório sem PostgreSQL: nem o driver é importado. ... ok
+test_comandos (test_banco.Inicio.test_comandos) ... ok
+test_contas (test_banco.Inicio.test_contas) ... ok
+test_migrar (test_banco.Inicio.test_migrar) ... ok
+test_tabela_nova_sem_isolamento (test_banco.Inicio.test_tabela_nova_sem_isolamento) ... ok
+test_versao_e_modo (test_banco.Inicio.test_versao_e_modo) ... ok
+test_consulta_sem_filtro_so_ve_a_loja (test_banco.Isolamento.test_consulta_sem_filtro_so_ve_a_loja) ... ok
+test_dono_nao_ve_as_visitas (test_banco.Isolamento.test_dono_nao_ve_as_visitas) ... ok
+test_gravar_em_outra_loja (test_banco.Isolamento.test_gravar_em_outra_loja) ... ok
+test_historico_so_inclui_e_le (test_banco.Isolamento.test_historico_so_inclui_e_le) ... ok
+test_mesma_conexao_nao_leva_a_loja (test_banco.Isolamento.test_mesma_conexao_nao_leva_a_loja) ... ok
+test_pessoa_ve_os_proprios_vinculos (test_banco.Isolamento.test_pessoa_ve_os_proprios_vinculos) ... ok
+test_sem_loja_nada_aparece (test_banco.Isolamento.test_sem_loja_nada_aparece) ... ok
+test_nulo_no_texto (test_banco.NoPiloto.test_nulo_no_texto)
+O PostgreSQL recusa o caractere nulo: a justificativa responde 422 e o nome é limpo. ... ok
+test_pessoa_de_outra_loja (test_banco.NoPiloto.test_pessoa_de_outra_loja)
+Quem administra o rio não vê quem só trabalha no sul, nem quem saiu do rio e hoje está no sul. ... ok
+ok
+ok
+test_backup (test_retail.Retail.test_backup) ... skipped 'cópia do SQLite; a do PostgreSQL está em test_banco'
+test_baixa (test_retail.Retail.test_baixa) ... ok
+test_campos (test_retail.Retail.test_campos) ... ok
+test_concorrencia (test_retail.Retail.test_concorrencia) ... ok
+test_contrato (test_retail.Retail.test_contrato) ... ok
+test_divergencia (test_retail.Retail.test_divergencia) ... ok
+test_escopo (test_retail.Retail.test_escopo) ... ok
+test_funil (test_retail.Retail.test_funil) ... ok
+test_ordem (test_retail.Retail.test_ordem) ... ok
+test_preco_historico (test_retail.Retail.test_preco_historico) ... ok
+test_replay (test_retail.Retail.test_replay) ... ok
+test_conservacao (test_runs.Estoque.test_conservacao) ... ok
+test_escritas_paralelas (test_runs.Estoque.test_escritas_paralelas) ... ok
+test_motivos_e_pausa_global (test_runs.Estoque.test_motivos_e_pausa_global) ... ok
+test_recusas_nao_gravam (test_runs.Estoque.test_recusas_nao_gravam) ... ok
+test_ultima_unidade (test_runs.Estoque.test_ultima_unidade) ... ok
+test_criacao_idempotente (test_runs.Execucoes.test_criacao_idempotente) ... ok
+test_fim (test_runs.Execucoes.test_fim) ... ok
+test_parametros (test_runs.Execucoes.test_parametros) ... ok
+test_perfis_e_isolamento (test_runs.Execucoes.test_perfis_e_isolamento) ... ok
+test_preco_congelado (test_runs.Execucoes.test_preco_congelado) ... ok
+test_quadro (test_runs.Execucoes.test_quadro) ... ok
+test_reenvio_devolve_o_registro_original (test_runs.Execucoes.test_reenvio_devolve_o_registro_original) ... ok
+test_resumo (test_runs.Execucoes.test_resumo) ... ok
+test_separada_da_v02 (test_runs.Execucoes.test_separada_da_v02) ... ok
+test_ao_vivo (test_runs.Stream.test_ao_vivo)
+TestClient acumula a resposta; só um servidor real mostra a entrega durante a execução. ... ok
+test_retomada_ate_o_fim (test_runs.Stream.test_retomada_ate_o_fim) ... ok
+test_perfis_e_isolamento (test_ops.Acesso.test_perfis_e_isolamento) ... ok
+test_sem_visitas_para_gestor_e_repositor (test_ops.Acesso.test_sem_visitas_para_gestor_e_repositor) ... ok
+test_caso_manual (test_ops.Agregados.test_caso_manual) ... ok
+test_execucoes_nao_se_misturam (test_ops.Agregados.test_execucoes_nao_se_misturam) ... ok
+test_periodo_e_zona (test_ops.Agregados.test_periodo_e_zona) ... ok
+test_reposicao_e_sugestao (test_ops.Agregados.test_reposicao_e_sugestao) ... ok
+test_vazio_sem_divisao_por_zero (test_ops.Agregados.test_vazio_sem_divisao_por_zero) ... ok
+test_banco_de_s3 (test_ops.Compatibilidade.test_banco_de_s3)
+Tabelas no formato da 0.3.0, sem as colunas novas. ... skipped 'migração do SQLite; o PostgreSQL começou depois de S3'
+test_mesmo_resumo_da_030 (test_ops.Compatibilidade.test_mesmo_resumo_da_030) ... ok
+test_justificativa (test_ops.Fila.test_justificativa) ... ok
+test_varias_pendencias (test_ops.Fila.test_varias_pendencias) ... ok
+test_cinquenta_clientes (test_ops.PausaPorVisita.test_cinquenta_clientes) ... ok
+test_porta_com_stream_real (test_ops.PausaPorVisita.test_porta_com_stream_real)
+Decisões chegam pelo stream enquanto outros clientes seguem; sem trabalho, o motor espera. ... ok
+test_decisao_entre_contagem_e_confirmacao (test_ops.Prateleira.test_decisao_entre_contagem_e_confirmacao)
+A unidade já fora da prateleira na contagem não é descontada, mesmo se a decisão veio antes da confirmação. ... ok
+test_devolucao_pendente_ja_contada (test_ops.Prateleira.test_devolucao_pendente_ja_contada) ... ok
+test_exemplo_do_contrato (test_ops.Prateleira.test_exemplo_do_contrato) ... ok
+test_movimento_depois_da_contagem (test_ops.Prateleira.test_movimento_depois_da_contagem) ... ok
+test_pendencia_contada_com_saldo_zero (test_ops.Prateleira.test_pendencia_contada_com_saldo_zero) ... ok
+test_pendencia_depois_da_contagem (test_ops.Prateleira.test_pendencia_depois_da_contagem) ... ok
+test_recusas (test_ops.Prateleira.test_recusas) ... ok
+test_reenvio (test_ops.Prateleira.test_reenvio) ... ok
+test_reservas_paralelas (test_ops.Prateleira.test_reservas_paralelas) ... ok
+test_sem_saldo_depois_da_base_segue_incerta (test_ops.Prateleira.test_sem_saldo_depois_da_base_segue_incerta) ... ok
+test_sugestao_e_encerramento (test_ops.Prateleira.test_sugestao_e_encerramento) ... ok
+test_auditoria_sem_texto (test_assistant.Assistente.test_auditoria_sem_texto) ... ok
+test_comparacao (test_assistant.Assistente.test_comparacao) ... ok
+test_divergencias (test_assistant.Assistente.test_divergencias) ... ok
+test_entrada_invalida (test_assistant.Assistente.test_entrada_invalida) ... ok
+test_funil_igual_ao_calculo_manual (test_assistant.Assistente.test_funil_igual_ao_calculo_manual) ... ok
+test_nada_muda_e_sem_rede (test_assistant.Assistente.test_nada_muda_e_sem_rede) ... ok
+test_numeros_tem_origem (test_assistant.Assistente.test_numeros_tem_origem) ... ok
+test_obrigatorios (test_assistant.Assistente.test_obrigatorios) ... ok
+test_orcamento (test_assistant.Assistente.test_orcamento) ... ok
+test_perfis_e_isolamento (test_assistant.Assistente.test_perfis_e_isolamento) ... ok
+test_reposicao (test_assistant.Assistente.test_reposicao) ... ok
+test_texto_de_catalogo_e_dado (test_assistant.Assistente.test_texto_de_catalogo_e_dado) ... ok
+test_loja_do_perfil (test_assistant.Interpretador.test_loja_do_perfil) ... ok
+test_palavra_desconhecida_pede_esclarecimento (test_assistant.Interpretador.test_palavra_desconhecida_pede_esclarecimento) ... ok
+test_perguntas_congeladas (test_assistant.Interpretador.test_perguntas_congeladas)
+Acertos mínimos são os medidos na regra 1.1.0. Resposta à pergunta errada não é tolerada. ... ok
+test_periodo (test_assistant.Interpretador.test_periodo) ... ok
+test_grade (test_simulator.Caminhos.test_grade) ... ok
+test_cinquenta_clientes (test_simulator.Simulador.test_cinquenta_clientes) ... ok
+test_decisao_faz_parte_do_resultado (test_simulator.Simulador.test_decisao_faz_parte_do_resultado) ... ok
+test_mais_clientes_nao_muda_os_primeiros (test_simulator.Simulador.test_mais_clientes_nao_muda_os_primeiros) ... ok
+test_recusa_interrompe (test_simulator.Simulador.test_recusa_interrompe) ... ok
+test_resposta_perdida (test_simulator.Simulador.test_resposta_perdida) ... ok
+test_retomada_com_stream_real (test_simulator.Simulador.test_retomada_com_stream_real)
+Motor interrompido no meio; revisor humano simulado em outra conexão, pelo stream de verdade. ... ok
+test_semente (test_simulator.Simulador.test_semente) ... ok
+test_ultima_unidade_disputada (test_simulator.Simulador.test_ultima_unidade_disputada) ... ok
+test_vaga_atende_um_por_vez (test_simulator.Simulador.test_vaga_atende_um_por_vez) ... ok
+test_verdade_nao_vai_para_a_api (test_simulator.Simulador.test_verdade_nao_vai_para_a_api) ... ok
+test_replay_com_api (test_twin.Twin.test_replay_com_api) ... ok
+test_rota (test_twin.Twin.test_rota) ... ok
+test_campanha_bloqueia (test_acesso.Aprovacoes.test_campanha_bloqueia) ... ok
+test_decisao_exige_versao_atual (test_acesso.Aprovacoes.test_decisao_exige_versao_atual) ... ok
+test_equipamento_real (test_acesso.Aprovacoes.test_equipamento_real)
+Aceite de S7B: sem aprovação, nenhum equipamento real. Com ela, ainda falta o programa do equipamento. ... ok
+test_libera_so_com_as_tres (test_acesso.Aprovacoes.test_libera_so_com_as_tres) ... ok
+test_mesma_pessoa_aparece (test_acesso.Aprovacoes.test_mesma_pessoa_aparece) ... ok
+test_mudanca_prazo_e_recusa_bloqueiam (test_acesso.Aprovacoes.test_mudanca_prazo_e_recusa_bloqueiam) ... ok
+test_provedor_de_teste_nunca_libera (test_acesso.Aprovacoes.test_provedor_de_teste_nunca_libera) ... ok
+test_quem_pode_decidir (test_acesso.Aprovacoes.test_quem_pode_decidir) ... ok
+test_rascunho_nao_e_aprovado (test_acesso.Aprovacoes.test_rascunho_nao_e_aprovado) ... ok
+test_reenvio_e_registro_fixo (test_acesso.Aprovacoes.test_reenvio_e_registro_fixo) ... ok
+test_regra_nao_muda_com_fim_de_linha (test_acesso.Aprovacoes.test_regra_nao_muda_com_fim_de_linha) ... ok
+test_conferir_sem_mostrar_segredo (test_acesso.Configuracao.test_conferir_sem_mostrar_segredo) ... ok
+test_emissor_do_google (test_acesso.Configuracao.test_emissor_do_google) ... ok
+test_emissor_do_microsoft (test_acesso.Configuracao.test_emissor_do_microsoft) ... ok
+test_cancelado_e_provedor_fora (test_acesso.Login.test_cancelado_e_provedor_fora) ... ok
+test_forma_curta_do_emissor_so_no_google (test_acesso.Login.test_forma_curta_do_emissor_so_no_google) ... ok
+test_prazos (test_acesso.Login.test_prazos) ... ok
+test_quem_nunca_recebeu_vinculo_e_apagado (test_acesso.Login.test_quem_nunca_recebeu_vinculo_e_apagado) ... ok
+test_retorno_so_no_mesmo_navegador_e_uma_vez (test_acesso.Login.test_retorno_so_no_mesmo_navegador_e_uma_vez) ... ok
+test_sessao (test_acesso.Login.test_sessao) ... ok
+test_token_do_google (test_acesso.Login.test_token_do_google)
+Formato documentado pelo Google, produzido pelo provedor falso: nada sai desta máquina. ... ok
+test_token_do_microsoft (test_acesso.Login.test_token_do_microsoft)
+Como o Entra envia: sem e-mail, com tid, oid e preferred_username, sem azp. ... ok
+test_token_invalido (test_acesso.Login.test_token_invalido) ... ok
+test_bancos_nao_se_misturam (test_acesso.Modos.test_bancos_nao_se_misturam) ... skipped 'arquivos do SQLite; o PostgreSQL está em test_banco'
+test_chave_publica_recusada_em_todas_as_rotas (test_acesso.Modos.test_chave_publica_recusada_em_todas_as_rotas) ... ok
+test_configuracao_insegura_nao_inicia (test_acesso.Modos.test_configuracao_insegura_nao_inicia) ... ok
+test_laboratorio_sem_mudanca (test_acesso.Modos.test_laboratorio_sem_mudanca) ... ok
+test_sem_sessao_nenhuma_rota_responde (test_acesso.Modos.test_sem_sessao_nenhuma_rota_responde) ... ok
+test_so_esta_maquina_e_esta_origem (test_acesso.Modos.test_so_esta_maquina_e_esta_origem) ... ok
+test_administrador (test_acesso.Vinculos.test_administrador) ... ok
+test_historico_guarda_so_o_codigo (test_acesso.Vinculos.test_historico_guarda_so_o_codigo) ... ok
+test_papel_e_loja_vem_do_servidor (test_acesso.Vinculos.test_papel_e_loja_vem_do_servidor) ... ok
+test_retirada_encerra_acompanhamento (test_acesso.Vinculos.test_retirada_encerra_acompanhamento) ... ok
+test_retirada_vale_na_chamada_seguinte (test_acesso.Vinculos.test_retirada_vale_na_chamada_seguinte) ... ok
+test_varios_vinculos_exigem_escolha (test_acesso.Vinculos.test_varios_vinculos_exigem_escolha) ... ok
+test_vinculo_de_outra_pessoa_e_campo_loja (test_acesso.Vinculos.test_vinculo_de_outra_pessoa_e_campo_loja) ... ok
+
+----------------------------------------------------------------------
+Ran 141 tests in 320.239s
+
+OK (skipped=3)

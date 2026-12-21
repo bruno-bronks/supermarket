@@ -135,16 +135,18 @@ def etapa_capturar(pasta,semente,visitas,falha='nenhuma',anotadores=False):
 def conferir_real(pasta,loja):
     """Tudo o que é preciso antes de ligar equipamento. Sempre termina em recusa: não existe programa para um modelo real."""
     from contextlib import closing
-    import acesso,aprovacoes
+    import acesso,aprovacoes,banco
     try:
         if not acesso.piloto():
             raise ValueError('Equipamento real só no modo piloto, com as aprovações de bancada')
         if pasta.resolve().is_relative_to(RAIZ):
             raise ValueError('Dados de equipamento real ficam fora da pasta do projeto')
-        with closing(aprovacoes.conectar()) as con:
+        with closing(aprovacoes.conectar(loja)) as con:
             s=aprovacoes.situacao(con,loja,'bancada')
     except acesso.ConfiguracaoInvalida as e:
         raise ValueError(str(e)) from None
+    except banco.Indisponivel:
+        raise ValueError('Banco indisponível') from None
     if not s['liberado']:
         raise ValueError('Bancada bloqueada. '+'; '.join(s['motivos']))
     raise ValueError('Bancada liberada, mas nenhum equipamento real foi escolhido nem tem programa de leitura')

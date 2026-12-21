@@ -8,6 +8,7 @@ import httpx,jwt
 from cryptography.hazmat.primitives.asymmetric import rsa
 from fastapi.testclient import TestClient
 import acesso,aprovacoes,runs
+from banco_teste import PG,bruto,como_dono,foto,isolar
 from app import app
 from demo import client as laboratorio,headers
 from simulator.bancada import etapas
@@ -26,7 +27,8 @@ class Piloto(unittest.TestCase):
     def setUp(self):
         d=tempfile.TemporaryDirectory(); self.addCleanup(d.cleanup); self.d=Path(d.name)
         self.docs=self.d/'docs'; self.docs.mkdir()
-        self.ambiente(RETAIL_MODO='piloto',RETAIL_DB=str(self.d/'p.sqlite'),RETAIL_DOCUMENTOS=str(self.docs),
+        isolar(self,'piloto')
+        self.ambiente(RETAIL_MODO='piloto',RETAIL_DOCUMENTOS=str(self.docs),
                       OIDC_EMISSOR=EMISSOR,OIDC_CLIENTE=CLIENTE,OIDC_SEGREDO='s3',RETAIL_ORIGEM=ORIGEM,RETAIL_PROVEDOR_TESTE='0')
         self.provedor()
 
@@ -56,7 +58,10 @@ class Piloto(unittest.TestCase):
 
     def vincular(self,pessoa,loja,papel,area=None):
         """Como quem administra a máquina."""
-        with redirect_stdout(io.StringIO()) as s: acesso.main(['vincular',pessoa,loja,papel,*(['--area',area] if area else [])])
+        return self.maquina('vincular',pessoa,loja,papel,*(['--area',area] if area else []))
+
+    def maquina(self,*a):
+        with redirect_stdout(io.StringIO()) as s,como_dono(): acesso.main(list(a))
         return s.getvalue().strip()
 
     def com_papel(self,pessoa,papel,area=None,loja='rio'):
@@ -100,6 +105,7 @@ class Modos(Piloto):
         self.assertEqual(n.post('/v1/access',json=dict(pessoa='p',papel='gestor')).status_code,401)
         self.assertEqual(n.get('/v1/runs').status_code,401)
 
+    @unittest.skipIf(PG,'arquivos do SQLite; o PostgreSQL está em test_banco')
     def test_bancos_nao_se_misturam(self):
         lab=self.d/'lab.sqlite'
         with closing(sqlite3.connect(lab)) as con,con: con.execute('CREATE TABLE events(x)')
@@ -111,8 +117,8 @@ class Modos(Piloto):
 
     def test_configuracao_insegura_nao_inicia(self):
         for ruim in (dict(OIDC_EMISSOR=''),dict(OIDC_EMISSOR='http://idp.exemplo.invalid'),dict(OIDC_EMISSOR='http://127.0.0.1:9000'),
-                     dict(RETAIL_ORIGEM='https://loja.exemplo.invalid'),dict(RETAIL_ORIGEM=ORIGEM+'/'),dict(RETAIL_DB=''),
-                     dict(RETAIL_DB=str(acesso.RAIZ/'x.sqlite')),dict(RETAIL_DOCUMENTOS=str(acesso.RAIZ/'docs')),dict(RETAIL_MODO='outro')):
+                     dict(RETAIL_ORIGEM='https://loja.exemplo.invalid'),dict(RETAIL_ORIGEM=ORIGEM+'/'),
+                     *(() if PG else (dict(RETAIL_DB=''),dict(RETAIL_DB=str(acesso.RAIZ/'x.sqlite')))),dict(RETAIL_DOCUMENTOS=str(acesso.RAIZ/'docs')),dict(RETAIL_MODO='outro')):
             with patch.dict(os.environ,ruim),self.assertRaises(acesso.ConfiguracaoInvalida,msg=ruim):
                 with self.navegador(): pass
         self.assertFalse((acesso.RAIZ/'x.sqlite').exists())
@@ -127,14 +133,14 @@ class Modos(Piloto):
         self.assertEqual(n.get('/v1/runs').status_code,200)
 
     def test_laboratorio_sem_mudanca(self):
-        with patch.dict(os.environ,RETAIL_MODO='laboratorio',RETAIL_DB=str(self.d/'lab.sqlite')):
-            self.assertEqual(laboratorio.get('/v1/auth/session').json(),dict(modo='laboratorio'))
-            self.assertEqual(laboratorio.get('/v1/runs',headers=headers('rio-gestor')).status_code,200)
-            r=laboratorio.get('/v1/runs')
-            self.assertEqual((r.status_code,r.json()['detail'][0]['loc'],r.json()['detail'][0]['msg']),(422,['header','x-demo-key'],'Field required'))
-            self.assertEqual(laboratorio.get('/v1/runs',headers=headers('x')).status_code,403)
-            for rota in ('/v1/access','/v1/approvals'): self.assertIn(laboratorio.get(rota,headers=headers('rio-gestor')).status_code,(403,409))
-            self.assertEqual(laboratorio.get('/v1/auth/login',follow_redirects=False).status_code,409)
+        isolar(self); self.ambiente(RETAIL_MODO='laboratorio')
+        self.assertEqual(laboratorio.get('/v1/auth/session').json(),dict(modo='laboratorio'))
+        self.assertEqual(laboratorio.get('/v1/runs',headers=headers('rio-gestor')).status_code,200)
+        r=laboratorio.get('/v1/runs')
+        self.assertEqual((r.status_code,r.json()['detail'][0]['loc'],r.json()['detail'][0]['msg']),(422,['header','x-demo-key'],'Field required'))
+        self.assertEqual(laboratorio.get('/v1/runs',headers=headers('x')).status_code,403)
+        for rota in ('/v1/access','/v1/approvals'): self.assertIn(laboratorio.get(rota,headers=headers('rio-gestor')).status_code,(403,409))
+        self.assertEqual(laboratorio.get('/v1/auth/login',follow_redirects=False).status_code,409)
 
 class Configuracao(Piloto):
     def comando(self,*a):
@@ -178,7 +184,7 @@ class Login(Piloto):
         self.assertEqual(n.get('/v1/runs').json()['detail'],'Sem vínculo ativo')
         # O banco não guarda o token da sessão nem o do provedor.
         token=n.cookies['__Host-sessao']
-        self.assertNotIn(token.encode(),(self.d/'p.sqlite').read_bytes())
+        self.assertNotIn(token,str(foto()))
         self.assertEqual(n.post('/v1/auth/logout').status_code,204)
         self.assertFalse(self.eu(n)['autenticado'])
         self.assertEqual(self.navegador(cookies={'__Host-sessao':token}).get('/v1/runs').status_code,401)
@@ -202,7 +208,7 @@ class Login(Piloto):
             simetrica=lambda c:jwt.encode(c,'x'*40,algorithm='HS256',headers=dict(kid='k1')),lixo=lambda c:'a.b.c')
         for nome,f in assinaturas.items():
             with self.subTest(nome): self.provedor(assinar=f); self.recusado('token')
-        with closing(acesso.conectar()) as con: self.assertEqual(con.execute('SELECT COUNT(*) FROM pessoas').fetchone()[0],0)
+        with bruto() as con: self.assertEqual(con.execute('SELECT COUNT(*) FROM pessoas').fetchone()[0],0)
 
     def test_retorno_so_no_mesmo_navegador_e_uma_vez(self):
         a,b=self.navegador(),self.navegador()
@@ -260,7 +266,7 @@ class Login(Piloto):
     def test_quem_nunca_recebeu_vinculo_e_apagado(self):
         self.entrar('ana'); self.com_papel('bia','gestor')
         with patch.object(acesso,'agora',lambda:int(time.time())+8*86400): self.navegador().get('/v1/auth/login')
-        with closing(acesso.conectar()) as con: self.assertEqual([x['nome'] for x in con.execute('SELECT nome FROM pessoas')],['Bia (fictícia)'])
+        with bruto() as con: self.assertEqual([x[0] for x in con.execute('SELECT nome FROM pessoas')],['Bia (fictícia)'])
 
 class Vinculos(Piloto):
     def test_papel_e_loja_vem_do_servidor(self):
@@ -299,7 +305,7 @@ class Vinculos(Piloto):
         self.assertEqual(adm.post('/v1/access',json=dict(pessoa=id,papel='revisor')).status_code,403)
         self.assertEqual(adm.post(f'/v1/access/{v}/revoke').status_code,403)
         self.assertEqual(adm.get('/v1/runs').status_code,403)
-        with closing(acesso.conectar()) as con: de_sul=con.execute("SELECT id FROM vinculos WHERE loja='sul'").fetchone()['id']
+        with bruto() as con: de_sul=con.execute("SELECT id FROM vinculos WHERE loja='sul'").fetchone()[0]
         self.assertEqual(adm.post(f'/v1/access/{de_sul}/revoke').status_code,404)
         gestor,_,_=self.com_papel('caio','gestor'); self.assertEqual(gestor.get('/v1/access').status_code,403)
 
@@ -318,7 +324,7 @@ class Vinculos(Piloto):
             original=runs.ainda_vale
             async def conferir(u):
                 conexoes.append(1)
-                if len(conexoes)==2: acesso.main(['retirar',v])
+                if len(conexoes)==2: self.maquina('retirar',v)
                 return await original(u)
             with patch.object(runs,'ainda_vale',conferir),redirect_stdout(io.StringIO()):
                 r=n.get(f'/v1/runs/{run}/stream')
@@ -334,13 +340,13 @@ class Vinculos(Piloto):
         ver=lambda q:[tuple(x) for x in self.consulta(q)]
         self.assertEqual(ver('SELECT actor,pessoa FROM run_records ORDER BY cursor'),[('edge',None),('edge',None),('revisor',id)])
         self.assertNotIn(id,n.get(f'/v1/runs/{run}').text+n.get(f'/v1/runs/{run}/queue').text)
-        with redirect_stdout(io.StringIO()): acesso.main(['excluir',id])
+        self.maquina('excluir',id)
         self.assertEqual(ver('SELECT COUNT(*) FROM pessoas'),[(0,)]); self.assertEqual(ver('SELECT pessoa FROM run_records WHERE cursor=3'),[(id,)])
         self.assertEqual(n.get('/v1/runs').status_code,401)
         self.assertNotEqual(self.eu(self.entrar('bia'))['pessoa']['id'],id)
 
     def consulta(self,q):
-        with closing(sqlite3.connect(self.d/'p.sqlite')) as con: return con.execute(q).fetchall()
+        with bruto() as con: return con.execute(q).fetchall()
 
 class Aprovacoes(Piloto):
     def setUp(self):
@@ -388,7 +394,7 @@ class Aprovacoes(Piloto):
         doc.unlink(); self.assertEqual(estado('privacidade'),'documento ausente')
         doc.write_bytes(texto); self.assertTrue(self.bancada()['liberado'])
         with patch.object(aprovacoes,'resumo_regra',lambda:'f'*64): self.assertEqual({estado(a) for a in acesso.AREAS},{'regra alterada'})
-        with closing(aprovacoes.conectar()) as con,patch.object(acesso,'agora',lambda:int(time.time())+30*86400+5):
+        with closing(aprovacoes.conectar('rio')) as con,patch.object(acesso,'agora',lambda:int(time.time())+30*86400+5):
             self.assertEqual(aprovacoes.situacao(con,'rio','bancada')['areas']['operacao']['situacao'],'vencida')
         self.decidir('operacao',decisao='recusar').raise_for_status(); self.assertEqual(estado('operacao'),'recusada')
         self.assertEqual(len(self.quem['operacao'].get('/v1/approvals').json()['historico']),4)  # a anterior continua registrada
@@ -401,7 +407,7 @@ class Aprovacoes(Piloto):
         self.campanha.write_text('{}',encoding='utf8'); self.assertIn('campanha inválida',self.bancada()['motivos'])
         etapas.gravar_campanha(self.campanha,NOMINAL); self.assertIn('campanha simulada',self.bancada()['motivos'])
         self.campanha.write_text(original,encoding='utf8'); self.assertTrue(self.bancada()['liberado'])
-        with closing(aprovacoes.conectar()) as con,patch.object(acesso,'agora',lambda:int(time.time())+62*86400):
+        with closing(aprovacoes.conectar('rio')) as con,patch.object(acesso,'agora',lambda:int(time.time())+62*86400):
             self.assertIn('campanha vencida',aprovacoes.situacao(con,'rio','bancada')['motivos'])
         self.assertEqual(self.quem['operacao'].get('/v1/approvals/documents/bancada/operacao').json()['campanha'],original)
 
@@ -436,9 +442,8 @@ class Aprovacoes(Piloto):
         self.assertFalse(self.decidir('operacao',id='x1').json()['duplicado']); corpo=self.ultimo
         self.assertTrue(self.quem['operacao'].post('/v1/approvals',json=corpo).json()['duplicado'])
         self.assertEqual(self.quem['operacao'].post('/v1/approvals',json=corpo|dict(decisao='recusar')).status_code,409)
-        with closing(aprovacoes.conectar()) as con:
-            for q in ("UPDATE aprovacoes SET decisao='recusar'",'DELETE FROM aprovacoes'):
-                with self.assertRaisesRegex(sqlite3.IntegrityError,'não pode ser alterada'): con.execute(q)
+        for q in ("UPDATE aprovacoes SET decisao='recusar'",'DELETE FROM aprovacoes'):
+            with bruto() as con,self.assertRaisesRegex(Exception,'não pode ser alterada'): con.execute(q)   # nem quem administra, sem retirar a trava
 
     def test_mesma_pessoa_aparece(self):
         id=self.eu(self.quem['operacao'])['pessoa']['id']; v=self.vincular(id,'rio','aprovador','qualidade')

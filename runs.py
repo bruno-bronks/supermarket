@@ -207,10 +207,11 @@ def utc(ts):
 def rotas(identity,db):
     api=APIRouter(prefix='/v1/runs')
 
-    def conectar():
-        con=db()
-        con.row_factory=sqlite3.Row
-        tabelas(con)
+    def conectar(loja):
+        con=db(loja)
+        if not con.postgres:
+            con.row_factory=sqlite3.Row
+            tabelas(con)
         return con
 
     def exigir(user,*papeis):
@@ -270,8 +271,8 @@ def rotas(identity,db):
             if n>inicial.get(sku,-1):
                 raise HTTPException(409,f'Estoque inicial de {sku} acima da planta ou sem prateleira')
             inicial[sku]=n
-        with closing(conectar()) as con,con:
-            con.execute('BEGIN IMMEDIATE')
+        with closing(conectar(loja)) as con,con:
+            con.gravar((loja,'nova',nova.id))
             row=con.execute('SELECT * FROM runs WHERE store=? AND client_id=?',(loja,nova.id)).fetchone()
             if row and NovaExecucao.model_validate_json(row['corpo'])!=nova:
                 raise HTTPException(409,'ID reutilizado com conteúdo diferente')
@@ -286,7 +287,7 @@ def rotas(identity,db):
     @api.get('')
     def listar(user=Depends(identity)):
         loja=exigir(user,'edge','revisor','gestor','repositor')
-        with closing(conectar()) as con:
+        with closing(conectar(loja)) as con:
             return [dict(**cabecalho(r),cursor=r['ultimo'],criada_em=r['ts']) for r in con.execute(
                 '''SELECT r.*,(SELECT COUNT(*) FROM run_records x WHERE x.store=r.store AND x.run_id=r.run_id) ultimo
                    FROM runs r WHERE store=? ORDER BY r.rowid DESC LIMIT 100''',(loja,))]
@@ -294,16 +295,16 @@ def rotas(identity,db):
     @api.get('/{run_id}')
     def ler(run_id:Name,user=Depends(identity)):
         loja=exigir(user,'edge','revisor')
-        with closing(conectar()) as con:
-            con.execute('BEGIN')
+        with closing(conectar(loja)) as con:
+            con.fotografar()
             return snapshot(con,achar(con,loja,run_id))
 
     @api.post('/{run_id}/events')
     def gravar(run_id:Name,corpo:Registro,user=Depends(identity)):
         e=corpo.evento
         loja=exigir(user,'revisor' if e.kind=='revisar' else 'edge')
-        with closing(conectar()) as con,con:
-            con.execute('BEGIN IMMEDIATE')
+        with closing(conectar(loja)) as con,con:
+            con.gravar((loja,'execucao',run_id))
             row=achar(con,loja,run_id)
             planta=json.loads(row['planta'])
             if (corpo.quadro is None)!=(e.kind=='revisar'):
@@ -340,8 +341,8 @@ def rotas(identity,db):
     @api.get('/{run_id}/queue')
     def fila(run_id:Name,user=Depends(identity)):
         loja=exigir(user,'revisor')
-        with closing(conectar()) as con:
-            con.execute('BEGIN')
+        with closing(conectar(loja)) as con:
+            con.fotografar()
             row=achar(con,loja,run_id)
             p,_=projetar(con,row)
             zona={v:k for k,v in p.zonas.items() if v}
@@ -358,8 +359,8 @@ def rotas(identity,db):
     @api.get('/{run_id}/shelf')
     def prateleiras(run_id:Name,user=Depends(identity)):
         loja=exigir(user,'repositor','revisor')
-        with closing(conectar()) as con:
-            con.execute('BEGIN')
+        with closing(conectar(loja)) as con:
+            con.fotografar()
             row=achar(con,loja,run_id)
             p,_=projetar(con,row)
             zonas=[]
@@ -378,8 +379,8 @@ def rotas(identity,db):
     def operar(run_id:Name,corpo:Operacao,user=Depends(identity)):
         o=corpo.root
         loja=exigir(user,'repositor')
-        with closing(conectar()) as con,con:
-            con.execute('BEGIN IMMEDIATE')
+        with closing(conectar(loja)) as con,con:
+            con.gravar((loja,'execucao',run_id))
             row=achar(con,loja,run_id)
             p,registros=projetar(con,row)
             prior=con.execute('SELECT * FROM run_records WHERE store=? AND run_id=? AND event_id=?',(loja,run_id,o.id)).fetchone()
@@ -401,8 +402,8 @@ def rotas(identity,db):
 
     def consultar(loja,run_id,de_ms=0,ate_ms=None,zona=None):
         """Agregados e saldo por zona, lidos no mesmo cursor. Sem visitas nem tarefas."""
-        with closing(conectar()) as con:
-            con.execute('BEGIN')
+        with closing(conectar(loja)) as con:
+            con.fotografar()
             row=achar(con,loja,run_id)
             p,registros=projetar(con,row)
             skus={k for z,k in p.zonas.items() if zona in (None,z)}
@@ -435,8 +436,8 @@ def rotas(identity,db):
     @api.post('/{run_id}/finish')
     def encerrar(run_id:Name,user=Depends(identity)):
         loja=exigir(user,'edge')
-        with closing(conectar()) as con,con:
-            con.execute('BEGIN IMMEDIATE')
+        with closing(conectar(loja)) as con,con:
+            con.gravar((loja,'execucao',run_id))
             row=achar(con,loja,run_id)
             p,_=projetar(con,row)
             if any(not s['closed'] for s in p.sessoes.values()):
@@ -449,9 +450,9 @@ def rotas(identity,db):
         loja=exigir(user,'edge','revisor')
 
         def novos(p):
-            with closing(conectar()) as con:
+            with closing(conectar(loja)) as con:
                 # Na mesma leitura: se já encerrou, nenhum registro virá depois destes.
-                con.execute('BEGIN')
+                con.fotografar()
                 row=achar(con,loja,run_id)
                 if p is None:
                     p=nova_projecao(row)

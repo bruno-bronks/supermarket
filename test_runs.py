@@ -1,7 +1,8 @@
-import json,os,socket,tempfile,threading,time,unittest
+import json,os,socket,threading,time,unittest
 from concurrent.futures import ThreadPoolExecutor
 from unittest.mock import patch
 import httpx,uvicorn
+from banco_teste import isolar
 from demo import app,client,headers,insights,send
 
 def corpo(id='e1',**parametros):
@@ -24,11 +25,7 @@ def sse(linhas):
 
 class Base(unittest.TestCase):
     def setUp(self):
-        d=tempfile.TemporaryDirectory()
-        self.addCleanup(d.cleanup)
-        env=patch.dict(os.environ,RETAIL_DB=d.name+'/runs.db')
-        env.start()
-        self.addCleanup(env.stop)
+        isolar(self)
         self.t={}
 
     def criar(self,papel='rio-edge',**kw):

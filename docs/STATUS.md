@@ -241,3 +241,23 @@ Requisito: decisão de usar contas pessoais do Google no lugar do Microsoft Entr
 **Limitação.** Qualquer conta Google consegue se identificar, mesmo fora da lista de usuários de teste do Google, porque o aplicativo pede só nome e e-mail. Sem vínculo, não vê nada. Não há como conferir se a pessoa ativou a verificação em duas etapas.
 
 **Falta.** O registro no Google, feito por quem será responsável pelo aplicativo, e uma autorização para a primeira conexão real.
+
+## PostgreSQL com isolamento por loja • 21/12/2026
+Requisito: contrato em docs/twin/15-contrato-postgresql.md, aprovado em 21/12/2026 (D45 a D54, ADR-020, RF46 a RF51). Só dados sintéticos, nesta máquina.
+
+**Mudanças.** `banco.py` escolhe entre SQLite, que segue padrão, e PostgreSQL 18.7. No PostgreSQL, o próprio banco filtra por loja, a conta da API só inclui e lê o histórico, e a gravação trava só a execução ou visita. As tabelas ficam em `migracoes/`. Telas, rotas e esquema exportado não mudaram. Novos: resposta 503 com o banco fora do ar e 422 para justificativa com caractere nulo.
+
+**Comandos e resultados.**
+- SQLite, `python -m unittest -v`: 219 testes, 196 aprovados e 23 pulados por exigirem PostgreSQL. Os 194 anteriores continuam aprovados.
+- PostgreSQL, comando em docs/operations.md: 141 testes, 138 aprovados e 3 pulados, por tratarem de arquivos do SQLite.
+- O resumo de referência da versão 0.3.0 é o mesmo nos dois bancos.
+- Consulta sem filtro de loja: só linhas da própria loja, em todas as tabelas com loja. Sem loja informada: nenhuma.
+- Vinte gravações disputando a última unidade: uma reserva e cursor sem falhas. Queda do banco durante gravações: 503, nenhum evento confirmado perdido e nenhum duplicado.
+- Cópia e restauração conferidas pelo teste e pelos comandos do guia.
+- Evidências em evidence/postgresql/. O frontend não mudou, e os testes dele não foram repetidos nesta máquina.
+
+**Falha encontrada e corrigida.** Ao entregar uma função à conta interna, o PostgreSQL transfere também a permissão do dono; 22 testes falharam até a permissão ser concedida depois da entrega.
+
+**Latência: não conclusiva.** A máquina estava com a CPU ocupada por outros programas. O p95 com uma execução foi de 690 e 449 ms no SQLite e de 1743 e 242 ms no PostgreSQL. A variação entre voltas do mesmo banco é maior que a diferença entre eles, e os valores não se comparam aos 86 ms de S4. Repetir com a máquina livre.
+
+**Limitações.** É a API que informa a loja ao banco: o isolamento protege contra consulta errada, não contra quem controle a API inteira. Quem administra o banco ou a máquina ainda altera tudo. A gravação continua reconstruindo a execução inteira.

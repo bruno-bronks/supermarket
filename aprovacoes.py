@@ -7,9 +7,10 @@ from contextlib import closing
 from datetime import date
 from typing import Annotated,Literal
 from fastapi import APIRouter,Depends,HTTPException
-from pydantic import BaseModel,ConfigDict,Field,ValidationError
+from pydantic import BaseModel,ConfigDict,Field,ValidationError,field_validator
 import acesso
 from acesso import AREAS,LOJAS,RAIZ,Area,ConfiguracaoInvalida,fora_do_projeto,identity,piloto,so_piloto,teste
+from banco import Indisponivel
 from domain import Name
 from simulator.bancada.campanha import Campanha
 
@@ -31,8 +32,17 @@ class Decisao(BaseModel):
     documento:Resumo=Field(description='Hash do documento que a pessoa leu')
     regra:Resumo
 
-def conectar():
-    con=acesso.conectar()
+    @field_validator('justificativa')
+    @classmethod
+    def sem_nulo(cls,v):
+        if '\0' in v:
+            raise ValueError('caractere nulo não é aceito')   # o PostgreSQL não o guarda
+        return v
+
+def conectar(loja):
+    con=acesso.conectar(loja)
+    if con.postgres:
+        return con
     con.execute('''CREATE TABLE IF NOT EXISTS aprovacoes(n INTEGER PRIMARY KEY, loja TEXT, id TEXT, escopo TEXT, area TEXT, decisao TEXT,
         pessoa TEXT, em INTEGER, vence INTEGER, documento TEXT, regra TEXT, justificativa TEXT, corpo TEXT, teste INTEGER, UNIQUE(loja,id))''')
     for acao in ('UPDATE','DELETE'):
@@ -103,8 +113,8 @@ def rotas_aprovacoes():
 
     @api.get('')
     def consultar(user=Depends(leitor)):
-        with closing(conectar()) as con:
-            con.execute('BEGIN')
+        with closing(conectar(user[0])) as con:
+            con.fotografar()
             return dict(loja=user[0],escopos=[situacao(con,user[0],e) for e in ESCOPOS],historico=[dict(x) for x in con.execute(
                 '''SELECT a.id,a.escopo,a.area,a.decisao,a.pessoa,p.nome,a.em,a.vence,a.justificativa,a.documento,a.regra
                    FROM aprovacoes a LEFT JOIN pessoas p ON p.id=a.pessoa WHERE a.loja=? ORDER BY a.n DESC LIMIT 100''',(user[0],))])
@@ -120,8 +130,8 @@ def rotas_aprovacoes():
     def decidir(d:Decisao,user=Depends(leitor)):
         if user[1]!='aprovador' or user.area!=d.area:
             raise HTTPException(403,'Só quem tem esta área no vínculo pode decidir')
-        with closing(conectar()) as con,con:
-            con.execute('BEGIN IMMEDIATE')
+        with closing(conectar(user[0])) as con,con:
+            con.gravar((user[0],'aprovacoes'))
             x=con.execute('SELECT corpo,pessoa FROM aprovacoes WHERE loja=? AND id=?',(user[0],d.id)).fetchone()
             if x and (x['corpo']!=d.model_dump_json() or x['pessoa']!=user.pessoa):
                 raise HTTPException(409,'ID reutilizado com conteúdo diferente')
@@ -150,10 +160,12 @@ def main(argv=None):
     try:
         if not piloto():
             raise ConfiguracaoInvalida('Defina RETAIL_MODO=piloto')
-        with closing(conectar()) as con:
+        with closing(conectar(a.loja)) as con:
             s=situacao(con,a.loja,a.escopo)
     except ConfiguracaoInvalida as e:
         sys.exit(str(e))
+    except Indisponivel:
+        sys.exit('Banco indisponível')
     if not s['liberado']:
         sys.exit('Bloqueado. '+'; '.join(s['motivos']))
     print('Liberado')

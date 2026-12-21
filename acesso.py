@@ -13,6 +13,8 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse,RedirectResponse
 from pydantic import BaseModel,ConfigDict,model_validator
+import banco
+from banco import ConfiguracaoInvalida,Indisponivel,local
 from domain import Name
 
 RAIZ=Path(__file__).resolve().parent
@@ -24,13 +26,11 @@ Area=Literal['operacao','privacidade','qualidade']
 COOKIE,COOKIE_LOGIN='__Host-sessao','__Host-login'
 OCIOSA_S,TOTAL_S,LOGIN_S=30*60,8*3600,600
 PENDENTE_S=7*86400       # quem entrou e nunca recebeu vínculo é apagado
+ACESSO=('acesso',)       # trava única: login, vínculo e exclusão são raros e dependem uns dos outros
 MARCA=0x52535031         # application_id do banco de piloto
 GOOGLE='https://accounts.google.com'
 MICROSOFT='login.microsoftonline.com'
 LOCATARIO=re.compile(r'/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/v2\.0')
-
-class ConfiguracaoInvalida(Exception):
-    """Impede a API de iniciar ou o banco de ser aberto."""
 
 class Recusa(Exception):
     """Login que não pode ser aceito. O motivo é um código fixo, nunca conteúdo do token."""
@@ -43,9 +43,6 @@ def piloto():
     if modo not in ('laboratorio','piloto'):
         raise ConfiguracaoInvalida('RETAIL_MODO deve ser laboratorio ou piloto')
     return modo=='piloto'
-
-def local(host):
-    return host in ('127.0.0.1','localhost','::1')
 
 def fora_do_projeto(variavel):
     valor=os.getenv(variavel)
@@ -80,10 +77,14 @@ def configuracao():
 
 # Banco
 
-def abrir():
+def abrir(loja=None,pessoa=None,dono=False):
     """Banco do modo atual. Um banco de laboratório nunca abre no piloto, nem o contrário (D38)."""
+    piloto()
+    return banco.abrir(abrir_sqlite,loja,pessoa,dono)
+
+def abrir_sqlite():
     em_piloto=piloto()
-    con=sqlite3.connect(fora_do_projeto('RETAIL_DB') if em_piloto else os.getenv('RETAIL_DB','demo.sqlite'))
+    con=sqlite3.connect(fora_do_projeto('RETAIL_DB') if em_piloto else os.getenv('RETAIL_DB','demo.sqlite'),factory=banco.Lite)
     try:
         marcado=con.execute('PRAGMA application_id').fetchone()[0]==MARCA
         if em_piloto and not marcado:
@@ -105,8 +106,10 @@ def acrescentar_coluna(con,tabela,nome,tipo):
             if 'duplicate column' not in str(e):  # outra conexão migrou antes
                 raise
 
-def conectar():
-    con=abrir()
+def conectar(loja=None,dono=False):
+    con=abrir(loja,dono=dono)
+    if con.postgres:
+        return con
     con.row_factory=sqlite3.Row
     # Nome, e-mail e identificação no provedor ficam só em pessoas: apagar a linha não altera o histórico.
     con.execute('''CREATE TABLE IF NOT EXISTS pessoas(id TEXT PRIMARY KEY, emissor TEXT, sub TEXT, nome TEXT, email TEXT,
@@ -125,7 +128,7 @@ def conferir_inicio():
         configuracao()
         fora_do_projeto('RETAIL_DOCUMENTOS')
         conectar().close()
-    elif Path(os.getenv('RETAIL_DB','demo.sqlite')).exists():
+    elif banco.postgres() or Path(os.getenv('RETAIL_DB','demo.sqlite')).exists():
         abrir().close()
 
 # Provedor
@@ -202,6 +205,10 @@ def ler_sessao(con,token):
     if not token:
         return None
     t=agora()
+    s=con.execute('SELECT pessoa FROM sessoes WHERE hash=?',(resumo(token),)).fetchone()
+    if not s:
+        return None
+    con.assumir(s['pessoa'])   # a partir daqui, o PostgreSQL mostra a pessoa e os vínculos dela
     s=con.execute('''SELECT s.hash,s.criada,s.usada,p.id pessoa,p.nome,p.email,v.id vinculo,v.loja,v.papel,v.area FROM sessoes s
         JOIN pessoas p ON p.id=s.pessoa LEFT JOIN vinculos v ON v.id=s.vinculo AND v.pessoa=p.id AND v.retirado IS NULL
         WHERE s.hash=? AND p.emissor=?''',(resumo(token),configuracao()['emissor'])).fetchone()
@@ -289,7 +296,7 @@ class NovoVinculo(BaseModel):
 
 def vincular(con,pessoa,loja,papel,area,por):
     """Dentro de uma transação. Repetir o mesmo vínculo ativo não cria outro."""
-    if not con.execute('SELECT 1 FROM pessoas WHERE id=?',(pessoa,)).fetchone():
+    if not con.execute('SELECT 1 WHERE pessoa_existe(?)' if con.postgres else 'SELECT 1 FROM pessoas WHERE id=?',(pessoa,)).fetchone():
         raise HTTPException(404,'Pessoa não encontrada')
     v=con.execute("SELECT id FROM vinculos WHERE pessoa=? AND loja=? AND papel=? AND COALESCE(area,'')=? AND retirado IS NULL",
                   (pessoa,loja,papel,area or '')).fetchone()
@@ -304,6 +311,9 @@ def limpar(con):
     t=agora()
     con.execute('DELETE FROM logins WHERE criado<?',(t-LOGIN_S,))
     con.execute('DELETE FROM sessoes WHERE usada<? OR criada<?',(t-OCIOSA_S,t-TOTAL_S))
+    if con.postgres:
+        con.execute('SELECT apagar_pendentes(?)',(t-PENDENTE_S,))
+        return
     con.execute('''DELETE FROM pessoas WHERE vista<? AND id NOT IN (SELECT pessoa FROM vinculos)
         AND id NOT IN (SELECT pessoa FROM sessoes)''',(t-PENDENTE_S,))
 
@@ -334,6 +344,7 @@ def rotas_acesso():
             return RedirectResponse(c['origem']+'/?modo=acesso&erro=provedor',303)
         estado,navegador,nonce,verificador=(secrets.token_urlsafe(32) for _ in range(4))
         with closing(conectar()) as con,con:
+            con.gravar(ACESSO)
             limpar(con)
             con.execute('INSERT INTO logins VALUES(?,?,?,?,?)',(resumo(estado),resumo(navegador),nonce,verificador,agora()))
         desafio=base64.urlsafe_b64encode(hashlib.sha256(verificador.encode()).digest()).rstrip(b'=').decode()
@@ -348,7 +359,7 @@ def rotas_acesso():
         c=configuracao()
         try:
             with closing(conectar()) as con,con:
-                con.execute('BEGIN IMMEDIATE')
+                con.gravar(ACESSO)
                 x=con.execute('SELECT * FROM logins WHERE estado=?',(resumo(state),)).fetchone()
                 # O login só termina no navegador que o começou, e uma única vez.
                 if (not x or x['criado']<agora()-LOGIN_S
@@ -365,13 +376,14 @@ def rotas_acesso():
             r.delete_cookie(COOKIE_LOGIN,**biscoito)
             return r
         token,t=secrets.token_urlsafe(32),agora()
-        texto=lambda k:str(d.get(k) or '')[:200]
+        texto=lambda k:str(d.get(k) or '').replace('\0','')[:200]
         # Quem dá o vínculo reconhece a pessoa pelo e-mail: o que o provedor diz não ter verificado não aparece.
         email='' if d.get('email_verified') in (False,'false') else texto('email') or texto('preferred_username')  # o Entra pode não mandar e-mail
         with closing(conectar()) as con,con:
-            con.execute('BEGIN IMMEDIATE')
-            p=con.execute('SELECT id FROM pessoas WHERE emissor=? AND sub=?',(c['emissor'],d['sub'])).fetchone()
-            pessoa=p['id'] if p else 'p-'+secrets.token_hex(6)
+            con.gravar(ACESSO)
+            p=con.execute('SELECT pessoa_de(?,?) id' if con.postgres else 'SELECT id FROM pessoas WHERE emissor=? AND sub=?',(c['emissor'],d['sub'])).fetchone()
+            pessoa=p and p['id'] or 'p-'+secrets.token_hex(6)
+            con.assumir(pessoa)
             con.execute('''INSERT INTO pessoas VALUES(?,?,?,?,?,?)
                 ON CONFLICT(id) DO UPDATE SET nome=excluded.nome,email=excluded.email,vista=excluded.vista''',
                         (pessoa,c['emissor'],d['sub'],texto('name'),email,t))
@@ -410,12 +422,12 @@ def rotas_acesso():
     @api.get('/access')
     def listar(user=Depends(administrador)):
         """Quem tem vínculo nesta loja e quem entrou e ainda não tem vínculo algum."""
-        with closing(conectar()) as con:
-            con.execute('BEGIN')
+        with closing(conectar(user[0])) as con:
+            con.fotografar()
             vs=[dict(x) for x in con.execute(
                 'SELECT pessoa,id,papel,area FROM vinculos WHERE loja=? AND retirado IS NULL ORDER BY papel,area',(user[0],))]
             ps=con.execute('''SELECT id,nome,email FROM pessoas WHERE id IN (SELECT pessoa FROM vinculos WHERE loja=? AND retirado IS NULL)
-                OR (emissor=? AND id NOT IN (SELECT pessoa FROM vinculos WHERE retirado IS NULL)) ORDER BY nome,id''',
+                OR (emissor=? AND '''+('sem_vinculo(id)' if con.postgres else 'id NOT IN (SELECT pessoa FROM vinculos WHERE retirado IS NULL)')+') ORDER BY nome,id',
                 (user[0],configuracao()['emissor'])).fetchall()
         return dict(loja=user[0],pessoas=[dict(p)|dict(vinculos=[{k:v[k] for k in ('id','papel','area')} for v in vs if v['pessoa']==p['id']])
                                           for p in ps])
@@ -424,14 +436,14 @@ def rotas_acesso():
     def criar(n:NovoVinculo,user=Depends(administrador)):
         if n.pessoa==user.pessoa:
             raise HTTPException(403,'Ninguém altera os próprios vínculos')
-        with closing(conectar()) as con,con:
-            con.execute('BEGIN IMMEDIATE')
+        with closing(conectar(user[0])) as con,con:
+            con.gravar(ACESSO)
             return vincular(con,n.pessoa,user[0],n.papel,n.area,user.pessoa)
 
     @api.post('/access/{vinculo}/revoke')
     def retirar(vinculo:Name,user=Depends(administrador)):
-        with closing(conectar()) as con,con:
-            con.execute('BEGIN IMMEDIATE')
+        with closing(conectar(user[0])) as con,con:
+            con.gravar(ACESSO)
             v=con.execute('SELECT * FROM vinculos WHERE id=? AND loja=?',(vinculo,user[0])).fetchone()
             if not v:
                 raise HTTPException(404)
@@ -448,8 +460,10 @@ def conferir(provedor=False):
         if not piloto():
             raise ConfiguracaoInvalida('Defina RETAIL_MODO=piloto')
         c=configuracao()
-        for v in ('RETAIL_DB','RETAIL_DOCUMENTOS'):
+        for v in ('RETAIL_DOCUMENTOS',) if banco.postgres() else ('RETAIL_DB','RETAIL_DOCUMENTOS'):
             fora_do_projeto(v)
+        if banco.postgres():
+            banco.endereco()
     except ConfiguracaoInvalida as e:
         sys.exit(f'Configuração incompleta: {e}')
     avisos=[]
@@ -457,6 +471,7 @@ def conferir(provedor=False):
         avisos.append('RETAIL_PROVEDOR_TESTE=1: nenhuma aprovação libera a bancada')
     if not c['segredo']:
         avisos.append('OIDC_SEGREDO vazio. Google e Microsoft Entra exigem o segredo em aplicativo Web')
+    print('Banco:','PostgreSQL; confira com python -m banco conferir' if banco.postgres() else 'SQLite')
     print('Emissor:',c['emissor'])
     print('Aplicativo:',c['cliente'])
     print('Segredo:','definido' if c['segredo'] else 'ausente')
@@ -497,8 +512,8 @@ def main(argv=None):
     try:
         if not piloto():
             raise ConfiguracaoInvalida('Defina RETAIL_MODO=piloto')
-        with closing(conectar()) as con,con:
-            con.execute('BEGIN IMMEDIATE')
+        with closing(conectar(dono=True)) as con,con:
+            con.gravar(ACESSO)
             if a.comando=='listar':
                 for p in con.execute('SELECT * FROM pessoas ORDER BY vista DESC').fetchall():
                     print(p['id'],p['nome'] or '—',p['email'] or '—')
@@ -522,6 +537,8 @@ def main(argv=None):
         sys.exit(str(e.detail))
     except ConfiguracaoInvalida as e:
         sys.exit(str(e))
+    except Indisponivel:
+        sys.exit('Banco indisponível')
     except ValueError:
         sys.exit('--area: obrigatória para aprovador e proibida nos demais')
 

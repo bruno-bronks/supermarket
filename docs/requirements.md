@@ -46,3 +46,9 @@
 | RF43 | O anotador só abre o próprio arquivo, e só a tela local grava nele | test_captura.Tela |
 | RF44 | Concordância calculada antes da terceira pessoa; conciliar vem antes de prever | test_captura.Conciliacao, test_do_inicio_ao_fim |
 | RF45 | Documento com campo a preencher não pode ser aprovado | test_rascunho_nao_e_aprovado |
+| RF46 | No PostgreSQL, o banco só mostra e grava linhas da loja da transação; sem loja, nenhuma | test_banco.Isolamento |
+| RF47 | A API não inicia com conta de poder demais, tabela sem isolamento, versão diferente ou banco do outro modo | test_banco.Inicio |
+| RF48 | A conta da API não altera nem apaga eventos, registros, auditoria e aprovações | test_historico_so_inclui_e_le |
+| RF49 | Gravações simultâneas mantêm uma reserva por unidade e um cursor sem falhas, e uma loja não espera a outra | test_banco.Concorrencia |
+| RF50 | Banco fora do ar responde 503, e o reenvio não duplica nem perde evento confirmado | test_banco.Queda |
+| RF51 | A cópia restaurada tem os mesmos registros, resumos e aprovações | test_banco.Copia |

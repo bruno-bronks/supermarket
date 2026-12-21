@@ -37,6 +37,70 @@ Abra http://127.0.0.1:5173/?modo=acesso, entre e anote o código da pessoa. O pr
 
 O provedor escolhido é o Google: siga [login-google.md](login-google.md). Para uma empresa com Microsoft Entra, há [login-microsoft.md](login-microsoft.md). `python -m acesso conferir` mostra o que falta, sem revelar o segredo. Nunca grave o segredo na pasta do projeto.
 
+## PostgreSQL, opcional
+O laboratório e a bancada usam SQLite e não precisam disto. O PostgreSQL será exigido só no piloto em loja (S7C). Contrato em [15-contrato-postgresql.md](twin/15-contrato-postgresql.md).
+
+**1. Ligar o banco.** Com o Docker Desktop aberto. Se a porta 55432 estiver ocupada, troque o primeiro número aqui e em `RETAIL_PG`.
+
+```powershell
+$s = Read-Host 'Senha nova da conta administradora' -AsSecureString
+$env:POSTGRES_PASSWORD = [Net.NetworkCredential]::new('', $s).Password
+docker run -d --name retail-pg -p 127.0.0.1:55432:5432 -e POSTGRES_PASSWORD -v retail-pg:/var/lib/postgresql postgres:18.7-alpine
+```
+
+**2. Criar contas e tabelas.** `preparar` pergunta duas senhas novas, a do dono e a da API. Guarde as três em um cofre de senhas.
+
+```powershell
+$env:RETAIL_MODO="laboratorio"   # ou piloto; fica gravado no banco e não muda
+Remove-Item Env:RETAIL_DB -ErrorAction SilentlyContinue
+$env:PGPASSWORD = $env:POSTGRES_PASSWORD
+$env:RETAIL_PG="host=127.0.0.1 port=55432 dbname=retail user=postgres"
+.\.venv\Scripts\python.exe -m banco preparar
+Remove-Item Env:POSTGRES_PASSWORD
+
+$s = Read-Host 'Senha de retail_dono' -AsSecureString
+$env:PGPASSWORD = [Net.NetworkCredential]::new('', $s).Password
+$env:RETAIL_PG="host=127.0.0.1 port=55432 dbname=retail user=retail_dono"
+.\.venv\Scripts\python.exe -m banco migrar
+```
+
+**3. Iniciar a API**, em outro terminal, só com a senha da API.
+
+```powershell
+$s = Read-Host 'Senha de retail_api' -AsSecureString
+$env:PGPASSWORD = [Net.NetworkCredential]::new('', $s).Password
+$env:RETAIL_PG="host=127.0.0.1 port=55432 dbname=retail user=retail_api"
+.\.venv\Scripts\python.exe -m banco conferir
+.\.venv\Scripts\python.exe -m uvicorn app:app --host 127.0.0.1 --port 8000
+```
+No modo `piloto`, use as demais variáveis da seção anterior, sem `RETAIL_DB`. Os comandos `acesso listar`, `vincular`, `retirar` e `excluir` usam a conta `retail_dono`; `aprovacoes`, a `retail_api`.
+
+**Atualizar o programa.** Pare a API, faça uma cópia, execute `banco migrar` e inicie de novo. A API recusa tabelas de outra versão.
+
+**Copiar e restaurar.** Grave o arquivo dentro do contêiner e depois traga: o `>` do PowerShell altera o conteúdo. No modo `piloto`, a cópia tem nomes e e-mails e fica fora da pasta do projeto.
+
+```powershell
+docker exec retail-pg pg_dump -U postgres -Fc -f /tmp/retail.dump retail
+docker cp retail-pg:/tmp/retail.dump "$HOME\retail-piloto\retail.dump"
+```
+Para restaurar, execute `banco preparar` com outro `dbname`, e então:
+
+```powershell
+docker cp "$HOME\retail-piloto\retail.dump" retail-pg:/tmp/retail.dump
+docker exec retail-pg pg_restore -U postgres --exit-on-error --single-transaction -d retail_restaurado /tmp/retail.dump
+```
+
+**Testes.** Use um contêiner só para isso: eles trocam as senhas das contas e apagam bancos `rt_*`.
+
+```powershell
+$env:POSTGRES_PASSWORD = [guid]::NewGuid().ToString()
+docker run -d --name retail-pg-teste -p 127.0.0.1:55433:5432 -e POSTGRES_PASSWORD --tmpfs /var/lib/postgresql postgres:18.7-alpine
+$env:RETAIL_TESTE_PG="host=127.0.0.1 port=55433 dbname=postgres user=postgres"
+$env:RETAIL_TESTE_PG_SENHA=$env:POSTGRES_PASSWORD
+$env:RETAIL_TESTE_PG_PROGRAMAS="docker exec -i retail-pg-teste"
+.\.venv\Scripts\python.exe -m unittest test_banco test_retail test_runs test_ops test_assistant test_simulator test_twin test_acesso
+```
+
 ## Bancada com equipamento simulado
 Na raiz. O nome `ensaio` cria uma pasta em `simulator/saida/`, que não vai para o Git.
 

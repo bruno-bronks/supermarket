@@ -3,6 +3,7 @@ import os,shutil,sqlite3,tempfile,unittest
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from unittest.mock import patch
+from banco_teste import PG
 from demo import client,headers
 from test_runs import Base,corpo
 from test_simulator import Humano,rodar
@@ -316,6 +317,7 @@ class Compatibilidade(Ops):
         s,_,_=rodar('ouro',decisoes=['ignorar']*50,estoque_inicial=dict(arroz=2),prob_divergencia=.2)
         self.assertEqual(s['resumo'],RESUMO_030)
 
+    @unittest.skipIf(PG,'migração do SQLite; o PostgreSQL começou depois de S3')
     def test_banco_de_s3(self):
         """Tabelas no formato da 0.3.0, sem as colunas novas."""
         s,_,_=rodar('ouro',estoque_inicial=dict(arroz=12))

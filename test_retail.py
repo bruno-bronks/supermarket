@@ -1,16 +1,13 @@
-import unittest,json,tempfile,os
+import unittest,json,os
 from unittest.mock import patch
 from pathlib import Path
 from demo import send,obs,client,headers,insights,scenario,app
 from domain import Event
+from banco_teste import PG,isolar
 
 class Retail(unittest.TestCase):
     def setUp(self):
-        d=tempfile.TemporaryDirectory()
-        self.addCleanup(d.cleanup)
-        env=patch.dict(os.environ,RETAIL_DB=d.name+'/test.db')
-        env.start()
-        self.addCleanup(env.stop)
+        isolar(self)
         self.assertEqual(send(1,'abrir').status_code,200)
 
     def test_replay(self):
@@ -81,6 +78,7 @@ class Retail(unittest.TestCase):
         self.assertEqual(sum(r['duplicado'] for r in results),5)
         self.assertEqual(send(3,'sair').json()['estado']['total_centavos'],2490)
 
+    @unittest.skipIf(PG,'cópia do SQLite; a do PostgreSQL está em test_banco')
     def test_backup(self):
         import sqlite3
         from contextlib import closing
