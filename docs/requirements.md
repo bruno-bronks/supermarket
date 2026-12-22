@@ -59,3 +59,8 @@
 | RF56 | A contagem larga da captura não muda as demais leituras e vê a pulseira que a contagem curta perdeu | test_janela.Captura |
 | RF57 | "Outra pessoa ao alcance" é anotada, conciliada sem bloquear e usada só para medir q e f, nunca pela previsão | test_janela.Anotacao, test_regra_anterior_e_campo_ausente |
 | RF58 | Com o código novo, as regras anteriores dão os mesmos números já avaliados | evidence/s7/regra-1.2.0/reproducao.txt |
+| RF59 | O leitor transforma a imagem em códigos de embalagem, com zona e lugar, e de pulseira, com zona, no formato que a captura já lê | test_marcadores.Leitura, test_marcadores.Cadeia |
+| RF60 | Câmera mexida além da tolerância para a entrega até nova calibração; marcador desconhecido é ignorado e contado | test_marcadores.Leitura.test_camera_mexida, test_ancoras_e_desconhecidos |
+| RF61 | Ler uma imagem não grava arquivo nem abre conexão | test_marcadores.Leitura.test_sem_imagem_guardada_nem_rede |
+| RF62 | Marcador ilegível vira revisão, nunca atribuição errada | test_marcadores.Cadeia.test_marcador_ilegivel_vai_para_revisao |
+| RF63 | A ficha imprime os marcadores no tamanho pedido e a tabela confere com a campanha; sem a dependência, o comando diz o que falta | test_marcadores.Ficha, test_marcadores.Formatos |

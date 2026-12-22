@@ -11,6 +11,44 @@ def pasta(nome):
     p=Path(nome)
     return p if p.is_absolute() or len(p.parts)>1 else etapas.SAIDA/p
 
+def marcadores_cli(a):
+    try:
+        import cv2
+        from . import cena_sintetica,marcadores,marcadores_ensaio
+        from .modelos import Vista
+    except ImportError:
+        sys.exit('Falta a dependência da bancada: python -m pip install -r requirements-bancada.txt')
+    a.pasta.mkdir(parents=True,exist_ok=True)
+    if a.acao=='ensaio':
+        s=marcadores_ensaio.ensaio(a.semente,lambda t:print(t,flush=True))
+        etapas.gravar_json(a.pasta/'marcadores.json',s)
+        (a.pasta/'marcadores.md').write_text(marcadores_ensaio.relatorio(s),encoding='utf8',newline='\n')
+        print(f"Relatório em {a.pasta/'marcadores.md'}")
+        falhas=[k for k,v in marcadores_ensaio.cumprido(s).items() if not v]
+        if falhas:
+            print('Não cumprido: '+', '.join(falhas))
+        return
+    if (a.pasta/'tabela.json').exists():
+        sys.exit(f"{a.pasta/'tabela.json'} já existe. Reimprimir com outra tabela trocaria os números dos marcadores")
+    vista=Vista.model_validate_json(a.vista.read_text(encoding='utf8')) if a.vista else cena_sintetica.vista_padrao(a.familia or marcadores.FAMILIA)
+    if a.familia and a.familia!=vista.familia:
+        sys.exit(f'A vista é de {vista.familia}')
+    c=campanha.Campanha.model_validate_json(a.campanha.read_text(encoding='utf8')) if a.campanha else None
+    embalagens=sorted(c.marcadores) if c else [f'E{i:05d}' for i in range(1,a.embalagens+1)]
+    tabela=marcadores.montar_tabela(vista.familia,embalagens,[f'P{i:02d}' for i in range(1,a.pulseiras+1)],tuple(x.numero for x in vista.ancoras))
+    if c:
+        problemas=marcadores.conferir_tabela(tabela,c)
+        if problemas:
+            sys.exit('\n'.join(problemas))
+    for nome,img in marcadores.ficha(vista,tabela):
+        if not cv2.imwrite(str(a.pasta/nome),img):
+            sys.exit(f'Não foi possível gravar {a.pasta/nome}')
+    etapas.gravar_json(a.pasta/'tabela.json',tabela.model_dump())
+    if not a.vista:
+        etapas.gravar_json(a.pasta/'vista.json',vista.model_dump())
+        print('Aviso: vista fictícia do ensaio. Meça a montagem real antes de usar a câmera.')
+    print(f"Ficha em {a.pasta}: imprimir em 300 dpi, sem ajustar à página, e conferir a régua de 100 mm")
+
 def main(argv=None):
     a=argparse.ArgumentParser(prog='simulator.bancada',description='Bancada virtual: mede a fusão em arquivos, sem cobrança.')
     sub=a.add_subparsers(dest='comando',required=True)
@@ -54,6 +92,15 @@ def main(argv=None):
     k.add_argument('--sku',choices=('cafe','arroz'))
     k.add_argument('--acao',choices=('pegar','devolver'))
     k.add_argument('--unidades',type=int)
+    m=sub.add_parser('marcadores',help='leitor de marcadores: ficha para imprimir ou ensaio sintético (contrato 18)')
+    m.add_argument('acao',choices=('ficha','ensaio'))
+    m.add_argument('--pasta',type=pasta,required=True,help='onde gravar; um nome simples fica em simulator/saida/')
+    m.add_argument('--vista',type=Path,help='vista.json medida na montagem; sem ela, a vista fictícia do ensaio')
+    m.add_argument('--familia',choices=('apriltag_36h11','aruco_4x4_250'),help='padrão: a escolhida pelo ensaio')
+    m.add_argument('--campanha',type=Path,help='usa os marcadores desta campanha e confere a tabela')
+    m.add_argument('--embalagens',type=int,default=0,help='sem campanha: quantas embalagens numerar')
+    m.add_argument('--pulseiras',type=int,default=40)
+    m.add_argument('--semente',type=int,default=1)
     c=sub.add_parser('conferir',help='compara uma execução encerrada com a verdade do motor; só lê')
     c.add_argument('run_id')
     c.add_argument('--porta',type=int,default=8000,help='porta da API em 127.0.0.1')
@@ -118,6 +165,8 @@ def main(argv=None):
             print(f"Relatório em {destino/'ensaios.md'}")
             if not all(x['igual'] for x in d['piloto']):
                 sys.exit('Há variação do piloto diferente do esperado')
+        elif a.comando=='marcadores':
+            marcadores_cli(a)
         else:
             arquivo=etapas.SAIDA/f'{a.run_id}.jsonl'
             if Path(a.run_id).name!=a.run_id or not arquivo.exists():

@@ -58,8 +58,8 @@ A câmera não reconhece pessoas nem produtos: ela só lê **marcadores impresso
 | Controles manuais | Exposição, foco e balanço de branco fixos, que não voltam ao automático | Com ajuste automático, a leitura dos marcadores muda durante o ensaio |
 | Quadros por segundo | 30 capturados; 10 ou mais lidos pelo programa | A captura exige 2 quadros seguidos para aceitar que uma embalagem mudou de lugar. A 10 por segundo, isso leva 200 ms |
 | Campo de visão | As três zonas inteiras, na altura das mãos, de cima | Uma câmera só para as três zonas (contrato). Enquadrar mãos e prateleira, não rostos |
-| Densidade | Hipótese de trabalho: marcador com pelo menos 40 pixels de lado | Não achei número de referência publicado; conferir no dia de calibração com os marcadores reais |
-| Borrão | Exposição de até 2 ms, com luz forte e constante | Estimativa: uma mão a cerca de 1 m/s anda 2 mm em 2 ms |
+| Densidade | Marcador com pelo menos 24 pixels de lado na imagem; 40 ou mais dá folga | Ensaio sintético (contrato 18): AprilTag 36h11 lido em 99% a partir de 20 px nítido e de 24 px com borrão de 4 px. Era hipótese de 40 px; conferir no dia de calibração com os marcadores reais |
+| Borrão | Exposição de até 2 ms, com luz forte e constante | Ensaio sintético: até 2 ms, todas as pulseiras lidas nas duas câmeras. Com 4 ms em 4K (borrão de 12 px), a de 30 mm caiu para 60% e uma de 50 mm foi para a zona vizinha |
 | Atraso | Até 500 ms entre o gesto e o quadro chegar, junto com a balança | Limite do contrato para o par balança e câmera |
 
 **Conta da densidade.** Pixels por milímetro = largura da imagem em pixels ÷ largura coberta. Supondo 1,5 m para as três zonas com margem:
@@ -69,7 +69,9 @@ A câmera não reconhece pessoas nem produtos: ela só lê **marcadores impresso
 | 1080p (1920 px) | 1,3 | 38 px | 64 px |
 | 4K (3840 px) | 2,6 | 77 px | 128 px |
 
-Com 1080p, o marcador da pulseira fica no limite da hipótese de 40 px. Com 4K, sobra margem, mas o computador processa quatro vezes mais pixels por quadro.
+Pelo ensaio sintético, 1080p basta: a pulseira de 30 mm, na altura da mão, fica com 45 px, e foi lida em todos os casos até 4 ms de exposição. Com 4K, o mesmo gesto dá o dobro de pixels de borrão, então a exposição precisa ficar em até 2 ms. O leitor fez 26 a 60 quadros por segundo em 1080p e 8 a 16 em 4K nesta máquina, com a CPU de 40% a 83% ocupada antes da medida; com ela em 100%, por testes de outro projeto, caiu para 4 em 1080p.
+
+**Pulseira ilegível é pessoa invisível.** Com marcadores de 10 mm, a câmera deixou de ver quem estava ao lado, e uma retirada foi para a visita errada, como no caso das duas pessoas (contrato 17). O tamanho da pulseira não é economia: com 20 mm ou mais, nenhum erro.
 
 ### Opções encontradas
 | Opção | O que se sabe | O que falta confirmar | Preço público |
@@ -78,7 +80,7 @@ Com 1080p, o marcador da pulseira fica no limite da hipótese de 40 px. Com 4K, 
 | **Câmera USB com obturador global, como a Arducam B0578** | 1080p a 90 quadros por segundo, UVC, obturador global: mão rápida sai sem distorção | Lente e campo de visão para 1,5 m; prazo de importação | Sem preço em reais. Outros modelos da marca com obturador global, de 72 a 700 dólares lá fora |
 | Webcam 1080p comum, como a Logitech C920 | Barata. A exposição manual funciona, mas há relatos de voltar ao automático | Estabilidade dos controles por um dia inteiro | Não pesquisado |
 
-**Recomendação.** Para o teste, uma câmera com obturador global e exposição manual garantida, como a Arducam B0578, com pulseiras de marcador grande (40 mm ou mais), porque a pulseira é o ponto fraco da densidade. A Brio 4K é a alternativa se a importação demorar. Nesse caso, conferir no primeiro dia se a exposição fica fixa.
+**Recomendação.** Para o teste, uma câmera com obturador global e exposição manual garantida, como a Arducam B0578, com marcadores AprilTag 36h11 de 40 mm na pulseira e 50 mm na embalagem, os tamanhos do ensaio. A Brio 4K é a alternativa se a importação demorar. Nesse caso, conferir no primeiro dia se a exposição fica fixa.
 
 ## Leitores de entrada e saída
 | Requisito | Valor | De onde vem |
@@ -104,7 +106,7 @@ Opções: leitores 2D de mesa vendidos para PDV. Cerca de R$ 140 a R$ 200 nos ma
 
 ## O que ainda falta além da compra
 - Programas que leem cada equipamento e entregam os sinais no formato da captura (`peso`, `quadro` e `leitor`).
-- Escolher o tipo de marcador e o programa que o lê na imagem.
+- Ligar o leitor de marcadores (contrato 18) à câmera comprada. A família, AprilTag 36h11, e o programa já existem e foram testados com imagens sintéticas.
 - Definir o estoque de cada zona, que confirma a capacidade de 15 kg.
 
 ## Fontes

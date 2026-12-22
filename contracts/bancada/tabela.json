@@ -1,0 +1,39 @@
+{
+  "additionalProperties": false,
+  "description": "Liga o código usado pela captura ao número impresso no marcador (D71).",
+  "properties": {
+    "familia": {
+      "enum": [
+        "apriltag_36h11",
+        "aruco_4x4_250"
+      ],
+      "title": "Familia",
+      "type": "string"
+    },
+    "embalagens": {
+      "patternProperties": {
+        "^[a-zA-Z0-9_-]{1,48}$": {
+          "type": "integer"
+        }
+      },
+      "title": "Embalagens",
+      "type": "object"
+    },
+    "pulseiras": {
+      "patternProperties": {
+        "^[a-zA-Z0-9_-]{1,48}$": {
+          "type": "integer"
+        }
+      },
+      "title": "Pulseiras",
+      "type": "object"
+    }
+  },
+  "required": [
+    "familia",
+    "embalagens",
+    "pulseiras"
+  ],
+  "title": "Tabela",
+  "type": "object"
+}

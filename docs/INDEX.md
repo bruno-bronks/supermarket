@@ -19,6 +19,7 @@
 - [15 • Contrato do PostgreSQL](twin/15-contrato-postgresql.md)
 - [16 • Contrato da gravação mais rápida](twin/16-contrato-gravacao.md)
 - [17 • Contrato de duas pessoas na gôndola](twin/17-contrato-duas-pessoas.md)
+- [18 • Contrato do leitor de marcadores](twin/18-contrato-marcadores.md)
 - [Documentos da bancada, em rascunho](bancada/LEIA-ME.md)
 - [Especificação da balança, da câmera e dos leitores](bancada/especificacao-equipamentos.md)
 

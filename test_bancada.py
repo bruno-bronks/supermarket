@@ -10,7 +10,7 @@ from simulator.bancada.__main__ import main
 from simulator.motor import Motor
 from simulator.porta import Porta
 from test_runs import Base,corpo
-from simulator.bancada.modelos import Anotacao,Bruto,Entrada,Interacao,Observacao,Previsao,Referencia,Registro,Saida
+from simulator.bancada.modelos import Anotacao,Bruto,Entrada,Interacao,Observacao,Previsao,Referencia,Registro,Saida,Tabela,Vista
 from simulator.bancada.campanha import Campanha
 from simulator.bancada.previsor import prever
 from simulator.bancada.sensores import CENARIOS,FALHAS,anotar,observar,rastros
@@ -267,7 +267,7 @@ class Arquivos(unittest.TestCase):
         self.assertEqual([relatorio.porcento(x) for x in (1,.9997,.5,.0003,0)],['100,0%','99,97%','50,0%','0,03%','0,0%'])
 
     def test_contratos(self):
-        for m in (Observacao,Anotacao,Previsao,Saida,Campanha,Referencia,Bruto,Registro):
+        for m in (Observacao,Anotacao,Previsao,Saida,Campanha,Referencia,Bruto,Registro,Vista,Tabela):
             self.assertEqual(json.loads(Path(f'contracts/bancada/{m.__name__.lower()}.json').read_text(encoding='utf8')),m.model_json_schema())
         self.assertFalse(set(etapas.AJUSTE)&set(etapas.AVALIACAO))
 

@@ -1,0 +1,12 @@
+{
+ "familia": "apriltag_36h11",
+ "embalagens": {
+  "E00001": 6,
+  "E00002": 7,
+  "E00003": 8
+ },
+ "pulseiras": {
+  "P01": 4,
+  "P02": 5
+ }
+}

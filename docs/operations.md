@@ -115,3 +115,13 @@ $env:PYTHONUTF8=1
 Repita `resolver` para cada divergência listada. Defeitos disponíveis: `nenhuma`, `camera`, `balanca`, `troca`, `saida` e `deriva`.
 
 Para ver a tela de um anotador, use `anotar teste --anotador 1` e abra http://127.0.0.1:8010. Para criar uma campanha com embalagens pesadas à mão, veja `calibrar --help`; o arquivo precisa ficar fora do projeto.
+
+### Leitor de marcadores
+Precisa da dependência só da bancada, que a API não usa:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-bancada.txt
+.\.venv\Scripts\python.exe -m simulator.bancada marcadores ensaio --pasta marcadores
+.\.venv\Scripts\python.exe -m simulator.bancada marcadores ficha --pasta ficha --embalagens 200
+```
+`ensaio` gera imagens sintéticas e grava `marcadores.md` e `marcadores.json`; nenhuma câmera é ligada. `ficha` grava as folhas para imprimir em 300 dpi, sem ajustar à página, a `tabela.json` e, sem `--vista`, a vista fictícia do ensaio. Com `--campanha`, usa os marcadores da campanha e confere a tabela. Uma tabela existente não é sobrescrita: reimprimir trocaria os números.

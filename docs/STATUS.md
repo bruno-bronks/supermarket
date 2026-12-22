@@ -299,3 +299,20 @@ Requisito: contrato em docs/twin/17-contrato-duas-pessoas.md, aprovado em 21/12/
 - `python -m unittest` no SQLite: 246 testes, 222 aprovados e 24 pulados por exigirem PostgreSQL. Módulos de PostgreSQL do GitHub, em contêiner temporário já removido: 151 testes, 148 aprovados e 3 pulados. Frontend: 134 testes e verificação de tipos sem erro. Integração contra a API local: 10 de 10 (regressao.txt).
 
 **Limitações.** q (0,3) e f (0,05) são inventados: os erros que restam vêm todos da pessoa escondida na janela inteira, e a revisão cresce com f. No simulador de equipamentos, 3 s viram um passante em 45% das retiradas, então f depende da janela e do movimento da loja. Só a bancada real mede q e f, com a anotação nova. Pessoas sem pulseira continuam fora do escopo.
+
+## Leitor de marcadores • 22/12/2026
+Requisito: contrato em docs/twin/18-contrato-marcadores.md, aprovado em 22/12/2026 (D69 a D77, ADR-023, RF59 a RF63), com a instalação do OpenCV só para a bancada. Só imagens sintéticas: nenhuma câmera foi ligada.
+
+**Mudanças.** `simulator/bancada/marcadores.py` lê a imagem e entrega os quadros no formato que a captura já recebe: embalagem com zona e lugar, pulseira com zona. Quatro âncoras na prateleira dão a vista e param a entrega se a câmera mexer. A altura vem do tamanho aparente e corrige a posição. A imagem não é gravada. `cena_sintetica.py` desenha as imagens de teste, e `marcadores_ensaio.py` mede. Comandos `marcadores ensaio` e `marcadores ficha`. Formatos novos: `vista.json` e `tabela.json`; os demais não mudaram. Dependência em `requirements-bancada.txt` (OpenCV 5.1.0.95, NumPy 2.5.5). A API, a captura e a regra não mudaram. A especificação dos equipamentos foi corrigida com os números medidos. Novo: `test_marcadores.py`.
+
+**Comandos e resultados** (evidence/s7/marcadores/).
+- `python -m simulator.bancada marcadores ensaio --pasta evidence/s7/marcadores`, três rodadas, todas guardadas. A primeira e a segunda tinham defeitos na bancada de teste, explicados no contrato; o código do leitor não mudou entre elas.
+- Família escolhida pela regra de D70: **AprilTag 36h11**, sem nenhum código errado em 10.368 marcadores. O ArUco 4x4 teve um. Leitura de 99% a partir de 20 px, ou 24 px com borrão de 4 px.
+- Pulseiras na altura da mão: em 1080p, todas lidas até 4 ms de exposição; em 4K, até 2 ms. Lugar e zona certos nas 672 embalagens lidas. A câmera mexida para a entrega.
+- Cadeia inteira (simulador → imagem → leitor → captura): igual à entrega direta nas sete falhas do simulador.
+- **Critério não cumprido:** com marcadores de 12 e 10 mm, ilegíveis, uma retirada foi para a visita errada. A pulseira de quem estava ao lado não foi lida, e a regra viu uma pessoa só. Com 20 mm ou mais, nenhum erro. A especificação passa a tratar o tamanho da pulseira como requisito.
+- Velocidade: 60 quadros por segundo em 1080p e 16 em 4K, com a CPU em 51% e 83% antes da medida. Na primeira rodada, com a CPU em 100% por testes de outro projeto, 4 em 1080p.
+- `python -m unittest`: 259 testes, 235 aprovados e 24 pulados por exigirem PostgreSQL. Sem o OpenCV: 225 aprovados e 34 pulados, os 10 a mais são do leitor. PostgreSQL, em contêiner temporário já removido: 151 testes, 148 aprovados e 3 pulados. Frontend: 134 testes, tipos sem erro. Integração: 10 de 10.
+- Ficha de exemplo em `ficha-exemplo/`, com a vista fictícia.
+
+**Limitações.** As imagens e o leitor têm o mesmo autor: o ensaio mede o programa, não uma câmera. Luz, brilho de embalagem, impressão e lente reais não estão nas imagens. O desenho usa uma cópia do marcador por objeto, e o ganho das cópias impressas não foi medido. Com borrão forte em 4K, uma pulseira foi para a zona vizinha. Ler uma câmera de verdade fica para quando ela existir.

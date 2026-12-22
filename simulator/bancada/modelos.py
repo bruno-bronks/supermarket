@@ -1,6 +1,6 @@
 """Formato dos arquivos da bancada, o mesmo para a virtual e a real. Schemas em contracts/bancada/."""
 from typing import Annotated,Literal
-from pydantic import BaseModel,ConfigDict,Field,RootModel
+from pydantic import BaseModel,ConfigDict,Field,RootModel,model_validator
 from domain import Action,Name
 from shadow import Sample,Zone
 
@@ -126,3 +126,71 @@ class Anular(Fechado):
 
 class Registro(RootModel):
     root:Annotated[Marco|Visto|Anular,Field(discriminator='tipo')]
+
+# Leitor de marcadores (contrato 18). Medidas em milímetros, no plano da prateleira.
+Familia=Literal['apriltag_36h11','aruco_4x4_250']
+Milimetros=Annotated[float,Field(ge=-10000,le=10000)]
+
+class Ponto(Fechado):
+    x:Milimetros
+    y:Milimetros
+
+class Retangulo(Fechado):
+    x0:Milimetros
+    x1:Milimetros
+    y0:Milimetros
+    y1:Milimetros
+
+    @model_validator(mode='after')
+    def _ordem(self):
+        if not (self.x0<self.x1 and self.y0<self.y1):
+            raise ValueError('O retângulo precisa de x0 < x1 e y0 < y1')
+        return self
+
+    def contem(self,x,y):
+        return self.x0<=x<=self.x1 and self.y0<=y<=self.y1
+
+class Ancora(Fechado):
+    """Marcador de referência fixo na prateleira (D72)."""
+    numero:int=Field(ge=0,le=1000)
+    centro:Ponto
+
+class ZonaVista(Fechado):
+    alcance:Retangulo=Field(description='Faixa da zona, da prateleira até onde a mão chega')
+    prateleira:Retangulo=Field(description='Onde a embalagem fica parada')
+
+class Vista(Fechado):
+    """Como a câmera vê a prateleira. Medida na montagem, sem dados pessoais."""
+    familia:Familia
+    altura_camera_mm:float=Field(gt=200,le=5000,description='Altura da lente acima da prateleira')
+    camera_sobre:Ponto=Field(description='Ponto da prateleira logo abaixo da lente')
+    ancoras:list[Ancora]=Field(min_length=4,max_length=4)
+    lado_ancora_mm:float=Field(ge=10,le=300)
+    lado_embalagem_mm:float=Field(ge=10,le=300)
+    lado_pulseira_mm:float=Field(ge=10,le=300)
+    zonas:dict[Zone,ZonaVista]=Field(min_length=1)
+    altura_mao_mm:float=Field(75,ge=10,le=1000,description='Acima disso, a embalagem está na mão (D73)')
+    tolerancia_px:float=Field(4,gt=0,le=100,description='Deslocamento das âncoras que para a entrega (D72)')
+
+    @model_validator(mode='after')
+    def _coerente(self):
+        if len({a.numero for a in self.ancoras})!=4:
+            raise ValueError('As quatro âncoras precisam de números distintos')
+        if self.altura_mao_mm>=self.altura_camera_mm:
+            raise ValueError('A altura da mão precisa ficar abaixo da câmera')
+        return self
+
+class Tabela(Fechado):
+    """Liga o código usado pela captura ao número impresso no marcador (D71)."""
+    familia:Familia
+    embalagens:dict[Name,int]
+    pulseiras:dict[Name,int]
+
+    @model_validator(mode='after')
+    def _distintos(self):
+        numeros=[*self.embalagens.values(),*self.pulseiras.values()]
+        if len(set(numeros))!=len(numeros):
+            raise ValueError('Um número de marcador aparece duas vezes na tabela')
+        if any(n<0 for n in numeros):
+            raise ValueError('Número de marcador negativo')
+        return self

@@ -1,0 +1,18 @@
+﻿apriltag_36h11: varredura
+aruco_4x4_250: varredura
+apriltag_36h11: pulseiras na altura da mão
+apriltag_36h11: lugar
+apriltag_36h11: câmera mexida
+apriltag_36h11: velocidade
+apriltag_36h11: cadeia, falha nenhuma
+apriltag_36h11: cadeia, falha camera
+apriltag_36h11: cadeia, falha balanca
+apriltag_36h11: cadeia, falha troca
+apriltag_36h11: cadeia, falha saida
+apriltag_36h11: cadeia, falha deriva
+apriltag_36h11: cadeia, falha pulseira
+apriltag_36h11: cadeia, marcadores de 25 e 20 mm
+apriltag_36h11: cadeia, exposição de 4 ms
+apriltag_36h11: cadeia, marcadores de 20 e 15 mm
+apriltag_36h11: cadeia, 20 e 15 mm, exposição de 4 ms
+Relatório em evidence\s7\marcadores\marcadores.md

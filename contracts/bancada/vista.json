@@ -1,0 +1,198 @@
+{
+  "$defs": {
+    "Ancora": {
+      "additionalProperties": false,
+      "description": "Marcador de referência fixo na prateleira (D72).",
+      "properties": {
+        "numero": {
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Numero",
+          "type": "integer"
+        },
+        "centro": {
+          "$ref": "#/$defs/Ponto"
+        }
+      },
+      "required": [
+        "numero",
+        "centro"
+      ],
+      "title": "Ancora",
+      "type": "object"
+    },
+    "Ponto": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "maximum": 10000,
+          "minimum": -10000,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 10000,
+          "minimum": -10000,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "title": "Ponto",
+      "type": "object"
+    },
+    "Retangulo": {
+      "additionalProperties": false,
+      "properties": {
+        "x0": {
+          "maximum": 10000,
+          "minimum": -10000,
+          "title": "X0",
+          "type": "number"
+        },
+        "x1": {
+          "maximum": 10000,
+          "minimum": -10000,
+          "title": "X1",
+          "type": "number"
+        },
+        "y0": {
+          "maximum": 10000,
+          "minimum": -10000,
+          "title": "Y0",
+          "type": "number"
+        },
+        "y1": {
+          "maximum": 10000,
+          "minimum": -10000,
+          "title": "Y1",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x0",
+        "x1",
+        "y0",
+        "y1"
+      ],
+      "title": "Retangulo",
+      "type": "object"
+    },
+    "ZonaVista": {
+      "additionalProperties": false,
+      "properties": {
+        "alcance": {
+          "$ref": "#/$defs/Retangulo",
+          "description": "Faixa da zona, da prateleira até onde a mão chega"
+        },
+        "prateleira": {
+          "$ref": "#/$defs/Retangulo",
+          "description": "Onde a embalagem fica parada"
+        }
+      },
+      "required": [
+        "alcance",
+        "prateleira"
+      ],
+      "title": "ZonaVista",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Como a câmera vê a prateleira. Medida na montagem, sem dados pessoais.",
+  "properties": {
+    "familia": {
+      "enum": [
+        "apriltag_36h11",
+        "aruco_4x4_250"
+      ],
+      "title": "Familia",
+      "type": "string"
+    },
+    "altura_camera_mm": {
+      "description": "Altura da lente acima da prateleira",
+      "exclusiveMinimum": 200,
+      "maximum": 5000,
+      "title": "Altura Camera Mm",
+      "type": "number"
+    },
+    "camera_sobre": {
+      "$ref": "#/$defs/Ponto",
+      "description": "Ponto da prateleira logo abaixo da lente"
+    },
+    "ancoras": {
+      "items": {
+        "$ref": "#/$defs/Ancora"
+      },
+      "maxItems": 4,
+      "minItems": 4,
+      "title": "Ancoras",
+      "type": "array"
+    },
+    "lado_ancora_mm": {
+      "maximum": 300,
+      "minimum": 10,
+      "title": "Lado Ancora Mm",
+      "type": "number"
+    },
+    "lado_embalagem_mm": {
+      "maximum": 300,
+      "minimum": 10,
+      "title": "Lado Embalagem Mm",
+      "type": "number"
+    },
+    "lado_pulseira_mm": {
+      "maximum": 300,
+      "minimum": 10,
+      "title": "Lado Pulseira Mm",
+      "type": "number"
+    },
+    "zonas": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ZonaVista"
+      },
+      "minProperties": 1,
+      "propertyNames": {
+        "enum": [
+          "A",
+          "B",
+          "M",
+          "padaria"
+        ]
+      },
+      "title": "Zonas",
+      "type": "object"
+    },
+    "altura_mao_mm": {
+      "default": 75,
+      "description": "Acima disso, a embalagem está na mão (D73)",
+      "maximum": 1000,
+      "minimum": 10,
+      "title": "Altura Mao Mm",
+      "type": "number"
+    },
+    "tolerancia_px": {
+      "default": 4,
+      "description": "Deslocamento das âncoras que para a entrega (D72)",
+      "exclusiveMinimum": 0,
+      "maximum": 100,
+      "title": "Tolerancia Px",
+      "type": "number"
+    }
+  },
+  "required": [
+    "familia",
+    "altura_camera_mm",
+    "camera_sobre",
+    "ancoras",
+    "lado_ancora_mm",
+    "lado_embalagem_mm",
+    "lado_pulseira_mm",
+    "zonas"
+  ],
+  "title": "Vista",
+  "type": "object"
+}

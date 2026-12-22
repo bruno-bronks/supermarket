@@ -1,0 +1,1017 @@
+{
+ "versao": 1,
+ "semente": 1,
+ "familias": {
+  "apriltag_36h11": [
+   {
+    "tamanho": 10,
+    "borrao": 0,
+    "colocados": 288,
+    "certos": 40,
+    "errados": 0,
+    "perdidos": 248
+   },
+   {
+    "tamanho": 10,
+    "borrao": 2,
+    "colocados": 288,
+    "certos": 15,
+    "errados": 0,
+    "perdidos": 273
+   },
+   {
+    "tamanho": 10,
+    "borrao": 4,
+    "colocados": 288,
+    "certos": 0,
+    "errados": 0,
+    "perdidos": 288
+   },
+   {
+    "tamanho": 10,
+    "borrao": 8,
+    "colocados": 288,
+    "certos": 0,
+    "errados": 0,
+    "perdidos": 288
+   },
+   {
+    "tamanho": 12,
+    "borrao": 0,
+    "colocados": 288,
+    "certos": 214,
+    "errados": 0,
+    "perdidos": 74
+   },
+   {
+    "tamanho": 12,
+    "borrao": 2,
+    "colocados": 288,
+    "certos": 136,
+    "errados": 0,
+    "perdidos": 152
+   },
+   {
+    "tamanho": 12,
+    "borrao": 4,
+    "colocados": 288,
+    "certos": 3,
+    "errados": 0,
+    "perdidos": 285
+   },
+   {
+    "tamanho": 12,
+    "borrao": 8,
+    "colocados": 288,
+    "certos": 0,
+    "errados": 0,
+    "perdidos": 288
+   },
+   {
+    "tamanho": 14,
+    "borrao": 0,
+    "colocados": 288,
+    "certos": 267,
+    "errados": 0,
+    "perdidos": 21
+   },
+   {
+    "tamanho": 14,
+    "borrao": 2,
+    "colocados": 288,
+    "certos": 231,
+    "errados": 0,
+    "perdidos": 57
+   },
+   {
+    "tamanho": 14,
+    "borrao": 4,
+    "colocados": 288,
+    "certos": 16,
+    "errados": 0,
+    "perdidos": 272
+   },
+   {
+    "tamanho": 14,
+    "borrao": 8,
+    "colocados": 288,
+    "certos": 0,
+    "errados": 0,
+    "perdidos": 288
+   },
+   {
+    "tamanho": 16,
+    "borrao": 0,
+    "colocados": 288,
+    "certos": 282,
+    "errados": 0,
+    "perdidos": 6
+   },
+   {
+    "tamanho": 16,
+    "borrao": 2,
+    "colocados": 288,
+    "certos": 275,
+    "errados": 0,
+    "perdidos": 13
+   },
+   {
+    "tamanho": 16,
+    "borrao": 4,
+    "colocados": 288,
+    "certos": 60,
+    "errados": 0,
+    "perdidos": 228
+   },
+   {
+    "tamanho": 16,
+    "borrao": 8,
+    "colocados": 288,
+    "certos": 0,
+    "errados": 0,
+    "perdidos": 288
+   },
+   {
+    "tamanho": 20,
+    "borrao": 0,
+    "colocados": 288,
+    "certos": 288,
+    "errados": 0,
+    "perdidos": 0
+   },
+   {
+    "tamanho": 20,
+    "borrao": 2,
+    "colocados": 288,
+    "certos": 287,
+    "errados": 0,
+    "perdidos": 1
+   },
+   {
+    "tamanho": 20,
+    "borrao": 4,
+    "colocados": 288,
+    "certos": 239,
+    "errados": 0,
+    "perdidos": 49
+   },
+   {
+    "tamanho": 20,
+    "borrao": 8,
+    "colocados": 288,
+    "certos": 3,
+    "errados": 0,
+    "perdidos": 285
+   },
+   {
+    "tamanho": 24,
+    "borrao": 0,
+    "colocados": 288,
+    "certos": 288,
+    "errados": 0,
+    "perdidos": 0
+   },
+   {
+    "tamanho": 24,
+    "borrao": 2,
+    "colocados": 288,
+    "certos": 288,
+    "errados": 0,
+    "perdidos": 0
+   },
+   {
+    "tamanho": 24,
+    "borrao": 4,
+    "colocados": 288,
+    "certos": 284,
+    "errados": 0,
+    "perdidos": 4
+   },
+   {
+    "tamanho": 24,
+    "borrao": 8,
+    "colocados": 288,
+    "certos": 2,
+    "errados": 0,
+    "perdidos": 286
+   },
+   {
+    "tamanho": 32,
+    "borrao": 0,
+    "colocados": 288,
+    "certos": 286,
+    "errados": 0,
+    "perdidos": 2
+   },
+   {
+    "tamanho": 32,
+    "borrao": 2,
+    "colocados": 288,
+    "certos": 288,
+    "errados": 0,
+    "perdidos": 0
+   },
+   {
+    "tamanho": 32,
+    "borrao": 4,
+    "colocados": 288,
+    "certos": 288,
+    "errados": 0,
+    "perdidos": 0
+   },
+   {
+    "tamanho": 32,
+    "borrao": 8,
+    "colocados": 288,
+    "certos": 96,
+    "errados": 0,
+    "perdidos": 192
+   },
+   {
+    "tamanho": 40,
+    "borrao": 0,
+    "colocados": 288,
+    "certos": 288,
+    "errados": 0,
+    "perdidos": 0
+   },
+   {
+    "tamanho": 40,
+    "borrao": 2,
+    "colocados": 288,
+    "certos": 288,
+    "errados": 0,
+    "perdidos": 0
+   },
+   {
+    "tamanho": 40,
+    "borrao": 4,
+    "colocados": 288,
+    "certos": 288,
+    "errados": 0,
+    "perdidos": 0
+   },
+   {
+    "tamanho": 40,
+    "borrao": 8,
+    "colocados": 288,
+    "certos": 244,
+    "errados": 0,
+    "perdidos": 44
+   },
+   {
+    "tamanho": 48,
+    "borrao": 0,
+    "colocados": 288,
+    "certos": 288,
+    "errados": 0,
+    "perdidos": 0
+   },
+   {
+    "tamanho": 48,
+    "borrao": 2,
+    "colocados": 288,
+    "certos": 288,
+    "errados": 0,
+    "perdidos": 0
+   },
+   {
+    "tamanho": 48,
+    "borrao": 4,
+    "colocados": 288,
+    "certos": 288,
+    "errados": 0,
+    "perdidos": 0
+   },
+   {
+    "tamanho": 48,
+    "borrao": 8,
+    "colocados": 288,
+    "certos": 266,
+    "errados": 0,
+    "perdidos": 22
+   }
+  ],
+  "aruco_4x4_250": [
+   {
+    "tamanho": 10,
+    "borrao": 0,
+    "colocados": 288,
+    "certos": 176,
+    "errados": 0,
+    "perdidos": 112
+   },
+   {
+    "tamanho": 10,
+    "borrao": 2,
+    "colocados": 288,
+    "certos": 110,
+    "errados": 0,
+    "perdidos": 178
+   },
+   {
+    "tamanho": 10,
+    "borrao": 4,
+    "colocados": 288,
+    "certos": 4,
+    "errados": 0,
+    "perdidos": 284
+   },
+   {
+    "tamanho": 10,
+    "borrao": 8,
+    "colocados": 288,
+    "certos": 0,
+    "errados": 0,
+    "perdidos": 288
+   },
+   {
+    "tamanho": 12,
+    "borrao": 0,
+    "colocados": 288,
+    "certos": 255,
+    "errados": 0,
+    "perdidos": 33
+   },
+   {
+    "tamanho": 12,
+    "borrao": 2,
+    "colocados": 288,
+    "certos": 207,
+    "errados": 0,
+    "perdidos": 81
+   },
+   {
+    "tamanho": 12,
+    "borrao": 4,
+    "colocados": 288,
+    "certos": 19,
+    "errados": 0,
+    "perdidos": 269
+   },
+   {
+    "tamanho": 12,
+    "borrao": 8,
+    "colocados": 288,
+    "certos": 0,
+    "errados": 0,
+    "perdidos": 288
+   },
+   {
+    "tamanho": 14,
+    "borrao": 0,
+    "colocados": 288,
+    "certos": 281,
+    "errados": 0,
+    "perdidos": 7
+   },
+   {
+    "tamanho": 14,
+    "borrao": 2,
+    "colocados": 288,
+    "certos": 276,
+    "errados": 0,
+    "perdidos": 12
+   },
+   {
+    "tamanho": 14,
+    "borrao": 4,
+    "colocados": 288,
+    "certos": 97,
+    "errados": 0,
+    "perdidos": 191
+   },
+   {
+    "tamanho": 14,
+    "borrao": 8,
+    "colocados": 288,
+    "certos": 0,
+    "errados": 0,
+    "perdidos": 288
+   },
+   {
+    "tamanho": 16,
+    "borrao": 0,
+    "colocados": 288,
+    "certos": 287,
+    "errados": 0,
+    "perdidos": 1
+   },
+   {
+    "tamanho": 16,
+    "borrao": 2,
+    "colocados": 288,
+    "certos": 284,
+    "errados": 0,
+    "perdidos": 4
+   },
+   {
+    "tamanho": 16,
+    "borrao": 4,
+    "colocados": 288,
+    "certos": 183,
+    "errados": 0,
+    "perdidos": 105
+   },
+   {
+    "tamanho": 16,
+    "borrao": 8,
+    "colocados": 288,
+    "certos": 0,
+    "errados": 0,
+    "perdidos": 288
+   },
+   {
+    "tamanho": 20,
+    "borrao": 0,
+    "colocados": 288,
+    "certos": 288,
+    "errados": 0,
+    "perdidos": 0
+   },
+   {
+    "tamanho": 20,
+    "borrao": 2,
+    "colocados": 288,
+    "certos": 286,
+    "errados": 0,
+    "perdidos": 2
+   },
+   {
+    "tamanho": 20,
+    "borrao": 4,
+    "colocados": 288,
+    "certos": 267,
+    "errados": 0,
+    "perdidos": 21
+   },
+   {
+    "tamanho": 20,
+    "borrao": 8,
+    "colocados": 288,
+    "certos": 2,
+    "errados": 0,
+    "perdidos": 286
+   },
+   {
+    "tamanho": 24,
+    "borrao": 0,
+    "colocados": 288,
+    "certos": 288,
+    "errados": 0,
+    "perdidos": 0
+   },
+   {
+    "tamanho": 24,
+    "borrao": 2,
+    "colocados": 288,
+    "certos": 288,
+    "errados": 0,
+    "perdidos": 0
+   },
+   {
+    "tamanho": 24,
+    "borrao": 4,
+    "colocados": 288,
+    "certos": 284,
+    "errados": 0,
+    "perdidos": 4
+   },
+   {
+    "tamanho": 24,
+    "borrao": 8,
+    "colocados": 288,
+    "certos": 35,
+    "errados": 0,
+    "perdidos": 253
+   },
+   {
+    "tamanho": 32,
+    "borrao": 0,
+    "colocados": 288,
+    "certos": 288,
+    "errados": 0,
+    "perdidos": 0
+   },
+   {
+    "tamanho": 32,
+    "borrao": 2,
+    "colocados": 288,
+    "certos": 288,
+    "errados": 0,
+    "perdidos": 0
+   },
+   {
+    "tamanho": 32,
+    "borrao": 4,
+    "colocados": 288,
+    "certos": 288,
+    "errados": 0,
+    "perdidos": 0
+   },
+   {
+    "tamanho": 32,
+    "borrao": 8,
+    "colocados": 288,
+    "certos": 164,
+    "errados": 0,
+    "perdidos": 124
+   },
+   {
+    "tamanho": 40,
+    "borrao": 0,
+    "colocados": 288,
+    "certos": 283,
+    "errados": 0,
+    "perdidos": 5
+   },
+   {
+    "tamanho": 40,
+    "borrao": 2,
+    "colocados": 288,
+    "certos": 285,
+    "errados": 0,
+    "perdidos": 3
+   },
+   {
+    "tamanho": 40,
+    "borrao": 4,
+    "colocados": 288,
+    "certos": 287,
+    "errados": 0,
+    "perdidos": 1
+   },
+   {
+    "tamanho": 40,
+    "borrao": 8,
+    "colocados": 288,
+    "certos": 212,
+    "errados": 0,
+    "perdidos": 76
+   },
+   {
+    "tamanho": 48,
+    "borrao": 0,
+    "colocados": 288,
+    "certos": 285,
+    "errados": 0,
+    "perdidos": 3
+   },
+   {
+    "tamanho": 48,
+    "borrao": 2,
+    "colocados": 288,
+    "certos": 287,
+    "errados": 0,
+    "perdidos": 1
+   },
+   {
+    "tamanho": 48,
+    "borrao": 4,
+    "colocados": 288,
+    "certos": 285,
+    "errados": 0,
+    "perdidos": 3
+   },
+   {
+    "tamanho": 48,
+    "borrao": 8,
+    "colocados": 288,
+    "certos": 235,
+    "errados": 1,
+    "perdidos": 53
+   }
+  ]
+ },
+ "escolhida": "apriltag_36h11",
+ "minimos": {
+  "apriltag_36h11": {
+   "0": 20,
+   "2": 20,
+   "4": 32,
+   "8": null
+  },
+  "aruco_4x4_250": {
+   "0": null,
+   "2": 48,
+   "4": null,
+   "8": null
+  }
+ },
+ "opencv": "5.1.0",
+ "aplicado": [
+  {
+   "resolucao": "1080p",
+   "lado_mm": 30,
+   "exposicao_ms": 0,
+   "lado_px": 45,
+   "colocados": 540,
+   "certos": 540,
+   "errados": 0
+  },
+  {
+   "resolucao": "1080p",
+   "lado_mm": 30,
+   "exposicao_ms": 1,
+   "lado_px": 45,
+   "colocados": 540,
+   "certos": 540,
+   "errados": 0
+  },
+  {
+   "resolucao": "1080p",
+   "lado_mm": 30,
+   "exposicao_ms": 2,
+   "lado_px": 45,
+   "colocados": 540,
+   "certos": 540,
+   "errados": 0
+  },
+  {
+   "resolucao": "1080p",
+   "lado_mm": 30,
+   "exposicao_ms": 4,
+   "lado_px": 45,
+   "colocados": 540,
+   "certos": 540,
+   "errados": 0
+  },
+  {
+   "resolucao": "1080p",
+   "lado_mm": 40,
+   "exposicao_ms": 0,
+   "lado_px": 61,
+   "colocados": 540,
+   "certos": 540,
+   "errados": 0
+  },
+  {
+   "resolucao": "1080p",
+   "lado_mm": 40,
+   "exposicao_ms": 1,
+   "lado_px": 61,
+   "colocados": 540,
+   "certos": 540,
+   "errados": 0
+  },
+  {
+   "resolucao": "1080p",
+   "lado_mm": 40,
+   "exposicao_ms": 2,
+   "lado_px": 61,
+   "colocados": 540,
+   "certos": 540,
+   "errados": 0
+  },
+  {
+   "resolucao": "1080p",
+   "lado_mm": 40,
+   "exposicao_ms": 4,
+   "lado_px": 61,
+   "colocados": 540,
+   "certos": 540,
+   "errados": 0
+  },
+  {
+   "resolucao": "1080p",
+   "lado_mm": 50,
+   "exposicao_ms": 0,
+   "lado_px": 76,
+   "colocados": 540,
+   "certos": 540,
+   "errados": 0
+  },
+  {
+   "resolucao": "1080p",
+   "lado_mm": 50,
+   "exposicao_ms": 1,
+   "lado_px": 76,
+   "colocados": 540,
+   "certos": 540,
+   "errados": 0
+  },
+  {
+   "resolucao": "1080p",
+   "lado_mm": 50,
+   "exposicao_ms": 2,
+   "lado_px": 76,
+   "colocados": 540,
+   "certos": 540,
+   "errados": 0
+  },
+  {
+   "resolucao": "1080p",
+   "lado_mm": 50,
+   "exposicao_ms": 4,
+   "lado_px": 76,
+   "colocados": 540,
+   "certos": 540,
+   "errados": 0
+  },
+  {
+   "resolucao": "4K",
+   "lado_mm": 30,
+   "exposicao_ms": 0,
+   "lado_px": 91,
+   "colocados": 216,
+   "certos": 216,
+   "errados": 0
+  },
+  {
+   "resolucao": "4K",
+   "lado_mm": 30,
+   "exposicao_ms": 1,
+   "lado_px": 91,
+   "colocados": 216,
+   "certos": 216,
+   "errados": 0
+  },
+  {
+   "resolucao": "4K",
+   "lado_mm": 30,
+   "exposicao_ms": 2,
+   "lado_px": 91,
+   "colocados": 216,
+   "certos": 216,
+   "errados": 0
+  },
+  {
+   "resolucao": "4K",
+   "lado_mm": 30,
+   "exposicao_ms": 4,
+   "lado_px": 91,
+   "colocados": 216,
+   "certos": 130,
+   "errados": 0
+  },
+  {
+   "resolucao": "4K",
+   "lado_mm": 40,
+   "exposicao_ms": 0,
+   "lado_px": 121,
+   "colocados": 216,
+   "certos": 216,
+   "errados": 0
+  },
+  {
+   "resolucao": "4K",
+   "lado_mm": 40,
+   "exposicao_ms": 1,
+   "lado_px": 121,
+   "colocados": 216,
+   "certos": 216,
+   "errados": 0
+  },
+  {
+   "resolucao": "4K",
+   "lado_mm": 40,
+   "exposicao_ms": 2,
+   "lado_px": 121,
+   "colocados": 216,
+   "certos": 216,
+   "errados": 0
+  },
+  {
+   "resolucao": "4K",
+   "lado_mm": 40,
+   "exposicao_ms": 4,
+   "lado_px": 121,
+   "colocados": 216,
+   "certos": 200,
+   "errados": 0
+  },
+  {
+   "resolucao": "4K",
+   "lado_mm": 50,
+   "exposicao_ms": 0,
+   "lado_px": 151,
+   "colocados": 216,
+   "certos": 216,
+   "errados": 0
+  },
+  {
+   "resolucao": "4K",
+   "lado_mm": 50,
+   "exposicao_ms": 1,
+   "lado_px": 151,
+   "colocados": 216,
+   "certos": 216,
+   "errados": 0
+  },
+  {
+   "resolucao": "4K",
+   "lado_mm": 50,
+   "exposicao_ms": 2,
+   "lado_px": 151,
+   "colocados": 216,
+   "certos": 216,
+   "errados": 0
+  },
+  {
+   "resolucao": "4K",
+   "lado_mm": 50,
+   "exposicao_ms": 4,
+   "lado_px": 151,
+   "colocados": 216,
+   "certos": 214,
+   "errados": 1
+  }
+ ],
+ "lugar": [
+  {
+   "resolucao": "1080p",
+   "colocados": 480,
+   "lidos": 480,
+   "certos": 480,
+   "errados": 0
+  },
+  {
+   "resolucao": "4K",
+   "colocados": 192,
+   "lidos": 192,
+   "certos": 192,
+   "errados": 0
+  }
+ ],
+ "mexida": {
+  "tolerancia_px": 4.0,
+  "dentro_le": true,
+  "fora_para": true,
+  "continua_parado": true,
+  "aviso": "câmera fora do lugar: âncora a 12 px",
+  "recalibrado_le": true
+ },
+ "velocidade": [
+  {
+   "resolucao": "1080p",
+   "quadros": 40,
+   "por_segundo": 4.3,
+   "ms_por_quadro": 231,
+   "cpu_do_processo": 0.54,
+   "carga_maquina": null,
+   "nucleos": 8,
+   "threads_opencv": 8
+  },
+  {
+   "resolucao": "4K",
+   "quadros": 40,
+   "por_segundo": 1.9,
+   "ms_por_quadro": 528,
+   "cpu_do_processo": 0.77,
+   "carga_maquina": null,
+   "nucleos": 8,
+   "threads_opencv": 8
+  }
+ ],
+ "cadeia": [
+  {
+   "falha": "nenhuma",
+   "igual": true,
+   "quadros": 3566,
+   "imagens_lidas": 192,
+   "sem_vaga": 0,
+   "nulos": 0,
+   "desconhecidos": 0
+  },
+  {
+   "falha": "camera",
+   "igual": true,
+   "quadros": 2675,
+   "imagens_lidas": 137,
+   "sem_vaga": 0,
+   "nulos": 0,
+   "desconhecidos": 0
+  },
+  {
+   "falha": "balanca",
+   "igual": true,
+   "quadros": 3566,
+   "imagens_lidas": 324,
+   "sem_vaga": 0,
+   "nulos": 0,
+   "desconhecidos": 0
+  },
+  {
+   "falha": "troca",
+   "igual": true,
+   "quadros": 3566,
+   "imagens_lidas": 192,
+   "sem_vaga": 0,
+   "nulos": 0,
+   "desconhecidos": 0
+  },
+  {
+   "falha": "saida",
+   "igual": true,
+   "quadros": 3566,
+   "imagens_lidas": 192,
+   "sem_vaga": 0,
+   "nulos": 0,
+   "desconhecidos": 0
+  },
+  {
+   "falha": "deriva",
+   "igual": true,
+   "quadros": 3566,
+   "imagens_lidas": 192,
+   "sem_vaga": 0,
+   "nulos": 0,
+   "desconhecidos": 0
+  },
+  {
+   "falha": "pulseira",
+   "igual": true,
+   "quadros": 3566,
+   "imagens_lidas": 194,
+   "sem_vaga": 0,
+   "nulos": 0,
+   "desconhecidos": 0
+  }
+ ],
+ "degradada": [
+  {
+   "caso": "marcadores de 25 e 20 mm",
+   "igual": false,
+   "base": {
+    "certa": 31,
+    "errada": 0,
+    "abstencao": 8,
+    "nao_detectada": 1
+   },
+   "lido": {
+    "certa": 6,
+    "errada": 0,
+    "abstencao": 33,
+    "nao_detectada": 1
+   },
+   "quadros": 3566,
+   "imagens_lidas": 192,
+   "sem_vaga": 0,
+   "nulos": 0,
+   "desconhecidos": 0
+  },
+  {
+   "caso": "exposição de 4 ms",
+   "igual": true,
+   "base": {
+    "certa": 31,
+    "errada": 0,
+    "abstencao": 8,
+    "nao_detectada": 1
+   },
+   "lido": {
+    "certa": 31,
+    "errada": 0,
+    "abstencao": 8,
+    "nao_detectada": 1
+   },
+   "quadros": 3566,
+   "imagens_lidas": 192,
+   "sem_vaga": 0,
+   "nulos": 0,
+   "desconhecidos": 0
+  },
+  {
+   "caso": "marcadores de 20 e 15 mm",
+   "igual": false,
+   "base": {
+    "certa": 31,
+    "errada": 0,
+    "abstencao": 8,
+    "nao_detectada": 1
+   },
+   "lido": {
+    "certa": 0,
+    "errada": 0,
+    "abstencao": 39,
+    "nao_detectada": 1
+   },
+   "quadros": 3566,
+   "imagens_lidas": 192,
+   "sem_vaga": 0,
+   "nulos": 0,
+   "desconhecidos": 0
+  },
+  {
+   "caso": "20 e 15 mm, exposição de 4 ms",
+   "igual": false,
+   "base": {
+    "certa": 31,
+    "errada": 0,
+    "abstencao": 8,
+    "nao_detectada": 1
+   },
+   "lido": {
+    "certa": 0,
+    "errada": 0,
+    "abstencao": 39,
+    "nao_detectada": 1
+   },
+   "quadros": 3566,
+   "imagens_lidas": 192,
+   "sem_vaga": 0,
+   "nulos": 0,
+   "desconhecidos": 0
+  }
+ ]
+}
