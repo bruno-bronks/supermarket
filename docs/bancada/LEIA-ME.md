@@ -7,6 +7,8 @@
 | [bancada-privacidade.md](bancada-privacidade.md) | Aprovador de privacidade | Revisão jurídica e do encarregado |
 | [bancada-qualidade.md](bancada-qualidade.md) | Aprovador de qualidade, de preferência alguém que não escreveu a regra | Taxas máximas aceitas |
 
+O equipamento a escolher e cotar está em [especificacao-equipamentos.md](especificacao-equipamentos.md).
+
 ## Como preencher
 1. Copie os três arquivos para a pasta de `RETAIL_DOCUMENTOS`, **fora deste projeto**. O repositório é público: não preencha nomes aqui.
 2. Troque cada `[PREENCHER: ...]`. Enquanto restar um, o sistema recusa a aprovação.
