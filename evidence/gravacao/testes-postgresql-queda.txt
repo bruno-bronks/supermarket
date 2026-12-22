@@ -1,0 +1,47 @@
+﻿python.exe : C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\.venv\Lib\site-packages\fastapi\testclient.py:1: 
+StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+No C:\Users\bruno.antunes\AppData\Local\Temp\claude\s\924367079287\scratchpad\pg_medida.ps1:14 caractere:1
++ & .\.venv\Scripts\python.exe -m unittest -v test_banco.Queda test_ata ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\bruno....ttpx2` instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_banco_desligado_ao_iniciar (test_banco.Queda.test_banco_desligado_ao_iniciar) ... error connecting in 'pool-1': 
+connection timeout expired
+error connecting in 'pool-1': connection timeout expired
+error connecting in 'pool-2': connection timeout expired
+error connecting in 'pool-2': connection timeout expired
+ok
+test_queda_durante_gravacoes (test_banco.Queda.test_queda_durante_gravacoes) ... discarding closed connection: 
+<psycopg.Connection [BAD] at 0x1a9f732e8b0>
+discarding closed connection: <psycopg.Connection [BAD] at 0x1a9f732f8a0>
+discarding closed connection: <psycopg.Connection [BAD] at 0x1a9f732ead0>
+error connecting in 'pool-4': connection failed: connection to server at "127.0.0.1", port 55434 failed: FATAL:  
+database "rt_c8f0ff3b15" is not currently accepting connections
+error connecting in 'pool-4': connection failed: connection to server at "127.0.0.1", port 55434 failed: FATAL:  
+database "rt_c8f0ff3b15" is not currently accepting connections
+error connecting in 'pool-4': connection failed: connection to server at "127.0.0.1", port 55434 failed: FATAL:  
+database "rt_c8f0ff3b15" is not currently accepting connections
+error connecting in 'pool-4': connection failed: connection to server at "127.0.0.1", port 55434 failed: FATAL:  
+database "rt_c8f0ff3b15" is not currently accepting connections
+error connecting in 'pool-4': connection failed: connection to server at "127.0.0.1", port 55434 failed: FATAL:  
+database "rt_c8f0ff3b15" is not currently accepting connections
+error connecting in 'pool-4': connection failed: connection to server at "127.0.0.1", port 55434 failed: FATAL:  
+database "rt_c8f0ff3b15" is not currently accepting connections
+ok
+test_atalho_e_usado (test_atalho.Equivalencia.test_atalho_e_usado) ... ok
+test_desligado_nao_guarda (test_atalho.Equivalencia.test_desligado_nao_guarda) ... ok
+test_mesmas_respostas_com_e_sem_atalho (test_atalho.Equivalencia.test_mesmas_respostas_com_e_sem_atalho) ... ok
+test_banco_desfaz_a_gravacao (test_atalho.Falhas.test_banco_desfaz_a_gravacao) ... ok
+test_gravacao_de_outro_processo (test_atalho.Falhas.test_gravacao_de_outro_processo) ... ok
+test_historico_diferente_no_mesmo_cursor (test_atalho.Falhas.test_historico_diferente_no_mesmo_cursor) ... ok
+test_limite_de_execucoes (test_atalho.Falhas.test_limite_de_execucoes) ... ok
+test_mesma_execucao_em_duas_lojas (test_atalho.Falhas.test_mesma_execucao_em_duas_lojas) ... ok
+test_recusa_nao_deixa_estado_pela_metade (test_atalho.Falhas.test_recusa_nao_deixa_estado_pela_metade) ... ok
+test_leitura_anterior_a_gravacao (test_atalho.Fotografia.test_leitura_anterior_a_gravacao) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 38.423s
+
+OK

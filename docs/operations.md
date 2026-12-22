@@ -73,7 +73,7 @@ $env:RETAIL_PG="host=127.0.0.1 port=55432 dbname=retail user=retail_api"
 .\.venv\Scripts\python.exe -m banco conferir
 .\.venv\Scripts\python.exe -m uvicorn app:app --host 127.0.0.1 --port 8000
 ```
-No modo `piloto`, use as demais variáveis da seção anterior, sem `RETAIL_DB`. Os comandos `acesso listar`, `vincular`, `retirar` e `excluir` usam a conta `retail_dono`; `aprovacoes`, a `retail_api`.
+No modo `piloto`, use as demais variáveis da seção anterior, sem `RETAIL_DB`. Para diagnóstico, `$env:RETAIL_ATALHO="0"` faz a API reconstruir cada execução do banco a cada pedido, como antes de 21/12/2026; o resultado é o mesmo, só mais lento. Os comandos `acesso listar`, `vincular`, `retirar` e `excluir` usam a conta `retail_dono`; `aprovacoes`, a `retail_api`.
 
 **Atualizar o programa.** Pare a API, faça uma cópia, execute `banco migrar` e inicie de novo. A API recusa tabelas de outra versão.
 

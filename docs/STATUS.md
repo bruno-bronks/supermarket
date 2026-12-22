@@ -261,3 +261,27 @@ Requisito: contrato em docs/twin/15-contrato-postgresql.md, aprovado em 21/12/20
 **Latência: não conclusiva.** A máquina estava com a CPU ocupada por outros programas. O p95 com uma execução foi de 690 e 449 ms no SQLite e de 1743 e 242 ms no PostgreSQL. A variação entre voltas do mesmo banco é maior que a diferença entre eles, e os valores não se comparam aos 86 ms de S4. Repetir com a máquina livre.
 
 **Limitações.** É a API que informa a loja ao banco: o isolamento protege contra consulta errada, não contra quem controle a API inteira. Quem administra o banco ou a máquina ainda altera tudo. A gravação continua reconstruindo a execução inteira.
+
+## Gravação mais rápida • 21/12/2026
+Requisito: contrato em docs/twin/16-contrato-gravacao.md, aprovado em 21/12/2026 (D55 a D60, ADR-021, RF52 a RF54). Só dados sintéticos, nesta máquina.
+
+**Mudanças.** Antes, cada gravação e cada leitura de fila, prateleiras e analytics reaplicava todo o histórico da execução. Agora `runs.py` guarda na memória o estado de até 16 execuções recentes. O banco confere esse estado em cada pedido e aplica só os registros novos. Qualquer erro descarta o estado. A gravação devolve o estado à memória só depois de o banco confirmar. `RETAIL_ATALHO=0` desliga o atalho. Rotas, telas, dados gravados, esquema exportado e a versão 0.6.0 não mudaram. Novo: `test_atalho.py`. No GitHub, os testes de execução rodam também com o atalho desligado.
+
+**Comandos e resultados** (evidence/gravacao/).
+- Antes do código (antes.txt): dos 9 ensaios novos que rodam no SQLite, os 5 de comportamento passaram com o código antigo, servindo de referência. Os 4 que conferem o próprio atalho falharam, porque ele não existia.
+- SQLite, `python -m unittest`: 229 testes, 205 aprovados e 24 pulados por exigirem PostgreSQL. Com `RETAIL_ATALHO=0`: 202 aprovados e 27 pulados, sendo 3 ensaios que só valem com o atalho.
+- PostgreSQL, módulos do guia mais `test_atalho`: 151 testes, 148 aprovados e 3 pulados. Com o atalho desligado: 145 aprovados e 6 pulados. A queda do banco e o atalho foram repetidos depois de o ensaio de queda ganhar a comparação: 12 aprovados.
+- Ensaios: as mesmas respostas, passo a passo, com e sem o atalho, em um roteiro com recusa, reenvio, sem saldo, contagem, revisão justificada e encerramento. A regra recusada não deixa estado pela metade. O banco que desfaz a gravação não deixa o atalho adiantado. O atalho incorpora gravações de outro processo e descarta histórico diferente no mesmo cursor. Execução com o mesmo identificador em `sul` não vê nada de `rio`. A leitura em fotografia mostra o instante dela.
+
+**Latência** (latencia.py e latencia.txt). Roteiro de S4, 453 gravações por execução, com e sem atalho alternados nos dois bancos, em duas voltas. O processador estava entre 40% e 80% ocupado por outros programas.
+
+| Banco, volta | Média das 50 últimas, sem atalho | Com atalho | Razão últimas/primeiras, com atalho |
+|---|---|---|---|
+| SQLite, 1 | 80 ms | 37 ms | 0,94 |
+| PostgreSQL, 1 | 58 ms | 24 ms | 0,95 |
+| SQLite, 2 | 125 ms | 63 ms | 1,21 |
+| PostgreSQL, 2 | 185 ms | 31 ms | 1,26 |
+
+A meta foi atingida nos quatro casos: a razão ficou até 1,5 e a média das últimas, menor que sem atalho. Sem atalho, a razão foi de 1,55 a 8,01. A mediana das leituras ao final caiu de 59 a 121 ms para 9 a 27 ms na fila e nas prateleiras, e de 77 a 203 ms para 38 a 89 ms em analytics. As oito execuções tiveram o mesmo resumo. Os p95 e máximos variaram com a carga da máquina: no PostgreSQL com atalho, volta 1, o p95 foi de 98 ms e o máximo de 549 ms, acima dos 62 ms sem atalho, com a média menor.
+
+**Limitações.** O estado fica na memória de um processo: reiniciar a API recomeça pela reconstrução completa, uma por execução. Duas consultas simultâneas da mesma execução não dividem o estado, e a segunda reconstrói. Analytics continua recalculando os agregados do histórico a cada consulta.

@@ -12,6 +12,10 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest -v
+      # Sem o estado guardado (D60): as execuções precisam dar o mesmo resultado reconstruídas do banco.
+      - run: python -m unittest -v test_runs test_ops test_assistant test_simulator test_atalho
+        env:
+          RETAIL_ATALHO: '0'
       - run: python demo.py
   # Os mesmos testes da API no PostgreSQL, mais isolamento, travas, queda e cópia.
   postgresql:
@@ -30,7 +34,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
-      - run: python -m unittest -v test_banco test_retail test_runs test_ops test_assistant test_simulator test_twin test_acesso
+      - run: python -m unittest -v test_banco test_retail test_runs test_ops test_assistant test_simulator test_twin test_acesso test_atalho
         env:
           RETAIL_TESTE_PG: host=127.0.0.1 port=55432 dbname=postgres user=postgres
           RETAIL_TESTE_PG_SENHA: descartavel-${{ github.run_id }}

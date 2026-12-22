@@ -17,6 +17,7 @@
 - [13 • Contrato da correção da fusão](twin/13-contrato-fusao.md)
 - [14 • Contrato de S7](twin/14-contrato-s7.md)
 - [15 • Contrato do PostgreSQL](twin/15-contrato-postgresql.md)
+- [16 • Contrato da gravação mais rápida](twin/16-contrato-gravacao.md)
 - [Documentos da bancada, em rascunho](bancada/LEIA-ME.md)
 
 ## Laboratório e engenharia

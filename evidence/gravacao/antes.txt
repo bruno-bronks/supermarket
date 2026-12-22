@@ -1,0 +1,58 @@
+﻿.\.venv\Scripts\python.exe : 
+C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\.venv\Lib\site-packages\fastapi\testclient.py:1: 
+StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+No linha:1 caractere:674
++ ... | Out-Null; .\.venv\Scripts\python.exe -m unittest test_atalho 2>&1 | ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\bruno....ttpx2` instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  from starlette.testclient import TestClient as TestClient  # noqa
+EE..E.E..s
+======================================================================
+ERROR: test_atalho_e_usado (test_atalho.Equivalencia.test_atalho_e_usado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_atalho.py", line 85, in test_atalho_e_usado
+    n=runs.ATALHO.reconstrucoes
+      ^^^^^^^^^^^
+AttributeError: module 'runs' has no attribute 'ATALHO'
+
+======================================================================
+ERROR: test_desligado_nao_guarda (test_atalho.Equivalencia.test_desligado_nao_guarda)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_atalho.py", line 97, in test_desligado_nao_guarda
+    self.assertIsNone(self.guardado(run))
+                      ~~~~~~~~~~~~~^^^^^
+  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_atalho.py", line 45, in guardado
+    return next((p for (_,r,*_),(p,_) in runs.ATALHO.guardados.items() if r==run),None)
+                                         ^^^^^^^^^^^
+AttributeError: module 'runs' has no attribute 'ATALHO'
+
+======================================================================
+ERROR: test_gravacao_de_outro_processo (test_atalho.Falhas.test_gravacao_de_outro_processo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_atalho.py", line 126, in 
+test_gravacao_de_outro_processo
+    self.assertEqual(self.guardado(run).cursor,1)
+                     ~~~~~~~~~~~~~^^^^^
+  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_atalho.py", line 45, in guardado
+    return next((p for (_,r,*_),(p,_) in runs.ATALHO.guardados.items() if r==run),None)
+                                         ^^^^^^^^^^^
+AttributeError: module 'runs' has no attribute 'ATALHO'
+
+======================================================================
+ERROR: test_limite_de_execucoes (test_atalho.Falhas.test_limite_de_execucoes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\bruno.antunes\Documents\Projetos\SmartMarket\test_atalho.py", line 145, in test_limite_de_execucoes
+    execucoes=[self.criar(id=f'x{i}') for i in range(runs.LIMITE_ATALHO+1)]
+                                                     ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'runs' has no attribute 'LIMITE_ATALHO'
+
+----------------------------------------------------------------------
+Ran 10 tests in 8.880s
+
+FAILED (errors=4, skipped=1)

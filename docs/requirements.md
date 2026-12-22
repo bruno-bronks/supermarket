@@ -52,3 +52,6 @@
 | RF49 | Gravações simultâneas mantêm uma reserva por unidade e um cursor sem falhas, e uma loja não espera a outra | test_banco.Concorrencia |
 | RF50 | Banco fora do ar responde 503, e o reenvio não duplica nem perde evento confirmado | test_banco.Queda |
 | RF51 | A cópia restaurada tem os mesmos registros, resumos e aprovações | test_banco.Copia |
+| RF52 | Com ou sem o estado guardado na memória, as respostas e o resumo da execução são idênticos | test_atalho.Equivalencia |
+| RF53 | Regra recusada, banco que desfaz a gravação, gravação de outro processo ou histórico diferente não deixam estado guardado errado | test_atalho.Falhas, test_banco.Queda |
+| RF54 | O estado guardado só é usado depois de o banco confirmar a loja e a posição da execução, e não passa de uma loja para outra | test_mesma_execucao_em_duas_lojas, test_atalho.Fotografia |

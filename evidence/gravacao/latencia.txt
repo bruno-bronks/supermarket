@@ -1,0 +1,11 @@
+﻿Volta 1
+SQLite, sem atalho: 453 gravações, 50 primeiras 51.8 ms, 50 últimas 80.2 ms (razão 1.55), p95 83.1 ms, máximo 103 ms; queue 59 ms, shelf 49 ms, analytics 77 ms
+PostgreSQL, sem atalho: 453 gravações, 50 primeiras 24.0 ms, 50 últimas 58.0 ms (razão 2.41), p95 62.0 ms, máximo 83 ms; queue 64 ms, shelf 70 ms, analytics 95 ms
+SQLite, com atalho: 453 gravações, 50 primeiras 39.3 ms, 50 últimas 37.1 ms (razão 0.94), p95 46.2 ms, máximo 93 ms; queue 9 ms, shelf 9 ms, analytics 38 ms
+PostgreSQL, com atalho: 453 gravações, 50 primeiras 24.9 ms, 50 últimas 23.7 ms (razão 0.95), p95 98.2 ms, máximo 549 ms; queue 19 ms, shelf 27 ms, analytics 63 ms
+Volta 2
+SQLite, sem atalho: 453 gravações, 50 primeiras 43.1 ms, 50 últimas 125.2 ms (razão 2.91), p95 161.5 ms, máximo 410 ms; queue 67 ms, shelf 95 ms, analytics 203 ms
+PostgreSQL, sem atalho: 453 gravações, 50 primeiras 23.1 ms, 50 últimas 185.3 ms (razão 8.01), p95 236.3 ms, máximo 621 ms; queue 115 ms, shelf 121 ms, analytics 200 ms
+SQLite, com atalho: 453 gravações, 50 primeiras 52.1 ms, 50 últimas 63.1 ms (razão 1.21), p95 92.7 ms, máximo 290 ms; queue 13 ms, shelf 13 ms, analytics 57 ms
+PostgreSQL, com atalho: 453 gravações, 50 primeiras 24.5 ms, 50 últimas 30.8 ms (razão 1.26), p95 60.5 ms, máximo 176 ms; queue 22 ms, shelf 27 ms, analytics 89 ms
+Resumos das 8 execuções: 1 distinto(s)

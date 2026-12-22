@@ -264,6 +264,7 @@ class Queda(Base):
             existentes=set(self.ler(run).json()['sessoes']); self.assertLessEqual({s for s,_ in ok},existentes)
             for s,_ in erros: self.enviar(run,s,1,'abrir').raise_for_status()
             fim=self.ler(run).json(); self.assertEqual((fim['cursor'],len(fim['sessoes'])),(len(ok)+4,len(ok)+4))
+            with patch.dict(os.environ,RETAIL_ATALHO='0'): self.assertEqual(self.ler(run).json(),fim)   # D58: atalho igual ao banco
 
     def test_banco_desligado_ao_iniciar(self):
         with patch.dict(os.environ,RETAIL_PG='host=127.0.0.1 port=1 dbname=x user=retail_api'),patch.object(banco,'ESPERA_S',1):
