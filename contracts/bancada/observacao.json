@@ -116,6 +116,21 @@
       ],
       "description": "Rastro anônimo da câmera; nulo se ela não viu ninguém",
       "title": "Rastro"
+    },
+    "pessoas_janela": {
+      "anyOf": [
+        {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Pulseiras distintas vistas na zona numa janela maior que a de pessoas; nula se não informada (D62)",
+      "title": "Pessoas Janela"
     }
   },
   "required": [

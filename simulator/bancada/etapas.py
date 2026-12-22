@@ -6,7 +6,7 @@ from pydantic import ValidationError
 from domain import Name
 from shadow import Zone
 from . import VERSAO,captura,conciliacao,equipamentos,fisica,fusao
-from .avaliador import julgar,resumir
+from .avaliador import julgar,medir_janela,resumir
 from .campanha import CAMPANHAS,NOMINAL,Campanha,Equipamento
 from .modelos import Anotacao,Entrada,Fechado,Observacao,Previsao,Produto,Referencia,Registro,Saida
 from .previsor import prever
@@ -17,7 +17,7 @@ RAIZ=Path(__file__).resolve().parents[2]
 SAIDA=RAIZ/'simulator'/'saida'
 # Faixas fixas e separadas (D18). Ajustes futuros da regra só podem olhar a primeira.
 AJUSTE,AVALIACAO=range(1,1000),range(1001,2000)
-REGRAS=('atual','nova')
+REGRAS=('atual',fusao.ANTERIOR[0],'nova')   # a do meio é a regra nova anterior, mantida para comparação
 
 def faixa(semente):
     return 'ajuste' if semente in AJUSTE else 'avaliação' if semente in AVALIACAO else 'fora das faixas'
@@ -84,23 +84,28 @@ def etapa_prever(pasta,regra='atual'):
     if any(pasta.glob('anotador-*.jsonl')) and not (pasta/'anotacao.jsonl').exists():
         raise ValueError('Concilie os anotadores antes de prever')
     obs=ler(pasta/'observacoes.jsonl',Observacao)
-    if regra=='nova':
+    extra={}
+    if regra!='atual':
         if not (pasta/'saidas.jsonl').exists():
             raise ValueError('A regra nova exige saidas.jsonl: sem a conferência na saída, corrigir a balança aumenta os erros')
         arquivo=pasta/'referencias.jsonl'
-        previsoes=fusao.prever(obs,ler(pasta/'saidas.jsonl',Saida),campanha=ler_campanha(pasta),
-                               referencias=ler(arquivo,Referencia) if arquivo.exists() else ())
+        previsoes=fusao.prever(obs,ler(pasta/'saidas.jsonl',Saida),fusao.CORRECOES if regra=='nova' else fusao.ANTERIOR[1],
+                               campanha=ler_campanha(pasta),referencias=ler(arquivo,Referencia) if arquivo.exists() else ())
+        if regra=='nova':
+            extra['sem_janela']=fusao.sem_janela(obs)   # D66: a falta da contagem fica visível
     else:
         previsoes=prever(obs)
     gravar(pasta/'previsoes.jsonl',previsoes)
-    gravar_json(pasta/'regra.json',dict(regra=regra,versao=fusao.VERSAO if regra=='nova' else None))
+    gravar_json(pasta/'regra.json',dict(regra=regra,versao=fusao.VERSAO if regra=='nova' else None,**extra))
 
 def etapa_avaliar(pasta):
     k=ler_campanha(pasta)
-    j=julgar([x.root for x in ler(pasta/'anotacao.jsonl',Anotacao)],ler(pasta/'previsoes.jsonl',Previsao),k.tolerancia_pareamento_ms)
+    anotacao=[x.root for x in ler(pasta/'anotacao.jsonl',Anotacao)]
+    j=julgar(anotacao,ler(pasta/'previsoes.jsonl',Previsao),k.tolerancia_pareamento_ms)
+    janela=medir_janela(anotacao,ler(pasta/'observacoes.jsonl',Observacao),k.tolerancia_pareamento_ms) if (pasta/'observacoes.jsonl').exists() else None
     opcional=lambda n:json.loads((pasta/n).read_text(encoding='utf8')) if (pasta/n).exists() else None
     r=dict(cenario=opcional('cenario.json'),regra=opcional('regra.json'),campanha=dict(id=k.id,tolerancia_pareamento_ms=k.tolerancia_pareamento_ms),
-           conciliacao=opcional('conciliacao.json'),captura=opcional('captura.json'),**resumir([j]))  # a bancada real não tem cenario.json
+           conciliacao=opcional('conciliacao.json'),captura=opcional('captura.json'),janela=janela,**resumir([j]))  # a bancada real não tem cenario.json
     gravar_json(pasta/'relatorio.json',r)
     (pasta/'relatorio.md').write_text(uma_avaliacao(r),encoding='utf8',newline='\n')
     return j,r

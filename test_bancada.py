@@ -143,7 +143,7 @@ class Sensores(unittest.TestCase):
         copia=json.dumps(v)
         campos=dict(oclusao={'pessoas','sku_visual','acao','confianca','rastro','oclusao','desvio_ms','disponivel_ms'},
             ruido={'delta_g','estavel','desvio_ms'},deriva={'delta_g'},atraso={'desvio_ms','disponivel_ms'},
-            confusao={'sku_visual','acao','confianca'},identidade={'rastro'},contagem={'pessoas','rastro'})
+            confusao={'sku_visual','acao','confianca'},identidade={'rastro'},contagem={'pessoas','rastro','pessoas_janela'})
         self.assertEqual(set(campos)|{'saida'},set(FALHAS))
         # Sem a falha X, tudo que X não toca fica idêntico. Id e observações sem sinal algum ficam fora.
         por_t=lambda f:{(o.t_ms,o.zona):o.model_dump(exclude={'id'}) for o in observar(1001,v,f)}

@@ -1,0 +1,18 @@
+{
+ "erros": [],
+ "externos": [],
+ "semRespostaNaoGrava": true,
+ "escolhidoPeloTeclado": "sim",
+ "rolagemHorizontal": false,
+ "alvoMinimoPx": 44,
+ "arquivo": [
+  {
+   "cartao": "C05",
+   "outra_pessoa": true
+  },
+  {
+   "cartao": "C06",
+   "outra_pessoa": false
+  }
+ ]
+}

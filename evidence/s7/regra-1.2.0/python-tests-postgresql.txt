@@ -1,0 +1,33 @@
+﻿.\.venv\Scripts\python.exe : 
+<projeto>\.venv\Lib\site-packages\fastapi\testclient.py:1: 
+StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+No linha:1 caractere:1195
++ ... pg-janela'; .\.venv\Scripts\python.exe -m unittest test_banco test_re ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (<projeto>...ttpx2` instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  from starlette.testclient import TestClient as TestClient  # noqa
+.......................error connecting in 'pool-37': connection timeout expired
+error connecting in 'pool-37': connection timeout expired
+error connecting in 'pool-38': connection timeout expired
+error connecting in 'pool-38': connection timeout expired
+.discarding closed connection: <psycopg.Connection [BAD] at 0x198e4517ce0>
+discarding closed connection: <psycopg.Connection [BAD] at 0x198e40ee140>
+discarding closed connection: <psycopg.Connection [BAD] at 0x198e4514490>
+error connecting in 'pool-40': connection failed: connection to server at "127.0.0.1", port 55432 failed: FATAL:  
+database "rt_4b755cb333" is not currently accepting connections
+error connecting in 'pool-40': connection failed: connection to server at "127.0.0.1", port 55432 failed: FATAL:  
+database "rt_4b755cb333" is not currently accepting connections
+error connecting in 'pool-40': connection failed: connection to server at "127.0.0.1", port 55432 failed: FATAL:  
+database "rt_4b755cb333" is not currently accepting connections
+error connecting in 'pool-40': connection failed: connection to server at "127.0.0.1", port 55432 failed: FATAL:  
+database "rt_4b755cb333" is not currently accepting connections
+error connecting in 'pool-40': connection failed: connection to server at "127.0.0.1", port 55432 failed: FATAL:  
+database "rt_4b755cb333" is not currently accepting connections
+.s...............................couldn't stop thread 'pool-71-scheduler' within 5.0 seconds
+..s....................................................................s......................
+----------------------------------------------------------------------
+Ran 151 tests in 36874.510s
+
+OK (skipped=3)

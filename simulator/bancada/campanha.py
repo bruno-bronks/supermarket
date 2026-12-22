@@ -33,6 +33,7 @@ class Campanha(Fechado):
     peso_padrao_g:int=Field(ge=100,le=20000)
     validade_referencia_ms:int=Field(ge=60000,le=3600000,description='Por quanto tempo uma pesagem do peso padrão corrige a balança')
     tolerancia_pareamento_ms:int=Field(ge=100,le=3000,description='Diferença máxima entre observação e anotação')
+    janela_pessoas_ms:int=Field(1500,ge=500,le=10000,description='Quanto antes e depois da variação de peso a câmera procura outra pessoa (D64)')
     equipamentos:list[Equipamento]=[]
     marcadores:dict[Name,Produto]=Field({},description='Marcador impresso em cada embalagem')
 

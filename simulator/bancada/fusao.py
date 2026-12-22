@@ -1,4 +1,4 @@
-"""Regra nova da fusão (D29 a D35). Chama shadow.assess e só troca hipótese por revisão ou corrige o peso lido.
+"""Regra nova da fusão (D29 a D35, D61 a D66). Chama shadow.assess e só troca hipótese por revisão ou corrige o peso lido.
 
 Só conhece observações e saídas. Nada aqui reatribui uma compra ou escreve em carrinho."""
 from bisect import bisect_right
@@ -7,8 +7,9 @@ from .campanha import NOMINAL,UNIDADES,Campanha
 from .modelos import Observacao,Previsao,Referencia,Saida
 from .previsor import prever as regra_atual
 
-VERSAO='1.1.0'   # 1.0.0 estimava o ganho da balança por múltiplos de 500 g; 1.1.0 usa o peso padrão
-CORRECOES=('ganho','historico','saida')
+VERSAO='1.2.0'   # 1.0.0 estimava o ganho por múltiplos de 500 g; 1.1.0 usa o peso padrão; 1.2.0 confere a janela de pessoas
+CORRECOES=('ganho','historico','saida','janela')
+ANTERIOR=('1.1.0',('ganho','historico','saida'))   # mantida para comparação (D61)
 
 def revisar(p,motivo,quando=0):
     return p.model_copy(update=dict(status='revisao',motivos=p.motivos+[motivo],sku=None,acao=None,unidades=None,
@@ -28,6 +29,14 @@ def corrigir_ganho(obs:list[Observacao],referencias:list[Referencia],c:Campanha)
             o=o.model_copy(update=dict(delta_g=round(o.delta_g/rs[i-1][1])))
         saida.append(o)
     return saida
+
+def conferir_janela(ps:list[Previsao],obs:list[Observacao]):
+    """J: outra pessoa vista na janela larga deixa a atribuição incerta. Sem a contagem, nada muda (D66)."""
+    janela={o.id:o.pessoas_janela for o in obs}
+    return [revisar(p,'outra pessoa na janela') if p.status=='hipotese' and janela[p.id] not in (None,1) else p for p in ps]
+
+def sem_janela(obs:list[Observacao]):
+    return sum(o.pessoas_janela is None for o in obs)
 
 def conferir_historico(ps:list[Previsao],obs:list[Observacao],c:Campanha=NOMINAL):
     """Q: a devolução precisa combinar com o que o rastro pegou. Uma revisão anterior deixa o histórico em dúvida."""
@@ -83,6 +92,8 @@ def prever(observacoes:list[Observacao],saidas:list[Saida]|None,correcoes=CORREC
     if 'ganho' in correcoes:
         obs=corrigir_ganho(obs,referencias,campanha)
     ps=regra_atual(obs,campanha.regra())
+    if 'janela' in correcoes:   # antes do histórico: uma revisão aqui também deixa o rastro em dúvida
+        ps=conferir_janela(ps,obs)
     if 'historico' in correcoes:
         ps=conferir_historico(ps,obs,campanha)
     if 'saida' in correcoes:

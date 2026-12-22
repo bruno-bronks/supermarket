@@ -16,6 +16,7 @@ class Observacao(Sample):
     t_ms:Instante=Field(description='Variação de peso, no relógio da balança')
     disponivel_ms:Instante=Field(description='Quando a observação ficou pronta para a previsão')
     rastro:Name|None=Field(description='Rastro anônimo da câmera; nulo se ela não viu ninguém')
+    pessoas_janela:int|None=Field(None,ge=0,le=100,description='Pulseiras distintas vistas na zona numa janela maior que a de pessoas; nula se não informada (D62)')
 
 class Entrada(Fechado):
     """Quem anota registra, na entrada, qual rastro a câmera deu à visita."""
@@ -32,6 +33,7 @@ class Interacao(Fechado):
     sku:Produto
     acao:Action
     unidades:int=Field(ge=1,le=20)
+    outra_pessoa:bool|None=Field(None,description='Havia outra pessoa ao alcance da gôndola; nula se não anotado (D68)')
 
 class Anotacao(RootModel):
     root:Annotated[Entrada|Interacao,Field(discriminator='tipo')]
@@ -115,6 +117,7 @@ class Visto(Fechado):
     sku:Produto
     acao:Action
     unidades:int=Field(ge=1,le=20)
+    outra_pessoa:bool|None=Field(None,description='Havia outra pessoa ao alcance da gôndola')
 
 class Anular(Fechado):
     tipo:Literal['anular']

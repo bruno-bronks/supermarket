@@ -13,7 +13,8 @@ from .sensores import SITUACOES
 PASSO_MS=100             # 10 leituras por segundo
 ASSENTA_MS=300
 CENA_MS=1500             # quanto a pessoa fica na zona antes e depois do gesto
-FALHAS=('nenhuma','camera','balanca','troca','saida','deriva')
+FALHAS=('nenhuma','camera','balanca','troca','saida','deriva','pulseira')
+ESCONDE_MS=(-1000,1500)   # falha pulseira: a de quem está ao lado some da câmera neste trecho em torno do gesto
 CADA_REFERENCIA_MS=300000
 PESAGEM_MS=10000
 
@@ -78,7 +79,8 @@ def simular(semente,visitas,falha='nenhuma'):
         degraus[x['zona']].append((x['t_ms'],sinal*sum(peso[n] for n in codigos)))
         atraso=50+int(r.random()*100)
         cenas.append(dict(a=x['t_ms']-CENA_MS,b=x['t_ms']+CENA_MS,t=x['t_ms']+atraso,zona=x['zona'],codigos=codigos,
-                          lugares=('prateleira','mao') if sinal<0 else ('mao','prateleira'),pessoas=[q for q in (x['visita'],x['vizinho']) if q]))
+                          lugares=('prateleira','mao') if sinal<0 else ('mao','prateleira'),pessoas=[q for q in (x['visita'],x['vizinho']) if q],
+                          escondido=x['vizinho'] if falha=='pulseira' and x['vizinho'] and r.random()<.5 else None))
 
     # Peso padrão em cada balança, quando a zona está livre.
     for z in ('A','B','M'):
@@ -121,8 +123,10 @@ def simular(semente,visitas,falha='nenhuma'):
             continue
         eventos.append(Quadro(tipo='quadro',t_ms=t,
             embalagens=[MarcaEmbalagem(codigo=n,zona=a['zona'],lugar=a['lugares'][t>=a['t']]) for a in perto for n in a['codigos']],
-            pulseiras=[MarcaPulseira(codigo=p,zona=z) for p,z in sorted({(no_pulso(q,t),a['zona']) for a in perto for q in a['pessoas']})]))
-    verdade=[dict(t_ms=x['t_ms'],zona=x['zona'],cartao=cartao[x['visita']],sku=x['sku'],acao=x['acao'],unidades=x['unidades']) for x in inter]
+            pulseiras=[MarcaPulseira(codigo=p,zona=z) for p,z in sorted({(no_pulso(q,t),a['zona']) for a in perto for q in a['pessoas']
+                                                                          if not (q==a['escondido'] and ESCONDE_MS[0]<=t-a['t']<=ESCONDE_MS[1])})]))
+    verdade=[dict(t_ms=x['t_ms'],zona=x['zona'],cartao=cartao[x['visita']],sku=x['sku'],acao=x['acao'],unidades=x['unidades'],
+                  outra_pessoa=x['vizinho'] is not None) for x in inter]
     return (sorted(eventos,key=lambda e:(e.t_ms,e.tipo)),
             c.model_copy(update=dict(id='equipamento-simulado',marcadores=marcadores,tolerancia_pareamento_ms=1500)),verdade)
 

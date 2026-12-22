@@ -2,8 +2,9 @@
 from shadow import Sample,assess
 from . import VERSAO,etapas,fisica,fusao
 from .avaliador import julgar,proporcao,resumir
+from .campanha import NOMINAL
 from .previsor import prever
-from .sensores import CENARIOS,FALHAS,anotar,observar
+from .sensores import CENARIOS,FALHAS,anotar,observar,referir,sair
 
 BASE=dict(zona='A',pessoas=1,sku_visual='cafe',acao='pegar',confianca=.99,delta_g=-1000,desvio_ms=150,estavel=True,oclusao=False)
 # docs/piloto.md: variação, mudanças, status, unidades e motivo que precisa aparecer.
@@ -34,14 +35,18 @@ def rf10(semente,n):
                               erros_por_campo=r['erros_por_campo'],erradas=proporcao(r['resultados']['errada'],r['interacoes'])))
     return saida
 
-# Sementes da comparação entre as regras (D35). As de avaliação rodam uma vez por versão da regra.
-COMPARACAO=dict(ajuste=range(101,106),avaliacao=range(1201,1206))   # 1101 a 1105 já avaliaram a regra 1.0.0
-EXIGEM_GANHO=('identidade','combinado')
-# Aqui a regra atual quase não decide, por não conhecer os pesos: comparar erros não diria nada.
-SO_RELATADOS=('embalagem_combinado',)
+# Sementes da comparação entre as regras (D35, D67). As de avaliação rodam uma vez por versão da regra.
+# 1101 a 1105 avaliaram a regra 1.0.0, e 1201 a 1205, a 1.1.0.
+COMPARACAO=dict(ajuste=range(101,106),avaliacao=range(1301,1306))
+COMPARADAS=(etapas.REGRAS[1],'nova')   # regra nova anterior × regra nova
+EXIGEM_GANHO=('duas_pessoas','combinado')
+SO_RELATADOS=()
+# Tabela de sensibilidade (D65): q e f fictícios, só nos cenários em que a janela pesa.
+SENSIBILIDADE=dict(q=(0,.3,.5,1),f=(0,.05,.15,.45),   # .45: janela de 3 s com fila na gôndola, no simulador de equipamentos
+                   cenarios=('ideal','duas_pessoas','combinado'))
 
 def criterio(nome,atual,nova):
-    a,n=(x['indicadores']['erro_silencioso_por_mil'] for x in (atual,nova))
+    a,n=(x['indicadores']['erro_silencioso_por_mil'] for x in (atual,nova))   # atual: a regra com que a nova é comparada
     if nome in SO_RELATADOS:
         return dict(exigido='só relatado',cumprido=None)
     if nome in EXIGEM_GANHO:
@@ -50,19 +55,35 @@ def criterio(nome,atual,nova):
 
 def comparar(faixa,visitas,pasta,avisar=lambda t:None):
     sementes=COMPARACAO[faixa]
-    d=dict(faixa=faixa,versao_regra=fusao.VERSAO,sementes=list(sementes),visitas=visitas,cenarios={})
+    d=dict(faixa=faixa,versao_regra=fusao.VERSAO,versao_anterior=COMPARADAS[0],sementes=list(sementes),visitas=visitas,cenarios={})
     for nome,c in CENARIOS.items():
-        julgados={r:[] for r in etapas.REGRAS}
+        julgados={r:[] for r in COMPARADAS}
         for s in sementes:
             p=pasta/f'{nome}-{s}'
             etapas.etapa_gerar(p,nome,s,visitas,sobrescrever=True)
-            for r in etapas.REGRAS:
+            for r in COMPARADAS:
                 etapas.etapa_prever(p,r)
                 julgados[r].append(etapas.etapa_avaliar(p)[0])
         x={r:resumir(j) for r,j in julgados.items()}
-        d['cenarios'][nome]=x|dict(criterio=criterio(nome,**x))
+        d['cenarios'][nome]=dict(anterior=x[COMPARADAS[0]],nova=x['nova'],criterio=criterio(nome,x[COMPARADAS[0]],x['nova']))
         avisar(f'{nome}: regras comparadas')
+    d['sensibilidade']=sensibilidade(sementes,visitas,avisar)
     return d
+
+def sensibilidade(sementes,visitas,avisar=lambda t:None):
+    """Regra nova com cada par de q e f. Só relatada: mostra de quanto o resultado depende desses valores inventados."""
+    linhas=[]
+    for nome in SENSIBILIDADE['cenarios']:
+        c=CENARIOS[nome]
+        base=[(s,fisica.gerar(s,visitas,c['situacoes'])) for s in sementes]
+        for q in SENSIBILIDADE['q']:
+            for f in SENSIBILIDADE['f']:
+                j=[julgar(anotar(s,v),fusao.prever(observar(s,v,c['falhas'],janela=dict(q=q,f=f)),sair(s,v,c['falhas']),
+                                                    referencias=referir(s,v,c['falhas'],NOMINAL))) for s,v in base]
+                i=resumir(j)['indicadores']
+                linhas.append(dict(cenario=nome,q=q,f=f,erro_silencioso_por_mil=i['erro_silencioso_por_mil'],taxa_revisao=i['taxa_revisao']))
+        avisar(f'{nome}: sensibilidade pronta')
+    return linhas
 
 def rodar(sementes,visitas,repeticoes,pasta,avisar=lambda t:None):
     if any(s not in etapas.AVALIACAO for s in sementes):

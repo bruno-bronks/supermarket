@@ -11,6 +11,7 @@ JANELA_BALANCA_MS=1000   # interações mais próximas que isso viram uma só va
 PERIODO_DERIVA_MS=6*3600*1000
 INTERVALO_REFERENCIA_MS=600000   # alguém coloca o peso padrão em cada balança a cada 10 minutos
 LEITURAS_REFERENCIA=10           # com o peso parado, a leitura é a média destas
+PASSANTE_NA_JANELA=.05           # f: sem segunda pessoa, a janela larga vê alguém de passagem (D65, fictício)
 
 # Situações físicas mudam o que acontece; falhas mudam só o que os sensores informam.
 SITUACOES={'duas_pessoas':dict(duas_pessoas=.3),'prateleira_errada':dict(prateleira_errada=.5)}
@@ -21,7 +22,7 @@ FALHAS={
     'atraso':dict(fixo_ms=250,desvio_padrao_ms=150),
     'confusao':dict(produto=.05,acao=.02,confianca_alta_no_erro=.7,confianca_baixa_no_acerto=.05),
     'identidade':dict(troca_ao_cruzar=.05),
-    'contagem':dict(pessoa_nao_contada=.1),
+    'contagem':dict(pessoa_nao_contada=.1,escondida_na_janela=.3),   # q: continua escondida na janela larga (D65)
     'saida':dict(nao_lida=.05)}
 
 def _c(situacoes=(),falhas=()):
@@ -49,7 +50,7 @@ def anotar(semente,verdade):
     """O que a pessoa que anota registraria. Na bancada real, este arquivo é preenchido à mão."""
     r=rastros(semente,[x['visita'] for x in verdade['entradas']])
     return ([Entrada(tipo='entrada',rastro=r[x['visita']],**x) for x in verdade['entradas']]+
-            [Interacao(tipo='interacao',**{k:v for k,v in x.items() if k!='vizinho'}) for x in verdade['interacoes']])
+            [Interacao(tipo='interacao',outra_pessoa=x['vizinho'] is not None,**{k:v for k,v in x.items() if k!='vizinho'}) for x in verdade['interacoes']])
 
 def _janelas(interacoes):
     """Junta as interações que a balança da zona não consegue separar."""
@@ -98,8 +99,12 @@ def referir(semente,verdade,falhas,campanha):
                                                     +gerador(semente,f'referencia:{z}:{t}').gauss(0,sigma)))
             for t in range(0,fim+1,INTERVALO_REFERENCIA_MS) for z in LAYOUT if LAYOUT[z]]
 
-def observar(semente,verdade,falhas,campanha=None):
-    """Devolve as observações em ordem de instante. A verdade não sai daqui."""
+def observar(semente,verdade,falhas,campanha=None,janela=None):
+    """Devolve as observações em ordem de instante. A verdade não sai daqui.
+
+    janela: dict(q=...,f=...) troca os valores da janela larga, para a tabela de sensibilidade."""
+    q=(janela or {}).get('q',falhas.get('contagem',{}).get('escondida_na_janela',1))
+    f_passante=(janela or {}).get('f',PASSANTE_NA_JANELA)
     atual=rastros(semente,[x['visita'] for x in verdade['entradas']])
     trocas=_trocas(semente,verdade,falhas)
     saida=[]
@@ -116,11 +121,18 @@ def observar(semente,verdade,falhas,campanha=None):
         # Câmera: vê a primeira interação da janela.
         visto,pessoas=x['visita'],2 if x['vizinho'] else 1
         sku,acao,oclusao=x['sku'],x['acao'],False
+        escondida=False
         if f:=falhas.get('contagem'):
             r=rng('contagem'); u,quem=r.random(),r.random()
             if x['vizinho'] and u<f['pessoa_nao_contada']:
-                pessoas=1
+                pessoas,escondida=1,True
                 visto=x['visita'] if quem<.5 else x['vizinho']  # a pessoa escondida pode ser quem pegou
+        # Janela larga, da mesma câmera: a pessoa escondida no instante pode aparecer antes ou depois.
+        u=rng('janela').random()
+        if x['vizinho']:
+            pessoas_janela=1 if escondida and u<q else 2
+        else:
+            pessoas_janela=2 if u<f_passante else 1
         if f:=falhas.get('confusao'):
             r=rng('confusao'); u=[r.random() for _ in range(4)]
             errou=False
@@ -160,6 +172,6 @@ def observar(semente,verdade,falhas,campanha=None):
         saida.append(dict(
             t_ms=estavel_ms,disponivel_ms=estavel_ms+max(0,desvio)+processo,zona=x['zona'],rastro=rastro,pessoas=pessoas,
             sku_visual=sku,acao=acao,confianca=confianca,delta_g=None if delta is None else round(delta),
-            desvio_ms=None if delta is None or rastro is None else desvio,estavel=estavel,oclusao=oclusao))
+            desvio_ms=None if delta is None or rastro is None else desvio,estavel=estavel,oclusao=oclusao,pessoas_janela=pessoas_janela))
     saida.sort(key=lambda o:(o['t_ms'],o['zona']))
     return [Observacao(id=f'o{i:06d}',**o) for i,o in enumerate(saida,1)]

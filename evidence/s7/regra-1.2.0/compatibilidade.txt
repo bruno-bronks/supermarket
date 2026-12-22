@@ -1,0 +1,12 @@
+Comparação de evidence/s7/regra-1.2.0/ensaios.json com evidence/s7/regra-1.1.0/ensaios.json, chave a chave.
+
+piloto            igual
+rf10              igual
+repeticoes_rf10   igual
+sementes          igual (1001 a 1005)
+visitas           igual
+cenarios          todos os números iguais; a única diferença é o parâmetro novo
+                  falhas.contagem.escondida_na_janela (0,3) na descrição dos cenários
+                  duas_pessoas, combinado e embalagem_combinado
+versao            1.2.0 -> 1.3.0 (esperado)
+comparacao        diferente por definição: agora compara 1.1.0 com 1.2.0 nas sementes 1301 a 1305

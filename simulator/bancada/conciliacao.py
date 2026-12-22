@@ -15,6 +15,10 @@ MARCO_MS=500             # sobra máxima de um marco depois de acertado o relóg
 MARCOS_MINIMOS=3
 FOLGA_ENTRADA_MS=2000
 CAMPOS=('cartao','sku','acao','unidades')
+# "Outra pessoa" (D68) não bloqueia a conciliação: vale se os dois concordam e fica desconhecida se divergem.
+def _outra(x,y=None):
+    a=x and x.outra_pessoa
+    return a if y is None or a==y.outra_pessoa else None
 
 class Decisao(Fechado):
     """1 e 2: vale o que o anotador escreveu. nenhuma: não aconteceu. outra: vale o que vai nos campos."""
@@ -82,7 +86,7 @@ def conciliar(registros,marcos,entradas,decisoes):
     total=len(pares)+len(so1)+len(so2)
     ultima={d.id:d for d in decisoes}
     meio=lambda x,y:(x.t_ms+y.t_ms)//2
-    aceitas=[(meio(x,y),x.zona,{c:getattr(x,c) for c in CAMPOS}) for x,y in iguais]
+    aceitas=[(meio(x,y),x.zona,{c:getattr(x,c) for c in CAMPOS}|dict(outra_pessoa=_outra(x,y))) for x,y in iguais]
     divergencias=[]
     conteudo=lambda x:x and {c:getattr(x,c) for c in CAMPOS}
     for x,y in sorted(casos,key=lambda p:((p[0] or p[1]).t_ms,(p[0] or p[1]).zona)):
@@ -94,6 +98,7 @@ def conciliar(registros,marcos,entradas,decisoes):
             vale=conteudo((x,y)[int(d.escolha)-1])
             if vale is None:
                 raise ValueError(f'{id}: o anotador {d.escolha} não registrou nada')
+            vale|=dict(outra_pessoa=_outra((x,y)[int(d.escolha)-1]))
         elif d and d.escolha=='outra':
             vale=conteudo(d)
             if None in vale.values():
@@ -111,6 +116,7 @@ def conciliar(registros,marcos,entradas,decisoes):
             k=c['cartao']
             e=sem_entrada.setdefault(k,Entrada(tipo='entrada',visita=f'{k}-0',rastro=f'sem-leitura-{k}',t_ms=0))
         anotacao.append(Interacao(tipo='interacao',visita=e.visita,t_ms=t,zona=zona,**{k:v for k,v in c.items() if k!='cartao'}))
+    divergem=sum(x.outra_pessoa is not None and y.outra_pessoa is not None and x.outra_pessoa!=y.outra_pessoa for x,y in iguais)
     resumo=dict(relogios=relogios,vistas=[len(v) for v in vistos],iguais=len(iguais),divergentes=len(divergencias),pendentes=pendentes,
-                concordancia=proporcao(len(iguais),total),sem_entrada=sorted(sem_entrada),decisoes_sem_uso=sorted(ultima),divergencias=divergencias)
+                concordancia=proporcao(len(iguais),total),outra_pessoa_divergente=divergem,sem_entrada=sorted(sem_entrada),decisoes_sem_uso=sorted(ultima),divergencias=divergencias)
     return resumo,None if pendentes else [*entradas,*sem_entrada.values(),*anotacao]

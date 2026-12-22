@@ -110,11 +110,14 @@ class Cadeia(unittest.TestCase):
     def medir(self,falha):
         e,c,v=equipamentos.simular(101,80,falha); r=captura.montar(e,c)
         _,a=conciliacao.conciliar([perfeito(v,r['marcos'],d) for d in (5000,900000)],r['marcos'],r['entradas'],[])
-        regras=dict(atual=previsor.prever(r['observacoes'],c.regra()),nova=fusao.prever(r['observacoes'],r['saidas'],campanha=c,referencias=r['referencias']))
+        regras=dict(atual=previsor.prever(r['observacoes'],c.regra()),nova=fusao.prever(r['observacoes'],r['saidas'],campanha=c,referencias=r['referencias']),
+                    anterior=fusao.prever(r['observacoes'],r['saidas'],fusao.ANTERIOR[1],campanha=c,referencias=r['referencias']))
         return {k:resumir([julgar(a,p,c.tolerancia_pareamento_ms)])['resultados'] for k,p in regras.items()},r
 
     def test_cada_falha(self):
-        base,_=self.medir('nenhuma'); self.assertGreater(base['nova']['certa'],100)
+        base,_=self.medir('nenhuma'); self.assertGreater(base['anterior']['certa'],100)
+        # Janela de 1,5 s: menor que o intervalo entre clientes na mesma zona, ela não alcança o próximo (17-contrato-duas-pessoas.md).
+        self.assertEqual(base['nova'],base['anterior'])
         for f,regra in (('nenhuma','atual'),('nenhuma','nova'),('camera','nova'),('balanca','nova'),('saida','nova'),('deriva','nova')):
             x,r=self.medir(f); self.assertEqual(x[regra]['errada'],0,(f,regra))
             if f in ('camera','balanca','saida'): self.assertGreater(x['nova']['abstencao'],base['nova']['abstencao'],f)

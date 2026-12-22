@@ -79,6 +79,25 @@ def julgar(anotacao,previsoes,tolerancia=TOLERANCIA_MS):
             v['erros']+=1
     return dict(casos=casos,visitas=list(visitas.values()),sem_visita=sem_visita,falsas=falsas,revisoes_sem_interacao=sem_interacao)
 
+def medir_janela(anotacao,observacoes,tolerancia=TOLERANCIA_MS):
+    """q e f medidos (D68): só interações com "outra pessoa" anotada e observação com as duas contagens.
+
+    q: com outra pessoa e a câmera contando uma no instante, quantas vezes a janela também contou uma.
+    f: sem outra pessoa, quantas vezes a janela contou mais de uma."""
+    interacoes=[x for x in anotacao if isinstance(x,Interacao)]
+    de_i,_=parear(interacoes,observacoes,tolerancia)
+    perdidas=escondidas=sozinhas=passantes=fora=0
+    for i,x in enumerate(interacoes):
+        o=observacoes[de_i[i]] if i in de_i else None
+        if x.outra_pessoa is None or o is None or o.pessoas_janela is None:
+            fora+=1
+        elif x.outra_pessoa:
+            if o.pessoas==1:
+                perdidas+=1; escondidas+=o.pessoas_janela==1
+        else:
+            sozinhas+=1; passantes+=o.pessoas_janela>1
+    return dict(q=proporcao(escondidas,perdidas),f=proporcao(passantes,sozinhas),sem_dado=fora)
+
 def wilson(k,n,z=1.959964):
     p=k/n
     meio=(p+z*z/(2*n))/(1+z*z/n)

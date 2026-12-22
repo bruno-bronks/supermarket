@@ -1,0 +1,5 @@
+Regressão de 22/12/2026
+web: npm test -> 16 arquivos, 134 testes aprovados; npm run typecheck sem erro
+integração: API local em 127.0.0.1:8765 (a 8000 estava ocupada por outro programa), banco temporário removido; npm run test:integration -> 10 de 10 aprovados
+PostgreSQL: python-tests-postgresql.txt (contêiner temporário removido)
+SQLite: python-tests.txt

@@ -55,3 +55,7 @@
 | RF52 | Com ou sem o estado guardado na memória, as respostas e o resumo da execução são idênticos | test_atalho.Equivalencia |
 | RF53 | Regra recusada, banco que desfaz a gravação, gravação de outro processo ou histórico diferente não deixam estado guardado errado | test_atalho.Falhas, test_banco.Queda |
 | RF54 | O estado guardado só é usado depois de o banco confirmar a loja e a posição da execução, e não passa de uma loja para outra | test_mesma_execucao_em_duas_lojas, test_atalho.Fotografia |
+| RF55 | Outra pessoa vista na janela de pessoas leva a retirada à revisão, sem mudar quem pegou; sem a contagem, a regra age como a anterior | test_janela.Regra |
+| RF56 | A contagem larga da captura não muda as demais leituras e vê a pulseira que a contagem curta perdeu | test_janela.Captura |
+| RF57 | "Outra pessoa ao alcance" é anotada, conciliada sem bloquear e usada só para medir q e f, nunca pela previsão | test_janela.Anotacao, test_regra_anterior_e_campo_ausente |
+| RF58 | Com o código novo, as regras anteriores dão os mesmos números já avaliados | evidence/s7/regra-1.2.0/reproducao.txt |

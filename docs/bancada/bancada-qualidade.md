@@ -12,6 +12,8 @@ Esta aprovação vale só para fazer o ensaio. Ela não aprova o resultado nem o
 | Concordância dos anotadores | Parte das ações que os dois registraram igual, antes da terceira pessoa | [PREENCHER: mínimo] |
 | Erro da balança | Diferença para o peso padrão | Até 5 g |
 | Atraso entre balança e câmera | Diferença entre os dois sinais | Até 500 ms |
+| Pessoa ao lado não vista (q) | Com outra pessoa anotada e a câmera contando uma no instante, quantas vezes a janela também não a viu | Só relatado, por tamanho de janela |
+| Pessoa de passagem (f) | Sem outra pessoa anotada, quantas vezes a janela viu alguém | Só relatado, por tamanho de janela |
 
 Toda taxa sai com contagem, total e intervalo de 95%. O resultado de cada situação é mostrado separado: uma média boa não esconde uma situação ruim.
 

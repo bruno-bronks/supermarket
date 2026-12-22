@@ -183,8 +183,8 @@ class Comandos(unittest.TestCase):
     def test_criterio(self):
         x=lambda n,a,b:dict(indicadores=dict(erro_silencioso_por_mil=dict(numerador=n,ic95=[a,b])))
         c=lambda nome,a,n:ensaios.criterio(nome,a,n)['cumprido']
-        self.assertTrue(c('identidade',x(50,40,60),x(10,5,15)))
-        self.assertFalse(c('identidade',x(50,40,60),x(35,25,45)))  # menor, mas os intervalos se sobrepõem
+        self.assertTrue(c('duas_pessoas',x(50,40,60),x(10,5,15)))
+        self.assertFalse(c('duas_pessoas',x(50,40,60),x(35,25,45)))  # menor, mas os intervalos se sobrepõem
         self.assertTrue(c('ideal',x(0,0,1),x(0,0,1))); self.assertFalse(c('ideal',x(0,0,1),x(1,0,2)))
 
     def test_avaliacao_unica_por_versao(self):

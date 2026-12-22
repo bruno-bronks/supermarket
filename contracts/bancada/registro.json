@@ -108,6 +108,19 @@
           "minimum": 1,
           "title": "Unidades",
           "type": "integer"
+        },
+        "outra_pessoa": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Havia outra pessoa ao alcance da gôndola",
+          "title": "Outra Pessoa"
         }
       },
       "required": [

@@ -30,15 +30,17 @@ O operador não anota. Os anotadores não conversam durante o ensaio. A terceira
 2. **Peso padrão.** A cada 10 minutos, com a zona vazia, o operador avisa o início no computador, coloca o peso, espera 5 segundos, retira e avisa o fim.
 3. **Entrada e saída.** O voluntário mostra o cartão e a pulseira nos dois pontos.
 4. **Roteiro.** Cada voluntário recebe uma ação por vez, em ordem sorteada antes do dia.
+5. **Outra pessoa ao alcance.** Em cada ação, os anotadores marcam se havia outra pessoa ao alcance da gôndola. É o que permite medir quanto a câmera deixa de ver alguém ao lado.
 
 ## Situações
-60 repetições de cada uma. O total é de 540; a duração real precisa ser medida no dia de calibração.
+60 repetições de cada uma. O total é de 600; a duração real precisa ser medida no dia de calibração.
 
 | Situação | O que o voluntário faz |
 |---|---|
 | Retirada comum | Pega de 1 a 3 unidades |
 | Devolução comum | Devolve na mesma zona o que pegou |
 | Duas pessoas, uma retira | Alguém fica ao lado, sem tocar |
+| Duas pessoas, pulseira escondida | Alguém fica ao lado, sem tocar, e cobre a pulseira só durante o gesto de quem retira |
 | Retirada cruzada | Duas pessoas pegam com menos de 2 segundos de diferença |
 | Arroz devolvido em A | Pega em B e devolve em A |
 | 1 café devolvido em B | Pega em A e devolve em B |

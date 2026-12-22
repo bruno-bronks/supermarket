@@ -1,0 +1,7351 @@
+{
+ "versao": "1.3.0",
+ "sementes": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005
+ ],
+ "visitas": 1000,
+ "repeticoes_rf10": 2000,
+ "piloto": [
+  {
+   "nome": "A, −1000 g",
+   "esperado": "hipótese, 2 un.",
+   "obtido": "hipótese, 2 un.",
+   "igual": true
+  },
+  {
+   "nome": "M, −1000 g",
+   "esperado": "revisão, peso ambíguo",
+   "obtido": "revisão, peso ambíguo",
+   "igual": true
+  },
+  {
+   "nome": "B, −1000 g, câmera aponta café",
+   "esperado": "revisão, produto incompatível",
+   "obtido": "revisão, produto incompatível",
+   "igual": true
+  },
+  {
+   "nome": "A, duas pessoas",
+   "esperado": "revisão, atribuição incerta",
+   "obtido": "revisão, atribuição incerta",
+   "igual": true
+  },
+  {
+   "nome": "A, +500 g e ação devolver",
+   "esperado": "hipótese, 1 un.",
+   "obtido": "hipótese, 1 un.",
+   "igual": true
+  },
+  {
+   "nome": "Padaria",
+   "esperado": "revisão, peso variável fora do escopo",
+   "obtido": "revisão, peso variável fora do escopo",
+   "igual": true
+  }
+ ],
+ "rf10": [
+  {
+   "nome": "Duas pessoas, uma retira",
+   "camera": "correta",
+   "interacoes": 2000,
+   "resultados": {
+    "certa": 0,
+    "errada": 0,
+    "abstencao": 2000,
+    "nao_detectada": 0
+   },
+   "erros_por_campo": {
+    "visita": 0,
+    "produto": 0,
+    "acao": 0,
+    "unidades": 0
+   },
+   "erradas": {
+    "numerador": 0,
+    "denominador": 2000,
+    "valor": 0.0,
+    "ic95": [
+     0.0,
+     0.0019
+    ]
+   }
+  },
+  {
+   "nome": "Duas pessoas, uma retira",
+   "camera": "com falha",
+   "interacoes": 2000,
+   "resultados": {
+    "certa": 95,
+    "errada": 103,
+    "abstencao": 1802,
+    "nao_detectada": 0
+   },
+   "erros_por_campo": {
+    "visita": 103,
+    "produto": 0,
+    "acao": 0,
+    "unidades": 0
+   },
+   "erradas": {
+    "numerador": 103,
+    "denominador": 2000,
+    "valor": 0.0515,
+    "ic95": [
+     0.0426,
+     0.0621
+    ]
+   }
+  },
+  {
+   "nome": "Retirada cruzada entre duas pessoas",
+   "camera": "correta",
+   "interacoes": 4000,
+   "resultados": {
+    "certa": 0,
+    "errada": 0,
+    "abstencao": 2858,
+    "nao_detectada": 1142
+   },
+   "erros_por_campo": {
+    "visita": 0,
+    "produto": 0,
+    "acao": 0,
+    "unidades": 0
+   },
+   "erradas": {
+    "numerador": 0,
+    "denominador": 4000,
+    "valor": 0.0,
+    "ic95": [
+     0.0,
+     0.001
+    ]
+   }
+  },
+  {
+   "nome": "Retirada cruzada entre duas pessoas",
+   "camera": "com falha",
+   "interacoes": 4000,
+   "resultados": {
+    "certa": 85,
+    "errada": 174,
+    "abstencao": 2599,
+    "nao_detectada": 1142
+   },
+   "erros_por_campo": {
+    "visita": 116,
+    "produto": 0,
+    "acao": 0,
+    "unidades": 106
+   },
+   "erradas": {
+    "numerador": 174,
+    "denominador": 4000,
+    "valor": 0.0435,
+    "ic95": [
+     0.0376,
+     0.0503
+    ]
+   }
+  },
+  {
+   "nome": "Arroz devolvido em A",
+   "camera": "correta",
+   "interacoes": 2000,
+   "resultados": {
+    "certa": 0,
+    "errada": 0,
+    "abstencao": 2000,
+    "nao_detectada": 0
+   },
+   "erros_por_campo": {
+    "visita": 0,
+    "produto": 0,
+    "acao": 0,
+    "unidades": 0
+   },
+   "erradas": {
+    "numerador": 0,
+    "denominador": 2000,
+    "valor": 0.0,
+    "ic95": [
+     0.0,
+     0.0019
+    ]
+   }
+  },
+  {
+   "nome": "Arroz devolvido em A",
+   "camera": "com falha",
+   "interacoes": 2000,
+   "resultados": {
+    "certa": 0,
+    "errada": 71,
+    "abstencao": 1929,
+    "nao_detectada": 0
+   },
+   "erros_por_campo": {
+    "visita": 0,
+    "produto": 71,
+    "acao": 0,
+    "unidades": 71
+   },
+   "erradas": {
+    "numerador": 71,
+    "denominador": 2000,
+    "valor": 0.0355,
+    "ic95": [
+     0.0282,
+     0.0445
+    ]
+   }
+  },
+  {
+   "nome": "1 café devolvido em B",
+   "camera": "correta",
+   "interacoes": 2000,
+   "resultados": {
+    "certa": 0,
+    "errada": 0,
+    "abstencao": 2000,
+    "nao_detectada": 0
+   },
+   "erros_por_campo": {
+    "visita": 0,
+    "produto": 0,
+    "acao": 0,
+    "unidades": 0
+   },
+   "erradas": {
+    "numerador": 0,
+    "denominador": 2000,
+    "valor": 0.0,
+    "ic95": [
+     0.0,
+     0.0019
+    ]
+   }
+  },
+  {
+   "nome": "1 café devolvido em B",
+   "camera": "com falha",
+   "interacoes": 2000,
+   "resultados": {
+    "certa": 0,
+    "errada": 0,
+    "abstencao": 2000,
+    "nao_detectada": 0
+   },
+   "erros_por_campo": {
+    "visita": 0,
+    "produto": 0,
+    "acao": 0,
+    "unidades": 0
+   },
+   "erradas": {
+    "numerador": 0,
+    "denominador": 2000,
+    "valor": 0.0,
+    "ic95": [
+     0.0,
+     0.0019
+    ]
+   }
+  },
+  {
+   "nome": "2 cafés devolvidos em B",
+   "camera": "correta",
+   "interacoes": 2000,
+   "resultados": {
+    "certa": 0,
+    "errada": 0,
+    "abstencao": 2000,
+    "nao_detectada": 0
+   },
+   "erros_por_campo": {
+    "visita": 0,
+    "produto": 0,
+    "acao": 0,
+    "unidades": 0
+   },
+   "erradas": {
+    "numerador": 0,
+    "denominador": 2000,
+    "valor": 0.0,
+    "ic95": [
+     0.0,
+     0.0019
+    ]
+   }
+  },
+  {
+   "nome": "2 cafés devolvidos em B",
+   "camera": "com falha",
+   "interacoes": 2000,
+   "resultados": {
+    "certa": 0,
+    "errada": 71,
+    "abstencao": 1929,
+    "nao_detectada": 0
+   },
+   "erros_por_campo": {
+    "visita": 0,
+    "produto": 71,
+    "acao": 0,
+    "unidades": 71
+   },
+   "erradas": {
+    "numerador": 71,
+    "denominador": 2000,
+    "valor": 0.0355,
+    "ic95": [
+     0.0282,
+     0.0445
+    ]
+   }
+  }
+ ],
+ "cenarios": {
+  "ideal": {
+   "situacoes": {},
+   "falhas": {},
+   "visitas": 5000,
+   "interacoes": 12633,
+   "resultados": {
+    "certa": 11750,
+    "errada": 0,
+    "abstencao": 883,
+    "nao_detectada": 0
+   },
+   "falsas": 0,
+   "revisoes_sem_interacao": 0,
+   "erros_por_campo": {
+    "visita": 0,
+    "produto": 0,
+    "acao": 0,
+    "unidades": 0
+   },
+   "motivos": {
+    "peso ambíguo": 883
+   },
+   "unidades_em_revisao": 1533,
+   "matriz": {
+    "cafe": {
+     "cafe": 6930,
+     "arroz": 0,
+     "abstencao": 224,
+     "nao_detectada": 0
+    },
+    "arroz": {
+     "cafe": 0,
+     "arroz": 4820,
+     "abstencao": 659,
+     "nao_detectada": 0
+    },
+    "nenhum": {
+     "cafe": 0,
+     "arroz": 0,
+     "abstencao": 0,
+     "nao_detectada": 0
+    }
+   },
+   "por_zona": {
+    "A": {
+     "certa": 6498,
+     "errada": 0,
+     "abstencao": 0,
+     "nao_detectada": 0
+    },
+    "B": {
+     "certa": 4820,
+     "errada": 0,
+     "abstencao": 0,
+     "nao_detectada": 0
+    },
+    "M": {
+     "certa": 432,
+     "errada": 0,
+     "abstencao": 883,
+     "nao_detectada": 0
+    }
+   },
+   "indicadores": {
+    "cobertura": {
+     "numerador": 11750,
+     "denominador": 12633,
+     "valor": 0.9301,
+     "ic95": [
+      0.9255,
+      0.9344
+     ]
+    },
+    "acerto_quando_decide": {
+     "numerador": 11750,
+     "denominador": 11750,
+     "valor": 1.0,
+     "ic95": [
+      0.9997,
+      1.0
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 883,
+     "denominador": 12633,
+     "valor": 0.0699,
+     "ic95": [
+      0.0656,
+      0.0745
+     ]
+    },
+    "carrinho_completo": {
+     "numerador": 4166,
+     "denominador": 4166,
+     "valor": 1.0,
+     "ic95": [
+      0.9991,
+      1.0
+     ]
+    },
+    "erro_silencioso_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "unidades_a_mais_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "unidades_omitidas_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "atraso_p95_ms": {
+     "amostra": 12633,
+     "valor": 664
+    }
+   }
+  },
+  "oclusao": {
+   "situacoes": {},
+   "falhas": {
+    "oclusao": {
+     "parcial": 0.08,
+     "total": 0.02
+    }
+   },
+   "visitas": 5000,
+   "interacoes": 12633,
+   "resultados": {
+    "certa": 10586,
+    "errada": 0,
+    "abstencao": 2047,
+    "nao_detectada": 0
+   },
+   "falsas": 0,
+   "revisoes_sem_interacao": 0,
+   "erros_por_campo": {
+    "visita": 0,
+    "produto": 0,
+    "acao": 0,
+    "unidades": 0
+   },
+   "motivos": {
+    "atribuição incerta": 1249,
+    "peso ambíguo": 883,
+    "sentido divergente": 264,
+    "sincronia insuficiente": 264,
+    "visão inconclusiva": 264,
+    "produto incompatível": 242
+   },
+   "unidades_em_revisao": 3434,
+   "matriz": {
+    "cafe": {
+     "cafe": 6250,
+     "arroz": 0,
+     "abstencao": 904,
+     "nao_detectada": 0
+    },
+    "arroz": {
+     "cafe": 0,
+     "arroz": 4336,
+     "abstencao": 1143,
+     "nao_detectada": 0
+    },
+    "nenhum": {
+     "cafe": 0,
+     "arroz": 0,
+     "abstencao": 0,
+     "nao_detectada": 0
+    }
+   },
+   "por_zona": {
+    "A": {
+     "certa": 5856,
+     "errada": 0,
+     "abstencao": 642,
+     "nao_detectada": 0
+    },
+    "B": {
+     "certa": 4336,
+     "errada": 0,
+     "abstencao": 484,
+     "nao_detectada": 0
+    },
+    "M": {
+     "certa": 394,
+     "errada": 0,
+     "abstencao": 921,
+     "nao_detectada": 0
+    }
+   },
+   "indicadores": {
+    "cobertura": {
+     "numerador": 10586,
+     "denominador": 12633,
+     "valor": 0.838,
+     "ic95": [
+      0.8314,
+      0.8443
+     ]
+    },
+    "acerto_quando_decide": {
+     "numerador": 10586,
+     "denominador": 10586,
+     "valor": 1.0,
+     "ic95": [
+      0.9996,
+      1
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 2047,
+     "denominador": 12633,
+     "valor": 0.162,
+     "ic95": [
+      0.1557,
+      0.1686
+     ]
+    },
+    "carrinho_completo": {
+     "numerador": 3259,
+     "denominador": 3259,
+     "valor": 1.0,
+     "ic95": [
+      0.9988,
+      1
+     ]
+    },
+    "erro_silencioso_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "unidades_a_mais_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "unidades_omitidas_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "atraso_p95_ms": {
+     "amostra": 12633,
+     "valor": 664
+    }
+   }
+  },
+  "ruido": {
+   "situacoes": {},
+   "falhas": {
+    "ruido": {
+     "desvio_padrao_g": 8,
+     "instavel": 0.03,
+     "ausente": 0.01
+    }
+   },
+   "visitas": 5000,
+   "interacoes": 12633,
+   "resultados": {
+    "certa": 10721,
+    "errada": 0,
+    "abstencao": 1912,
+    "nao_detectada": 0
+   },
+   "falsas": 0,
+   "revisoes_sem_interacao": 0,
+   "erros_por_campo": {
+    "visita": 0,
+    "produto": 0,
+    "acao": 0,
+    "unidades": 0
+   },
+   "motivos": {
+    "peso ambíguo": 838,
+    "peso incompatível": 655,
+    "peso indisponível ou instável": 462,
+    "sincronia insuficiente": 117
+   },
+   "unidades_em_revisao": 3170,
+   "matriz": {
+    "cafe": {
+     "cafe": 6290,
+     "arroz": 0,
+     "abstencao": 864,
+     "nao_detectada": 0
+    },
+    "arroz": {
+     "cafe": 0,
+     "arroz": 4431,
+     "abstencao": 1048,
+     "nao_detectada": 0
+    },
+    "nenhum": {
+     "cafe": 0,
+     "arroz": 0,
+     "abstencao": 0,
+     "nao_detectada": 0
+    }
+   },
+   "por_zona": {
+    "A": {
+     "certa": 5901,
+     "errada": 0,
+     "abstencao": 597,
+     "nao_detectada": 0
+    },
+    "B": {
+     "certa": 4431,
+     "errada": 0,
+     "abstencao": 389,
+     "nao_detectada": 0
+    },
+    "M": {
+     "certa": 389,
+     "errada": 0,
+     "abstencao": 926,
+     "nao_detectada": 0
+    }
+   },
+   "indicadores": {
+    "cobertura": {
+     "numerador": 10721,
+     "denominador": 12633,
+     "valor": 0.8487,
+     "ic95": [
+      0.8423,
+      0.8548
+     ]
+    },
+    "acerto_quando_decide": {
+     "numerador": 10721,
+     "denominador": 10721,
+     "valor": 1.0,
+     "ic95": [
+      0.9996,
+      1.0
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 1912,
+     "denominador": 12633,
+     "valor": 0.1513,
+     "ic95": [
+      0.1452,
+      0.1577
+     ]
+    },
+    "carrinho_completo": {
+     "numerador": 3360,
+     "denominador": 3360,
+     "valor": 1.0,
+     "ic95": [
+      0.9989,
+      1
+     ]
+    },
+    "erro_silencioso_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "unidades_a_mais_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "unidades_omitidas_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "atraso_p95_ms": {
+     "amostra": 12633,
+     "valor": 664
+    }
+   }
+  },
+  "deriva": {
+   "situacoes": {},
+   "falhas": {
+    "deriva": {
+     "amplitude": 0.03
+    }
+   },
+   "visitas": 5000,
+   "interacoes": 12633,
+   "resultados": {
+    "certa": 5940,
+    "errada": 0,
+    "abstencao": 6693,
+    "nao_detectada": 0
+   },
+   "falsas": 0,
+   "revisoes_sem_interacao": 0,
+   "erros_por_campo": {
+    "visita": 0,
+    "produto": 0,
+    "acao": 0,
+    "unidades": 0
+   },
+   "motivos": {
+    "peso incompatível": 6480,
+    "peso ambíguo": 213
+   },
+   "unidades_em_revisao": 12917,
+   "matriz": {
+    "cafe": {
+     "cafe": 4739,
+     "arroz": 0,
+     "abstencao": 2415,
+     "nao_detectada": 0
+    },
+    "arroz": {
+     "cafe": 0,
+     "arroz": 1201,
+     "abstencao": 4278,
+     "nao_detectada": 0
+    },
+    "nenhum": {
+     "cafe": 0,
+     "arroz": 0,
+     "abstencao": 0,
+     "nao_detectada": 0
+    }
+   },
+   "por_zona": {
+    "A": {
+     "certa": 4396,
+     "errada": 0,
+     "abstencao": 2102,
+     "nao_detectada": 0
+    },
+    "B": {
+     "certa": 1201,
+     "errada": 0,
+     "abstencao": 3619,
+     "nao_detectada": 0
+    },
+    "M": {
+     "certa": 343,
+     "errada": 0,
+     "abstencao": 972,
+     "nao_detectada": 0
+    }
+   },
+   "indicadores": {
+    "cobertura": {
+     "numerador": 5940,
+     "denominador": 12633,
+     "valor": 0.4702,
+     "ic95": [
+      0.4615,
+      0.4789
+     ]
+    },
+    "acerto_quando_decide": {
+     "numerador": 5940,
+     "denominador": 5940,
+     "valor": 1.0,
+     "ic95": [
+      0.9994,
+      1
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 6693,
+     "denominador": 12633,
+     "valor": 0.5298,
+     "ic95": [
+      0.5211,
+      0.5385
+     ]
+    },
+    "carrinho_completo": {
+     "numerador": 1361,
+     "denominador": 1361,
+     "valor": 1.0,
+     "ic95": [
+      0.9972,
+      1
+     ]
+    },
+    "erro_silencioso_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "unidades_a_mais_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "unidades_omitidas_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "atraso_p95_ms": {
+     "amostra": 12633,
+     "valor": 664
+    }
+   }
+  },
+  "atraso": {
+   "situacoes": {},
+   "falhas": {
+    "atraso": {
+     "fixo_ms": 250,
+     "desvio_padrao_ms": 150
+    }
+   },
+   "visitas": 5000,
+   "interacoes": 12633,
+   "resultados": {
+    "certa": 10628,
+    "errada": 0,
+    "abstencao": 2005,
+    "nao_detectada": 0
+   },
+   "falsas": 0,
+   "revisoes_sem_interacao": 0,
+   "erros_por_campo": {
+    "visita": 0,
+    "produto": 0,
+    "acao": 0,
+    "unidades": 0
+   },
+   "motivos": {
+    "sincronia insuficiente": 1205,
+    "peso ambíguo": 883
+   },
+   "unidades_em_revisao": 3370,
+   "matriz": {
+    "cafe": {
+     "cafe": 6248,
+     "arroz": 0,
+     "abstencao": 906,
+     "nao_detectada": 0
+    },
+    "arroz": {
+     "cafe": 0,
+     "arroz": 4380,
+     "abstencao": 1099,
+     "nao_detectada": 0
+    },
+    "nenhum": {
+     "cafe": 0,
+     "arroz": 0,
+     "abstencao": 0,
+     "nao_detectada": 0
+    }
+   },
+   "por_zona": {
+    "A": {
+     "certa": 5853,
+     "errada": 0,
+     "abstencao": 645,
+     "nao_detectada": 0
+    },
+    "B": {
+     "certa": 4380,
+     "errada": 0,
+     "abstencao": 440,
+     "nao_detectada": 0
+    },
+    "M": {
+     "certa": 395,
+     "errada": 0,
+     "abstencao": 920,
+     "nao_detectada": 0
+    }
+   },
+   "indicadores": {
+    "cobertura": {
+     "numerador": 10628,
+     "denominador": 12633,
+     "valor": 0.8413,
+     "ic95": [
+      0.8348,
+      0.8476
+     ]
+    },
+    "acerto_quando_decide": {
+     "numerador": 10628,
+     "denominador": 10628,
+     "valor": 1.0,
+     "ic95": [
+      0.9996,
+      1
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 2005,
+     "denominador": 12633,
+     "valor": 0.1587,
+     "ic95": [
+      0.1524,
+      0.1652
+     ]
+    },
+    "carrinho_completo": {
+     "numerador": 3258,
+     "denominador": 3258,
+     "valor": 1.0,
+     "ic95": [
+      0.9988,
+      1
+     ]
+    },
+    "erro_silencioso_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "unidades_a_mais_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "unidades_omitidas_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "atraso_p95_ms": {
+     "amostra": 12633,
+     "valor": 1071
+    }
+   }
+  },
+  "confusao": {
+   "situacoes": {},
+   "falhas": {
+    "confusao": {
+     "produto": 0.05,
+     "acao": 0.02,
+     "confianca_alta_no_erro": 0.7,
+     "confianca_baixa_no_acerto": 0.05
+    }
+   },
+   "visitas": 5000,
+   "interacoes": 12633,
+   "resultados": {
+    "certa": 10402,
+    "errada": 0,
+    "abstencao": 2231,
+    "nao_detectada": 0
+   },
+   "falsas": 0,
+   "revisoes_sem_interacao": 0,
+   "erros_por_campo": {
+    "visita": 0,
+    "produto": 0,
+    "acao": 0,
+    "unidades": 0
+   },
+   "motivos": {
+    "peso ambíguo": 883,
+    "visão inconclusiva": 863,
+    "produto incompatível": 559,
+    "sentido divergente": 251
+   },
+   "unidades_em_revisao": 3714,
+   "matriz": {
+    "cafe": {
+     "cafe": 6151,
+     "arroz": 0,
+     "abstencao": 1003,
+     "nao_detectada": 0
+    },
+    "arroz": {
+     "cafe": 0,
+     "arroz": 4251,
+     "abstencao": 1228,
+     "nao_detectada": 0
+    },
+    "nenhum": {
+     "cafe": 0,
+     "arroz": 0,
+     "abstencao": 0,
+     "nao_detectada": 0
+    }
+   },
+   "por_zona": {
+    "A": {
+     "certa": 5764,
+     "errada": 0,
+     "abstencao": 734,
+     "nao_detectada": 0
+    },
+    "B": {
+     "certa": 4251,
+     "errada": 0,
+     "abstencao": 569,
+     "nao_detectada": 0
+    },
+    "M": {
+     "certa": 387,
+     "errada": 0,
+     "abstencao": 928,
+     "nao_detectada": 0
+    }
+   },
+   "indicadores": {
+    "cobertura": {
+     "numerador": 10402,
+     "denominador": 12633,
+     "valor": 0.8234,
+     "ic95": [
+      0.8167,
+      0.83
+     ]
+    },
+    "acerto_quando_decide": {
+     "numerador": 10402,
+     "denominador": 10402,
+     "valor": 1.0,
+     "ic95": [
+      0.9996,
+      1
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 2231,
+     "denominador": 12633,
+     "valor": 0.1766,
+     "ic95": [
+      0.17,
+      0.1833
+     ]
+    },
+    "carrinho_completo": {
+     "numerador": 3103,
+     "denominador": 3103,
+     "valor": 1.0,
+     "ic95": [
+      0.9988,
+      1
+     ]
+    },
+    "erro_silencioso_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "unidades_a_mais_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "unidades_omitidas_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "atraso_p95_ms": {
+     "amostra": 12633,
+     "valor": 664
+    }
+   }
+  },
+  "identidade": {
+   "situacoes": {},
+   "falhas": {
+    "identidade": {
+     "troca_ao_cruzar": 0.05
+    }
+   },
+   "visitas": 5000,
+   "interacoes": 12633,
+   "resultados": {
+    "certa": 11216,
+    "errada": 534,
+    "abstencao": 883,
+    "nao_detectada": 0
+   },
+   "falsas": 0,
+   "revisoes_sem_interacao": 0,
+   "erros_por_campo": {
+    "visita": 534,
+    "produto": 0,
+    "acao": 0,
+    "unidades": 0
+   },
+   "motivos": {
+    "peso ambíguo": 883
+   },
+   "unidades_em_revisao": 1533,
+   "matriz": {
+    "cafe": {
+     "cafe": 6930,
+     "arroz": 0,
+     "abstencao": 224,
+     "nao_detectada": 0
+    },
+    "arroz": {
+     "cafe": 0,
+     "arroz": 4820,
+     "abstencao": 659,
+     "nao_detectada": 0
+    },
+    "nenhum": {
+     "cafe": 0,
+     "arroz": 0,
+     "abstencao": 0,
+     "nao_detectada": 0
+    }
+   },
+   "por_zona": {
+    "A": {
+     "certa": 6202,
+     "errada": 296,
+     "abstencao": 0,
+     "nao_detectada": 0
+    },
+    "B": {
+     "certa": 4602,
+     "errada": 218,
+     "abstencao": 0,
+     "nao_detectada": 0
+    },
+    "M": {
+     "certa": 412,
+     "errada": 20,
+     "abstencao": 883,
+     "nao_detectada": 0
+    }
+   },
+   "indicadores": {
+    "cobertura": {
+     "numerador": 11750,
+     "denominador": 12633,
+     "valor": 0.9301,
+     "ic95": [
+      0.9255,
+      0.9344
+     ]
+    },
+    "acerto_quando_decide": {
+     "numerador": 11216,
+     "denominador": 11750,
+     "valor": 0.9546,
+     "ic95": [
+      0.9506,
+      0.9582
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 883,
+     "denominador": 12633,
+     "valor": 0.0699,
+     "ic95": [
+      0.0656,
+      0.0745
+     ]
+    },
+    "carrinho_completo": {
+     "numerador": 3949,
+     "denominador": 4166,
+     "valor": 0.9479,
+     "ic95": [
+      0.9407,
+      0.9543
+     ]
+    },
+    "erro_silencioso_por_mil": {
+     "numerador": 534,
+     "denominador": 5000,
+     "valor": 106.8,
+     "ic95": [
+      93.8,
+      120.4
+     ]
+    },
+    "unidades_a_mais_por_mil": {
+     "numerador": 414,
+     "denominador": 5000,
+     "valor": 82.8,
+     "ic95": [
+      67.4,
+      98.0
+     ]
+    },
+    "unidades_omitidas_por_mil": {
+     "numerador": 414,
+     "denominador": 5000,
+     "valor": 82.8,
+     "ic95": [
+      68.8,
+      98.4
+     ]
+    },
+    "atraso_p95_ms": {
+     "amostra": 12633,
+     "valor": 664
+    }
+   }
+  },
+  "saida": {
+   "situacoes": {},
+   "falhas": {
+    "saida": {
+     "nao_lida": 0.05
+    }
+   },
+   "visitas": 5000,
+   "interacoes": 12633,
+   "resultados": {
+    "certa": 11750,
+    "errada": 0,
+    "abstencao": 883,
+    "nao_detectada": 0
+   },
+   "falsas": 0,
+   "revisoes_sem_interacao": 0,
+   "erros_por_campo": {
+    "visita": 0,
+    "produto": 0,
+    "acao": 0,
+    "unidades": 0
+   },
+   "motivos": {
+    "peso ambíguo": 883
+   },
+   "unidades_em_revisao": 1533,
+   "matriz": {
+    "cafe": {
+     "cafe": 6930,
+     "arroz": 0,
+     "abstencao": 224,
+     "nao_detectada": 0
+    },
+    "arroz": {
+     "cafe": 0,
+     "arroz": 4820,
+     "abstencao": 659,
+     "nao_detectada": 0
+    },
+    "nenhum": {
+     "cafe": 0,
+     "arroz": 0,
+     "abstencao": 0,
+     "nao_detectada": 0
+    }
+   },
+   "por_zona": {
+    "A": {
+     "certa": 6498,
+     "errada": 0,
+     "abstencao": 0,
+     "nao_detectada": 0
+    },
+    "B": {
+     "certa": 4820,
+     "errada": 0,
+     "abstencao": 0,
+     "nao_detectada": 0
+    },
+    "M": {
+     "certa": 432,
+     "errada": 0,
+     "abstencao": 883,
+     "nao_detectada": 0
+    }
+   },
+   "indicadores": {
+    "cobertura": {
+     "numerador": 11750,
+     "denominador": 12633,
+     "valor": 0.9301,
+     "ic95": [
+      0.9255,
+      0.9344
+     ]
+    },
+    "acerto_quando_decide": {
+     "numerador": 11750,
+     "denominador": 11750,
+     "valor": 1.0,
+     "ic95": [
+      0.9997,
+      1.0
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 883,
+     "denominador": 12633,
+     "valor": 0.0699,
+     "ic95": [
+      0.0656,
+      0.0745
+     ]
+    },
+    "carrinho_completo": {
+     "numerador": 4166,
+     "denominador": 4166,
+     "valor": 1.0,
+     "ic95": [
+      0.9991,
+      1.0
+     ]
+    },
+    "erro_silencioso_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "unidades_a_mais_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "unidades_omitidas_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "atraso_p95_ms": {
+     "amostra": 12633,
+     "valor": 664
+    }
+   }
+  },
+  "duas_pessoas": {
+   "situacoes": {
+    "duas_pessoas": 0.3
+   },
+   "falhas": {
+    "contagem": {
+     "pessoa_nao_contada": 0.1,
+     "escondida_na_janela": 0.3
+    }
+   },
+   "visitas": 5000,
+   "interacoes": 13297,
+   "resultados": {
+    "certa": 10237,
+    "errada": 109,
+    "abstencao": 2581,
+    "nao_detectada": 370
+   },
+   "falsas": 0,
+   "revisoes_sem_interacao": 0,
+   "erros_por_campo": {
+    "visita": 98,
+    "produto": 1,
+    "acao": 0,
+    "unidades": 24
+   },
+   "motivos": {
+    "atribuição incerta": 1767,
+    "peso ambíguo": 897,
+    "peso incompatível": 45,
+    "sentido divergente": 24,
+    "produto incompatível": 5
+   },
+   "unidades_em_revisao": 4322,
+   "matriz": {
+    "cafe": {
+     "cafe": 6091,
+     "arroz": 0,
+     "abstencao": 1236,
+     "nao_detectada": 227
+    },
+    "arroz": {
+     "cafe": 1,
+     "arroz": 4254,
+     "abstencao": 1345,
+     "nao_detectada": 143
+    },
+    "nenhum": {
+     "cafe": 0,
+     "arroz": 0,
+     "abstencao": 0,
+     "nao_detectada": 0
+    }
+   },
+   "por_zona": {
+    "A": {
+     "certa": 5641,
+     "errada": 65,
+     "abstencao": 952,
+     "nao_detectada": 205
+    },
+    "B": {
+     "certa": 4215,
+     "errada": 39,
+     "abstencao": 670,
+     "nao_detectada": 133
+    },
+    "M": {
+     "certa": 381,
+     "errada": 5,
+     "abstencao": 959,
+     "nao_detectada": 32
+    }
+   },
+   "indicadores": {
+    "cobertura": {
+     "numerador": 10346,
+     "denominador": 13297,
+     "valor": 0.7781,
+     "ic95": [
+      0.7709,
+      0.7851
+     ]
+    },
+    "acerto_quando_decide": {
+     "numerador": 10237,
+     "denominador": 10346,
+     "valor": 0.9895,
+     "ic95": [
+      0.9873,
+      0.9913
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 2581,
+     "denominador": 13297,
+     "valor": 0.1941,
+     "ic95": [
+      0.1875,
+      0.2009
+     ]
+    },
+    "carrinho_completo": {
+     "numerador": 2781,
+     "denominador": 3047,
+     "valor": 0.9127,
+     "ic95": [
+      0.9022,
+      0.9222
+     ]
+    },
+    "erro_silencioso_por_mil": {
+     "numerador": 109,
+     "denominador": 5000,
+     "valor": 21.8,
+     "ic95": [
+      17.6,
+      26.2
+     ]
+    },
+    "unidades_a_mais_por_mil": {
+     "numerador": 296,
+     "denominador": 5000,
+     "valor": 59.2,
+     "ic95": [
+      49.4,
+      69.4
+     ]
+    },
+    "unidades_omitidas_por_mil": {
+     "numerador": 617,
+     "denominador": 5000,
+     "valor": 123.4,
+     "ic95": [
+      109.8,
+      137.2
+     ]
+    },
+    "atraso_p95_ms": {
+     "amostra": 12927,
+     "valor": 664
+    }
+   }
+  },
+  "prateleira_errada": {
+   "situacoes": {
+    "prateleira_errada": 0.5
+   },
+   "falhas": {},
+   "visitas": 5000,
+   "interacoes": 12633,
+   "resultados": {
+    "certa": 10468,
+    "errada": 0,
+    "abstencao": 2165,
+    "nao_detectada": 0
+   },
+   "falsas": 0,
+   "revisoes_sem_interacao": 0,
+   "erros_por_campo": {
+    "visita": 0,
+    "produto": 0,
+    "acao": 0,
+    "unidades": 0
+   },
+   "motivos": {
+    "peso ambíguo": 883,
+    "produto incompatível": 701,
+    "peso incompatível": 581
+   },
+   "unidades_em_revisao": 3290,
+   "matriz": {
+    "cafe": {
+     "cafe": 6187,
+     "arroz": 0,
+     "abstencao": 967,
+     "nao_detectada": 0
+    },
+    "arroz": {
+     "cafe": 0,
+     "arroz": 4281,
+     "abstencao": 1198,
+     "nao_detectada": 0
+    },
+    "nenhum": {
+     "cafe": 0,
+     "arroz": 0,
+     "abstencao": 0,
+     "nao_detectada": 0
+    }
+   },
+   "por_zona": {
+    "A": {
+     "certa": 5755,
+     "errada": 0,
+     "abstencao": 539,
+     "nao_detectada": 0
+    },
+    "B": {
+     "certa": 4281,
+     "errada": 0,
+     "abstencao": 743,
+     "nao_detectada": 0
+    },
+    "M": {
+     "certa": 432,
+     "errada": 0,
+     "abstencao": 883,
+     "nao_detectada": 0
+    }
+   },
+   "indicadores": {
+    "cobertura": {
+     "numerador": 10468,
+     "denominador": 12633,
+     "valor": 0.8286,
+     "ic95": [
+      0.822,
+      0.8351
+     ]
+    },
+    "acerto_quando_decide": {
+     "numerador": 10468,
+     "denominador": 10468,
+     "valor": 1.0,
+     "ic95": [
+      0.9996,
+      1
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 2165,
+     "denominador": 12633,
+     "valor": 0.1714,
+     "ic95": [
+      0.1649,
+      0.178
+     ]
+    },
+    "carrinho_completo": {
+     "numerador": 3235,
+     "denominador": 3235,
+     "valor": 1.0,
+     "ic95": [
+      0.9988,
+      1
+     ]
+    },
+    "erro_silencioso_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "unidades_a_mais_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "unidades_omitidas_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "atraso_p95_ms": {
+     "amostra": 12633,
+     "valor": 664
+    }
+   }
+  },
+  "prateleira_confusao": {
+   "situacoes": {
+    "prateleira_errada": 0.5
+   },
+   "falhas": {
+    "confusao": {
+     "produto": 0.05,
+     "acao": 0.02,
+     "confianca_alta_no_erro": 0.7,
+     "confianca_baixa_no_acerto": 0.05
+    }
+   },
+   "visitas": 5000,
+   "interacoes": 12633,
+   "resultados": {
+    "certa": 9262,
+    "errada": 19,
+    "abstencao": 3352,
+    "nao_detectada": 0
+   },
+   "falsas": 0,
+   "revisoes_sem_interacao": 0,
+   "erros_por_campo": {
+    "visita": 0,
+    "produto": 19,
+    "acao": 0,
+    "unidades": 19
+   },
+   "motivos": {
+    "produto incompatível": 1187,
+    "peso ambíguo": 883,
+    "visão inconclusiva": 863,
+    "peso incompatível": 581,
+    "sentido divergente": 251
+   },
+   "unidades_em_revisao": 5235,
+   "matriz": {
+    "cafe": {
+     "cafe": 5489,
+     "arroz": 7,
+     "abstencao": 1658,
+     "nao_detectada": 0
+    },
+    "arroz": {
+     "cafe": 12,
+     "arroz": 3773,
+     "abstencao": 1694,
+     "nao_detectada": 0
+    },
+    "nenhum": {
+     "cafe": 0,
+     "arroz": 0,
+     "abstencao": 0,
+     "nao_detectada": 0
+    }
+   },
+   "por_zona": {
+    "A": {
+     "certa": 5102,
+     "errada": 12,
+     "abstencao": 1180,
+     "nao_detectada": 0
+    },
+    "B": {
+     "certa": 3773,
+     "errada": 7,
+     "abstencao": 1244,
+     "nao_detectada": 0
+    },
+    "M": {
+     "certa": 387,
+     "errada": 0,
+     "abstencao": 928,
+     "nao_detectada": 0
+    }
+   },
+   "indicadores": {
+    "cobertura": {
+     "numerador": 9281,
+     "denominador": 12633,
+     "valor": 0.7347,
+     "ic95": [
+      0.7269,
+      0.7423
+     ]
+    },
+    "acerto_quando_decide": {
+     "numerador": 9262,
+     "denominador": 9281,
+     "valor": 0.998,
+     "ic95": [
+      0.9968,
+      0.9987
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 3352,
+     "denominador": 12633,
+     "valor": 0.2653,
+     "ic95": [
+      0.2577,
+      0.2731
+     ]
+    },
+    "carrinho_completo": {
+     "numerador": 2463,
+     "denominador": 2474,
+     "valor": 0.9956,
+     "ic95": [
+      0.9921,
+      0.9975
+     ]
+    },
+    "erro_silencioso_por_mil": {
+     "numerador": 19,
+     "denominador": 5000,
+     "valor": 3.8,
+     "ic95": [
+      2.2,
+      5.4
+     ]
+    },
+    "unidades_a_mais_por_mil": {
+     "numerador": 31,
+     "denominador": 5000,
+     "valor": 6.2,
+     "ic95": [
+      3.6,
+      9.0
+     ]
+    },
+    "unidades_omitidas_por_mil": {
+     "numerador": 41,
+     "denominador": 5000,
+     "valor": 8.2,
+     "ic95": [
+      4.4,
+      12.6
+     ]
+    },
+    "atraso_p95_ms": {
+     "amostra": 12633,
+     "valor": 664
+    }
+   }
+  },
+  "combinado": {
+   "situacoes": {
+    "duas_pessoas": 0.3,
+    "prateleira_errada": 0.5
+   },
+   "falhas": {
+    "oclusao": {
+     "parcial": 0.08,
+     "total": 0.02
+    },
+    "ruido": {
+     "desvio_padrao_g": 8,
+     "instavel": 0.03,
+     "ausente": 0.01
+    },
+    "deriva": {
+     "amplitude": 0.03
+    },
+    "atraso": {
+     "fixo_ms": 250,
+     "desvio_padrao_ms": 150
+    },
+    "confusao": {
+     "produto": 0.05,
+     "acao": 0.02,
+     "confianca_alta_no_erro": 0.7,
+     "confianca_baixa_no_acerto": 0.05
+    },
+    "identidade": {
+     "troca_ao_cruzar": 0.05
+    },
+    "contagem": {
+     "pessoa_nao_contada": 0.1,
+     "escondida_na_janela": 0.3
+    },
+    "saida": {
+     "nao_lida": 0.05
+    }
+   },
+   "visitas": 5000,
+   "interacoes": 13302,
+   "resultados": {
+    "certa": 2453,
+    "errada": 189,
+    "abstencao": 10283,
+    "nao_detectada": 377
+   },
+   "falsas": 0,
+   "revisoes_sem_interacao": 0,
+   "erros_por_campo": {
+    "visita": 181,
+    "produto": 5,
+    "acao": 0,
+    "unidades": 11
+   },
+   "motivos": {
+    "peso incompatível": 7932,
+    "atribuição incerta": 2860,
+    "sincronia insuficiente": 1581,
+    "visão inconclusiva": 1151,
+    "sentido divergente": 558,
+    "produto incompatível": 509,
+    "peso indisponível ou instável": 468,
+    "peso ambíguo": 250
+   },
+   "unidades_em_revisao": 17283,
+   "matriz": {
+    "cafe": {
+     "cafe": 1978,
+     "arroz": 1,
+     "abstencao": 5334,
+     "nao_detectada": 233
+    },
+    "arroz": {
+     "cafe": 4,
+     "arroz": 659,
+     "abstencao": 4949,
+     "nao_detectada": 144
+    },
+    "nenhum": {
+     "cafe": 0,
+     "arroz": 0,
+     "abstencao": 0,
+     "nao_detectada": 0
+    }
+   },
+   "por_zona": {
+    "A": {
+     "certa": 1698,
+     "errada": 132,
+     "abstencao": 4617,
+     "nao_detectada": 204
+    },
+    "B": {
+     "certa": 610,
+     "errada": 50,
+     "abstencao": 4475,
+     "nao_detectada": 139
+    },
+    "M": {
+     "certa": 145,
+     "errada": 7,
+     "abstencao": 1191,
+     "nao_detectada": 34
+    }
+   },
+   "indicadores": {
+    "cobertura": {
+     "numerador": 2642,
+     "denominador": 13302,
+     "valor": 0.1986,
+     "ic95": [
+      0.1919,
+      0.2055
+     ]
+    },
+    "acerto_quando_decide": {
+     "numerador": 2453,
+     "denominador": 2642,
+     "valor": 0.9285,
+     "ic95": [
+      0.918,
+      0.9377
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 10283,
+     "denominador": 13302,
+     "valor": 0.773,
+     "ic95": [
+      0.7658,
+      0.7801
+     ]
+    },
+    "carrinho_completo": {
+     "numerador": 378,
+     "denominador": 445,
+     "valor": 0.8494,
+     "ic95": [
+      0.8132,
+      0.8797
+     ]
+    },
+    "erro_silencioso_por_mil": {
+     "numerador": 189,
+     "denominador": 5000,
+     "valor": 37.8,
+     "ic95": [
+      32.0,
+      44.0
+     ]
+    },
+    "unidades_a_mais_por_mil": {
+     "numerador": 303,
+     "denominador": 5000,
+     "valor": 60.6,
+     "ic95": [
+      50.2,
+      70.2
+     ]
+    },
+    "unidades_omitidas_por_mil": {
+     "numerador": 672,
+     "denominador": 5000,
+     "valor": 134.4,
+     "ic95": [
+      119.4,
+      149.4
+     ]
+    },
+    "atraso_p95_ms": {
+     "amostra": 12925,
+     "valor": 1072
+    }
+   }
+  },
+  "embalagem": {
+   "situacoes": {},
+   "falhas": {},
+   "campanha": "ficticia",
+   "visitas": 5000,
+   "interacoes": 12633,
+   "resultados": {
+    "certa": 793,
+    "errada": 0,
+    "abstencao": 11840,
+    "nao_detectada": 0
+   },
+   "falsas": 0,
+   "revisoes_sem_interacao": 0,
+   "erros_por_campo": {
+    "visita": 0,
+    "produto": 0,
+    "acao": 0,
+    "unidades": 0
+   },
+   "motivos": {
+    "peso incompatível": 11840
+   },
+   "unidades_em_revisao": 19562,
+   "matriz": {
+    "cafe": {
+     "cafe": 793,
+     "arroz": 0,
+     "abstencao": 6361,
+     "nao_detectada": 0
+    },
+    "arroz": {
+     "cafe": 0,
+     "arroz": 0,
+     "abstencao": 5479,
+     "nao_detectada": 0
+    },
+    "nenhum": {
+     "cafe": 0,
+     "arroz": 0,
+     "abstencao": 0,
+     "nao_detectada": 0
+    }
+   },
+   "por_zona": {
+    "A": {
+     "certa": 733,
+     "errada": 0,
+     "abstencao": 5765,
+     "nao_detectada": 0
+    },
+    "B": {
+     "certa": 0,
+     "errada": 0,
+     "abstencao": 4820,
+     "nao_detectada": 0
+    },
+    "M": {
+     "certa": 60,
+     "errada": 0,
+     "abstencao": 1255,
+     "nao_detectada": 0
+    }
+   },
+   "indicadores": {
+    "cobertura": {
+     "numerador": 793,
+     "denominador": 12633,
+     "valor": 0.0628,
+     "ic95": [
+      0.0587,
+      0.0671
+     ]
+    },
+    "acerto_quando_decide": {
+     "numerador": 793,
+     "denominador": 793,
+     "valor": 1.0,
+     "ic95": [
+      0.9952,
+      1
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 11840,
+     "denominador": 12633,
+     "valor": 0.9372,
+     "ic95": [
+      0.9329,
+      0.9413
+     ]
+    },
+    "carrinho_completo": {
+     "numerador": 88,
+     "denominador": 88,
+     "valor": 1.0,
+     "ic95": [
+      0.9582,
+      1
+     ]
+    },
+    "erro_silencioso_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "unidades_a_mais_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "unidades_omitidas_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "atraso_p95_ms": {
+     "amostra": 12633,
+     "valor": 664
+    }
+   }
+  },
+  "embalagem_combinado": {
+   "situacoes": {
+    "duas_pessoas": 0.3,
+    "prateleira_errada": 0.5
+   },
+   "falhas": {
+    "oclusao": {
+     "parcial": 0.08,
+     "total": 0.02
+    },
+    "ruido": {
+     "desvio_padrao_g": 8,
+     "instavel": 0.03,
+     "ausente": 0.01
+    },
+    "deriva": {
+     "amplitude": 0.03
+    },
+    "atraso": {
+     "fixo_ms": 250,
+     "desvio_padrao_ms": 150
+    },
+    "confusao": {
+     "produto": 0.05,
+     "acao": 0.02,
+     "confianca_alta_no_erro": 0.7,
+     "confianca_baixa_no_acerto": 0.05
+    },
+    "identidade": {
+     "troca_ao_cruzar": 0.05
+    },
+    "contagem": {
+     "pessoa_nao_contada": 0.1,
+     "escondida_na_janela": 0.3
+    },
+    "saida": {
+     "nao_lida": 0.05
+    }
+   },
+   "campanha": "ficticia",
+   "visitas": 5000,
+   "interacoes": 13302,
+   "resultados": {
+    "certa": 2144,
+    "errada": 167,
+    "abstencao": 10614,
+    "nao_detectada": 377
+   },
+   "falsas": 0,
+   "revisoes_sem_interacao": 0,
+   "erros_por_campo": {
+    "visita": 156,
+    "produto": 7,
+    "acao": 1,
+    "unidades": 12
+   },
+   "motivos": {
+    "peso incompatível": 8572,
+    "atribuição incerta": 2860,
+    "sincronia insuficiente": 1581,
+    "visão inconclusiva": 1151,
+    "sentido divergente": 558,
+    "peso indisponível ou instável": 468,
+    "produto incompatível": 435,
+    "peso ambíguo": 221
+   },
+   "unidades_em_revisao": 17525,
+   "matriz": {
+    "cafe": {
+     "cafe": 1460,
+     "arroz": 1,
+     "abstencao": 5852,
+     "nao_detectada": 233
+    },
+    "arroz": {
+     "cafe": 6,
+     "arroz": 844,
+     "abstencao": 4762,
+     "nao_detectada": 144
+    },
+    "nenhum": {
+     "cafe": 0,
+     "arroz": 0,
+     "abstencao": 0,
+     "nao_detectada": 0
+    }
+   },
+   "por_zona": {
+    "A": {
+     "certa": 1258,
+     "errada": 100,
+     "abstencao": 5089,
+     "nao_detectada": 204
+    },
+    "B": {
+     "certa": 785,
+     "errada": 60,
+     "abstencao": 4290,
+     "nao_detectada": 139
+    },
+    "M": {
+     "certa": 101,
+     "errada": 7,
+     "abstencao": 1235,
+     "nao_detectada": 34
+    }
+   },
+   "indicadores": {
+    "cobertura": {
+     "numerador": 2311,
+     "denominador": 13302,
+     "valor": 0.1737,
+     "ic95": [
+      0.1674,
+      0.1803
+     ]
+    },
+    "acerto_quando_decide": {
+     "numerador": 2144,
+     "denominador": 2311,
+     "valor": 0.9277,
+     "ic95": [
+      0.9165,
+      0.9376
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 10614,
+     "denominador": 13302,
+     "valor": 0.7979,
+     "ic95": [
+      0.791,
+      0.8047
+     ]
+    },
+    "carrinho_completo": {
+     "numerador": 346,
+     "denominador": 419,
+     "valor": 0.8258,
+     "ic95": [
+      0.7865,
+      0.8591
+     ]
+    },
+    "erro_silencioso_por_mil": {
+     "numerador": 167,
+     "denominador": 5000,
+     "valor": 33.4,
+     "ic95": [
+      27.4,
+      39.4
+     ]
+    },
+    "unidades_a_mais_por_mil": {
+     "numerador": 312,
+     "denominador": 5000,
+     "valor": 62.4,
+     "ic95": [
+      52.8,
+      73.0
+     ]
+    },
+    "unidades_omitidas_por_mil": {
+     "numerador": 690,
+     "denominador": 5000,
+     "valor": 138.0,
+     "ic95": [
+      122.8,
+      153.8
+     ]
+    },
+    "atraso_p95_ms": {
+     "amostra": 12925,
+     "valor": 1072
+    }
+   }
+  }
+ },
+ "comparacao": {
+  "faixa": "avaliacao",
+  "versao_regra": "1.2.0",
+  "versao_anterior": "1.1.0",
+  "sementes": [
+   1301,
+   1302,
+   1303,
+   1304,
+   1305
+  ],
+  "visitas": 1000,
+  "cenarios": {
+   "ideal": {
+    "anterior": {
+     "visitas": 5000,
+     "interacoes": 12617,
+     "resultados": {
+      "certa": 11266,
+      "errada": 0,
+      "abstencao": 1351,
+      "nao_detectada": 0
+     },
+     "falsas": 0,
+     "revisoes_sem_interacao": 0,
+     "erros_por_campo": {
+      "visita": 0,
+      "produto": 0,
+      "acao": 0,
+      "unidades": 0
+     },
+     "motivos": {
+      "peso ambíguo": 788,
+      "peso de outro produto": 563
+     },
+     "unidades_em_revisao": 2179,
+     "matriz": {
+      "cafe": {
+       "cafe": 6691,
+       "arroz": 0,
+       "abstencao": 281,
+       "nao_detectada": 0
+      },
+      "arroz": {
+       "cafe": 0,
+       "arroz": 4575,
+       "abstencao": 1070,
+       "nao_detectada": 0
+      },
+      "nenhum": {
+       "cafe": 0,
+       "arroz": 0,
+       "abstencao": 0,
+       "nao_detectada": 0
+      }
+     },
+     "por_zona": {
+      "A": {
+       "certa": 6258,
+       "errada": 0,
+       "abstencao": 85,
+       "nao_detectada": 0
+      },
+      "B": {
+       "certa": 4575,
+       "errada": 0,
+       "abstencao": 478,
+       "nao_detectada": 0
+      },
+      "M": {
+       "certa": 433,
+       "errada": 0,
+       "abstencao": 788,
+       "nao_detectada": 0
+      }
+     },
+     "indicadores": {
+      "cobertura": {
+       "numerador": 11266,
+       "denominador": 12617,
+       "valor": 0.8929,
+       "ic95": [
+        0.8874,
+        0.8982
+       ]
+      },
+      "acerto_quando_decide": {
+       "numerador": 11266,
+       "denominador": 11266,
+       "valor": 1.0,
+       "ic95": [
+        0.9997,
+        1
+       ]
+      },
+      "taxa_revisao": {
+       "numerador": 1351,
+       "denominador": 12617,
+       "valor": 0.1071,
+       "ic95": [
+        0.1018,
+        0.1126
+       ]
+      },
+      "carrinho_completo": {
+       "numerador": 3939,
+       "denominador": 3939,
+       "valor": 1.0,
+       "ic95": [
+        0.999,
+        1
+       ]
+      },
+      "erro_silencioso_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_a_mais_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_omitidas_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "atraso_p95_ms": {
+       "amostra": 12617,
+       "valor": 35322
+      }
+     }
+    },
+    "nova": {
+     "visitas": 5000,
+     "interacoes": 12617,
+     "resultados": {
+      "certa": 10683,
+      "errada": 0,
+      "abstencao": 1934,
+      "nao_detectada": 0
+     },
+     "falsas": 0,
+     "revisoes_sem_interacao": 0,
+     "erros_por_campo": {
+      "visita": 0,
+      "produto": 0,
+      "acao": 0,
+      "unidades": 0
+     },
+     "motivos": {
+      "peso ambíguo": 788,
+      "peso de outro produto": 586,
+      "outra pessoa na janela": 560
+     },
+     "unidades_em_revisao": 3108,
+     "matriz": {
+      "cafe": {
+       "cafe": 6349,
+       "arroz": 0,
+       "abstencao": 623,
+       "nao_detectada": 0
+      },
+      "arroz": {
+       "cafe": 0,
+       "arroz": 4334,
+       "abstencao": 1311,
+       "nao_detectada": 0
+      },
+      "nenhum": {
+       "cafe": 0,
+       "arroz": 0,
+       "abstencao": 0,
+       "nao_detectada": 0
+      }
+     },
+     "por_zona": {
+      "A": {
+       "certa": 5942,
+       "errada": 0,
+       "abstencao": 401,
+       "nao_detectada": 0
+      },
+      "B": {
+       "certa": 4334,
+       "errada": 0,
+       "abstencao": 719,
+       "nao_detectada": 0
+      },
+      "M": {
+       "certa": 407,
+       "errada": 0,
+       "abstencao": 814,
+       "nao_detectada": 0
+      }
+     },
+     "indicadores": {
+      "cobertura": {
+       "numerador": 10683,
+       "denominador": 12617,
+       "valor": 0.8467,
+       "ic95": [
+        0.8403,
+        0.8529
+       ]
+      },
+      "acerto_quando_decide": {
+       "numerador": 10683,
+       "denominador": 10683,
+       "valor": 1.0,
+       "ic95": [
+        0.9996,
+        1.0
+       ]
+      },
+      "taxa_revisao": {
+       "numerador": 1934,
+       "denominador": 12617,
+       "valor": 0.1533,
+       "ic95": [
+        0.1471,
+        0.1597
+       ]
+      },
+      "carrinho_completo": {
+       "numerador": 3528,
+       "denominador": 3528,
+       "valor": 1.0,
+       "ic95": [
+        0.9989,
+        1
+       ]
+      },
+      "erro_silencioso_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_a_mais_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_omitidas_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "atraso_p95_ms": {
+       "amostra": 12617,
+       "valor": 35188
+      }
+     }
+    },
+    "criterio": {
+     "exigido": "não maior",
+     "cumprido": true
+    }
+   },
+   "oclusao": {
+    "anterior": {
+     "visitas": 5000,
+     "interacoes": 12617,
+     "resultados": {
+      "certa": 10062,
+      "errada": 0,
+      "abstencao": 2555,
+      "nao_detectada": 0
+     },
+     "falsas": 0,
+     "revisoes_sem_interacao": 0,
+     "erros_por_campo": {
+      "visita": 0,
+      "produto": 0,
+      "acao": 0,
+      "unidades": 0
+     },
+     "motivos": {
+      "atribuição incerta": 1231,
+      "peso ambíguo": 788,
+      "peso de outro produto": 588,
+      "sentido divergente": 224,
+      "sincronia insuficiente": 224,
+      "visão inconclusiva": 224,
+      "produto incompatível": 210,
+      "devolução sem retirada": 32
+     },
+     "unidades_em_revisao": 4096,
+     "matriz": {
+      "cafe": {
+       "cafe": 6011,
+       "arroz": 0,
+       "abstencao": 961,
+       "nao_detectada": 0
+      },
+      "arroz": {
+       "cafe": 0,
+       "arroz": 4051,
+       "abstencao": 1594,
+       "nao_detectada": 0
+      },
+      "nenhum": {
+       "cafe": 0,
+       "arroz": 0,
+       "abstencao": 0,
+       "nao_detectada": 0
+      }
+     },
+     "por_zona": {
+      "A": {
+       "certa": 5627,
+       "errada": 0,
+       "abstencao": 716,
+       "nao_detectada": 0
+      },
+      "B": {
+       "certa": 4051,
+       "errada": 0,
+       "abstencao": 1002,
+       "nao_detectada": 0
+      },
+      "M": {
+       "certa": 384,
+       "errada": 0,
+       "abstencao": 837,
+       "nao_detectada": 0
+      }
+     },
+     "indicadores": {
+      "cobertura": {
+       "numerador": 10062,
+       "denominador": 12617,
+       "valor": 0.7975,
+       "ic95": [
+        0.7904,
+        0.8044
+       ]
+      },
+      "acerto_quando_decide": {
+       "numerador": 10062,
+       "denominador": 10062,
+       "valor": 1.0,
+       "ic95": [
+        0.9996,
+        1.0
+       ]
+      },
+      "taxa_revisao": {
+       "numerador": 2555,
+       "denominador": 12617,
+       "valor": 0.2025,
+       "ic95": [
+        0.1956,
+        0.2096
+       ]
+      },
+      "carrinho_completo": {
+       "numerador": 3148,
+       "denominador": 3148,
+       "valor": 1.0,
+       "ic95": [
+        0.9988,
+        1
+       ]
+      },
+      "erro_silencioso_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_a_mais_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_omitidas_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "atraso_p95_ms": {
+       "amostra": 12617,
+       "valor": 34488
+      }
+     }
+    },
+    "nova": {
+     "visitas": 5000,
+     "interacoes": 12617,
+     "resultados": {
+      "certa": 9551,
+      "errada": 0,
+      "abstencao": 3066,
+      "nao_detectada": 0
+     },
+     "falsas": 0,
+     "revisoes_sem_interacao": 0,
+     "erros_por_campo": {
+      "visita": 0,
+      "produto": 0,
+      "acao": 0,
+      "unidades": 0
+     },
+     "motivos": {
+      "atribuição incerta": 1231,
+      "peso ambíguo": 788,
+      "peso de outro produto": 602,
+      "outra pessoa na janela": 498,
+      "sentido divergente": 224,
+      "sincronia insuficiente": 224,
+      "visão inconclusiva": 224,
+      "produto incompatível": 210,
+      "devolução sem retirada": 31
+     },
+     "unidades_em_revisao": 4905,
+     "matriz": {
+      "cafe": {
+       "cafe": 5703,
+       "arroz": 0,
+       "abstencao": 1269,
+       "nao_detectada": 0
+      },
+      "arroz": {
+       "cafe": 0,
+       "arroz": 3848,
+       "abstencao": 1797,
+       "nao_detectada": 0
+      },
+      "nenhum": {
+       "cafe": 0,
+       "arroz": 0,
+       "abstencao": 0,
+       "nao_detectada": 0
+      }
+     },
+     "por_zona": {
+      "A": {
+       "certa": 5341,
+       "errada": 0,
+       "abstencao": 1002,
+       "nao_detectada": 0
+      },
+      "B": {
+       "certa": 3848,
+       "errada": 0,
+       "abstencao": 1205,
+       "nao_detectada": 0
+      },
+      "M": {
+       "certa": 362,
+       "errada": 0,
+       "abstencao": 859,
+       "nao_detectada": 0
+      }
+     },
+     "indicadores": {
+      "cobertura": {
+       "numerador": 9551,
+       "denominador": 12617,
+       "valor": 0.757,
+       "ic95": [
+        0.7494,
+        0.7644
+       ]
+      },
+      "acerto_quando_decide": {
+       "numerador": 9551,
+       "denominador": 9551,
+       "valor": 1.0,
+       "ic95": [
+        0.9996,
+        1
+       ]
+      },
+      "taxa_revisao": {
+       "numerador": 3066,
+       "denominador": 12617,
+       "valor": 0.243,
+       "ic95": [
+        0.2356,
+        0.2506
+       ]
+      },
+      "carrinho_completo": {
+       "numerador": 2829,
+       "denominador": 2829,
+       "valor": 1.0,
+       "ic95": [
+        0.9986,
+        1
+       ]
+      },
+      "erro_silencioso_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_a_mais_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_omitidas_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "atraso_p95_ms": {
+       "amostra": 12617,
+       "valor": 34306
+      }
+     }
+    },
+    "criterio": {
+     "exigido": "não maior",
+     "cumprido": true
+    }
+   },
+   "ruido": {
+    "anterior": {
+     "visitas": 5000,
+     "interacoes": 12617,
+     "resultados": {
+      "certa": 10068,
+      "errada": 0,
+      "abstencao": 2549,
+      "nao_detectada": 0
+     },
+     "falsas": 0,
+     "revisoes_sem_interacao": 0,
+     "erros_por_campo": {
+      "visita": 0,
+      "produto": 0,
+      "acao": 0,
+      "unidades": 0
+     },
+     "motivos": {
+      "peso ambíguo": 742,
+      "peso incompatível": 728,
+      "peso de outro produto": 649,
+      "peso indisponível ou instável": 476,
+      "sincronia insuficiente": 114
+     },
+     "unidades_em_revisao": 4117,
+     "matriz": {
+      "cafe": {
+       "cafe": 6040,
+       "arroz": 0,
+       "abstencao": 932,
+       "nao_detectada": 0
+      },
+      "arroz": {
+       "cafe": 0,
+       "arroz": 4028,
+       "abstencao": 1617,
+       "nao_detectada": 0
+      },
+      "nenhum": {
+       "cafe": 0,
+       "arroz": 0,
+       "abstencao": 0,
+       "nao_detectada": 0
+      }
+     },
+     "por_zona": {
+      "A": {
+       "certa": 5645,
+       "errada": 0,
+       "abstencao": 698,
+       "nao_detectada": 0
+      },
+      "B": {
+       "certa": 4028,
+       "errada": 0,
+       "abstencao": 1025,
+       "nao_detectada": 0
+      },
+      "M": {
+       "certa": 395,
+       "errada": 0,
+       "abstencao": 826,
+       "nao_detectada": 0
+      }
+     },
+     "indicadores": {
+      "cobertura": {
+       "numerador": 10068,
+       "denominador": 12617,
+       "valor": 0.798,
+       "ic95": [
+        0.7909,
+        0.8049
+       ]
+      },
+      "acerto_quando_decide": {
+       "numerador": 10068,
+       "denominador": 10068,
+       "valor": 1.0,
+       "ic95": [
+        0.9996,
+        1
+       ]
+      },
+      "taxa_revisao": {
+       "numerador": 2549,
+       "denominador": 12617,
+       "valor": 0.202,
+       "ic95": [
+        0.1951,
+        0.2091
+       ]
+      },
+      "carrinho_completo": {
+       "numerador": 3122,
+       "denominador": 3122,
+       "valor": 1.0,
+       "ic95": [
+        0.9988,
+        1.0
+       ]
+      },
+      "erro_silencioso_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_a_mais_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_omitidas_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "atraso_p95_ms": {
+       "amostra": 12617,
+       "valor": 34577
+      }
+     }
+    },
+    "nova": {
+     "visitas": 5000,
+     "interacoes": 12617,
+     "resultados": {
+      "certa": 9559,
+      "errada": 0,
+      "abstencao": 3058,
+      "nao_detectada": 0
+     },
+     "falsas": 0,
+     "revisoes_sem_interacao": 0,
+     "erros_por_campo": {
+      "visita": 0,
+      "produto": 0,
+      "acao": 0,
+      "unidades": 0
+     },
+     "motivos": {
+      "peso ambíguo": 742,
+      "peso incompatível": 728,
+      "peso de outro produto": 656,
+      "outra pessoa na janela": 502,
+      "peso indisponível ou instável": 476,
+      "sincronia insuficiente": 114
+     },
+     "unidades_em_revisao": 4917,
+     "matriz": {
+      "cafe": {
+       "cafe": 5729,
+       "arroz": 0,
+       "abstencao": 1243,
+       "nao_detectada": 0
+      },
+      "arroz": {
+       "cafe": 0,
+       "arroz": 3830,
+       "abstencao": 1815,
+       "nao_detectada": 0
+      },
+      "nenhum": {
+       "cafe": 0,
+       "arroz": 0,
+       "abstencao": 0,
+       "nao_detectada": 0
+      }
+     },
+     "por_zona": {
+      "A": {
+       "certa": 5355,
+       "errada": 0,
+       "abstencao": 988,
+       "nao_detectada": 0
+      },
+      "B": {
+       "certa": 3830,
+       "errada": 0,
+       "abstencao": 1223,
+       "nao_detectada": 0
+      },
+      "M": {
+       "certa": 374,
+       "errada": 0,
+       "abstencao": 847,
+       "nao_detectada": 0
+      }
+     },
+     "indicadores": {
+      "cobertura": {
+       "numerador": 9559,
+       "denominador": 12617,
+       "valor": 0.7576,
+       "ic95": [
+        0.7501,
+        0.765
+       ]
+      },
+      "acerto_quando_decide": {
+       "numerador": 9559,
+       "denominador": 9559,
+       "valor": 1.0,
+       "ic95": [
+        0.9996,
+        1.0
+       ]
+      },
+      "taxa_revisao": {
+       "numerador": 3058,
+       "denominador": 12617,
+       "valor": 0.2424,
+       "ic95": [
+        0.235,
+        0.2499
+       ]
+      },
+      "carrinho_completo": {
+       "numerador": 2811,
+       "denominador": 2811,
+       "valor": 1.0,
+       "ic95": [
+        0.9986,
+        1
+       ]
+      },
+      "erro_silencioso_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_a_mais_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_omitidas_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "atraso_p95_ms": {
+       "amostra": 12617,
+       "valor": 34346
+      }
+     }
+    },
+    "criterio": {
+     "exigido": "não maior",
+     "cumprido": true
+    }
+   },
+   "deriva": {
+    "anterior": {
+     "visitas": 5000,
+     "interacoes": 12617,
+     "resultados": {
+      "certa": 11266,
+      "errada": 0,
+      "abstencao": 1351,
+      "nao_detectada": 0
+     },
+     "falsas": 0,
+     "revisoes_sem_interacao": 0,
+     "erros_por_campo": {
+      "visita": 0,
+      "produto": 0,
+      "acao": 0,
+      "unidades": 0
+     },
+     "motivos": {
+      "peso ambíguo": 787,
+      "peso de outro produto": 563,
+      "peso incompatível": 1
+     },
+     "unidades_em_revisao": 2179,
+     "matriz": {
+      "cafe": {
+       "cafe": 6691,
+       "arroz": 0,
+       "abstencao": 281,
+       "nao_detectada": 0
+      },
+      "arroz": {
+       "cafe": 0,
+       "arroz": 4575,
+       "abstencao": 1070,
+       "nao_detectada": 0
+      },
+      "nenhum": {
+       "cafe": 0,
+       "arroz": 0,
+       "abstencao": 0,
+       "nao_detectada": 0
+      }
+     },
+     "por_zona": {
+      "A": {
+       "certa": 6258,
+       "errada": 0,
+       "abstencao": 85,
+       "nao_detectada": 0
+      },
+      "B": {
+       "certa": 4575,
+       "errada": 0,
+       "abstencao": 478,
+       "nao_detectada": 0
+      },
+      "M": {
+       "certa": 433,
+       "errada": 0,
+       "abstencao": 788,
+       "nao_detectada": 0
+      }
+     },
+     "indicadores": {
+      "cobertura": {
+       "numerador": 11266,
+       "denominador": 12617,
+       "valor": 0.8929,
+       "ic95": [
+        0.8874,
+        0.8982
+       ]
+      },
+      "acerto_quando_decide": {
+       "numerador": 11266,
+       "denominador": 11266,
+       "valor": 1.0,
+       "ic95": [
+        0.9997,
+        1
+       ]
+      },
+      "taxa_revisao": {
+       "numerador": 1351,
+       "denominador": 12617,
+       "valor": 0.1071,
+       "ic95": [
+        0.1018,
+        0.1126
+       ]
+      },
+      "carrinho_completo": {
+       "numerador": 3939,
+       "denominador": 3939,
+       "valor": 1.0,
+       "ic95": [
+        0.999,
+        1
+       ]
+      },
+      "erro_silencioso_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_a_mais_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_omitidas_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "atraso_p95_ms": {
+       "amostra": 12617,
+       "valor": 35322
+      }
+     }
+    },
+    "nova": {
+     "visitas": 5000,
+     "interacoes": 12617,
+     "resultados": {
+      "certa": 10683,
+      "errada": 0,
+      "abstencao": 1934,
+      "nao_detectada": 0
+     },
+     "falsas": 0,
+     "revisoes_sem_interacao": 0,
+     "erros_por_campo": {
+      "visita": 0,
+      "produto": 0,
+      "acao": 0,
+      "unidades": 0
+     },
+     "motivos": {
+      "peso ambíguo": 787,
+      "peso de outro produto": 586,
+      "outra pessoa na janela": 560,
+      "peso incompatível": 1
+     },
+     "unidades_em_revisao": 3108,
+     "matriz": {
+      "cafe": {
+       "cafe": 6349,
+       "arroz": 0,
+       "abstencao": 623,
+       "nao_detectada": 0
+      },
+      "arroz": {
+       "cafe": 0,
+       "arroz": 4334,
+       "abstencao": 1311,
+       "nao_detectada": 0
+      },
+      "nenhum": {
+       "cafe": 0,
+       "arroz": 0,
+       "abstencao": 0,
+       "nao_detectada": 0
+      }
+     },
+     "por_zona": {
+      "A": {
+       "certa": 5942,
+       "errada": 0,
+       "abstencao": 401,
+       "nao_detectada": 0
+      },
+      "B": {
+       "certa": 4334,
+       "errada": 0,
+       "abstencao": 719,
+       "nao_detectada": 0
+      },
+      "M": {
+       "certa": 407,
+       "errada": 0,
+       "abstencao": 814,
+       "nao_detectada": 0
+      }
+     },
+     "indicadores": {
+      "cobertura": {
+       "numerador": 10683,
+       "denominador": 12617,
+       "valor": 0.8467,
+       "ic95": [
+        0.8403,
+        0.8529
+       ]
+      },
+      "acerto_quando_decide": {
+       "numerador": 10683,
+       "denominador": 10683,
+       "valor": 1.0,
+       "ic95": [
+        0.9996,
+        1.0
+       ]
+      },
+      "taxa_revisao": {
+       "numerador": 1934,
+       "denominador": 12617,
+       "valor": 0.1533,
+       "ic95": [
+        0.1471,
+        0.1597
+       ]
+      },
+      "carrinho_completo": {
+       "numerador": 3528,
+       "denominador": 3528,
+       "valor": 1.0,
+       "ic95": [
+        0.9989,
+        1
+       ]
+      },
+      "erro_silencioso_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_a_mais_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_omitidas_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "atraso_p95_ms": {
+       "amostra": 12617,
+       "valor": 35188
+      }
+     }
+    },
+    "criterio": {
+     "exigido": "não maior",
+     "cumprido": true
+    }
+   },
+   "atraso": {
+    "anterior": {
+     "visitas": 5000,
+     "interacoes": 12617,
+     "resultados": {
+      "certa": 10078,
+      "errada": 0,
+      "abstencao": 2539,
+      "nao_detectada": 0
+     },
+     "falsas": 0,
+     "revisoes_sem_interacao": 0,
+     "erros_por_campo": {
+      "visita": 0,
+      "produto": 0,
+      "acao": 0,
+      "unidades": 0
+     },
+     "motivos": {
+      "sincronia insuficiente": 1192,
+      "peso ambíguo": 788,
+      "peso de outro produto": 634
+     },
+     "unidades_em_revisao": 4079,
+     "matriz": {
+      "cafe": {
+       "cafe": 6023,
+       "arroz": 0,
+       "abstencao": 949,
+       "nao_detectada": 0
+      },
+      "arroz": {
+       "cafe": 0,
+       "arroz": 4055,
+       "abstencao": 1590,
+       "nao_detectada": 0
+      },
+      "nenhum": {
+       "cafe": 0,
+       "arroz": 0,
+       "abstencao": 0,
+       "nao_detectada": 0
+      }
+     },
+     "por_zona": {
+      "A": {
+       "certa": 5630,
+       "errada": 0,
+       "abstencao": 713,
+       "nao_detectada": 0
+      },
+      "B": {
+       "certa": 4055,
+       "errada": 0,
+       "abstencao": 998,
+       "nao_detectada": 0
+      },
+      "M": {
+       "certa": 393,
+       "errada": 0,
+       "abstencao": 828,
+       "nao_detectada": 0
+      }
+     },
+     "indicadores": {
+      "cobertura": {
+       "numerador": 10078,
+       "denominador": 12617,
+       "valor": 0.7988,
+       "ic95": [
+        0.7917,
+        0.8057
+       ]
+      },
+      "acerto_quando_decide": {
+       "numerador": 10078,
+       "denominador": 10078,
+       "valor": 1.0,
+       "ic95": [
+        0.9996,
+        1
+       ]
+      },
+      "taxa_revisao": {
+       "numerador": 2539,
+       "denominador": 12617,
+       "valor": 0.2012,
+       "ic95": [
+        0.1943,
+        0.2083
+       ]
+      },
+      "carrinho_completo": {
+       "numerador": 3154,
+       "denominador": 3154,
+       "valor": 1.0,
+       "ic95": [
+        0.9988,
+        1
+       ]
+      },
+      "erro_silencioso_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_a_mais_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_omitidas_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "atraso_p95_ms": {
+       "amostra": 12617,
+       "valor": 34516
+      }
+     }
+    },
+    "nova": {
+     "visitas": 5000,
+     "interacoes": 12617,
+     "resultados": {
+      "certa": 9554,
+      "errada": 0,
+      "abstencao": 3063,
+      "nao_detectada": 0
+     },
+     "falsas": 0,
+     "revisoes_sem_interacao": 0,
+     "erros_por_campo": {
+      "visita": 0,
+      "produto": 0,
+      "acao": 0,
+      "unidades": 0
+     },
+     "motivos": {
+      "sincronia insuficiente": 1192,
+      "peso ambíguo": 788,
+      "peso de outro produto": 645,
+      "outra pessoa na janela": 513
+     },
+     "unidades_em_revisao": 4906,
+     "matriz": {
+      "cafe": {
+       "cafe": 5712,
+       "arroz": 0,
+       "abstencao": 1260,
+       "nao_detectada": 0
+      },
+      "arroz": {
+       "cafe": 0,
+       "arroz": 3842,
+       "abstencao": 1803,
+       "nao_detectada": 0
+      },
+      "nenhum": {
+       "cafe": 0,
+       "arroz": 0,
+       "abstencao": 0,
+       "nao_detectada": 0
+      }
+     },
+     "por_zona": {
+      "A": {
+       "certa": 5344,
+       "errada": 0,
+       "abstencao": 999,
+       "nao_detectada": 0
+      },
+      "B": {
+       "certa": 3842,
+       "errada": 0,
+       "abstencao": 1211,
+       "nao_detectada": 0
+      },
+      "M": {
+       "certa": 368,
+       "errada": 0,
+       "abstencao": 853,
+       "nao_detectada": 0
+      }
+     },
+     "indicadores": {
+      "cobertura": {
+       "numerador": 9554,
+       "denominador": 12617,
+       "valor": 0.7572,
+       "ic95": [
+        0.7497,
+        0.7646
+       ]
+      },
+      "acerto_quando_decide": {
+       "numerador": 9554,
+       "denominador": 9554,
+       "valor": 1.0,
+       "ic95": [
+        0.9996,
+        1
+       ]
+      },
+      "taxa_revisao": {
+       "numerador": 3063,
+       "denominador": 12617,
+       "valor": 0.2428,
+       "ic95": [
+        0.2354,
+        0.2503
+       ]
+      },
+      "carrinho_completo": {
+       "numerador": 2830,
+       "denominador": 2830,
+       "valor": 1.0,
+       "ic95": [
+        0.9986,
+        1
+       ]
+      },
+      "erro_silencioso_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_a_mais_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_omitidas_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "atraso_p95_ms": {
+       "amostra": 12617,
+       "valor": 34306
+      }
+     }
+    },
+    "criterio": {
+     "exigido": "não maior",
+     "cumprido": true
+    }
+   },
+   "confusao": {
+    "anterior": {
+     "visitas": 5000,
+     "interacoes": 12617,
+     "resultados": {
+      "certa": 9844,
+      "errada": 0,
+      "abstencao": 2773,
+      "nao_detectada": 0
+     },
+     "falsas": 0,
+     "revisoes_sem_interacao": 0,
+     "erros_por_campo": {
+      "visita": 0,
+      "produto": 0,
+      "acao": 0,
+      "unidades": 0
+     },
+     "motivos": {
+      "visão inconclusiva": 852,
+      "peso ambíguo": 788,
+      "peso de outro produto": 643,
+      "produto incompatível": 568,
+      "sentido divergente": 248
+     },
+     "unidades_em_revisao": 4422,
+     "matriz": {
+      "cafe": {
+       "cafe": 5895,
+       "arroz": 0,
+       "abstencao": 1077,
+       "nao_detectada": 0
+      },
+      "arroz": {
+       "cafe": 0,
+       "arroz": 3949,
+       "abstencao": 1696,
+       "nao_detectada": 0
+      },
+      "nenhum": {
+       "cafe": 0,
+       "arroz": 0,
+       "abstencao": 0,
+       "nao_detectada": 0
+      }
+     },
+     "por_zona": {
+      "A": {
+       "certa": 5507,
+       "errada": 0,
+       "abstencao": 836,
+       "nao_detectada": 0
+      },
+      "B": {
+       "certa": 3949,
+       "errada": 0,
+       "abstencao": 1104,
+       "nao_detectada": 0
+      },
+      "M": {
+       "certa": 388,
+       "errada": 0,
+       "abstencao": 833,
+       "nao_detectada": 0
+      }
+     },
+     "indicadores": {
+      "cobertura": {
+       "numerador": 9844,
+       "denominador": 12617,
+       "valor": 0.7802,
+       "ic95": [
+        0.7729,
+        0.7874
+       ]
+      },
+      "acerto_quando_decide": {
+       "numerador": 9844,
+       "denominador": 9844,
+       "valor": 1.0,
+       "ic95": [
+        0.9996,
+        1
+       ]
+      },
+      "taxa_revisao": {
+       "numerador": 2773,
+       "denominador": 12617,
+       "valor": 0.2198,
+       "ic95": [
+        0.2126,
+        0.2271
+       ]
+      },
+      "carrinho_completo": {
+       "numerador": 3009,
+       "denominador": 3009,
+       "valor": 1.0,
+       "ic95": [
+        0.9987,
+        1.0
+       ]
+      },
+      "erro_silencioso_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_a_mais_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_omitidas_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "atraso_p95_ms": {
+       "amostra": 12617,
+       "valor": 34360
+      }
+     }
+    },
+    "nova": {
+     "visitas": 5000,
+     "interacoes": 12617,
+     "resultados": {
+      "certa": 9346,
+      "errada": 0,
+      "abstencao": 3271,
+      "nao_detectada": 0
+     },
+     "falsas": 0,
+     "revisoes_sem_interacao": 0,
+     "erros_por_campo": {
+      "visita": 0,
+      "produto": 0,
+      "acao": 0,
+      "unidades": 0
+     },
+     "motivos": {
+      "visão inconclusiva": 852,
+      "peso ambíguo": 788,
+      "peso de outro produto": 643,
+      "produto incompatível": 568,
+      "outra pessoa na janela": 498,
+      "sentido divergente": 248
+     },
+     "unidades_em_revisao": 5218,
+     "matriz": {
+      "cafe": {
+       "cafe": 5598,
+       "arroz": 0,
+       "abstencao": 1374,
+       "nao_detectada": 0
+      },
+      "arroz": {
+       "cafe": 0,
+       "arroz": 3748,
+       "abstencao": 1897,
+       "nao_detectada": 0
+      },
+      "nenhum": {
+       "cafe": 0,
+       "arroz": 0,
+       "abstencao": 0,
+       "nao_detectada": 0
+      }
+     },
+     "por_zona": {
+      "A": {
+       "certa": 5232,
+       "errada": 0,
+       "abstencao": 1111,
+       "nao_detectada": 0
+      },
+      "B": {
+       "certa": 3748,
+       "errada": 0,
+       "abstencao": 1305,
+       "nao_detectada": 0
+      },
+      "M": {
+       "certa": 366,
+       "errada": 0,
+       "abstencao": 855,
+       "nao_detectada": 0
+      }
+     },
+     "indicadores": {
+      "cobertura": {
+       "numerador": 9346,
+       "denominador": 12617,
+       "valor": 0.7407,
+       "ic95": [
+        0.733,
+        0.7483
+       ]
+      },
+      "acerto_quando_decide": {
+       "numerador": 9346,
+       "denominador": 9346,
+       "valor": 1.0,
+       "ic95": [
+        0.9996,
+        1
+       ]
+      },
+      "taxa_revisao": {
+       "numerador": 3271,
+       "denominador": 12617,
+       "valor": 0.2593,
+       "ic95": [
+        0.2517,
+        0.267
+       ]
+      },
+      "carrinho_completo": {
+       "numerador": 2711,
+       "denominador": 2711,
+       "valor": 1.0,
+       "ic95": [
+        0.9986,
+        1
+       ]
+      },
+      "erro_silencioso_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_a_mais_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_omitidas_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "atraso_p95_ms": {
+       "amostra": 12617,
+       "valor": 34106
+      }
+     }
+    },
+    "criterio": {
+     "exigido": "não maior",
+     "cumprido": true
+    }
+   },
+   "identidade": {
+    "anterior": {
+     "visitas": 5000,
+     "interacoes": 12617,
+     "resultados": {
+      "certa": 10566,
+      "errada": 2,
+      "abstencao": 2049,
+      "nao_detectada": 0
+     },
+     "falsas": 0,
+     "revisoes_sem_interacao": 0,
+     "erros_por_campo": {
+      "visita": 2,
+      "produto": 0,
+      "acao": 0,
+      "unidades": 0
+     },
+     "motivos": {
+      "peso ambíguo": 788,
+      "rastro trocado": 672,
+      "peso de outro produto": 560,
+      "devolução sem retirada": 29
+     },
+     "unidades_em_revisao": 3249,
+     "matriz": {
+      "cafe": {
+       "cafe": 6262,
+       "arroz": 0,
+       "abstencao": 710,
+       "nao_detectada": 0
+      },
+      "arroz": {
+       "cafe": 0,
+       "arroz": 4306,
+       "abstencao": 1339,
+       "nao_detectada": 0
+      },
+      "nenhum": {
+       "cafe": 0,
+       "arroz": 0,
+       "abstencao": 0,
+       "nao_detectada": 0
+      }
+     },
+     "por_zona": {
+      "A": {
+       "certa": 5853,
+       "errada": 2,
+       "abstencao": 488,
+       "nao_detectada": 0
+      },
+      "B": {
+       "certa": 4306,
+       "errada": 0,
+       "abstencao": 747,
+       "nao_detectada": 0
+      },
+      "M": {
+       "certa": 407,
+       "errada": 0,
+       "abstencao": 814,
+       "nao_detectada": 0
+      }
+     },
+     "indicadores": {
+      "cobertura": {
+       "numerador": 10568,
+       "denominador": 12617,
+       "valor": 0.8376,
+       "ic95": [
+        0.8311,
+        0.8439
+       ]
+      },
+      "acerto_quando_decide": {
+       "numerador": 10566,
+       "denominador": 10568,
+       "valor": 0.9998,
+       "ic95": [
+        0.9993,
+        0.9999
+       ]
+      },
+      "taxa_revisao": {
+       "numerador": 2049,
+       "denominador": 12617,
+       "valor": 0.1624,
+       "ic95": [
+        0.1561,
+        0.1689
+       ]
+      },
+      "carrinho_completo": {
+       "numerador": 3753,
+       "denominador": 3755,
+       "valor": 0.9995,
+       "ic95": [
+        0.9981,
+        0.9999
+       ]
+      },
+      "erro_silencioso_por_mil": {
+       "numerador": 2,
+       "denominador": 5000,
+       "valor": 0.4,
+       "ic95": [
+        0.0,
+        1.0
+       ]
+      },
+      "unidades_a_mais_por_mil": {
+       "numerador": 1,
+       "denominador": 5000,
+       "valor": 0.2,
+       "ic95": [
+        0.0,
+        0.6
+       ]
+      },
+      "unidades_omitidas_por_mil": {
+       "numerador": 1,
+       "denominador": 5000,
+       "valor": 0.2,
+       "ic95": [
+        0.0,
+        0.6
+       ]
+      },
+      "atraso_p95_ms": {
+       "amostra": 12617,
+       "valor": 34947
+      }
+     }
+    },
+    "nova": {
+     "visitas": 5000,
+     "interacoes": 12617,
+     "resultados": {
+      "certa": 10018,
+      "errada": 2,
+      "abstencao": 2597,
+      "nao_detectada": 0
+     },
+     "falsas": 0,
+     "revisoes_sem_interacao": 0,
+     "erros_por_campo": {
+      "visita": 2,
+      "produto": 0,
+      "acao": 0,
+      "unidades": 0
+     },
+     "motivos": {
+      "peso ambíguo": 788,
+      "rastro trocado": 639,
+      "peso de outro produto": 582,
+      "outra pessoa na janela": 560,
+      "devolução sem retirada": 28
+     },
+     "unidades_em_revisao": 4132,
+     "matriz": {
+      "cafe": {
+       "cafe": 5936,
+       "arroz": 0,
+       "abstencao": 1036,
+       "nao_detectada": 0
+      },
+      "arroz": {
+       "cafe": 0,
+       "arroz": 4084,
+       "abstencao": 1561,
+       "nao_detectada": 0
+      },
+      "nenhum": {
+       "cafe": 0,
+       "arroz": 0,
+       "abstencao": 0,
+       "nao_detectada": 0
+      }
+     },
+     "por_zona": {
+      "A": {
+       "certa": 5553,
+       "errada": 2,
+       "abstencao": 788,
+       "nao_detectada": 0
+      },
+      "B": {
+       "certa": 4084,
+       "errada": 0,
+       "abstencao": 969,
+       "nao_detectada": 0
+      },
+      "M": {
+       "certa": 381,
+       "errada": 0,
+       "abstencao": 840,
+       "nao_detectada": 0
+      }
+     },
+     "indicadores": {
+      "cobertura": {
+       "numerador": 10020,
+       "denominador": 12617,
+       "valor": 0.7942,
+       "ic95": [
+        0.787,
+        0.8011
+       ]
+      },
+      "acerto_quando_decide": {
+       "numerador": 10018,
+       "denominador": 10020,
+       "valor": 0.9998,
+       "ic95": [
+        0.9993,
+        0.9999
+       ]
+      },
+      "taxa_revisao": {
+       "numerador": 2597,
+       "denominador": 12617,
+       "valor": 0.2058,
+       "ic95": [
+        0.1989,
+        0.213
+       ]
+      },
+      "carrinho_completo": {
+       "numerador": 3365,
+       "denominador": 3366,
+       "valor": 0.9997,
+       "ic95": [
+        0.9983,
+        0.9999
+       ]
+      },
+      "erro_silencioso_por_mil": {
+       "numerador": 2,
+       "denominador": 5000,
+       "valor": 0.4,
+       "ic95": [
+        0.0,
+        1.0
+       ]
+      },
+      "unidades_a_mais_por_mil": {
+       "numerador": 1,
+       "denominador": 5000,
+       "valor": 0.2,
+       "ic95": [
+        0.0,
+        0.6
+       ]
+      },
+      "unidades_omitidas_por_mil": {
+       "numerador": 1,
+       "denominador": 5000,
+       "valor": 0.2,
+       "ic95": [
+        0.0,
+        0.6
+       ]
+      },
+      "atraso_p95_ms": {
+       "amostra": 12617,
+       "valor": 34676
+      }
+     }
+    },
+    "criterio": {
+     "exigido": "não maior",
+     "cumprido": true
+    }
+   },
+   "saida": {
+    "anterior": {
+     "visitas": 5000,
+     "interacoes": 12617,
+     "resultados": {
+      "certa": 10715,
+      "errada": 0,
+      "abstencao": 1902,
+      "nao_detectada": 0
+     },
+     "falsas": 0,
+     "revisoes_sem_interacao": 0,
+     "erros_por_campo": {
+      "visita": 0,
+      "produto": 0,
+      "acao": 0,
+      "unidades": 0
+     },
+     "motivos": {
+      "peso ambíguo": 788,
+      "peso de outro produto": 563,
+      "saída não lida": 551
+     },
+     "unidades_em_revisao": 3053,
+     "matriz": {
+      "cafe": {
+       "cafe": 6364,
+       "arroz": 0,
+       "abstencao": 608,
+       "nao_detectada": 0
+      },
+      "arroz": {
+       "cafe": 0,
+       "arroz": 4351,
+       "abstencao": 1294,
+       "nao_detectada": 0
+      },
+      "nenhum": {
+       "cafe": 0,
+       "arroz": 0,
+       "abstencao": 0,
+       "nao_detectada": 0
+      }
+     },
+     "por_zona": {
+      "A": {
+       "certa": 5956,
+       "errada": 0,
+       "abstencao": 387,
+       "nao_detectada": 0
+      },
+      "B": {
+       "certa": 4351,
+       "errada": 0,
+       "abstencao": 702,
+       "nao_detectada": 0
+      },
+      "M": {
+       "certa": 408,
+       "errada": 0,
+       "abstencao": 813,
+       "nao_detectada": 0
+      }
+     },
+     "indicadores": {
+      "cobertura": {
+       "numerador": 10715,
+       "denominador": 12617,
+       "valor": 0.8493,
+       "ic95": [
+        0.8429,
+        0.8554
+       ]
+      },
+      "acerto_quando_decide": {
+       "numerador": 10715,
+       "denominador": 10715,
+       "valor": 1.0,
+       "ic95": [
+        0.9996,
+        1.0
+       ]
+      },
+      "taxa_revisao": {
+       "numerador": 1902,
+       "denominador": 12617,
+       "valor": 0.1507,
+       "ic95": [
+        0.1446,
+        0.1571
+       ]
+      },
+      "carrinho_completo": {
+       "numerador": 3748,
+       "denominador": 3748,
+       "valor": 1.0,
+       "ic95": [
+        0.999,
+        1
+       ]
+      },
+      "erro_silencioso_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_a_mais_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_omitidas_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "atraso_p95_ms": {
+       "amostra": 12617,
+       "valor": 35322
+      }
+     }
+    },
+    "nova": {
+     "visitas": 5000,
+     "interacoes": 12617,
+     "resultados": {
+      "certa": 10161,
+      "errada": 0,
+      "abstencao": 2456,
+      "nao_detectada": 0
+     },
+     "falsas": 0,
+     "revisoes_sem_interacao": 0,
+     "erros_por_campo": {
+      "visita": 0,
+      "produto": 0,
+      "acao": 0,
+      "unidades": 0
+     },
+     "motivos": {
+      "peso ambíguo": 788,
+      "peso de outro produto": 586,
+      "outra pessoa na janela": 560,
+      "saída não lida": 522
+     },
+     "unidades_em_revisao": 3936,
+     "matriz": {
+      "cafe": {
+       "cafe": 6042,
+       "arroz": 0,
+       "abstencao": 930,
+       "nao_detectada": 0
+      },
+      "arroz": {
+       "cafe": 0,
+       "arroz": 4119,
+       "abstencao": 1526,
+       "nao_detectada": 0
+      },
+      "nenhum": {
+       "cafe": 0,
+       "arroz": 0,
+       "abstencao": 0,
+       "nao_detectada": 0
+      }
+     },
+     "por_zona": {
+      "A": {
+       "certa": 5658,
+       "errada": 0,
+       "abstencao": 685,
+       "nao_detectada": 0
+      },
+      "B": {
+       "certa": 4119,
+       "errada": 0,
+       "abstencao": 934,
+       "nao_detectada": 0
+      },
+      "M": {
+       "certa": 384,
+       "errada": 0,
+       "abstencao": 837,
+       "nao_detectada": 0
+      }
+     },
+     "indicadores": {
+      "cobertura": {
+       "numerador": 10161,
+       "denominador": 12617,
+       "valor": 0.8053,
+       "ic95": [
+        0.7983,
+        0.8122
+       ]
+      },
+      "acerto_quando_decide": {
+       "numerador": 10161,
+       "denominador": 10161,
+       "valor": 1.0,
+       "ic95": [
+        0.9996,
+        1.0
+       ]
+      },
+      "taxa_revisao": {
+       "numerador": 2456,
+       "denominador": 12617,
+       "valor": 0.1947,
+       "ic95": [
+        0.1878,
+        0.2017
+       ]
+      },
+      "carrinho_completo": {
+       "numerador": 3357,
+       "denominador": 3357,
+       "valor": 1.0,
+       "ic95": [
+        0.9989,
+        1
+       ]
+      },
+      "erro_silencioso_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_a_mais_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_omitidas_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "atraso_p95_ms": {
+       "amostra": 12617,
+       "valor": 35188
+      }
+     }
+    },
+    "criterio": {
+     "exigido": "não maior",
+     "cumprido": true
+    }
+   },
+   "duas_pessoas": {
+    "anterior": {
+     "visitas": 5000,
+     "interacoes": 13325,
+     "resultados": {
+      "certa": 9670,
+      "errada": 89,
+      "abstencao": 3165,
+      "nao_detectada": 401
+     },
+     "falsas": 0,
+     "revisoes_sem_interacao": 0,
+     "erros_por_campo": {
+      "visita": 82,
+      "produto": 0,
+      "acao": 0,
+      "unidades": 19
+     },
+     "motivos": {
+      "atribuição incerta": 1823,
+      "peso ambíguo": 797,
+      "peso de outro produto": 624,
+      "peso incompatível": 48,
+      "sentido divergente": 31,
+      "devolução sem retirada": 21,
+      "produto incompatível": 6
+     },
+     "unidades_em_revisao": 5058,
+     "matriz": {
+      "cafe": {
+       "cafe": 5856,
+       "arroz": 0,
+       "abstencao": 1288,
+       "nao_detectada": 212
+      },
+      "arroz": {
+       "cafe": 0,
+       "arroz": 3903,
+       "abstencao": 1877,
+       "nao_detectada": 189
+      },
+      "nenhum": {
+       "cafe": 0,
+       "arroz": 0,
+       "abstencao": 0,
+       "nao_detectada": 0
+      }
+     },
+     "por_zona": {
+      "A": {
+       "certa": 5435,
+       "errada": 46,
+       "abstencao": 1026,
+       "nao_detectada": 189
+      },
+      "B": {
+       "certa": 3864,
+       "errada": 39,
+       "abstencao": 1264,
+       "nao_detectada": 173
+      },
+      "M": {
+       "certa": 371,
+       "errada": 4,
+       "abstencao": 875,
+       "nao_detectada": 39
+      }
+     },
+     "indicadores": {
+      "cobertura": {
+       "numerador": 9759,
+       "denominador": 13325,
+       "valor": 0.7324,
+       "ic95": [
+        0.7248,
+        0.7398
+       ]
+      },
+      "acerto_quando_decide": {
+       "numerador": 9670,
+       "denominador": 9759,
+       "valor": 0.9909,
+       "ic95": [
+        0.9888,
+        0.9926
+       ]
+      },
+      "taxa_revisao": {
+       "numerador": 3165,
+       "denominador": 13325,
+       "valor": 0.2375,
+       "ic95": [
+        0.2304,
+        0.2448
+       ]
+      },
+      "carrinho_completo": {
+       "numerador": 2599,
+       "denominador": 2844,
+       "valor": 0.9139,
+       "ic95": [
+        0.903,
+        0.9236
+       ]
+      },
+      "erro_silencioso_por_mil": {
+       "numerador": 89,
+       "denominador": 5000,
+       "valor": 17.8,
+       "ic95": [
+        14.2,
+        21.6
+       ]
+      },
+      "unidades_a_mais_por_mil": {
+       "numerador": 245,
+       "denominador": 5000,
+       "valor": 49.0,
+       "ic95": [
+        41.0,
+        57.4
+       ]
+      },
+      "unidades_omitidas_por_mil": {
+       "numerador": 628,
+       "denominador": 5000,
+       "valor": 125.6,
+       "ic95": [
+        111.6,
+        138.6
+       ]
+      },
+      "atraso_p95_ms": {
+       "amostra": 12924,
+       "valor": 35641
+      }
+     }
+    },
+    "nova": {
+     "visitas": 5000,
+     "interacoes": 13325,
+     "resultados": {
+      "certa": 9132,
+      "errada": 28,
+      "abstencao": 3764,
+      "nao_detectada": 401
+     },
+     "falsas": 0,
+     "revisoes_sem_interacao": 0,
+     "erros_por_campo": {
+      "visita": 27,
+      "produto": 0,
+      "acao": 0,
+      "unidades": 5
+     },
+     "motivos": {
+      "atribuição incerta": 1823,
+      "peso ambíguo": 797,
+      "outra pessoa na janela": 616,
+      "peso de outro produto": 616,
+      "peso incompatível": 48,
+      "sentido divergente": 31,
+      "devolução sem retirada": 12,
+      "produto incompatível": 6
+     },
+     "unidades_em_revisao": 6029,
+     "matriz": {
+      "cafe": {
+       "cafe": 5534,
+       "arroz": 0,
+       "abstencao": 1610,
+       "nao_detectada": 212
+      },
+      "arroz": {
+       "cafe": 0,
+       "arroz": 3626,
+       "abstencao": 2154,
+       "nao_detectada": 189
+      },
+      "nenhum": {
+       "cafe": 0,
+       "arroz": 0,
+       "abstencao": 0,
+       "nao_detectada": 0
+      }
+     },
+     "por_zona": {
+      "A": {
+       "certa": 5168,
+       "errada": 17,
+       "abstencao": 1322,
+       "nao_detectada": 189
+      },
+      "B": {
+       "certa": 3615,
+       "errada": 11,
+       "abstencao": 1541,
+       "nao_detectada": 173
+      },
+      "M": {
+       "certa": 349,
+       "errada": 0,
+       "abstencao": 901,
+       "nao_detectada": 39
+      }
+     },
+     "indicadores": {
+      "cobertura": {
+       "numerador": 9160,
+       "denominador": 13325,
+       "valor": 0.6874,
+       "ic95": [
+        0.6795,
+        0.6952
+       ]
+      },
+      "acerto_quando_decide": {
+       "numerador": 9132,
+       "denominador": 9160,
+       "valor": 0.9969,
+       "ic95": [
+        0.9956,
+        0.9979
+       ]
+      },
+      "taxa_revisao": {
+       "numerador": 3764,
+       "denominador": 13325,
+       "valor": 0.2825,
+       "ic95": [
+        0.2749,
+        0.2902
+       ]
+      },
+      "carrinho_completo": {
+       "numerador": 2338,
+       "denominador": 2533,
+       "valor": 0.923,
+       "ic95": [
+        0.912,
+        0.9328
+       ]
+      },
+      "erro_silencioso_por_mil": {
+       "numerador": 28,
+       "denominador": 5000,
+       "valor": 5.6,
+       "ic95": [
+        3.6,
+        7.6
+       ]
+      },
+      "unidades_a_mais_por_mil": {
+       "numerador": 152,
+       "denominador": 5000,
+       "valor": 30.4,
+       "ic95": [
+        24.2,
+        36.8
+       ]
+      },
+      "unidades_omitidas_por_mil": {
+       "numerador": 556,
+       "denominador": 5000,
+       "valor": 111.2,
+       "ic95": [
+        98.2,
+        123.2
+       ]
+      },
+      "atraso_p95_ms": {
+       "amostra": 12924,
+       "valor": 35231
+      }
+     }
+    },
+    "criterio": {
+     "exigido": "menor, sem sobreposição dos intervalos",
+     "cumprido": true
+    }
+   },
+   "prateleira_errada": {
+    "anterior": {
+     "visitas": 5000,
+     "interacoes": 12617,
+     "resultados": {
+      "certa": 10264,
+      "errada": 0,
+      "abstencao": 2353,
+      "nao_detectada": 0
+     },
+     "falsas": 0,
+     "revisoes_sem_interacao": 0,
+     "erros_por_campo": {
+      "visita": 0,
+      "produto": 0,
+      "acao": 0,
+      "unidades": 0
+     },
+     "motivos": {
+      "peso ambíguo": 788,
+      "produto incompatível": 704,
+      "peso incompatível": 549,
+      "peso de outro produto": 312
+     },
+     "unidades_em_revisao": 3479,
+     "matriz": {
+      "cafe": {
+       "cafe": 6024,
+       "arroz": 0,
+       "abstencao": 948,
+       "nao_detectada": 0
+      },
+      "arroz": {
+       "cafe": 0,
+       "arroz": 4240,
+       "abstencao": 1405,
+       "nao_detectada": 0
+      },
+      "nenhum": {
+       "cafe": 0,
+       "arroz": 0,
+       "abstencao": 0,
+       "nao_detectada": 0
+      }
+     },
+     "por_zona": {
+      "A": {
+       "certa": 5591,
+       "errada": 0,
+       "abstencao": 601,
+       "nao_detectada": 0
+      },
+      "B": {
+       "certa": 4240,
+       "errada": 0,
+       "abstencao": 964,
+       "nao_detectada": 0
+      },
+      "M": {
+       "certa": 433,
+       "errada": 0,
+       "abstencao": 788,
+       "nao_detectada": 0
+      }
+     },
+     "indicadores": {
+      "cobertura": {
+       "numerador": 10264,
+       "denominador": 12617,
+       "valor": 0.8135,
+       "ic95": [
+        0.8066,
+        0.8202
+       ]
+      },
+      "acerto_quando_decide": {
+       "numerador": 10264,
+       "denominador": 10264,
+       "valor": 1.0,
+       "ic95": [
+        0.9996,
+        1
+       ]
+      },
+      "taxa_revisao": {
+       "numerador": 2353,
+       "denominador": 12617,
+       "valor": 0.1865,
+       "ic95": [
+        0.1798,
+        0.1934
+       ]
+      },
+      "carrinho_completo": {
+       "numerador": 3134,
+       "denominador": 3134,
+       "valor": 1.0,
+       "ic95": [
+        0.9988,
+        1.0
+       ]
+      },
+      "erro_silencioso_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_a_mais_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_omitidas_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "atraso_p95_ms": {
+       "amostra": 12617,
+       "valor": 34919
+      }
+     }
+    },
+    "nova": {
+     "visitas": 5000,
+     "interacoes": 12617,
+     "resultados": {
+      "certa": 9756,
+      "errada": 0,
+      "abstencao": 2861,
+      "nao_detectada": 0
+     },
+     "falsas": 0,
+     "revisoes_sem_interacao": 0,
+     "erros_por_campo": {
+      "visita": 0,
+      "produto": 0,
+      "acao": 0,
+      "unidades": 0
+     },
+     "motivos": {
+      "peso ambíguo": 788,
+      "produto incompatível": 704,
+      "peso incompatível": 549,
+      "outra pessoa na janela": 506,
+      "peso de outro produto": 314
+     },
+     "unidades_em_revisao": 4293,
+     "matriz": {
+      "cafe": {
+       "cafe": 5724,
+       "arroz": 0,
+       "abstencao": 1248,
+       "nao_detectada": 0
+      },
+      "arroz": {
+       "cafe": 0,
+       "arroz": 4032,
+       "abstencao": 1613,
+       "nao_detectada": 0
+      },
+      "nenhum": {
+       "cafe": 0,
+       "arroz": 0,
+       "abstencao": 0,
+       "nao_detectada": 0
+      }
+     },
+     "por_zona": {
+      "A": {
+       "certa": 5316,
+       "errada": 0,
+       "abstencao": 876,
+       "nao_detectada": 0
+      },
+      "B": {
+       "certa": 4032,
+       "errada": 0,
+       "abstencao": 1172,
+       "nao_detectada": 0
+      },
+      "M": {
+       "certa": 408,
+       "errada": 0,
+       "abstencao": 813,
+       "nao_detectada": 0
+      }
+     },
+     "indicadores": {
+      "cobertura": {
+       "numerador": 9756,
+       "denominador": 12617,
+       "valor": 0.7732,
+       "ic95": [
+        0.7659,
+        0.7805
+       ]
+      },
+      "acerto_quando_decide": {
+       "numerador": 9756,
+       "denominador": 9756,
+       "valor": 1.0,
+       "ic95": [
+        0.9996,
+        1
+       ]
+      },
+      "taxa_revisao": {
+       "numerador": 2861,
+       "denominador": 12617,
+       "valor": 0.2268,
+       "ic95": [
+        0.2195,
+        0.2341
+       ]
+      },
+      "carrinho_completo": {
+       "numerador": 2836,
+       "denominador": 2836,
+       "valor": 1.0,
+       "ic95": [
+        0.9986,
+        1
+       ]
+      },
+      "erro_silencioso_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_a_mais_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_omitidas_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "atraso_p95_ms": {
+       "amostra": 12617,
+       "valor": 34520
+      }
+     }
+    },
+    "criterio": {
+     "exigido": "não maior",
+     "cumprido": true
+    }
+   },
+   "prateleira_confusao": {
+    "anterior": {
+     "visitas": 5000,
+     "interacoes": 12617,
+     "resultados": {
+      "certa": 9038,
+      "errada": 0,
+      "abstencao": 3579,
+      "nao_detectada": 0
+     },
+     "falsas": 0,
+     "revisoes_sem_interacao": 0,
+     "erros_por_campo": {
+      "visita": 0,
+      "produto": 0,
+      "acao": 0,
+      "unidades": 0
+     },
+     "motivos": {
+      "produto incompatível": 1169,
+      "visão inconclusiva": 852,
+      "peso ambíguo": 788,
+      "peso incompatível": 549,
+      "peso de outro produto": 373,
+      "sentido divergente": 248
+     },
+     "unidades_em_revisao": 5439,
+     "matriz": {
+      "cafe": {
+       "cafe": 5321,
+       "arroz": 0,
+       "abstencao": 1651,
+       "nao_detectada": 0
+      },
+      "arroz": {
+       "cafe": 0,
+       "arroz": 3717,
+       "abstencao": 1928,
+       "nao_detectada": 0
+      },
+      "nenhum": {
+       "cafe": 0,
+       "arroz": 0,
+       "abstencao": 0,
+       "nao_detectada": 0
+      }
+     },
+     "por_zona": {
+      "A": {
+       "certa": 4932,
+       "errada": 0,
+       "abstencao": 1260,
+       "nao_detectada": 0
+      },
+      "B": {
+       "certa": 3717,
+       "errada": 0,
+       "abstencao": 1487,
+       "nao_detectada": 0
+      },
+      "M": {
+       "certa": 389,
+       "errada": 0,
+       "abstencao": 832,
+       "nao_detectada": 0
+      }
+     },
+     "indicadores": {
+      "cobertura": {
+       "numerador": 9038,
+       "denominador": 12617,
+       "valor": 0.7163,
+       "ic95": [
+        0.7084,
+        0.7241
+       ]
+      },
+      "acerto_quando_decide": {
+       "numerador": 9038,
+       "denominador": 9038,
+       "valor": 1.0,
+       "ic95": [
+        0.9996,
+        1
+       ]
+      },
+      "taxa_revisao": {
+       "numerador": 3579,
+       "denominador": 12617,
+       "valor": 0.2837,
+       "ic95": [
+        0.2759,
+        0.2916
+       ]
+      },
+      "carrinho_completo": {
+       "numerador": 2465,
+       "denominador": 2465,
+       "valor": 1.0,
+       "ic95": [
+        0.9984,
+        1
+       ]
+      },
+      "erro_silencioso_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_a_mais_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_omitidas_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "atraso_p95_ms": {
+       "amostra": 12617,
+       "valor": 33926
+      }
+     }
+    },
+    "nova": {
+     "visitas": 5000,
+     "interacoes": 12617,
+     "resultados": {
+      "certa": 8593,
+      "errada": 0,
+      "abstencao": 4024,
+      "nao_detectada": 0
+     },
+     "falsas": 0,
+     "revisoes_sem_interacao": 0,
+     "erros_por_campo": {
+      "visita": 0,
+      "produto": 0,
+      "acao": 0,
+      "unidades": 0
+     },
+     "motivos": {
+      "produto incompatível": 1169,
+      "visão inconclusiva": 852,
+      "peso ambíguo": 788,
+      "peso incompatível": 549,
+      "outra pessoa na janela": 454,
+      "peso de outro produto": 364,
+      "sentido divergente": 248
+     },
+     "unidades_em_revisao": 6157,
+     "matriz": {
+      "cafe": {
+       "cafe": 5059,
+       "arroz": 0,
+       "abstencao": 1913,
+       "nao_detectada": 0
+      },
+      "arroz": {
+       "cafe": 0,
+       "arroz": 3534,
+       "abstencao": 2111,
+       "nao_detectada": 0
+      },
+      "nenhum": {
+       "cafe": 0,
+       "arroz": 0,
+       "abstencao": 0,
+       "nao_detectada": 0
+      }
+     },
+     "por_zona": {
+      "A": {
+       "certa": 4691,
+       "errada": 0,
+       "abstencao": 1501,
+       "nao_detectada": 0
+      },
+      "B": {
+       "certa": 3534,
+       "errada": 0,
+       "abstencao": 1670,
+       "nao_detectada": 0
+      },
+      "M": {
+       "certa": 368,
+       "errada": 0,
+       "abstencao": 853,
+       "nao_detectada": 0
+      }
+     },
+     "indicadores": {
+      "cobertura": {
+       "numerador": 8593,
+       "denominador": 12617,
+       "valor": 0.6811,
+       "ic95": [
+        0.6729,
+        0.6891
+       ]
+      },
+      "acerto_quando_decide": {
+       "numerador": 8593,
+       "denominador": 8593,
+       "valor": 1.0,
+       "ic95": [
+        0.9996,
+        1
+       ]
+      },
+      "taxa_revisao": {
+       "numerador": 4024,
+       "denominador": 12617,
+       "valor": 0.3189,
+       "ic95": [
+        0.3109,
+        0.3271
+       ]
+      },
+      "carrinho_completo": {
+       "numerador": 2245,
+       "denominador": 2245,
+       "valor": 1.0,
+       "ic95": [
+        0.9983,
+        1
+       ]
+      },
+      "erro_silencioso_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_a_mais_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_omitidas_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "atraso_p95_ms": {
+       "amostra": 12617,
+       "valor": 33677
+      }
+     }
+    },
+    "criterio": {
+     "exigido": "não maior",
+     "cumprido": true
+    }
+   },
+   "combinado": {
+    "anterior": {
+     "visitas": 5000,
+     "interacoes": 13321,
+     "resultados": {
+      "certa": 4917,
+      "errada": 48,
+      "abstencao": 7952,
+      "nao_detectada": 404
+     },
+     "falsas": 0,
+     "revisoes_sem_interacao": 0,
+     "erros_por_campo": {
+      "visita": 44,
+      "produto": 0,
+      "acao": 0,
+      "unidades": 10
+     },
+     "motivos": {
+      "atribuição incerta": 2889,
+      "peso incompatível": 1537,
+      "sincronia insuficiente": 1504,
+      "produto incompatível": 1253,
+      "visão inconclusiva": 1097,
+      "peso ambíguo": 716,
+      "sentido divergente": 534,
+      "rastro trocado": 492,
+      "peso indisponível ou instável": 466,
+      "peso de outro produto": 323,
+      "saída não lida": 264,
+      "devolução sem retirada": 17
+     },
+     "unidades_em_revisao": 12703,
+     "matriz": {
+      "cafe": {
+       "cafe": 2938,
+       "arroz": 0,
+       "abstencao": 4186,
+       "nao_detectada": 221
+      },
+      "arroz": {
+       "cafe": 0,
+       "arroz": 2027,
+       "abstencao": 3766,
+       "nao_detectada": 183
+      },
+      "nenhum": {
+       "cafe": 0,
+       "arroz": 0,
+       "abstencao": 0,
+       "nao_detectada": 0
+      }
+     },
+     "por_zona": {
+      "A": {
+       "certa": 2698,
+       "errada": 32,
+       "abstencao": 3618,
+       "nao_detectada": 185
+      },
+      "B": {
+       "certa": 2012,
+       "errada": 15,
+       "abstencao": 3294,
+       "nao_detectada": 181
+      },
+      "M": {
+       "certa": 207,
+       "errada": 1,
+       "abstencao": 1040,
+       "nao_detectada": 38
+      }
+     },
+     "indicadores": {
+      "cobertura": {
+       "numerador": 4965,
+       "denominador": 13321,
+       "valor": 0.3727,
+       "ic95": [
+        0.3645,
+        0.381
+       ]
+      },
+      "acerto_quando_decide": {
+       "numerador": 4917,
+       "denominador": 4965,
+       "valor": 0.9903,
+       "ic95": [
+        0.9872,
+        0.9927
+       ]
+      },
+      "taxa_revisao": {
+       "numerador": 7952,
+       "denominador": 13321,
+       "valor": 0.597,
+       "ic95": [
+        0.5886,
+        0.6053
+       ]
+      },
+      "carrinho_completo": {
+       "numerador": 957,
+       "denominador": 1067,
+       "valor": 0.8969,
+       "ic95": [
+        0.8772,
+        0.9138
+       ]
+      },
+      "erro_silencioso_por_mil": {
+       "numerador": 48,
+       "denominador": 5000,
+       "valor": 9.6,
+       "ic95": [
+        6.8,
+        12.4
+       ]
+      },
+      "unidades_a_mais_por_mil": {
+       "numerador": 180,
+       "denominador": 5000,
+       "valor": 36.0,
+       "ic95": [
+        29.0,
+        43.6
+       ]
+      },
+      "unidades_omitidas_por_mil": {
+       "numerador": 573,
+       "denominador": 5000,
+       "valor": 114.6,
+       "ic95": [
+        101.8,
+        127.4
+       ]
+      },
+      "atraso_p95_ms": {
+       "amostra": 12917,
+       "valor": 29994
+      }
+     }
+    },
+    "nova": {
+     "visitas": 5000,
+     "interacoes": 13321,
+     "resultados": {
+      "certa": 4627,
+      "errada": 14,
+      "abstencao": 8276,
+      "nao_detectada": 404
+     },
+     "falsas": 0,
+     "revisoes_sem_interacao": 0,
+     "erros_por_campo": {
+      "visita": 14,
+      "produto": 0,
+      "acao": 0,
+      "unidades": 3
+     },
+     "motivos": {
+      "atribuição incerta": 2889,
+      "peso incompatível": 1537,
+      "sincronia insuficiente": 1504,
+      "produto incompatível": 1253,
+      "visão inconclusiva": 1097,
+      "peso ambíguo": 716,
+      "sentido divergente": 534,
+      "peso indisponível ou instável": 466,
+      "rastro trocado": 455,
+      "outra pessoa na janela": 391,
+      "peso de outro produto": 313,
+      "saída não lida": 245,
+      "devolução sem retirada": 16
+     },
+     "unidades_em_revisao": 13217,
+     "matriz": {
+      "cafe": {
+       "cafe": 2742,
+       "arroz": 0,
+       "abstencao": 4382,
+       "nao_detectada": 221
+      },
+      "arroz": {
+       "cafe": 0,
+       "arroz": 1899,
+       "abstencao": 3894,
+       "nao_detectada": 183
+      },
+      "nenhum": {
+       "cafe": 0,
+       "arroz": 0,
+       "abstencao": 0,
+       "nao_detectada": 0
+      }
+     },
+     "por_zona": {
+      "A": {
+       "certa": 2539,
+       "errada": 6,
+       "abstencao": 3803,
+       "nao_detectada": 185
+      },
+      "B": {
+       "certa": 1892,
+       "errada": 7,
+       "abstencao": 3422,
+       "nao_detectada": 181
+      },
+      "M": {
+       "certa": 196,
+       "errada": 1,
+       "abstencao": 1051,
+       "nao_detectada": 38
+      }
+     },
+     "indicadores": {
+      "cobertura": {
+       "numerador": 4641,
+       "denominador": 13321,
+       "valor": 0.3484,
+       "ic95": [
+        0.3404,
+        0.3565
+       ]
+      },
+      "acerto_quando_decide": {
+       "numerador": 4627,
+       "denominador": 4641,
+       "valor": 0.997,
+       "ic95": [
+        0.9949,
+        0.9982
+       ]
+      },
+      "taxa_revisao": {
+       "numerador": 8276,
+       "denominador": 13321,
+       "valor": 0.6213,
+       "ic95": [
+        0.613,
+        0.6295
+       ]
+      },
+      "carrinho_completo": {
+       "numerador": 884,
+       "denominador": 981,
+       "valor": 0.9011,
+       "ic95": [
+        0.8808,
+        0.9183
+       ]
+      },
+      "erro_silencioso_por_mil": {
+       "numerador": 14,
+       "denominador": 5000,
+       "valor": 2.8,
+       "ic95": [
+        1.4,
+        4.4
+       ]
+      },
+      "unidades_a_mais_por_mil": {
+       "numerador": 129,
+       "denominador": 5000,
+       "valor": 25.8,
+       "ic95": [
+        20.0,
+        31.4
+       ]
+      },
+      "unidades_omitidas_por_mil": {
+       "numerador": 534,
+       "denominador": 5000,
+       "valor": 106.8,
+       "ic95": [
+        95.0,
+        119.0
+       ]
+      },
+      "atraso_p95_ms": {
+       "amostra": 12917,
+       "valor": 29388
+      }
+     }
+    },
+    "criterio": {
+     "exigido": "menor, sem sobreposição dos intervalos",
+     "cumprido": true
+    }
+   },
+   "embalagem": {
+    "anterior": {
+     "visitas": 5000,
+     "interacoes": 12617,
+     "resultados": {
+      "certa": 11266,
+      "errada": 0,
+      "abstencao": 1351,
+      "nao_detectada": 0
+     },
+     "falsas": 0,
+     "revisoes_sem_interacao": 0,
+     "erros_por_campo": {
+      "visita": 0,
+      "produto": 0,
+      "acao": 0,
+      "unidades": 0
+     },
+     "motivos": {
+      "peso ambíguo": 788,
+      "peso de outro produto": 563
+     },
+     "unidades_em_revisao": 2179,
+     "matriz": {
+      "cafe": {
+       "cafe": 6691,
+       "arroz": 0,
+       "abstencao": 281,
+       "nao_detectada": 0
+      },
+      "arroz": {
+       "cafe": 0,
+       "arroz": 4575,
+       "abstencao": 1070,
+       "nao_detectada": 0
+      },
+      "nenhum": {
+       "cafe": 0,
+       "arroz": 0,
+       "abstencao": 0,
+       "nao_detectada": 0
+      }
+     },
+     "por_zona": {
+      "A": {
+       "certa": 6258,
+       "errada": 0,
+       "abstencao": 85,
+       "nao_detectada": 0
+      },
+      "B": {
+       "certa": 4575,
+       "errada": 0,
+       "abstencao": 478,
+       "nao_detectada": 0
+      },
+      "M": {
+       "certa": 433,
+       "errada": 0,
+       "abstencao": 788,
+       "nao_detectada": 0
+      }
+     },
+     "indicadores": {
+      "cobertura": {
+       "numerador": 11266,
+       "denominador": 12617,
+       "valor": 0.8929,
+       "ic95": [
+        0.8874,
+        0.8982
+       ]
+      },
+      "acerto_quando_decide": {
+       "numerador": 11266,
+       "denominador": 11266,
+       "valor": 1.0,
+       "ic95": [
+        0.9997,
+        1
+       ]
+      },
+      "taxa_revisao": {
+       "numerador": 1351,
+       "denominador": 12617,
+       "valor": 0.1071,
+       "ic95": [
+        0.1018,
+        0.1126
+       ]
+      },
+      "carrinho_completo": {
+       "numerador": 3939,
+       "denominador": 3939,
+       "valor": 1.0,
+       "ic95": [
+        0.999,
+        1
+       ]
+      },
+      "erro_silencioso_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_a_mais_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_omitidas_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "atraso_p95_ms": {
+       "amostra": 12617,
+       "valor": 35322
+      }
+     }
+    },
+    "nova": {
+     "visitas": 5000,
+     "interacoes": 12617,
+     "resultados": {
+      "certa": 10683,
+      "errada": 0,
+      "abstencao": 1934,
+      "nao_detectada": 0
+     },
+     "falsas": 0,
+     "revisoes_sem_interacao": 0,
+     "erros_por_campo": {
+      "visita": 0,
+      "produto": 0,
+      "acao": 0,
+      "unidades": 0
+     },
+     "motivos": {
+      "peso ambíguo": 788,
+      "peso de outro produto": 586,
+      "outra pessoa na janela": 560
+     },
+     "unidades_em_revisao": 3108,
+     "matriz": {
+      "cafe": {
+       "cafe": 6349,
+       "arroz": 0,
+       "abstencao": 623,
+       "nao_detectada": 0
+      },
+      "arroz": {
+       "cafe": 0,
+       "arroz": 4334,
+       "abstencao": 1311,
+       "nao_detectada": 0
+      },
+      "nenhum": {
+       "cafe": 0,
+       "arroz": 0,
+       "abstencao": 0,
+       "nao_detectada": 0
+      }
+     },
+     "por_zona": {
+      "A": {
+       "certa": 5942,
+       "errada": 0,
+       "abstencao": 401,
+       "nao_detectada": 0
+      },
+      "B": {
+       "certa": 4334,
+       "errada": 0,
+       "abstencao": 719,
+       "nao_detectada": 0
+      },
+      "M": {
+       "certa": 407,
+       "errada": 0,
+       "abstencao": 814,
+       "nao_detectada": 0
+      }
+     },
+     "indicadores": {
+      "cobertura": {
+       "numerador": 10683,
+       "denominador": 12617,
+       "valor": 0.8467,
+       "ic95": [
+        0.8403,
+        0.8529
+       ]
+      },
+      "acerto_quando_decide": {
+       "numerador": 10683,
+       "denominador": 10683,
+       "valor": 1.0,
+       "ic95": [
+        0.9996,
+        1.0
+       ]
+      },
+      "taxa_revisao": {
+       "numerador": 1934,
+       "denominador": 12617,
+       "valor": 0.1533,
+       "ic95": [
+        0.1471,
+        0.1597
+       ]
+      },
+      "carrinho_completo": {
+       "numerador": 3528,
+       "denominador": 3528,
+       "valor": 1.0,
+       "ic95": [
+        0.9989,
+        1
+       ]
+      },
+      "erro_silencioso_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_a_mais_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "unidades_omitidas_por_mil": {
+       "numerador": 0,
+       "denominador": 5000,
+       "valor": 0.0,
+       "ic95": [
+        0,
+        0.6
+       ]
+      },
+      "atraso_p95_ms": {
+       "amostra": 12617,
+       "valor": 35188
+      }
+     }
+    },
+    "criterio": {
+     "exigido": "não maior",
+     "cumprido": true
+    }
+   },
+   "embalagem_combinado": {
+    "anterior": {
+     "visitas": 5000,
+     "interacoes": 13321,
+     "resultados": {
+      "certa": 5344,
+      "errada": 55,
+      "abstencao": 7518,
+      "nao_detectada": 404
+     },
+     "falsas": 0,
+     "revisoes_sem_interacao": 0,
+     "erros_por_campo": {
+      "visita": 51,
+      "produto": 0,
+      "acao": 0,
+      "unidades": 10
+     },
+     "motivos": {
+      "atribuição incerta": 2889,
+      "sincronia insuficiente": 1504,
+      "produto incompatível": 1360,
+      "visão inconclusiva": 1097,
+      "peso ambíguo": 782,
+      "peso incompatível": 589,
+      "sentido divergente": 532,
+      "rastro trocado": 525,
+      "peso indisponível ou instável": 466,
+      "peso de outro produto": 341,
+      "saída não lida": 280,
+      "devolução sem retirada": 19
+     },
+     "unidades_em_revisao": 11897,
+     "matriz": {
+      "cafe": {
+       "cafe": 3165,
+       "arroz": 0,
+       "abstencao": 3959,
+       "nao_detectada": 221
+      },
+      "arroz": {
+       "cafe": 0,
+       "arroz": 2234,
+       "abstencao": 3559,
+       "nao_detectada": 183
+      },
+      "nenhum": {
+       "cafe": 0,
+       "arroz": 0,
+       "abstencao": 0,
+       "nao_detectada": 0
+      }
+     },
+     "por_zona": {
+      "A": {
+       "certa": 2901,
+       "errada": 34,
+       "abstencao": 3413,
+       "nao_detectada": 185
+      },
+      "B": {
+       "certa": 2212,
+       "errada": 19,
+       "abstencao": 3090,
+       "nao_detectada": 181
+      },
+      "M": {
+       "certa": 231,
+       "errada": 2,
+       "abstencao": 1015,
+       "nao_detectada": 38
+      }
+     },
+     "indicadores": {
+      "cobertura": {
+       "numerador": 5399,
+       "denominador": 13321,
+       "valor": 0.4053,
+       "ic95": [
+        0.397,
+        0.4137
+       ]
+      },
+      "acerto_quando_decide": {
+       "numerador": 5344,
+       "denominador": 5399,
+       "valor": 0.9898,
+       "ic95": [
+        0.9868,
+        0.9922
+       ]
+      },
+      "taxa_revisao": {
+       "numerador": 7518,
+       "denominador": 13321,
+       "valor": 0.5644,
+       "ic95": [
+        0.5559,
+        0.5728
+       ]
+      },
+      "carrinho_completo": {
+       "numerador": 1078,
+       "denominador": 1194,
+       "valor": 0.9028,
+       "ic95": [
+        0.8847,
+        0.9184
+       ]
+      },
+      "erro_silencioso_por_mil": {
+       "numerador": 55,
+       "denominador": 5000,
+       "valor": 11.0,
+       "ic95": [
+        8.0,
+        14.0
+       ]
+      },
+      "unidades_a_mais_por_mil": {
+       "numerador": 190,
+       "denominador": 5000,
+       "valor": 38.0,
+       "ic95": [
+        30.8,
+        45.4
+       ]
+      },
+      "unidades_omitidas_por_mil": {
+       "numerador": 583,
+       "denominador": 5000,
+       "valor": 116.6,
+       "ic95": [
+        103.6,
+        130.0
+       ]
+      },
+      "atraso_p95_ms": {
+       "amostra": 12917,
+       "valor": 30944
+      }
+     }
+    },
+    "nova": {
+     "visitas": 5000,
+     "interacoes": 13321,
+     "resultados": {
+      "certa": 5036,
+      "errada": 19,
+      "abstencao": 7862,
+      "nao_detectada": 404
+     },
+     "falsas": 0,
+     "revisoes_sem_interacao": 0,
+     "erros_por_campo": {
+      "visita": 19,
+      "produto": 0,
+      "acao": 0,
+      "unidades": 3
+     },
+     "motivos": {
+      "atribuição incerta": 2889,
+      "sincronia insuficiente": 1504,
+      "produto incompatível": 1360,
+      "visão inconclusiva": 1097,
+      "peso ambíguo": 782,
+      "peso incompatível": 589,
+      "sentido divergente": 532,
+      "rastro trocado": 486,
+      "peso indisponível ou instável": 466,
+      "outra pessoa na janela": 414,
+      "peso de outro produto": 330,
+      "saída não lida": 261,
+      "devolução sem retirada": 18
+     },
+     "unidades_em_revisao": 12453,
+     "matriz": {
+      "cafe": {
+       "cafe": 2960,
+       "arroz": 0,
+       "abstencao": 4164,
+       "nao_detectada": 221
+      },
+      "arroz": {
+       "cafe": 0,
+       "arroz": 2095,
+       "abstencao": 3698,
+       "nao_detectada": 183
+      },
+      "nenhum": {
+       "cafe": 0,
+       "arroz": 0,
+       "abstencao": 0,
+       "nao_detectada": 0
+      }
+     },
+     "por_zona": {
+      "A": {
+       "certa": 2737,
+       "errada": 7,
+       "abstencao": 3604,
+       "nao_detectada": 185
+      },
+      "B": {
+       "certa": 2082,
+       "errada": 10,
+       "abstencao": 3229,
+       "nao_detectada": 181
+      },
+      "M": {
+       "certa": 217,
+       "errada": 2,
+       "abstencao": 1029,
+       "nao_detectada": 38
+      }
+     },
+     "indicadores": {
+      "cobertura": {
+       "numerador": 5055,
+       "denominador": 13321,
+       "valor": 0.3795,
+       "ic95": [
+        0.3713,
+        0.3878
+       ]
+      },
+      "acerto_quando_decide": {
+       "numerador": 5036,
+       "denominador": 5055,
+       "valor": 0.9962,
+       "ic95": [
+        0.9941,
+        0.9976
+       ]
+      },
+      "taxa_revisao": {
+       "numerador": 7862,
+       "denominador": 13321,
+       "valor": 0.5902,
+       "ic95": [
+        0.5818,
+        0.5985
+       ]
+      },
+      "carrinho_completo": {
+       "numerador": 993,
+       "denominador": 1095,
+       "valor": 0.9068,
+       "ic95": [
+        0.8882,
+        0.9227
+       ]
+      },
+      "erro_silencioso_por_mil": {
+       "numerador": 19,
+       "denominador": 5000,
+       "valor": 3.8,
+       "ic95": [
+        2.0,
+        5.6
+       ]
+      },
+      "unidades_a_mais_por_mil": {
+       "numerador": 136,
+       "denominador": 5000,
+       "valor": 27.2,
+       "ic95": [
+        21.4,
+        33.4
+       ]
+      },
+      "unidades_omitidas_por_mil": {
+       "numerador": 541,
+       "denominador": 5000,
+       "valor": 108.2,
+       "ic95": [
+        96.0,
+        120.8
+       ]
+      },
+      "atraso_p95_ms": {
+       "amostra": 12917,
+       "valor": 30248
+      }
+     }
+    },
+    "criterio": {
+     "exigido": "não maior",
+     "cumprido": true
+    }
+   }
+  },
+  "sensibilidade": [
+   {
+    "cenario": "ideal",
+    "q": 0,
+    "f": 0,
+    "erro_silencioso_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 1351,
+     "denominador": 12617,
+     "valor": 0.1071,
+     "ic95": [
+      0.1018,
+      0.1126
+     ]
+    }
+   },
+   {
+    "cenario": "ideal",
+    "q": 0,
+    "f": 0.05,
+    "erro_silencioso_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 1934,
+     "denominador": 12617,
+     "valor": 0.1533,
+     "ic95": [
+      0.1471,
+      0.1597
+     ]
+    }
+   },
+   {
+    "cenario": "ideal",
+    "q": 0,
+    "f": 0.15,
+    "erro_silencioso_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 3210,
+     "denominador": 12617,
+     "valor": 0.2544,
+     "ic95": [
+      0.2469,
+      0.2621
+     ]
+    }
+   },
+   {
+    "cenario": "ideal",
+    "q": 0,
+    "f": 0.45,
+    "erro_silencioso_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 6704,
+     "denominador": 12617,
+     "valor": 0.5313,
+     "ic95": [
+      0.5226,
+      0.54
+     ]
+    }
+   },
+   {
+    "cenario": "ideal",
+    "q": 0.3,
+    "f": 0,
+    "erro_silencioso_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 1351,
+     "denominador": 12617,
+     "valor": 0.1071,
+     "ic95": [
+      0.1018,
+      0.1126
+     ]
+    }
+   },
+   {
+    "cenario": "ideal",
+    "q": 0.3,
+    "f": 0.05,
+    "erro_silencioso_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 1934,
+     "denominador": 12617,
+     "valor": 0.1533,
+     "ic95": [
+      0.1471,
+      0.1597
+     ]
+    }
+   },
+   {
+    "cenario": "ideal",
+    "q": 0.3,
+    "f": 0.15,
+    "erro_silencioso_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 3210,
+     "denominador": 12617,
+     "valor": 0.2544,
+     "ic95": [
+      0.2469,
+      0.2621
+     ]
+    }
+   },
+   {
+    "cenario": "ideal",
+    "q": 0.3,
+    "f": 0.45,
+    "erro_silencioso_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 6704,
+     "denominador": 12617,
+     "valor": 0.5313,
+     "ic95": [
+      0.5226,
+      0.54
+     ]
+    }
+   },
+   {
+    "cenario": "ideal",
+    "q": 0.5,
+    "f": 0,
+    "erro_silencioso_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 1351,
+     "denominador": 12617,
+     "valor": 0.1071,
+     "ic95": [
+      0.1018,
+      0.1126
+     ]
+    }
+   },
+   {
+    "cenario": "ideal",
+    "q": 0.5,
+    "f": 0.05,
+    "erro_silencioso_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 1934,
+     "denominador": 12617,
+     "valor": 0.1533,
+     "ic95": [
+      0.1471,
+      0.1597
+     ]
+    }
+   },
+   {
+    "cenario": "ideal",
+    "q": 0.5,
+    "f": 0.15,
+    "erro_silencioso_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 3210,
+     "denominador": 12617,
+     "valor": 0.2544,
+     "ic95": [
+      0.2469,
+      0.2621
+     ]
+    }
+   },
+   {
+    "cenario": "ideal",
+    "q": 0.5,
+    "f": 0.45,
+    "erro_silencioso_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 6704,
+     "denominador": 12617,
+     "valor": 0.5313,
+     "ic95": [
+      0.5226,
+      0.54
+     ]
+    }
+   },
+   {
+    "cenario": "ideal",
+    "q": 1,
+    "f": 0,
+    "erro_silencioso_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 1351,
+     "denominador": 12617,
+     "valor": 0.1071,
+     "ic95": [
+      0.1018,
+      0.1126
+     ]
+    }
+   },
+   {
+    "cenario": "ideal",
+    "q": 1,
+    "f": 0.05,
+    "erro_silencioso_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 1934,
+     "denominador": 12617,
+     "valor": 0.1533,
+     "ic95": [
+      0.1471,
+      0.1597
+     ]
+    }
+   },
+   {
+    "cenario": "ideal",
+    "q": 1,
+    "f": 0.15,
+    "erro_silencioso_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 3210,
+     "denominador": 12617,
+     "valor": 0.2544,
+     "ic95": [
+      0.2469,
+      0.2621
+     ]
+    }
+   },
+   {
+    "cenario": "ideal",
+    "q": 1,
+    "f": 0.45,
+    "erro_silencioso_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 6704,
+     "denominador": 12617,
+     "valor": 0.5313,
+     "ic95": [
+      0.5226,
+      0.54
+     ]
+    }
+   },
+   {
+    "cenario": "duas_pessoas",
+    "q": 0,
+    "f": 0,
+    "erro_silencioso_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 3325,
+     "denominador": 13325,
+     "valor": 0.2495,
+     "ic95": [
+      0.2423,
+      0.2569
+     ]
+    }
+   },
+   {
+    "cenario": "duas_pessoas",
+    "q": 0,
+    "f": 0.05,
+    "erro_silencioso_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 3807,
+     "denominador": 13325,
+     "valor": 0.2857,
+     "ic95": [
+      0.2781,
+      0.2934
+     ]
+    }
+   },
+   {
+    "cenario": "duas_pessoas",
+    "q": 0,
+    "f": 0.15,
+    "erro_silencioso_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 4877,
+     "denominador": 13325,
+     "valor": 0.366,
+     "ic95": [
+      0.3579,
+      0.3742
+     ]
+    }
+   },
+   {
+    "cenario": "duas_pessoas",
+    "q": 0,
+    "f": 0.45,
+    "erro_silencioso_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 7891,
+     "denominador": 13325,
+     "valor": 0.5922,
+     "ic95": [
+      0.5838,
+      0.6005
+     ]
+    }
+   },
+   {
+    "cenario": "duas_pessoas",
+    "q": 0.3,
+    "f": 0,
+    "erro_silencioso_por_mil": {
+     "numerador": 28,
+     "denominador": 5000,
+     "valor": 5.6,
+     "ic95": [
+      3.6,
+      7.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 3281,
+     "denominador": 13325,
+     "valor": 0.2462,
+     "ic95": [
+      0.239,
+      0.2536
+     ]
+    }
+   },
+   {
+    "cenario": "duas_pessoas",
+    "q": 0.3,
+    "f": 0.05,
+    "erro_silencioso_por_mil": {
+     "numerador": 28,
+     "denominador": 5000,
+     "valor": 5.6,
+     "ic95": [
+      3.6,
+      7.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 3764,
+     "denominador": 13325,
+     "valor": 0.2825,
+     "ic95": [
+      0.2749,
+      0.2902
+     ]
+    }
+   },
+   {
+    "cenario": "duas_pessoas",
+    "q": 0.3,
+    "f": 0.15,
+    "erro_silencioso_por_mil": {
+     "numerador": 28,
+     "denominador": 5000,
+     "valor": 5.6,
+     "ic95": [
+      3.6,
+      7.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 4834,
+     "denominador": 13325,
+     "valor": 0.3628,
+     "ic95": [
+      0.3547,
+      0.371
+     ]
+    }
+   },
+   {
+    "cenario": "duas_pessoas",
+    "q": 0.3,
+    "f": 0.45,
+    "erro_silencioso_por_mil": {
+     "numerador": 28,
+     "denominador": 5000,
+     "valor": 5.6,
+     "ic95": [
+      3.6,
+      7.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 7849,
+     "denominador": 13325,
+     "valor": 0.589,
+     "ic95": [
+      0.5807,
+      0.5974
+     ]
+    }
+   },
+   {
+    "cenario": "duas_pessoas",
+    "q": 0.5,
+    "f": 0,
+    "erro_silencioso_por_mil": {
+     "numerador": 47,
+     "denominador": 5000,
+     "valor": 9.4,
+     "ic95": [
+      6.8,
+      12.0
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 3248,
+     "denominador": 13325,
+     "valor": 0.2438,
+     "ic95": [
+      0.2365,
+      0.2511
+     ]
+    }
+   },
+   {
+    "cenario": "duas_pessoas",
+    "q": 0.5,
+    "f": 0.05,
+    "erro_silencioso_por_mil": {
+     "numerador": 47,
+     "denominador": 5000,
+     "valor": 9.4,
+     "ic95": [
+      6.8,
+      12.0
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 3731,
+     "denominador": 13325,
+     "valor": 0.28,
+     "ic95": [
+      0.2724,
+      0.2877
+     ]
+    }
+   },
+   {
+    "cenario": "duas_pessoas",
+    "q": 0.5,
+    "f": 0.15,
+    "erro_silencioso_por_mil": {
+     "numerador": 47,
+     "denominador": 5000,
+     "valor": 9.4,
+     "ic95": [
+      6.8,
+      12.0
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 4803,
+     "denominador": 13325,
+     "valor": 0.3605,
+     "ic95": [
+      0.3523,
+      0.3686
+     ]
+    }
+   },
+   {
+    "cenario": "duas_pessoas",
+    "q": 0.5,
+    "f": 0.45,
+    "erro_silencioso_por_mil": {
+     "numerador": 47,
+     "denominador": 5000,
+     "valor": 9.4,
+     "ic95": [
+      6.8,
+      12.0
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 7818,
+     "denominador": 13325,
+     "valor": 0.5867,
+     "ic95": [
+      0.5783,
+      0.5951
+     ]
+    }
+   },
+   {
+    "cenario": "duas_pessoas",
+    "q": 1,
+    "f": 0,
+    "erro_silencioso_por_mil": {
+     "numerador": 89,
+     "denominador": 5000,
+     "valor": 17.8,
+     "ic95": [
+      14.2,
+      21.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 3165,
+     "denominador": 13325,
+     "valor": 0.2375,
+     "ic95": [
+      0.2304,
+      0.2448
+     ]
+    }
+   },
+   {
+    "cenario": "duas_pessoas",
+    "q": 1,
+    "f": 0.05,
+    "erro_silencioso_por_mil": {
+     "numerador": 89,
+     "denominador": 5000,
+     "valor": 17.8,
+     "ic95": [
+      14.2,
+      21.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 3649,
+     "denominador": 13325,
+     "valor": 0.2738,
+     "ic95": [
+      0.2663,
+      0.2815
+     ]
+    }
+   },
+   {
+    "cenario": "duas_pessoas",
+    "q": 1,
+    "f": 0.15,
+    "erro_silencioso_por_mil": {
+     "numerador": 89,
+     "denominador": 5000,
+     "valor": 17.8,
+     "ic95": [
+      14.2,
+      21.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 4721,
+     "denominador": 13325,
+     "valor": 0.3543,
+     "ic95": [
+      0.3462,
+      0.3625
+     ]
+    }
+   },
+   {
+    "cenario": "duas_pessoas",
+    "q": 1,
+    "f": 0.45,
+    "erro_silencioso_por_mil": {
+     "numerador": 89,
+     "denominador": 5000,
+     "valor": 17.8,
+     "ic95": [
+      14.2,
+      21.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 7737,
+     "denominador": 13325,
+     "valor": 0.5806,
+     "ic95": [
+      0.5722,
+      0.589
+     ]
+    }
+   },
+   {
+    "cenario": "combinado",
+    "q": 0,
+    "f": 0,
+    "erro_silencioso_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 8033,
+     "denominador": 13321,
+     "valor": 0.603,
+     "ic95": [
+      0.5947,
+      0.6113
+     ]
+    }
+   },
+   {
+    "cenario": "combinado",
+    "q": 0,
+    "f": 0.05,
+    "erro_silencioso_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 8299,
+     "denominador": 13321,
+     "valor": 0.623,
+     "ic95": [
+      0.6147,
+      0.6312
+     ]
+    }
+   },
+   {
+    "cenario": "combinado",
+    "q": 0,
+    "f": 0.15,
+    "erro_silencioso_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 8800,
+     "denominador": 13321,
+     "valor": 0.6606,
+     "ic95": [
+      0.6525,
+      0.6686
+     ]
+    }
+   },
+   {
+    "cenario": "combinado",
+    "q": 0,
+    "f": 0.45,
+    "erro_silencioso_por_mil": {
+     "numerador": 0,
+     "denominador": 5000,
+     "valor": 0.0,
+     "ic95": [
+      0,
+      0.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 10299,
+     "denominador": 13321,
+     "valor": 0.7731,
+     "ic95": [
+      0.766,
+      0.7802
+     ]
+    }
+   },
+   {
+    "cenario": "combinado",
+    "q": 0.3,
+    "f": 0,
+    "erro_silencioso_por_mil": {
+     "numerador": 14,
+     "denominador": 5000,
+     "valor": 2.8,
+     "ic95": [
+      1.4,
+      4.4
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 8010,
+     "denominador": 13321,
+     "valor": 0.6013,
+     "ic95": [
+      0.593,
+      0.6096
+     ]
+    }
+   },
+   {
+    "cenario": "combinado",
+    "q": 0.3,
+    "f": 0.05,
+    "erro_silencioso_por_mil": {
+     "numerador": 14,
+     "denominador": 5000,
+     "valor": 2.8,
+     "ic95": [
+      1.4,
+      4.4
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 8276,
+     "denominador": 13321,
+     "valor": 0.6213,
+     "ic95": [
+      0.613,
+      0.6295
+     ]
+    }
+   },
+   {
+    "cenario": "combinado",
+    "q": 0.3,
+    "f": 0.15,
+    "erro_silencioso_por_mil": {
+     "numerador": 14,
+     "denominador": 5000,
+     "valor": 2.8,
+     "ic95": [
+      1.4,
+      4.4
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 8777,
+     "denominador": 13321,
+     "valor": 0.6589,
+     "ic95": [
+      0.6508,
+      0.6669
+     ]
+    }
+   },
+   {
+    "cenario": "combinado",
+    "q": 0.3,
+    "f": 0.45,
+    "erro_silencioso_por_mil": {
+     "numerador": 14,
+     "denominador": 5000,
+     "valor": 2.8,
+     "ic95": [
+      1.4,
+      4.4
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 10276,
+     "denominador": 13321,
+     "valor": 0.7714,
+     "ic95": [
+      0.7642,
+      0.7785
+     ]
+    }
+   },
+   {
+    "cenario": "combinado",
+    "q": 0.5,
+    "f": 0,
+    "erro_silencioso_por_mil": {
+     "numerador": 19,
+     "denominador": 5000,
+     "valor": 3.8,
+     "ic95": [
+      2.2,
+      5.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 7996,
+     "denominador": 13321,
+     "valor": 0.6003,
+     "ic95": [
+      0.5919,
+      0.6085
+     ]
+    }
+   },
+   {
+    "cenario": "combinado",
+    "q": 0.5,
+    "f": 0.05,
+    "erro_silencioso_por_mil": {
+     "numerador": 19,
+     "denominador": 5000,
+     "valor": 3.8,
+     "ic95": [
+      2.2,
+      5.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 8262,
+     "denominador": 13321,
+     "valor": 0.6202,
+     "ic95": [
+      0.6119,
+      0.6284
+     ]
+    }
+   },
+   {
+    "cenario": "combinado",
+    "q": 0.5,
+    "f": 0.15,
+    "erro_silencioso_por_mil": {
+     "numerador": 19,
+     "denominador": 5000,
+     "valor": 3.8,
+     "ic95": [
+      2.2,
+      5.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 8763,
+     "denominador": 13321,
+     "valor": 0.6578,
+     "ic95": [
+      0.6497,
+      0.6658
+     ]
+    }
+   },
+   {
+    "cenario": "combinado",
+    "q": 0.5,
+    "f": 0.45,
+    "erro_silencioso_por_mil": {
+     "numerador": 19,
+     "denominador": 5000,
+     "valor": 3.8,
+     "ic95": [
+      2.2,
+      5.6
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 10263,
+     "denominador": 13321,
+     "valor": 0.7704,
+     "ic95": [
+      0.7632,
+      0.7775
+     ]
+    }
+   },
+   {
+    "cenario": "combinado",
+    "q": 1,
+    "f": 0,
+    "erro_silencioso_por_mil": {
+     "numerador": 48,
+     "denominador": 5000,
+     "valor": 9.6,
+     "ic95": [
+      6.8,
+      12.4
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 7952,
+     "denominador": 13321,
+     "valor": 0.597,
+     "ic95": [
+      0.5886,
+      0.6053
+     ]
+    }
+   },
+   {
+    "cenario": "combinado",
+    "q": 1,
+    "f": 0.05,
+    "erro_silencioso_por_mil": {
+     "numerador": 48,
+     "denominador": 5000,
+     "valor": 9.6,
+     "ic95": [
+      6.8,
+      12.4
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 8218,
+     "denominador": 13321,
+     "valor": 0.6169,
+     "ic95": [
+      0.6086,
+      0.6251
+     ]
+    }
+   },
+   {
+    "cenario": "combinado",
+    "q": 1,
+    "f": 0.15,
+    "erro_silencioso_por_mil": {
+     "numerador": 48,
+     "denominador": 5000,
+     "valor": 9.6,
+     "ic95": [
+      6.8,
+      12.4
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 8719,
+     "denominador": 13321,
+     "valor": 0.6545,
+     "ic95": [
+      0.6464,
+      0.6626
+     ]
+    }
+   },
+   {
+    "cenario": "combinado",
+    "q": 1,
+    "f": 0.45,
+    "erro_silencioso_por_mil": {
+     "numerador": 48,
+     "denominador": 5000,
+     "valor": 9.6,
+     "ic95": [
+      6.8,
+      12.4
+     ]
+    },
+    "taxa_revisao": {
+     "numerador": 10219,
+     "denominador": 13321,
+     "valor": 0.7671,
+     "ic95": [
+      0.7599,
+      0.7742
+     ]
+    }
+   }
+  ]
+ }
+}

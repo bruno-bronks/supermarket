@@ -159,6 +159,14 @@
       "title": "Tolerancia Pareamento Ms",
       "type": "integer"
     },
+    "janela_pessoas_ms": {
+      "default": 1500,
+      "description": "Quanto antes e depois da variação de peso a câmera procura outra pessoa (D64)",
+      "maximum": 10000,
+      "minimum": 500,
+      "title": "Janela Pessoas Ms",
+      "type": "integer"
+    },
     "equipamentos": {
       "default": [],
       "items": {

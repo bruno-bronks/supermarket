@@ -1,0 +1,32 @@
+﻿ideal: pronto
+oclusao: pronto
+ruido: pronto
+deriva: pronto
+atraso: pronto
+confusao: pronto
+identidade: pronto
+saida: pronto
+duas_pessoas: pronto
+prateleira_errada: pronto
+prateleira_confusao: pronto
+combinado: pronto
+embalagem: pronto
+embalagem_combinado: pronto
+ideal: regras comparadas
+oclusao: regras comparadas
+ruido: regras comparadas
+deriva: regras comparadas
+atraso: regras comparadas
+confusao: regras comparadas
+identidade: regras comparadas
+saida: regras comparadas
+duas_pessoas: regras comparadas
+prateleira_errada: regras comparadas
+prateleira_confusao: regras comparadas
+combinado: regras comparadas
+embalagem: regras comparadas
+embalagem_combinado: regras comparadas
+ideal: sensibilidade pronta
+duas_pessoas: sensibilidade pronta
+combinado: sensibilidade pronta
+Relatório em evidence\s7\regra-1.2.0\ensaios.md

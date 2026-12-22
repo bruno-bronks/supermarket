@@ -47,25 +47,32 @@ def resultado(r):
             f"Unidades em revisão: {r['unidades_em_revisao']}.")
 
 def comparacao(d):
-    """Regra atual × regra nova, nas mesmas observações."""
-    cen=d['cenarios']
+    """Regra nova anterior × regra nova, nas mesmas observações."""
+    cen=d['cenarios']; va,vn=d['versao_anterior'],d['versao_regra']; lados=('anterior','nova')
     ind=lambda x,k:medida(x['indicadores'][k]|dict(por_mil=k.endswith('_por_mil')),True)
-    linhas=[[f'`{n}`',*(ind(x[r],k) for k in ('erro_silencioso_por_mil','taxa_revisao') for r in ('atual','nova')),
+    linhas=[[f'`{n}`',*(ind(x[r],k) for k in ('erro_silencioso_por_mil','taxa_revisao') for r in lados),
              x['criterio']['exigido'],{True:'sim',False:'**não**',None:'—'}[x['criterio']['cumprido']]] for n,x in cen.items()]
-    ideal=cen['ideal']
-    motivos=sorted({m for r in ('atual','nova') for m in ideal[r]['motivos']})
-    parte=lambda r,m:f"{ideal[r]['motivos'].get(m,0)} ({porcento(ideal[r]['motivos'].get(m,0)/ideal[r]['interacoes'])})"
+    def motivos(nome):
+        c=cen[nome]; ms=sorted({m for r in lados for m in c[r]['motivos']})
+        parte=lambda r,m:f"{c[r]['motivos'].get(m,0)} ({porcento(c[r]['motivos'].get(m,0)/c[r]['interacoes'])})"
+        return tabela(['Motivo',va,vn],[[m,parte('anterior',m),parte('nova',m)] for m in ms])
     espera=lambda x:'—' if (v:=x['indicadores']['atraso_p95_ms']['valor']) is None else numero(v/1000)+' s'
     nome=dict(ajuste='ajuste',avaliacao='avaliação')[d['faixa']]
-    return '\n\n'.join(['## Regra atual × regra nova',
-        f"Regra nova {d['versao_regra']}, com as três correções. Sementes de {nome} {', '.join(map(str,d['sementes']))}, {d['visitas']} visitas em cada uma.",
-        tabela(['Cenário','Erros silenciosos por mil, atual','nova','Taxa de revisão, atual','nova','Exigido para os erros','Cumprido'],linhas),
-        '**Custo sem falha alguma: motivos de revisão no cenário `ideal`, sobre todas as interações**',
-        tabela(['Motivo','Atual','Nova'],[[m,parte('atual',m),parte('nova',m)] for m in motivos]),
+    partes=[f'## Regra {va} × regra {vn}',
+        f"Mesmas observações. Sementes de {nome} {', '.join(map(str,d['sementes']))}, {d['visitas']} visitas em cada uma.",
+        tabela(['Cenário',f'Erros silenciosos por mil, {va}',vn,f'Taxa de revisão, {va}',vn,'Exigido para os erros','Cumprido'],linhas),
+        '**Custo sem falha alguma: motivos de revisão no cenário `ideal`, sobre todas as interações**',motivos('ideal'),
+        '**Motivos de revisão no cenário `duas_pessoas`**',motivos('duas_pessoas'),
         '**Outros efeitos**',
-        tabela(['Cenário','Carrinho completo sem revisão, atual','nova','Espera p95 até ficar definitiva, atual','nova'],
-               [[f'`{n}`',*(ind(x[r],'carrinho_completo') for r in ('atual','nova')),*(espera(x[r]) for r in ('atual','nova'))] for n,x in cen.items()]),
-        'Na regra nova, a hipótese só fica definitiva na saída; por isso a espera vai até o fim da visita.'])
+        tabela(['Cenário',f'Carrinho completo sem revisão, {va}',vn,f'Espera p95 até ficar definitiva, {va}',vn],
+               [[f'`{n}`',*(ind(x[r],'carrinho_completo') for r in lados),*(espera(x[r]) for r in lados)] for n,x in cen.items()])]
+    if t:=d.get('sensibilidade'):
+        partes+=[f'**Sensibilidade da regra {vn}.** q: parcela das pessoas não contadas no instante que continua escondida na janela. '
+                 'f: parcela das retiradas sem segunda pessoa em que a janela vê alguém de passagem. Valores inventados; só a bancada real os mede.',
+                 tabela(['Cenário','q','f','Erros silenciosos por mil','Taxa de revisão'],
+                        [[f"`{x['cenario']}`",numero(x['q'],2),numero(x['f'],2),medida(x['erro_silencioso_por_mil']|dict(por_mil=True),True),
+                          medida(x['taxa_revisao'],True)] for x in t])]
+    return '\n\n'.join(partes)
 
 def detalhe(r):
     partes=[resultado(r),indicadores(r),'**Produto real × previsto, em interações**',matriz(r)]
@@ -106,6 +113,11 @@ def uma_avaliacao(r):
         titulo,aviso,origem='# Bancada','Sem cenario.json: origem dos dados não informada.',''
     g=r.get('regra')
     regra=f"Regra da fusão: {g['regra']}{' '+g['versao'] if g['versao'] else ''}." if g else ''
+    if g and g.get('sem_janela'):
+        regra+=f" {g['sem_janela']} observações sem contagem na janela: nelas, a regra agiu como a anterior."
+    if (j:=r.get('janela')) and (j['q']['denominador'] or j['f']['denominador']):
+        regra+=(f" Janela de pessoas medida na anotação: q {medida(j['q'],True)} sobre {j['q']['denominador']} pessoas não contadas no instante, "
+                f"f {medida(j['f'],True)} sobre {j['f']['denominador']} retiradas sem outra pessoa.")
     if k:=r.get('campanha'):
         regra+=f" Campanha {k['id']}, com pareamento de até {k['tolerancia_pareamento_ms']} ms."
     if k:=r.get('conciliacao'):
@@ -118,6 +130,8 @@ def conciliacao(r):
     abertas=[d for d in r['divergencias'] if d['decisao'] is None]
     c=r['concordancia']
     partes=[f"Concordância: {medida(c,True)}, {c['numerador']} de {c['denominador']}. Divergências: {r['divergentes']}, {r['pendentes']} sem decisão."]
+    if r.get('outra_pessoa_divergente'):
+        partes.append(f"Em {r['outra_pessoa_divergente']} interações iguais, os anotadores divergiram sobre outra pessoa ao alcance; nelas, o campo fica desconhecido.")
     if r['sem_entrada']:
         partes.append('Cartões sem entrada lida: '+', '.join(r['sem_entrada'])+'. As interações deles não têm rastro para conferir.')
     if abertas:
