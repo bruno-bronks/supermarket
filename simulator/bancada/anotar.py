@@ -6,6 +6,7 @@ from pydantic import ValidationError
 from .modelos import Anular,Registro
 
 LIMITE=4096
+DESCARTE=16*LIMITE   # corpo recusado que ainda é lido antes da resposta
 PAGINA=Path(__file__).with_name('anotar.html')
 
 class Caderno:
@@ -32,8 +33,19 @@ def servidor(pasta,n,porta):
     caderno=Caderno(pasta,n)
 
     class Tela(BaseHTTPRequestHandler):
+        timeout=10   # pedido que anuncia um corpo e não o envia não prende a tela
+
         def log_message(self,*a):
             pass
+
+        def recusar(self,codigo):
+            """Lê o corpo antes de recusar: no Windows, fechar com bytes não lidos derruba a resposta. Corpo grande demais encerra a conexão."""
+            tamanho=self.headers.get('Content-Length','')
+            if tamanho.isdigit() and int(tamanho)<=DESCARTE:
+                self.rfile.read(int(tamanho))
+            else:
+                self.close_connection=True
+            return self.responder(codigo,**({'Connection':'close'} if self.close_connection else {}))
 
         def responder(self,codigo,corpo=b'',tipo='application/json',**cabecalhos):
             self.send_response(codigo)
@@ -61,11 +73,11 @@ def servidor(pasta,n,porta):
         def do_POST(self):
             tamanho=self.headers.get('Content-Length','')
             if not self.local() or self.headers.get('Origin')!=f"http://{self.headers.get('Host')}":
-                return self.responder(403)
+                return self.recusar(403)
             if self.path!='/registros':
-                return self.responder(404)
+                return self.recusar(404)
             if self.headers.get('Content-Type')!='application/json' or not tamanho.isdigit() or int(tamanho)>LIMITE:
-                return self.responder(413)
+                return self.recusar(413)
             try:
                 r=Registro.model_validate_json(self.rfile.read(int(tamanho))).root
             except ValidationError:

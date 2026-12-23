@@ -372,3 +372,15 @@ Requisito: contrato em docs/twin/20-contrato-regra-1.3.0.md, aprovado em 23/12/2
 - **Integração:** 10 de 10, com a API na porta 8765.
 
 **Limitações.** Não acha a pessoa invisível: com câmera boa e uma pulseira escondida por acaso, a 1.3.0 erra como a 1.2.0. No começo da sessão e na faixa intermediária, como 12/15 mm, os erros passam. Com câmera ruim, quase nada é atribuído. Os valores de 5%, 10 min e 8 observações são fictícios, e as imagens são ideais.
+
+## Correção da página de anotação • 23/12/2026
+Requisito: falha intermitente registrada em "Câmera virtual" e "Regra 1.3.0": `test_captura.Tela.test_so_a_propria_pagina` falhava às vezes com "conexão anulada".
+
+**Causa, reproduzida antes da correção.** A página respondia 403, 404 ou 413 sem ler o corpo do pedido. No Windows, fechar a conexão com bytes não lidos derruba a resposta. Um roteiro com 600 recusas seguidas teve 18 falhas.
+
+**Mudança.** `simulator/bancada/anotar.py` lê o corpo, até 64 KiB, antes de recusar. Um corpo anunciado maior que isso é recusado sem ser lido, e a conexão é encerrada com `Connection: close`. Um pedido que anuncia um corpo e não o envia é abandonado em 10 s. Respostas e regras de acesso não mudaram. Novo teste: `test_captura.Tela.test_recusa_le_o_corpo`.
+
+**Comandos e resultados.**
+- O mesmo roteiro de 600 recusas, depois da correção: nenhuma falha, em duas rodadas.
+- `python -m unittest test_captura.Tela`, 40 vezes seguidas: todas aprovadas. Uma primeira versão do teste novo enviava o corpo grande demais e falhou 5 vezes em 30, pelo mesmo motivo; passou a só anunciá-lo.
+- `python -m unittest`: 278 testes, 254 aprovados e 24 pulados por exigirem PostgreSQL. O PostgreSQL, o frontend e a integração não foram repetidos, porque a página de anotação não é usada por eles.

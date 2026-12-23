@@ -1,4 +1,4 @@
-import http.client,io,json,tempfile,threading,unittest
+import http.client,io,json,socket,tempfile,threading,unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
@@ -209,6 +209,19 @@ class Tela(unittest.TestCase):
         self.assertEqual(self.pedir('POST','/registros',self.M|dict(nome='Ana'))[0].status,422)
         r,b=self.pedir('GET','/'); self.assertIn("default-src 'none'",r.headers['Content-Security-Policy']); self.assertNotIn(b'{{',b)
         self.assertFalse((self.d/'anotador-1.jsonl').exists())
+
+    def test_recusa_le_o_corpo(self):
+        """No Windows, recusar sem ler o corpo derrubava a conexão às vezes (18 em 600 pedidos antes da correção)."""
+        grande=self.M|dict(nome='x'*3000)
+        for _ in range(100):
+            self.assertEqual(self.pedir('POST','/registros',grande,Origin='https://exemplo.invalid')[0].status,403)
+            self.assertEqual(self.pedir('POST','/registros',grande,**{'Content-Type':'text/plain'})[0].status,413)
+            self.assertEqual(self.pedir('POST','/outra',grande)[0].status,404)
+        with socket.create_connection(('127.0.0.1',self.porta),timeout=5) as s:   # corpo enorme anunciado: recusa sem esperar por ele
+            s.sendall(f'POST /registros HTTP/1.1\r\nHost: 127.0.0.1:{self.porta}\r\nOrigin: http://127.0.0.1:{self.porta}\r\nContent-Type: application/json\r\nContent-Length: {anotar.DESCARTE+1}\r\n\r\n'.encode())
+            r=http.client.HTTPResponse(s); r.begin()
+            self.assertEqual((r.status,r.headers['Connection']),(413,'close'))
+        self.assertEqual(self.pedir('POST','/registros',self.M)[0].status,200)   # a tela segue atendendo
 
 class Comandos(unittest.TestCase):
     def setUp(self):
