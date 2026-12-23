@@ -183,9 +183,13 @@ class Comandos(unittest.TestCase):
     def test_criterio(self):
         x=lambda n,a,b:dict(indicadores=dict(erro_silencioso_por_mil=dict(numerador=n,ic95=[a,b])))
         c=lambda nome,a,n:ensaios.criterio(nome,a,n)['cumprido']
-        self.assertTrue(c('duas_pessoas',x(50,40,60),x(10,5,15)))
-        self.assertFalse(c('duas_pessoas',x(50,40,60),x(35,25,45)))  # menor, mas os intervalos se sobrepõem
-        self.assertTrue(c('ideal',x(0,0,1),x(0,0,1))); self.assertFalse(c('ideal',x(0,0,1),x(1,0,2)))
+        # Regra 1.3.0: todo cenário precisa sair igual à 1.2.0, inclusive com menos erros.
+        self.assertTrue(c('ideal',x(0,0,1),x(0,0,1))); self.assertFalse(c('duas_pessoas',x(50,40,60),x(10,5,15)))
+        self.assertEqual(ensaios.criterio('ideal',x(0,0,1),x(0,0,1))['exigido'],'igual à anterior')
+        with patch.object(ensaios,'EXIGEM_GANHO',('duas_pessoas',)),patch.object(ensaios,'EXIGEM_IGUAL',()):   # como avaliou a 1.2.0
+            self.assertTrue(c('duas_pessoas',x(50,40,60),x(10,5,15)))
+            self.assertFalse(c('duas_pessoas',x(50,40,60),x(35,25,45)))  # menor, mas os intervalos se sobrepõem
+            self.assertTrue(c('ideal',x(0,0,1),x(0,0,1))); self.assertFalse(c('ideal',x(0,0,1),x(1,0,2)))
 
     def test_avaliacao_unica_por_versao(self):
         (self.d/f'avaliacao-regra-{fusao.VERSAO}.json').write_text('{}',encoding='utf8')

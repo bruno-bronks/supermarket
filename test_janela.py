@@ -11,7 +11,7 @@ from simulator.bancada.sensores import CENARIOS,anotar,observar,referir,sair
 from test_captura import MARCOS,Conciliacao,caderno,perfeito,visto
 from test_fusao import obs,sai
 
-ANTERIOR=fusao.ANTERIOR[1]
+ANTERIOR=fusao.ANTERIORES['1.1.0']   # estes testes comparam a 1.2.0 com a 1.1.0 (contrato 17)
 sem=lambda x:{k:v for k,v in x.model_dump().items() if k not in ('id','pessoas_janela')}
 
 class Regra(unittest.TestCase):
@@ -126,7 +126,8 @@ class Comandos(unittest.TestCase):
         self.comando('prever',self.p,'--regra','1.1.0'); anterior=self.previsoes()
         self.assertEqual(self.regra(),dict(regra='1.1.0',versao=None)); self.assertIn('Regra da fusão: 1.1.0.',self.comando('avaliar',self.p))
         self.comando('prever',self.p,'--regra','nova'); self.assertNotEqual(self.previsoes(),anterior)
-        self.assertEqual(self.regra(),dict(regra='nova',versao=fusao.VERSAO,sem_janela=0))
+        r=self.regra(); self.assertEqual({k:r[k] for k in ('regra','versao','sem_janela')},dict(regra='nova',versao=fusao.VERSAO,sem_janela=0))
+        self.assertEqual(r['camera']['revisadas'],0)   # contrato 20: aqui gesto sem pulseira sempre vem com oclusão
         texto=self.comando('avaliar',self.p); self.assertIn('Janela de pessoas medida na anotação',texto)
         # A previsão não lê a anotação, nem o campo novo dela.
         a=self.p/'anotacao.jsonl'; a.write_text(a.read_text(encoding='utf8').replace('"outra_pessoa": true','"outra_pessoa": false'),encoding='utf8')

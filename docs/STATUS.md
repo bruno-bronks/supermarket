@@ -345,3 +345,30 @@ Requisito: contrato em docs/twin/19-contrato-camera-virtual.md, aprovado em 22/1
 **Ocorrências na regressão.** Na primeira rodada, a máquina suspendeu no meio. A integração expirou por tempo num teste, e `test_captura.Tela.test_so_a_propria_pagina` falhou com "conexão anulada" nas duas suítes Python. A causa provável é uma corrida que já existia: a página de anotação responde 403 sem ler o corpo do pedido, e o Windows pode derrubar a conexão. Os arquivos da página e do teste não mudaram neste contrato. Sozinho e na segunda rodada, o teste passou. Só os registros da segunda rodada foram guardados. A correção fica para outro trabalho.
 
 **Limitações.** As imagens são tão ideais quanto as do contrato 18: sem luz irregular, brilho, lente real ou mão cobrindo o marcador. A vista é fictícia. Imagens, leitor e simulador têm o mesmo autor: o ensaio mede o programa, não uma câmera.
+
+## Regra 1.3.0: câmera perdendo pulseiras • 23/12/2026
+Requisito: contrato em docs/twin/20-contrato-regra-1.3.0.md, aprovado em 23/12/2026 (D86 a D93, ADR-025, RF68 a RF71). Só simulação.
+
+**Mudanças.** `fusao.py` ganhou a conferência `camera`. Se mais de 5% das observações dos 10 min anteriores, com a câmera ligada e ao menos 8 delas, não leram pulseira nenhuma, a hipótese vai à revisão com o motivo `câmera perdendo pulseiras`. A pessoa com pulseira ilegível não tem como ser achada; a regra percebe que a câmera não é confiável. A campanha aceita o campo opcional `freio_camera`, que não é gravado quando ausente. `prever --regra` aceita `1.1.0` e `1.2.0` para comparação. `regra.json` e o relatório mostram os gestos sem pulseira e o efeito do freio. Versão da bancada 1.4.0. `shadow.py`, a API, a captura e as telas não mudaram. Novo: `test_freio_camera.py`.
+
+**Comandos e resultados** (evidence/s7/regra-1.3.0/).
+- **Protótipo**, sementes de ajuste 21 e 22: `prototipo.py` e `prototipo.jsonl`.
+- **Avaliação única**: `python evidence/s7/regra-1.3.0/avaliar.py congelar`, depois `rodar`, com sementes 1401 a 1405, 60 visitas, câmera virtual e anotação perfeita:
+  - **Câmera padrão, sete falhas:** previsões iguais às da 1.2.0, sem nenhuma revisão nova.
+  - **Câmera ruim:**
+
+    | Câmera | Erradas na 1.2.0 | Erradas na 1.3.0 | Certas na 1.2.0 | Certas na 1.3.0 |
+    |---|---|---|---|---|
+    | 10/12 mm | 23 | 0 | 217 | 12 |
+    | 15/20 mm com 4 ms | 18 | 0 | 117 | 6 |
+
+  - **12/15 mm:** as 5 erradas continuaram, e 39 certas viraram revisão.
+  - **`ensaios`, 14 cenários, sementes 1301 a 1305:** 1.3.0 igual à 1.2.0, e a 1.2.0 repete a avaliação dela.
+- **`python -m unittest`:**
+  - Com o OpenCV: 277 testes, 253 aprovados e 24 pulados por exigirem PostgreSQL.
+  - Sem o OpenCV: 238 aprovados e 39 pulados.
+  - PostgreSQL, em contêiner temporário já removido: 151 testes, 148 aprovados e 3 pulados.
+- **Frontend:** 134 testes, tipos sem erro.
+- **Integração:** 10 de 10, com a API na porta 8765.
+
+**Limitações.** Não acha a pessoa invisível: com câmera boa e uma pulseira escondida por acaso, a 1.3.0 erra como a 1.2.0. No começo da sessão e na faixa intermediária, como 12/15 mm, os erros passam. Com câmera ruim, quase nada é atribuído. Os valores de 5%, 10 min e 8 observações são fictícios, e as imagens são ideais.

@@ -21,6 +21,7 @@
 - [17 • Contrato de duas pessoas na gôndola](twin/17-contrato-duas-pessoas.md)
 - [18 • Contrato do leitor de marcadores](twin/18-contrato-marcadores.md)
 - [19 • Contrato da câmera virtual](twin/19-contrato-camera-virtual.md)
+- [20 • Contrato da regra 1.3.0: câmera perdendo pulseiras](twin/20-contrato-regra-1.3.0.md)
 - [Documentos da bancada, em rascunho](bancada/LEIA-ME.md)
 - [Especificação da balança, da câmera e dos leitores](bancada/especificacao-equipamentos.md)
 

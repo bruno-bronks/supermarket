@@ -1,0 +1,67 @@
+1401 padrão nenhuma: 1.2.0 {'certa': 113, 'errada': 0, 'abstencao': 52, 'nao_detectada': 6}, 1.3.0 {'certa': 113, 'errada': 0, 'abstencao': 52, 'nao_detectada': 6, 'camera': {'gestos': 165, 'sem_pulseira': 0, 'revisadas': 0}}
+1401 padrão camera: 1.2.0 {'certa': 82, 'errada': 0, 'abstencao': 83, 'nao_detectada': 6}, 1.3.0 {'certa': 82, 'errada': 0, 'abstencao': 83, 'nao_detectada': 6, 'camera': {'gestos': 121, 'sem_pulseira': 0, 'revisadas': 0}}
+1401 padrão balanca: 1.2.0 {'certa': 97, 'errada': 0, 'abstencao': 67, 'nao_detectada': 7}, 1.3.0 {'certa': 97, 'errada': 0, 'abstencao': 67, 'nao_detectada': 7, 'camera': {'gestos': 165, 'sem_pulseira': 0, 'revisadas': 0}}
+1401 padrão troca: 1.2.0 {'certa': 77, 'errada': 2, 'abstencao': 86, 'nao_detectada': 6}, 1.3.0 {'certa': 77, 'errada': 2, 'abstencao': 86, 'nao_detectada': 6, 'camera': {'gestos': 165, 'sem_pulseira': 0, 'revisadas': 0}}
+1401 padrão saida: 1.2.0 {'certa': 112, 'errada': 0, 'abstencao': 53, 'nao_detectada': 6}, 1.3.0 {'certa': 112, 'errada': 0, 'abstencao': 53, 'nao_detectada': 6, 'camera': {'gestos': 165, 'sem_pulseira': 0, 'revisadas': 0}}
+1401 padrão deriva: 1.2.0 {'certa': 113, 'errada': 0, 'abstencao': 52, 'nao_detectada': 6}, 1.3.0 {'certa': 113, 'errada': 0, 'abstencao': 52, 'nao_detectada': 6, 'camera': {'gestos': 165, 'sem_pulseira': 0, 'revisadas': 0}}
+1401 padrão pulseira: 1.2.0 {'certa': 114, 'errada': 0, 'abstencao': 51, 'nao_detectada': 6}, 1.3.0 {'certa': 114, 'errada': 0, 'abstencao': 51, 'nao_detectada': 6, 'camera': {'gestos': 165, 'sem_pulseira': 0, 'revisadas': 0}}
+1401 10/12 mm: 1.2.0 {'certa': 34, 'errada': 5, 'abstencao': 126, 'nao_detectada': 6}, 1.3.0 {'certa': 2, 'errada': 0, 'abstencao': 163, 'nao_detectada': 6, 'camera': {'gestos': 165, 'sem_pulseira': 107, 'revisadas': 38}}
+1401 15/20 mm com 4 ms: 1.2.0 {'certa': 28, 'errada': 6, 'abstencao': 131, 'nao_detectada': 6}, 1.3.0 {'certa': 2, 'errada': 0, 'abstencao': 163, 'nao_detectada': 6, 'camera': {'gestos': 165, 'sem_pulseira': 121, 'revisadas': 33}}
+1401 12/15 mm: 1.2.0 {'certa': 113, 'errada': 2, 'abstencao': 50, 'nao_detectada': 6}, 1.3.0 {'certa': 113, 'errada': 2, 'abstencao': 50, 'nao_detectada': 6, 'camera': {'gestos': 165, 'sem_pulseira': 0, 'revisadas': 0}}
+1402 padrão nenhuma: 1.2.0 {'certa': 94, 'errada': 0, 'abstencao': 51, 'nao_detectada': 3}, 1.3.0 {'certa': 94, 'errada': 0, 'abstencao': 51, 'nao_detectada': 3, 'camera': {'gestos': 145, 'sem_pulseira': 0, 'revisadas': 0}}
+1402 padrão camera: 1.2.0 {'certa': 68, 'errada': 0, 'abstencao': 77, 'nao_detectada': 3}, 1.3.0 {'certa': 68, 'errada': 0, 'abstencao': 77, 'nao_detectada': 3, 'camera': {'gestos': 97, 'sem_pulseira': 0, 'revisadas': 0}}
+1402 padrão balanca: 1.2.0 {'certa': 78, 'errada': 0, 'abstencao': 67, 'nao_detectada': 3}, 1.3.0 {'certa': 78, 'errada': 0, 'abstencao': 67, 'nao_detectada': 3, 'camera': {'gestos': 146, 'sem_pulseira': 1, 'revisadas': 0}}
+1402 padrão troca: 1.2.0 {'certa': 67, 'errada': 2, 'abstencao': 76, 'nao_detectada': 3}, 1.3.0 {'certa': 67, 'errada': 2, 'abstencao': 76, 'nao_detectada': 3, 'camera': {'gestos': 145, 'sem_pulseira': 0, 'revisadas': 0}}
+1402 padrão saida: 1.2.0 {'certa': 80, 'errada': 0, 'abstencao': 65, 'nao_detectada': 3}, 1.3.0 {'certa': 80, 'errada': 0, 'abstencao': 65, 'nao_detectada': 3, 'camera': {'gestos': 145, 'sem_pulseira': 0, 'revisadas': 0}}
+1402 padrão deriva: 1.2.0 {'certa': 94, 'errada': 0, 'abstencao': 51, 'nao_detectada': 3}, 1.3.0 {'certa': 94, 'errada': 0, 'abstencao': 51, 'nao_detectada': 3, 'camera': {'gestos': 145, 'sem_pulseira': 0, 'revisadas': 0}}
+1402 padrão pulseira: 1.2.0 {'certa': 94, 'errada': 0, 'abstencao': 51, 'nao_detectada': 3}, 1.3.0 {'certa': 94, 'errada': 0, 'abstencao': 51, 'nao_detectada': 3, 'camera': {'gestos': 145, 'sem_pulseira': 0, 'revisadas': 0}}
+1402 10/12 mm: 1.2.0 {'certa': 33, 'errada': 5, 'abstencao': 107, 'nao_detectada': 3}, 1.3.0 {'certa': 1, 'errada': 0, 'abstencao': 144, 'nao_detectada': 3, 'camera': {'gestos': 145, 'sem_pulseira': 96, 'revisadas': 38}}
+1402 15/20 mm com 4 ms: 1.2.0 {'certa': 18, 'errada': 3, 'abstencao': 124, 'nao_detectada': 3}, 1.3.0 {'certa': 2, 'errada': 0, 'abstencao': 143, 'nao_detectada': 3, 'camera': {'gestos': 145, 'sem_pulseira': 116, 'revisadas': 19}}
+1402 12/15 mm: 1.2.0 {'certa': 94, 'errada': 0, 'abstencao': 51, 'nao_detectada': 3}, 1.3.0 {'certa': 94, 'errada': 0, 'abstencao': 51, 'nao_detectada': 3, 'camera': {'gestos': 145, 'sem_pulseira': 2, 'revisadas': 0}}
+1403 padrão nenhuma: 1.2.0 {'certa': 101, 'errada': 0, 'abstencao': 43, 'nao_detectada': 4}, 1.3.0 {'certa': 101, 'errada': 0, 'abstencao': 43, 'nao_detectada': 4, 'camera': {'gestos': 144, 'sem_pulseira': 0, 'revisadas': 0}}
+1403 padrão camera: 1.2.0 {'certa': 74, 'errada': 0, 'abstencao': 70, 'nao_detectada': 4}, 1.3.0 {'certa': 74, 'errada': 0, 'abstencao': 70, 'nao_detectada': 4, 'camera': {'gestos': 113, 'sem_pulseira': 0, 'revisadas': 0}}
+1403 padrão balanca: 1.2.0 {'certa': 87, 'errada': 0, 'abstencao': 57, 'nao_detectada': 4}, 1.3.0 {'certa': 87, 'errada': 0, 'abstencao': 57, 'nao_detectada': 4, 'camera': {'gestos': 145, 'sem_pulseira': 1, 'revisadas': 0}}
+1403 padrão troca: 1.2.0 {'certa': 67, 'errada': 0, 'abstencao': 77, 'nao_detectada': 4}, 1.3.0 {'certa': 67, 'errada': 0, 'abstencao': 77, 'nao_detectada': 4, 'camera': {'gestos': 144, 'sem_pulseira': 0, 'revisadas': 0}}
+1403 padrão saida: 1.2.0 {'certa': 94, 'errada': 0, 'abstencao': 50, 'nao_detectada': 4}, 1.3.0 {'certa': 94, 'errada': 0, 'abstencao': 50, 'nao_detectada': 4, 'camera': {'gestos': 144, 'sem_pulseira': 0, 'revisadas': 0}}
+1403 padrão deriva: 1.2.0 {'certa': 99, 'errada': 0, 'abstencao': 45, 'nao_detectada': 4}, 1.3.0 {'certa': 99, 'errada': 0, 'abstencao': 45, 'nao_detectada': 4, 'camera': {'gestos': 144, 'sem_pulseira': 0, 'revisadas': 0}}
+1403 padrão pulseira: 1.2.0 {'certa': 101, 'errada': 0, 'abstencao': 43, 'nao_detectada': 4}, 1.3.0 {'certa': 101, 'errada': 0, 'abstencao': 43, 'nao_detectada': 4, 'camera': {'gestos': 144, 'sem_pulseira': 0, 'revisadas': 0}}
+1403 10/12 mm: 1.2.0 {'certa': 57, 'errada': 4, 'abstencao': 83, 'nao_detectada': 4}, 1.3.0 {'certa': 1, 'errada': 0, 'abstencao': 143, 'nao_detectada': 4, 'camera': {'gestos': 145, 'sem_pulseira': 57, 'revisadas': 62}}
+1403 15/20 mm com 4 ms: 1.2.0 {'certa': 31, 'errada': 3, 'abstencao': 110, 'nao_detectada': 4}, 1.3.0 {'certa': 0, 'errada': 0, 'abstencao': 144, 'nao_detectada': 4, 'camera': {'gestos': 144, 'sem_pulseira': 83, 'revisadas': 34}}
+1403 12/15 mm: 1.2.0 {'certa': 101, 'errada': 0, 'abstencao': 43, 'nao_detectada': 4}, 1.3.0 {'certa': 101, 'errada': 0, 'abstencao': 43, 'nao_detectada': 4, 'camera': {'gestos': 144, 'sem_pulseira': 0, 'revisadas': 0}}
+1404 padrão nenhuma: 1.2.0 {'certa': 103, 'errada': 0, 'abstencao': 40, 'nao_detectada': 0}, 1.3.0 {'certa': 103, 'errada': 0, 'abstencao': 40, 'nao_detectada': 0, 'camera': {'gestos': 143, 'sem_pulseira': 0, 'revisadas': 0}}
+1404 padrão camera: 1.2.0 {'certa': 73, 'errada': 0, 'abstencao': 70, 'nao_detectada': 0}, 1.3.0 {'certa': 73, 'errada': 0, 'abstencao': 70, 'nao_detectada': 0, 'camera': {'gestos': 107, 'sem_pulseira': 0, 'revisadas': 0}}
+1404 padrão balanca: 1.2.0 {'certa': 95, 'errada': 0, 'abstencao': 48, 'nao_detectada': 0}, 1.3.0 {'certa': 95, 'errada': 0, 'abstencao': 48, 'nao_detectada': 0, 'camera': {'gestos': 144, 'sem_pulseira': 1, 'revisadas': 0}}
+1404 padrão troca: 1.2.0 {'certa': 58, 'errada': 0, 'abstencao': 85, 'nao_detectada': 0}, 1.3.0 {'certa': 58, 'errada': 0, 'abstencao': 85, 'nao_detectada': 0, 'camera': {'gestos': 143, 'sem_pulseira': 0, 'revisadas': 0}}
+1404 padrão saida: 1.2.0 {'certa': 89, 'errada': 0, 'abstencao': 54, 'nao_detectada': 0}, 1.3.0 {'certa': 89, 'errada': 0, 'abstencao': 54, 'nao_detectada': 0, 'camera': {'gestos': 143, 'sem_pulseira': 0, 'revisadas': 0}}
+1404 padrão deriva: 1.2.0 {'certa': 102, 'errada': 0, 'abstencao': 41, 'nao_detectada': 0}, 1.3.0 {'certa': 102, 'errada': 0, 'abstencao': 41, 'nao_detectada': 0, 'camera': {'gestos': 143, 'sem_pulseira': 0, 'revisadas': 0}}
+1404 padrão pulseira: 1.2.0 {'certa': 103, 'errada': 0, 'abstencao': 40, 'nao_detectada': 0}, 1.3.0 {'certa': 103, 'errada': 0, 'abstencao': 40, 'nao_detectada': 0, 'camera': {'gestos': 143, 'sem_pulseira': 0, 'revisadas': 0}}
+1404 10/12 mm: 1.2.0 {'certa': 46, 'errada': 4, 'abstencao': 93, 'nao_detectada': 0}, 1.3.0 {'certa': 4, 'errada': 0, 'abstencao': 139, 'nao_detectada': 0, 'camera': {'gestos': 143, 'sem_pulseira': 73, 'revisadas': 46}}
+1404 15/20 mm com 4 ms: 1.2.0 {'certa': 22, 'errada': 2, 'abstencao': 119, 'nao_detectada': 0}, 1.3.0 {'certa': 0, 'errada': 0, 'abstencao': 143, 'nao_detectada': 0, 'camera': {'gestos': 144, 'sem_pulseira': 114, 'revisadas': 24}}
+1404 12/15 mm: 1.2.0 {'certa': 99, 'errada': 2, 'abstencao': 42, 'nao_detectada': 0}, 1.3.0 {'certa': 61, 'errada': 2, 'abstencao': 80, 'nao_detectada': 0, 'camera': {'gestos': 143, 'sem_pulseira': 5, 'revisadas': 38}}
+1405 padrão nenhuma: 1.2.0 {'certa': 106, 'errada': 0, 'abstencao': 50, 'nao_detectada': 3}, 1.3.0 {'certa': 106, 'errada': 0, 'abstencao': 50, 'nao_detectada': 3, 'camera': {'gestos': 156, 'sem_pulseira': 0, 'revisadas': 0}}
+1405 padrão camera: 1.2.0 {'certa': 79, 'errada': 0, 'abstencao': 77, 'nao_detectada': 3}, 1.3.0 {'certa': 79, 'errada': 0, 'abstencao': 77, 'nao_detectada': 3, 'camera': {'gestos': 112, 'sem_pulseira': 0, 'revisadas': 0}}
+1405 padrão balanca: 1.2.0 {'certa': 93, 'errada': 0, 'abstencao': 63, 'nao_detectada': 3}, 1.3.0 {'certa': 93, 'errada': 0, 'abstencao': 63, 'nao_detectada': 3, 'camera': {'gestos': 157, 'sem_pulseira': 1, 'revisadas': 0}}
+1405 padrão troca: 1.2.0 {'certa': 54, 'errada': 0, 'abstencao': 102, 'nao_detectada': 3}, 1.3.0 {'certa': 54, 'errada': 0, 'abstencao': 102, 'nao_detectada': 3, 'camera': {'gestos': 156, 'sem_pulseira': 0, 'revisadas': 0}}
+1405 padrão saida: 1.2.0 {'certa': 99, 'errada': 0, 'abstencao': 57, 'nao_detectada': 3}, 1.3.0 {'certa': 99, 'errada': 0, 'abstencao': 57, 'nao_detectada': 3, 'camera': {'gestos': 156, 'sem_pulseira': 0, 'revisadas': 0}}
+1405 padrão deriva: 1.2.0 {'certa': 103, 'errada': 0, 'abstencao': 53, 'nao_detectada': 3}, 1.3.0 {'certa': 103, 'errada': 0, 'abstencao': 53, 'nao_detectada': 3, 'camera': {'gestos': 156, 'sem_pulseira': 0, 'revisadas': 0}}
+1405 padrão pulseira: 1.2.0 {'certa': 107, 'errada': 0, 'abstencao': 49, 'nao_detectada': 3}, 1.3.0 {'certa': 107, 'errada': 0, 'abstencao': 49, 'nao_detectada': 3, 'camera': {'gestos': 156, 'sem_pulseira': 0, 'revisadas': 0}}
+1405 10/12 mm: 1.2.0 {'certa': 47, 'errada': 5, 'abstencao': 104, 'nao_detectada': 3}, 1.3.0 {'certa': 4, 'errada': 0, 'abstencao': 152, 'nao_detectada': 3, 'camera': {'gestos': 156, 'sem_pulseira': 87, 'revisadas': 48}}
+1405 15/20 mm com 4 ms: 1.2.0 {'certa': 18, 'errada': 4, 'abstencao': 134, 'nao_detectada': 3}, 1.3.0 {'certa': 2, 'errada': 0, 'abstencao': 154, 'nao_detectada': 3, 'camera': {'gestos': 156, 'sem_pulseira': 123, 'revisadas': 22}}
+1405 12/15 mm: 1.2.0 {'certa': 106, 'errada': 1, 'abstencao': 49, 'nao_detectada': 3}, 1.3.0 {'certa': 105, 'errada': 1, 'abstencao': 50, 'nao_detectada': 3, 'camera': {'gestos': 156, 'sem_pulseira': 2, 'revisadas': 1}}
+ideal: regras comparadas
+oclusao: regras comparadas
+ruido: regras comparadas
+deriva: regras comparadas
+atraso: regras comparadas
+confusao: regras comparadas
+identidade: regras comparadas
+saida: regras comparadas
+duas_pessoas: regras comparadas
+prateleira_errada: regras comparadas
+prateleira_confusao: regras comparadas
+combinado: regras comparadas
+embalagem: regras comparadas
+embalagem_combinado: regras comparadas
+ideal: sensibilidade pronta
+duas_pessoas: sensibilidade pronta
+combinado: sensibilidade pronta

@@ -68,3 +68,7 @@
 | RF65 | Com a câmera virtual padrão, a captura dá as mesmas observações, saídas, entradas e referências da direta | test_camera_virtual.Virtual.test_igual_a_direta, evidence/s7/camera-virtual/comparar.txt |
 | RF66 | `captura.json` registra a câmera e quanto a leitura difere da cena, e a avaliação mostra isso na origem | test_camera_virtual.Virtual.test_camera_ruim, test_fluxo_completo |
 | RF67 | A câmera virtual repete o resultado, não grava imagem nem abre conexão, e recusa sem a dependência | test_camera_virtual.Virtual.test_repeticao_e_sem_arquivo_ou_rede, Direta.test_sem_opencv |
+| RF68 | Com muitos gestos sem pulseira nos minutos anteriores, a regra nova leva a hipótese à revisão, sem mudar quem estava, olhando só o passado | test_freio_camera.Regra |
+| RF69 | Com câmera que não perde pulseira, a regra 1.3.0 dá as mesmas previsões da 1.2.0, na bancada e em `ensaios` | test_freio_camera.Bancada.test_camera_boa_igual_a_anterior, test_camera_virtual.Virtual.test_regra_nova_com_camera_ruim, evidence/s7/regra-1.3.0/ |
+| RF70 | A campanha pode trocar janela, mínimo e limite; ausente, `campanha.json` fica como antes | test_freio_camera.Regra.test_campanha_troca_os_valores, Bancada.test_campanha_gravada_como_antes |
+| RF71 | O relatório de avaliação mostra os gestos sem pulseira e quantas hipóteses o freio levou à revisão | test_freio_camera.Bancada.test_relatorio |

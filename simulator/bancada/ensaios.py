@@ -38,8 +38,11 @@ def rf10(semente,n):
 # Sementes da comparação entre as regras (D35, D67). As de avaliação rodam uma vez por versão da regra.
 # 1101 a 1105 avaliaram a regra 1.0.0, e 1201 a 1205, a 1.1.0.
 COMPARACAO=dict(ajuste=range(101,106),avaliacao=range(1301,1306))
-COMPARADAS=(etapas.REGRAS[1],'nova')   # regra nova anterior × regra nova
-EXIGEM_GANHO=('duas_pessoas','combinado')
+COMPARADAS=(fusao.ANTERIOR[0],'nova')   # regra nova anterior × regra nova
+# Regra 1.3.0 (contrato 20): aqui, gesto sem pulseira sempre vem com oclusão, e a regra precisa sair igual à 1.2.0.
+# O ganho dela é medido na bancada com câmera virtual, em evidence/s7/regra-1.3.0/.
+EXIGEM_GANHO=()
+EXIGEM_IGUAL=tuple(CENARIOS)
 SO_RELATADOS=()
 # Tabela de sensibilidade (D65): q e f fictícios, só nos cenários em que a janela pesa.
 SENSIBILIDADE=dict(q=(0,.3,.5,1),f=(0,.05,.15,.45),   # .45: janela de 3 s com fila na gôndola, no simulador de equipamentos
@@ -49,6 +52,8 @@ def criterio(nome,atual,nova):
     a,n=(x['indicadores']['erro_silencioso_por_mil'] for x in (atual,nova))   # atual: a regra com que a nova é comparada
     if nome in SO_RELATADOS:
         return dict(exigido='só relatado',cumprido=None)
+    if nome in EXIGEM_IGUAL:
+        return dict(exigido='igual à anterior',cumprido=atual==nova)
     if nome in EXIGEM_GANHO:
         return dict(exigido='menor, sem sobreposição dos intervalos',cumprido=n['ic95'][1]<a['ic95'][0])
     return dict(exigido='não maior',cumprido=n['numerador']<=a['numerador'])

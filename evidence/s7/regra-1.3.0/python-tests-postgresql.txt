@@ -1,0 +1,33 @@
+﻿.\.venv\Scripts\python.exe : 
+<projeto>\.venv\Lib\site-packages\fastapi\testclient.py:1: 
+StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+No <temporario>\regressao13.ps1:11 caractere:1
++ .\.venv\Scripts\python.exe -m unittest test_banco test_retail test_ru ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (<caminho>...ttpx2` instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  from starlette.testclient import TestClient as TestClient  # noqa
+.......................error connecting in 'pool-37': connection timeout expired
+error connecting in 'pool-37': connection timeout expired
+error connecting in 'pool-38': connection timeout expired
+error connecting in 'pool-38': connection timeout expired
+.discarding closed connection: <psycopg.Connection [BAD] at 0x2206fec59d0>
+discarding closed connection: <psycopg.Connection [BAD] at 0x2206fec4c00>
+discarding closed connection: <psycopg.Connection [BAD] at 0x2206fec7f00>
+error connecting in 'pool-40': connection failed: connection to server at "127.0.0.1", port 55432 failed: FATAL:  
+database "rt_8b2f7c317d" is not currently accepting connections
+error connecting in 'pool-40': connection failed: connection to server at "127.0.0.1", port 55432 failed: FATAL:  
+database "rt_8b2f7c317d" is not currently accepting connections
+error connecting in 'pool-40': connection failed: connection to server at "127.0.0.1", port 55432 failed: FATAL:  
+database "rt_8b2f7c317d" is not currently accepting connections
+error connecting in 'pool-40': connection failed: connection to server at "127.0.0.1", port 55432 failed: FATAL:  
+database "rt_8b2f7c317d" is not currently accepting connections
+error connecting in 'pool-40': connection failed: connection to server at "127.0.0.1", port 55432 failed: FATAL:  
+database "rt_8b2f7c317d" is not currently accepting connections
+.s.................................s....................................................................s..............
+........
+----------------------------------------------------------------------
+Ran 151 tests in 290.225s
+
+OK (skipped=3)

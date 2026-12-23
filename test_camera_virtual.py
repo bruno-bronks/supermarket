@@ -3,7 +3,7 @@ import hashlib,importlib.util,io,json,os,socket,subprocess,sys,tempfile,unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
-from simulator.bancada import conciliacao,etapas,relatorio
+from simulator.bancada import VERSAO,conciliacao,etapas,fusao,relatorio
 from simulator.bancada.__main__ import main
 from simulator.bancada.modelos import Bruto
 
@@ -25,6 +25,12 @@ REFERENCIA={
 def hashes(pasta):
     return {p.stem.replace('-','_'):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(pasta.iterdir())}
 
+def hashes_de_antes(pasta):
+    """Como hashes, com a versão da bancada de captura.json trocada pela da referência (1.3.0): o resto continua byte a byte."""
+    h=hashes(pasta); k=pasta/'captura.json'
+    t=k.read_text(encoding='utf8').replace(f'"versao": "{VERSAO}"','"versao": "1.3.0"')
+    return h|dict(captura=hashlib.sha256(t.encode('utf8')).hexdigest())
+
 def capturar(pasta,*extra,semente=7,visitas=30,falha='nenhuma'):
     with redirect_stdout(io.StringIO()) as saida:
         main(['capturar',str(pasta),'--equipamento','simulado','--semente',str(semente),'--visitas',str(visitas),'--falha',falha,'--anotadores',*extra])
@@ -35,7 +41,7 @@ class Direta(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             for falha,esperado in REFERENCIA.items():
                 capturar(Path(d)/falha,falha=falha)
-                self.assertEqual(hashes(Path(d)/falha),esperado,falha)
+                self.assertEqual(hashes_de_antes(Path(d)/falha),esperado,falha)
             self.assertNotIn('camera',json.loads((Path(d)/'nenhuma'/'captura.json').read_text(encoding='utf8')))
 
     def test_opcoes_so_com_camera_virtual(self):
@@ -94,8 +100,19 @@ class Virtual(unittest.TestCase):
                 with self.assertRaisesRegex(SystemExit,erro):
                     capturar(Path(d)/'x','--camera','virtual',*extra,visitas=2)
 
+    def test_regra_nova_com_camera_ruim(self):
+        """Contrato 20: com pulseira de 10 mm, a regra nova para de atribuir; com a padrão, é igual à anterior."""
+        from simulator.bancada import camera_virtual,captura,equipamentos
+        e,c,_=equipamentos.simular(22,20,'nenhuma')
+        for lados,trava in (({},False),(dict(lado_pulseira_mm=10,lado_embalagem_mm=12),True)):
+            lidos,_=camera_virtual.ler(e,22,**lados); r=captura.montar(lidos,c)
+            p=lambda k:fusao.prever(r['observacoes'],r['saidas'],k,campanha=c,referencias=r['referencias'])
+            self.assertEqual(fusao.medir_camera(r['observacoes'],p(fusao.CORRECOES))['revisadas']>0,trava,lados)
+            if not trava:
+                self.assertEqual(p(fusao.CORRECOES),p(fusao.ANTERIOR[1]))
+
     def test_fluxo_completo(self):
-        """Capturar com câmera virtual, conciliar, prever com a regra 1.2.0 e avaliar."""
+        """Capturar com câmera virtual, conciliar, prever com a regra nova e avaliar."""
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'fluxo'
             capturar(p,'--camera','virtual','--resolucao','4K',semente=2,visitas=4)
@@ -106,7 +123,7 @@ class Virtual(unittest.TestCase):
             etapas.etapa_prever(p,'nova')
             texto=relatorio.uma_avaliacao(etapas.etapa_avaliar(p)[1])
             self.assertIn('Câmera virtual: 4K, exposição de 0 ms, marcadores de 40 mm na pulseira e 50 mm na embalagem.',texto)
-            self.assertIn('Regra da fusão: nova 1.2.0.',texto)
+            self.assertIn(f'Regra da fusão: nova {fusao.VERSAO}.',texto)
 
 if __name__=='__main__':
     unittest.main()

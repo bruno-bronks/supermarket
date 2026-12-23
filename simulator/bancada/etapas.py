@@ -17,7 +17,7 @@ RAIZ=Path(__file__).resolve().parents[2]
 SAIDA=RAIZ/'simulator'/'saida'
 # Faixas fixas e separadas (D18). Ajustes futuros da regra só podem olhar a primeira.
 AJUSTE,AVALIACAO=range(1,1000),range(1001,2000)
-REGRAS=('atual',fusao.ANTERIOR[0],'nova')   # a do meio é a regra nova anterior, mantida para comparação
+REGRAS=('atual',*fusao.ANTERIORES,'nova')   # as do meio são regras novas anteriores, mantidas para comparação
 
 def faixa(semente):
     return 'ajuste' if semente in AJUSTE else 'avaliação' if semente in AVALIACAO else 'fora das faixas'
@@ -39,7 +39,10 @@ def gravar_json(arquivo,dados):
     arquivo.write_text(json.dumps(dados,ensure_ascii=False,indent=1)+'\n',encoding='utf8',newline='\n')
 
 def gravar_campanha(arquivo,c):
-    gravar_json(arquivo,c.model_dump(mode='json'))
+    d=c.model_dump(mode='json')
+    if d['freio_camera'] is None:   # ausente, o arquivo fica como era antes da regra 1.3.0
+        del d['freio_camera']
+    gravar_json(arquivo,d)
 
 def ler_campanha(pasta):
     """A campanha da pasta, ou os pesos fictícios de shadow.py se ela não existir."""
@@ -89,10 +92,11 @@ def etapa_prever(pasta,regra='atual'):
         if not (pasta/'saidas.jsonl').exists():
             raise ValueError('A regra nova exige saidas.jsonl: sem a conferência na saída, corrigir a balança aumenta os erros')
         arquivo=pasta/'referencias.jsonl'
-        previsoes=fusao.prever(obs,ler(pasta/'saidas.jsonl',Saida),fusao.CORRECOES if regra=='nova' else fusao.ANTERIOR[1],
+        previsoes=fusao.prever(obs,ler(pasta/'saidas.jsonl',Saida),fusao.CORRECOES if regra=='nova' else fusao.ANTERIORES[regra],
                                campanha=ler_campanha(pasta),referencias=ler(arquivo,Referencia) if arquivo.exists() else ())
         if regra=='nova':
             extra['sem_janela']=fusao.sem_janela(obs)   # D66: a falta da contagem fica visível
+            extra['camera']=fusao.medir_camera(obs,previsoes)   # D91
     else:
         previsoes=prever(obs)
     gravar(pasta/'previsoes.jsonl',previsoes)

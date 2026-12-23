@@ -134,3 +134,5 @@ Com a mesma dependência, `capturar` passa cada quadro do simulador por imagem s
 .\.venv\Scripts\python.exe -m simulator.bancada capturar ruim --equipamento simulado --camera virtual --lado-pulseira 10 --lado-embalagem 12 --anotadores
 ```
 Opções: `--resolucao` (`1080p` ou `4K`), `--exposicao` em ms, `--lado-pulseira` e `--lado-embalagem` em mm. O padrão é 1080p, sem borrão, 40 e 50 mm. `captura.json` traz a seção `camera`, com quanto a leitura difere da cena, e `avaliar` a mostra na origem. Sem `--camera virtual`, os arquivos são os mesmos de antes.
+
+Com a regra nova (1.3.0), `avaliar` também mostra quantos gestos ficaram sem pulseira com a câmera ligada e quantas hipóteses foram à revisão por `câmera perdendo pulseiras`. Se esse motivo aparecer na bancada, a câmera ou os marcadores precisam de ajuste antes de seguir: enquanto ele durar, a bancada não atribui retiradas. Para comparar com a regra anterior, use `prever --regra 1.2.0`.

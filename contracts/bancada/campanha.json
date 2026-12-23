@@ -72,6 +72,40 @@
       ],
       "title": "Equipamento",
       "type": "object"
+    },
+    "FreioCamera": {
+      "additionalProperties": false,
+      "description": "Quando a parcela de gestos sem pulseira para a regra de atribuir (D87 a D89).",
+      "properties": {
+        "janela_ms": {
+          "description": "Quanto tempo antes da hipótese a regra olha",
+          "maximum": 3600000,
+          "minimum": 60000,
+          "title": "Janela Ms",
+          "type": "integer"
+        },
+        "minimo": {
+          "description": "Observações com a câmera ligada que a janela precisa ter",
+          "maximum": 1000,
+          "minimum": 1,
+          "title": "Minimo",
+          "type": "integer"
+        },
+        "limite": {
+          "description": "Parcela de gestos sem pulseira acima da qual a hipótese vai à revisão",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Limite",
+          "type": "number"
+        }
+      },
+      "required": [
+        "janela_ms",
+        "minimo",
+        "limite"
+      ],
+      "title": "FreioCamera",
+      "type": "object"
     }
   },
   "additionalProperties": false,
@@ -166,6 +200,18 @@
       "minimum": 500,
       "title": "Janela Pessoas Ms",
       "type": "integer"
+    },
+    "freio_camera": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FreioCamera"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Ausente, valem os valores fictícios da regra (D89)"
     },
     "equipamentos": {
       "default": [],

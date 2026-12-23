@@ -18,6 +18,14 @@ class Embalagem(Fechado):
     desvio_padrao_g:float=Field(ge=0,le=200)
     amostra:int=Field(ge=0)
 
+class FreioCamera(Fechado):
+    """Quando a parcela de gestos sem pulseira para a regra de atribuir (D87 a D89)."""
+    janela_ms:int=Field(ge=60000,le=3600000,description='Quanto tempo antes da hipótese a regra olha')
+    minimo:int=Field(ge=1,le=1000,description='Observações com a câmera ligada que a janela precisa ter')
+    limite:float=Field(ge=0,le=1,description='Parcela de gestos sem pulseira acima da qual a hipótese vai à revisão')
+
+FREIO_CAMERA=FreioCamera(janela_ms=600000,minimo=8,limite=.05)   # fictício, até a bancada real medir
+
 class Equipamento(Fechado):
     id:Name
     tipo:Literal['balanca','camera','leitor_entrada','leitor_saida']
@@ -34,6 +42,7 @@ class Campanha(Fechado):
     validade_referencia_ms:int=Field(ge=60000,le=3600000,description='Por quanto tempo uma pesagem do peso padrão corrige a balança')
     tolerancia_pareamento_ms:int=Field(ge=100,le=3000,description='Diferença máxima entre observação e anotação')
     janela_pessoas_ms:int=Field(1500,ge=500,le=10000,description='Quanto antes e depois da variação de peso a câmera procura outra pessoa (D64)')
+    freio_camera:FreioCamera|None=Field(None,description='Ausente, valem os valores fictícios da regra (D89)')
     equipamentos:list[Equipamento]=[]
     marcadores:dict[Name,Produto]=Field({},description='Marcador impresso em cada embalagem')
 

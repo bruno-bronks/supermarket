@@ -121,6 +121,9 @@ def uma_avaliacao(r):
     regra=f"Regra da fusão: {g['regra']}{' '+g['versao'] if g['versao'] else ''}." if g else ''
     if g and g.get('sem_janela'):
         regra+=f" {g['sem_janela']} observações sem contagem na janela: nelas, a regra agiu como a anterior."
+    if g and (v:=g.get('camera')) and v['gestos']:
+        regra+=(f" Gestos sem pulseira com a câmera ligada: {v['sem_pulseira']} de {v['gestos']};"
+                f" {v['revisadas']} hipóteses foram à revisão por câmera perdendo pulseiras.")
     if (j:=r.get('janela')) and (j['q']['denominador'] or j['f']['denominador']):
         regra+=(f" Janela de pessoas medida na anotação: q {medida(j['q'],True)} sobre {j['q']['denominador']} pessoas não contadas no instante, "
                 f"f {medida(j['f'],True)} sobre {j['f']['denominador']} retiradas sem outra pessoa.")
