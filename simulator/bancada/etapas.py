@@ -116,12 +116,17 @@ def recusar_projeto(pasta):
     if p.is_relative_to(RAIZ) and not p.is_relative_to(SAIDA):
         raise ValueError(f'{pasta} fica na pasta do projeto, que é pública. Escolha outra')
 
-def etapa_capturar(pasta,semente,visitas,falha='nenhuma',anotadores=False):
-    """Só equipamento simulado. O real passa por conferir_real, que ainda termina em recusa."""
+def etapa_capturar(pasta,semente,visitas,falha='nenhuma',anotadores=False,camera=None):
+    """Só equipamento simulado. O real passa por conferir_real, que ainda termina em recusa.
+    camera: None entrega os quadros direto (padrão); um dict com as opções de camera_virtual.ler passa cada quadro pelo leitor (contrato 19)."""
     recusar_projeto(pasta)
     if pasta.exists() and any(pasta.iterdir()):
         raise ValueError(f'{pasta} não está vazia. Escolha outra pasta')
     eventos,c,verdade=equipamentos.simular(semente,visitas,falha)
+    resumo=None
+    if camera is not None:
+        from . import camera_virtual   # precisa de requirements-bancada.txt
+        eventos,resumo=camera_virtual.ler(eventos,semente,**camera)
     r=captura.montar(eventos,c)
     pasta.mkdir(parents=True,exist_ok=True)
     gravar_campanha(pasta/'campanha.json',c)
@@ -134,6 +139,8 @@ def etapa_capturar(pasta,semente,visitas,falha='nenhuma',anotadores=False):
             gravar(pasta/f'anotador-{n}.jsonl',equipamentos.anotador(semente,n,verdade,r['marcos']))
     d=dict(versao=VERSAO,equipamento='simulado',anotadores='simulados' if anotadores else None,semente=semente,visitas=visitas,falha=falha,
            observacoes=len(r['observacoes']),avisos=r['avisos'])
+    if resumo:
+        d['camera']=resumo   # com a câmera direta, captura.json fica como antes (D78)
     gravar_json(pasta/'captura.json',d)
     return d
 

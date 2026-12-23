@@ -1,0 +1,10 @@
+nenhuma: iguais, 0 de 9491 quadros diferentes da cena, 733 imagens lidas, 78 s, carga antes 69.0%
+camera: iguais, 0 de 7118 quadros diferentes da cena, 552 imagens lidas, 46 s, carga antes 22.0%
+balanca: iguais, 0 de 9491 quadros diferentes da cena, 1141 imagens lidas, 85 s, carga antes 37.0%
+troca: iguais, 0 de 9491 quadros diferentes da cena, 737 imagens lidas, 59 s, carga antes 53.0%
+saida: iguais, 0 de 9491 quadros diferentes da cena, 733 imagens lidas, 40 s, carga antes 15.0%
+deriva: iguais, 0 de 9491 quadros diferentes da cena, 733 imagens lidas, 34 s, carga antes 13.0%
+pulseira: iguais, 0 de 9491 quadros diferentes da cena, 749 imagens lidas, 35 s, carga antes 18.0%
+tempo 1080p: 38 s para 60 visitas, 733 imagens lidas, carga antes 15.0%
+tempo 4K: 122 s para 60 visitas, 733 imagens lidas, carga antes 13.0%
+ruim (10 e 12 mm): 2549 de 9491 quadros diferentes, 2468 pulseiras perdidas, 694 embalagens perdidas; direta {'certa': 99, 'errada': 0, 'abstencao': 44, 'nao_detectada': 2}; virtual {'certa': 53, 'errada': 5, 'abstencao': 85, 'nao_detectada': 2}

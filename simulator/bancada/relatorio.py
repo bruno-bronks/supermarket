@@ -109,6 +109,12 @@ def uma_avaliacao(r):
         origem=f"Semente {k['semente']}, {k['visitas']} visitas, defeito: {k['falha']}, versão {k['versao']}."
         if k['avisos']:
             origem+=' Avisos da captura: '+', '.join(f'{a} {n}' for a,n in k['avisos'].items())+'.'
+        if v:=k.get('camera'):
+            numero=lambda x:f'{x:g}'.replace('.',',')
+            origem+=(f" Câmera virtual: {v['resolucao']}, exposição de {numero(v['exposicao_ms'])} ms, marcadores de {numero(v['lado_pulseira_mm'])} mm na pulseira"
+                     f" e {numero(v['lado_embalagem_mm'])} mm na embalagem. {v['quadros_diferentes']} de {v['quadros']} quadros diferentes da cena:"
+                     f" {v['embalagens_perdidas']} embalagens perdidas, {v['lugar_trocado']} com lugar trocado, {v['pulseiras_perdidas']} pulseiras perdidas"
+                     f" e {v['pulseiras_a_mais']} a mais; {v['recusados']} quadros recusados pelo leitor.")
     else:
         titulo,aviso,origem='# Bancada','Sem cenario.json: origem dos dados não informada.',''
     g=r.get('regra')

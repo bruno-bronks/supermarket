@@ -125,3 +125,12 @@ Precisa da dependência só da bancada, que a API não usa:
 .\.venv\Scripts\python.exe -m simulator.bancada marcadores ficha --pasta ficha --embalagens 200
 ```
 `ensaio` gera imagens sintéticas e grava `marcadores.md` e `marcadores.json`; nenhuma câmera é ligada. `ficha` grava as folhas para imprimir em 300 dpi, sem ajustar à página, a `tabela.json` e, sem `--vista`, a vista fictícia do ensaio. Com `--campanha`, usa os marcadores da campanha e confere a tabela. Uma tabela existente não é sobrescrita: reimprimir trocaria os números.
+
+### Câmera virtual
+Com a mesma dependência, `capturar` passa cada quadro do simulador por imagem sintética e pelo leitor. Para comparar duas câmeras, capture com a mesma semente em pastas diferentes e siga o fluxo acima em cada uma:
+
+```powershell
+.\.venv\Scripts\python.exe -m simulator.bancada capturar boa --equipamento simulado --camera virtual --anotadores
+.\.venv\Scripts\python.exe -m simulator.bancada capturar ruim --equipamento simulado --camera virtual --lado-pulseira 10 --lado-embalagem 12 --anotadores
+```
+Opções: `--resolucao` (`1080p` ou `4K`), `--exposicao` em ms, `--lado-pulseira` e `--lado-embalagem` em mm. O padrão é 1080p, sem borrão, 40 e 50 mm. `captura.json` traz a seção `camera`, com quanto a leitura difere da cena, e `avaliar` a mostra na origem. Sem `--camera virtual`, os arquivos são os mesmos de antes.

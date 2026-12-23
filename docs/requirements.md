@@ -64,3 +64,7 @@
 | RF61 | Ler uma imagem não grava arquivo nem abre conexão | test_marcadores.Leitura.test_sem_imagem_guardada_nem_rede |
 | RF62 | Marcador ilegível vira revisão, nunca atribuição errada | test_marcadores.Cadeia.test_marcador_ilegivel_vai_para_revisao |
 | RF63 | A ficha imprime os marcadores no tamanho pedido e a tabela confere com a campanha; sem a dependência, o comando diz o que falta | test_marcadores.Ficha, test_marcadores.Formatos |
+| RF64 | Sem `--camera virtual`, capturar grava os mesmos arquivos de antes, byte a byte | test_camera_virtual.Direta |
+| RF65 | Com a câmera virtual padrão, a captura dá as mesmas observações, saídas, entradas e referências da direta | test_camera_virtual.Virtual.test_igual_a_direta, evidence/s7/camera-virtual/comparar.txt |
+| RF66 | `captura.json` registra a câmera e quanto a leitura difere da cena, e a avaliação mostra isso na origem | test_camera_virtual.Virtual.test_camera_ruim, test_fluxo_completo |
+| RF67 | A câmera virtual repete o resultado, não grava imagem nem abre conexão, e recusa sem a dependência | test_camera_virtual.Virtual.test_repeticao_e_sem_arquivo_ou_rede, Direta.test_sem_opencv |

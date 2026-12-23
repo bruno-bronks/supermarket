@@ -11,6 +11,27 @@ def pasta(nome):
     p=Path(nome)
     return p if p.is_absolute() or len(p.parts)>1 else etapas.SAIDA/p
 
+def opcoes_camera(a):
+    """None para a câmera direta; senão, as opções da câmera virtual. Recusa opção de câmera virtual sem ela."""
+    dadas={k:v for k,v in dict(resolucao=a.resolucao,exposicao_ms=a.exposicao,lado_pulseira_mm=a.lado_pulseira,lado_embalagem_mm=a.lado_embalagem).items() if v is not None}
+    if a.camera=='direta':
+        if dadas:
+            sys.exit('--resolucao, --exposicao, --lado-pulseira e --lado-embalagem valem só com --camera virtual')
+        return None
+    if a.equipamento!='simulado':
+        sys.exit('A câmera virtual só existe com --equipamento simulado')
+    try:
+        import cv2
+        from . import camera_virtual
+    except ImportError:
+        sys.exit('Falta a dependência da bancada: python -m pip install -r requirements-bancada.txt')
+    for k in ('lado_pulseira_mm','lado_embalagem_mm'):
+        if k in dadas and not 10<=dadas[k]<=200:
+            sys.exit('O lado do marcador vai de 10 a 200 mm')
+    if dadas.get('exposicao_ms',0)<0 or dadas.get('exposicao_ms',0)>50:
+        sys.exit('--exposicao vai de 0 a 50 ms')
+    return camera_virtual.PADRAO|dadas
+
 def marcadores_cli(a):
     try:
         import cv2
@@ -79,6 +100,11 @@ def main(argv=None):
     k.add_argument('--visitas',type=int,default=60)
     k.add_argument('--falha',choices=equipamentos.FALHAS,default='nenhuma')
     k.add_argument('--anotadores',action='store_true',help='cria também dois anotadores simulados')
+    k.add_argument('--camera',choices=('direta','virtual'),default='direta',help='virtual: cada quadro vira imagem e passa pelo leitor de marcadores (contrato 19)')
+    k.add_argument('--resolucao',choices=('1080p','4K'),help='câmera virtual; padrão 1080p')
+    k.add_argument('--exposicao',type=float,help='câmera virtual, em ms; padrão 0, sem borrão')
+    k.add_argument('--lado-pulseira',type=float,help='câmera virtual, marcador da pulseira em mm; padrão 40')
+    k.add_argument('--lado-embalagem',type=float,help='câmera virtual, marcador da embalagem em mm; padrão 50')
     k=sub.add_parser('anotar',help='abre a tela de um anotador, só nesta máquina')
     k.add_argument('pasta',type=pasta)
     k.add_argument('--anotador',type=int,choices=(1,2),required=True)
@@ -132,8 +158,12 @@ def main(argv=None):
         elif a.comando=='capturar':
             if a.equipamento=='real':
                 etapas.conferir_real(a.pasta,a.loja)
-            d=etapas.etapa_capturar(a.pasta,a.semente,a.visitas,a.falha,a.anotadores)
-            print(f"{d['observacoes']} observações em {a.pasta}, de equipamento simulado")
+            d=etapas.etapa_capturar(a.pasta,a.semente,a.visitas,a.falha,a.anotadores,opcoes_camera(a))
+            print(f"{d['observacoes']} observações em {a.pasta}, de equipamento simulado"+(', câmera virtual' if 'camera' in d else ''))
+            if 'camera' in d:
+                k=d['camera']
+                print(f"Câmera: {k['resolucao']}, {k['exposicao_ms']:g} ms, pulseira de {k['lado_pulseira_mm']:g} mm, embalagem de {k['lado_embalagem_mm']:g} mm; "
+                      f"{k['quadros_diferentes']} de {k['quadros']} quadros diferentes da cena")
             for k,n in d['avisos'].items():
                 print(f'Aviso: {k}: {n}')
         elif a.comando=='anotar':

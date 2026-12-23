@@ -5,7 +5,7 @@ from math import ceil,pi,radians
 import cv2
 import numpy as np
 from ..motor import gerador
-from . import captura,cena_sintetica as cs,conciliacao,equipamentos,fusao,marcadores as mk
+from . import camera_virtual,captura,cena_sintetica as cs,conciliacao,equipamentos,fusao,marcadores as mk
 from .avaliador import julgar,resumir
 from .modelos import Marco,Visto
 
@@ -159,35 +159,13 @@ def velocidade(familia,semente=1,quadros=40):
                           cpu_do_processo=round(c/t,2),carga_maquina=antes,nucleos=os.cpu_count(),threads_opencv=cv2.getNumThreads()))
     return saida
 
-def _assinatura(objetos):
-    return tuple(sorted(tuple(sorted((k,round(v,6) if isinstance(v,float) else v) for k,v in o.items())) for o in objetos))
-
 def cadeia(familia,semente=1,visitas=VISITAS,falha='nenhuma',lados=None,exposicao_ms=0.0,resolucao='1080p'):
-    """Simulador de equipamentos → imagens → leitor → captura. Imagens idênticas (mesmos objetos e mesmo ruído) são lidas uma vez."""
+    """Simulador de equipamentos → câmera virtual → captura, comparado à entrega direta."""
     eventos,c,verdade=equipamentos.simular(semente,visitas,falha)
-    quadros=[e for e in eventos if e.tipo=='quadro']
-    cods=sorted({m.codigo for e in quadros for m in e.embalagens})
-    w,h=cs.RESOLUCOES[resolucao]; vista=cs.vista_padrao(familia,w)
-    if lados:
-        # A vista declara o tamanho impresso: sem isso, o marcador menor parece abaixo da prateleira.
-        vista=vista.model_copy(update=dict(lado_embalagem_mm=lados['embalagem'],lado_pulseira_mm=lados['pulseira']))
-    camera=cs.Camera(vista,w,h)
-    tabela=mk.montar_tabela(familia,cods,[f'P{i:02d}' for i in range(41)])
-    leitor=mk.Leitor(vista,tabela); leitor.calibrar(cs.desenhar(camera,[]))
-    lidos,sem_vaga,nulos,memoria=[],0,0,{}
-    for i,e in enumerate(eventos):
-        if e.tipo!='quadro':
-            lidos.append(e); continue
-        obj,s=cs.leiaute(e,vista,tabela,semente,exposicao_ms,lados); sem_vaga+=s
-        chave=(_assinatura(obj),i%8)
-        if chave not in memoria:
-            memoria[chave]=leitor.ler(cs.desenhar(camera,obj,i),0)
-        q=memoria[chave]
-        if q is None:
-            nulos+=1; continue
-        lidos.append(q.model_copy(update=dict(t_ms=e.t_ms)))
+    lados=lados or dict(embalagem=camera_virtual.PADRAO['lado_embalagem_mm'],pulseira=camera_virtual.PADRAO['lado_pulseira_mm'])
+    lidos,r=camera_virtual.ler(eventos,semente,resolucao,exposicao_ms,lados['pulseira'],lados['embalagem'],familia)
     return dict(base=captura.montar(eventos,c),lido=captura.montar(lidos,c),campanha=c,verdade=verdade,
-                quadros=len(quadros),imagens_lidas=len(memoria),sem_vaga=sem_vaga,nulos=nulos,desconhecidos=leitor.desconhecidos)
+                quadros=r['quadros'],imagens_lidas=r['imagens_lidas'],sem_vaga=r['sem_lugar_no_desenho'],nulos=r['recusados'],desconhecidos=r['desconhecidos'])
 
 def _perfeito(verdade,marcos,atraso):
     return ([Marco(tipo='marco',id=f'm{i}',t_ms=t+atraso) for i,t in enumerate(marcos)]+

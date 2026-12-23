@@ -1,0 +1,265 @@
+{
+ "semente": 11,
+ "visitas": 60,
+ "falhas": [
+  {
+   "falha": "nenhuma",
+   "iguais": {
+    "observacoes": true,
+    "saidas": true,
+    "entradas": true,
+    "referencias": true
+   },
+   "segundos": 78,
+   "carga": 69.0,
+   "camera": {
+    "tipo": "virtual",
+    "familia": "apriltag_36h11",
+    "resolucao": "1080p",
+    "exposicao_ms": 0.0,
+    "lado_pulseira_mm": 40.0,
+    "lado_embalagem_mm": 50.0,
+    "quadros": 9491,
+    "imagens_lidas": 733,
+    "recusados": 0,
+    "sem_lugar_no_desenho": 0,
+    "desconhecidos": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0
+   }
+  },
+  {
+   "falha": "camera",
+   "iguais": {
+    "observacoes": true,
+    "saidas": true,
+    "entradas": true,
+    "referencias": true
+   },
+   "segundos": 46,
+   "carga": 22.0,
+   "camera": {
+    "tipo": "virtual",
+    "familia": "apriltag_36h11",
+    "resolucao": "1080p",
+    "exposicao_ms": 0.0,
+    "lado_pulseira_mm": 40.0,
+    "lado_embalagem_mm": 50.0,
+    "quadros": 7118,
+    "imagens_lidas": 552,
+    "recusados": 0,
+    "sem_lugar_no_desenho": 0,
+    "desconhecidos": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0
+   }
+  },
+  {
+   "falha": "balanca",
+   "iguais": {
+    "observacoes": true,
+    "saidas": true,
+    "entradas": true,
+    "referencias": true
+   },
+   "segundos": 85,
+   "carga": 37.0,
+   "camera": {
+    "tipo": "virtual",
+    "familia": "apriltag_36h11",
+    "resolucao": "1080p",
+    "exposicao_ms": 0.0,
+    "lado_pulseira_mm": 40.0,
+    "lado_embalagem_mm": 50.0,
+    "quadros": 9491,
+    "imagens_lidas": 1141,
+    "recusados": 0,
+    "sem_lugar_no_desenho": 0,
+    "desconhecidos": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0
+   }
+  },
+  {
+   "falha": "troca",
+   "iguais": {
+    "observacoes": true,
+    "saidas": true,
+    "entradas": true,
+    "referencias": true
+   },
+   "segundos": 59,
+   "carga": 53.0,
+   "camera": {
+    "tipo": "virtual",
+    "familia": "apriltag_36h11",
+    "resolucao": "1080p",
+    "exposicao_ms": 0.0,
+    "lado_pulseira_mm": 40.0,
+    "lado_embalagem_mm": 50.0,
+    "quadros": 9491,
+    "imagens_lidas": 737,
+    "recusados": 0,
+    "sem_lugar_no_desenho": 0,
+    "desconhecidos": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0
+   }
+  },
+  {
+   "falha": "saida",
+   "iguais": {
+    "observacoes": true,
+    "saidas": true,
+    "entradas": true,
+    "referencias": true
+   },
+   "segundos": 40,
+   "carga": 15.0,
+   "camera": {
+    "tipo": "virtual",
+    "familia": "apriltag_36h11",
+    "resolucao": "1080p",
+    "exposicao_ms": 0.0,
+    "lado_pulseira_mm": 40.0,
+    "lado_embalagem_mm": 50.0,
+    "quadros": 9491,
+    "imagens_lidas": 733,
+    "recusados": 0,
+    "sem_lugar_no_desenho": 0,
+    "desconhecidos": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0
+   }
+  },
+  {
+   "falha": "deriva",
+   "iguais": {
+    "observacoes": true,
+    "saidas": true,
+    "entradas": true,
+    "referencias": true
+   },
+   "segundos": 34,
+   "carga": 13.0,
+   "camera": {
+    "tipo": "virtual",
+    "familia": "apriltag_36h11",
+    "resolucao": "1080p",
+    "exposicao_ms": 0.0,
+    "lado_pulseira_mm": 40.0,
+    "lado_embalagem_mm": 50.0,
+    "quadros": 9491,
+    "imagens_lidas": 733,
+    "recusados": 0,
+    "sem_lugar_no_desenho": 0,
+    "desconhecidos": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0
+   }
+  },
+  {
+   "falha": "pulseira",
+   "iguais": {
+    "observacoes": true,
+    "saidas": true,
+    "entradas": true,
+    "referencias": true
+   },
+   "segundos": 35,
+   "carga": 18.0,
+   "camera": {
+    "tipo": "virtual",
+    "familia": "apriltag_36h11",
+    "resolucao": "1080p",
+    "exposicao_ms": 0.0,
+    "lado_pulseira_mm": 40.0,
+    "lado_embalagem_mm": 50.0,
+    "quadros": 9491,
+    "imagens_lidas": 749,
+    "recusados": 0,
+    "sem_lugar_no_desenho": 0,
+    "desconhecidos": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0
+   }
+  }
+ ],
+ "tempo": [
+  {
+   "resolucao": "1080p",
+   "segundos": 38,
+   "carga": 15.0,
+   "imagens_lidas": 733,
+   "quadros_diferentes": 0
+  },
+  {
+   "resolucao": "4K",
+   "segundos": 122,
+   "carga": 13.0,
+   "imagens_lidas": 733,
+   "quadros_diferentes": 0
+  }
+ ],
+ "ruim": {
+  "camera": {
+   "tipo": "virtual",
+   "familia": "apriltag_36h11",
+   "resolucao": "1080p",
+   "exposicao_ms": 0.0,
+   "lado_pulseira_mm": 10,
+   "lado_embalagem_mm": 12,
+   "quadros": 9491,
+   "imagens_lidas": 733,
+   "recusados": 0,
+   "sem_lugar_no_desenho": 0,
+   "desconhecidos": 0,
+   "quadros_diferentes": 2549,
+   "embalagens_perdidas": 694,
+   "lugar_trocado": 0,
+   "embalagens_a_mais": 0,
+   "pulseiras_perdidas": 2468,
+   "pulseiras_a_mais": 0
+  },
+  "direta": {
+   "certa": 99,
+   "errada": 0,
+   "abstencao": 44,
+   "nao_detectada": 2
+  },
+  "virtual": {
+   "certa": 53,
+   "errada": 5,
+   "abstencao": 85,
+   "nao_detectada": 2
+  }
+ }
+}

@@ -316,3 +316,32 @@ Requisito: contrato em docs/twin/18-contrato-marcadores.md, aprovado em 22/12/20
 - Ficha de exemplo em `ficha-exemplo/`, com a vista fictícia.
 
 **Limitações.** As imagens e o leitor têm o mesmo autor: o ensaio mede o programa, não uma câmera. Luz, brilho de embalagem, impressão e lente reais não estão nas imagens. O desenho usa uma cópia do marcador por objeto, e o ganho das cópias impressas não foi medido. Com borrão forte em 4K, uma pulseira foi para a zona vizinha. Ler uma câmera de verdade fica para quando ela existir.
+
+## Câmera virtual • 22/12/2026
+Requisito: contrato em docs/twin/19-contrato-camera-virtual.md, aprovado em 22/12/2026 (D78 a D85, ADR-024, RF64 a RF67). Só simulação: nenhum equipamento foi comprado nem ligado.
+
+**Mudanças.** `simulator/bancada/camera_virtual.py` transforma cada quadro do simulador numa imagem sintética. O leitor de marcadores lê a imagem, e a captura recebe o quadro lido. `capturar` ganhou `--camera direta|virtual`, `--resolucao`, `--exposicao`, `--lado-pulseira` e `--lado-embalagem`. Com a câmera direta, padrão, os arquivos não mudam. Com a virtual, `bruto.jsonl` guarda os quadros lidos, e `captura.json` ganha a seção `camera`, com a diferença entre cena e leitura. O relatório de avaliação mostra a câmera. O ensaio do contrato 18 passou a usar o mesmo módulo. A API, a captura, a regra e as telas não mudaram. Novo: `test_camera_virtual.py`. No GitHub, a suíte roda sem o OpenCV e, depois, os testes da bancada com ele.
+
+**Comandos e resultados** (evidence/s7/camera-virtual/).
+- `python evidence/s7/camera-virtual/comparar.py`, com semente 11 e 60 visitas:
+  - **Sete falhas do simulador:** observações, saídas, entradas e referências iguais às da câmera direta. Nenhum quadro diferiu da cena.
+  - **Câmera direta:** arquivos iguais byte a byte aos de antes da mudança (`referencia-direta.sha256`).
+  - **Tempo para 60 visitas:** 38 s em 1080p e 122 s em 4K, com a CPU em 15% e 13% antes.
+  - **Câmera ruim (pulseira de 10 mm e embalagem de 12 mm):**
+
+    | Entrega | Certas | Erradas | Revisão |
+    |---|---|---|---|
+    | Direta | 99 | 0 | 44 |
+    | Câmera virtual ruim | 53 | 5 | 85 |
+
+    As cinco erram só a visita. Na direta, foram para revisão por atribuição incerta, com duas pessoas na zona. A pulseira ilegível escondeu uma delas. É o mesmo mecanismo do contrato 18.
+- **`python -m unittest`:**
+  - Com o OpenCV: 266 testes, 242 aprovados e 24 pulados por exigirem PostgreSQL.
+  - Sem o OpenCV: 228 aprovados e 38 pulados.
+  - PostgreSQL, em contêiner temporário já removido: 151 testes, 148 aprovados e 3 pulados.
+- **Frontend:** 134 testes, tipos sem erro.
+- **Integração:** 10 de 10, com a API na porta 8765.
+
+**Ocorrências na regressão.** Na primeira rodada, a máquina suspendeu no meio. A integração expirou por tempo num teste, e `test_captura.Tela.test_so_a_propria_pagina` falhou com "conexão anulada" nas duas suítes Python. A causa provável é uma corrida que já existia: a página de anotação responde 403 sem ler o corpo do pedido, e o Windows pode derrubar a conexão. Os arquivos da página e do teste não mudaram neste contrato. Sozinho e na segunda rodada, o teste passou. Só os registros da segunda rodada foram guardados. A correção fica para outro trabalho.
+
+**Limitações.** As imagens são tão ideais quanto as do contrato 18: sem luz irregular, brilho, lente real ou mão cobrindo o marcador. A vista é fictícia. Imagens, leitor e simulador têm o mesmo autor: o ensaio mede o programa, não uma câmera.
