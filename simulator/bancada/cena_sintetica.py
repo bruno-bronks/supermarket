@@ -1,7 +1,7 @@
 """Imagens sintéticas para testar o leitor de marcadores sem câmera (contrato 18).
 
 Câmera ideal, de cima, sem distorção de lente. Luz, brilho de embalagem e impressão reais não estão aqui:
-o resultado mede o programa, não a câmera."""
+o resultado mede o programa, não a câmera. Os perfis de CONDICOES (contrato 21) desenham imperfeições escolhidas, não medidas."""
 from functools import lru_cache
 from math import ceil,cos,pi,radians,sin
 import cv2
@@ -16,6 +16,28 @@ RUIDO=3                      # desvio do ruído do sensor
 VELOCIDADE_MM_S=1000         # mão em movimento, para o borrão
 MAO_MM=(150,220)             # altura da mão e da pulseira acima da prateleira
 RESOLUCOES={'1080p':(1920,1080),'4K':(3840,2160)}
+
+# Condições de imagem (contrato 21). Valores fictícios, fixados antes de qualquer rodada (D95).
+# brilho: faixa sorteada a cada minuto; lado: luz mais forte de um lado (±); vinheta: cantos mais escuros;
+# sombra: escurece em volta do que está na mão; cobrir: (chance, menor, maior fração) da pulseira sob a mão, a cada 0,5 s;
+# reflexo: (chance por embalagem, maior fração), fixo por embalagem e lugar; contraste da impressão; desvio do ruído; k1 da lente.
+NEUTRO=dict(brilho=(1.0,1.0),lado=0.0,vinheta=0.0,sombra=0.0,cobrir=(0.0,0.0,0.0),reflexo=(0.0,0.0),contraste=1.0,ruido=RUIDO,k1=0.0)
+CONDICOES={'sala':dict(brilho=(.70,1.15),lado=.20,vinheta=.20,sombra=.25,cobrir=(.20,.10,.40),reflexo=(.30,.30),contraste=.70,ruido=6,k1=-.05),
+           'dificil':dict(brilho=(.45,1.25),lado=.35,vinheta=.35,sombra=.45,cobrir=(.40,.10,.60),reflexo=(.50,.50),contraste=.50,ruido=10,k1=-.12)}
+GRUPOS={'luz':('brilho','lado','vinheta'),'sombra':('sombra',),'mao':('cobrir',),'reflexo':('reflexo',),
+        'impressao':('contraste',),'ruido':('ruido',),'lente':('k1',)}
+PERFIS=('ideal',*CONDICOES,*(f'dificil-{g}' for g in GRUPOS))   # dificil-<grupo>: só essa condição, no nível difícil
+
+def perfil(nome):
+    """Valores de um perfil; None para ideal, que desenha como antes do contrato 21."""
+    if nome=='ideal':
+        return None
+    if nome in CONDICOES:
+        return CONDICOES[nome]
+    base,_,grupo=nome.partition('-')
+    if base!='dificil' or grupo not in GRUPOS:
+        raise ValueError(f'Condições desconhecidas: {nome}')
+    return NEUTRO|{k:CONDICOES['dificil'][k] for k in GRUPOS[grupo]}
 
 def vista_padrao(familia,largura=1920):
     """Montagem fictícia: câmera a 1,2 m, três zonas de 40 cm, âncoras nos cantos da prateleira."""
@@ -68,7 +90,7 @@ def _imagem(familia,numero,celula):
     m=cv2.copyMakeBorder(m,celula,celula,celula,celula,cv2.BORDER_CONSTANT,value=255)
     return (m.astype(np.float32)/255*(BRANCO-PRETO)+PRETO)
 
-def colar(tela,familia,numero,quad,borrao=(0.0,0.0),cobrir=0.0,cobrir_lado=0):
+def colar(tela,familia,numero,quad,borrao=(0.0,0.0),cobrir=0.0,cobrir_lado=0,contraste=1.0):
     """Desenha um marcador com margem nos quatro pontos quad (pixels, sentido horário a partir do canto superior esquerdo)."""
     a,b=np.floor(quad.min(0)).astype(int)-2,np.ceil(quad.max(0)).astype(int)+2
     comprimento,angulo=borrao
@@ -85,6 +107,8 @@ def colar(tela,familia,numero,quad,borrao=(0.0,0.0),cobrir=0.0,cobrir_lado=0):
     w,h=x1-x0,y1-y0
     marca=cv2.warpPerspective(src,m,(w,h),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=0)
     alfa=cv2.warpPerspective(np.ones_like(src),m,(w,h),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=0)
+    if contraste!=1:   # marca já vem multiplicada por alfa
+        marca=marca*contraste+(PRETO+BRANCO)/2*(1-contraste)*alfa
     roi=tela[y0:y1,x0:x1]
     roi[:]=roi*(1-alfa)+marca*alfa
     if cobrir>0:
@@ -112,20 +136,79 @@ def _ruidos(largura,altura):
     r=np.random.default_rng(7)
     return [r.normal(0,RUIDO,(altura,largura)).astype(np.float32) for _ in range(8)]
 
-def revelar(tela,i):
-    return np.clip(tela+_ruidos(tela.shape[1],tela.shape[0])[i%8],0,255).astype(np.uint8)
+def revelar(tela,i,ruido=RUIDO):
+    r=_ruidos(tela.shape[1],tela.shape[0])[i%8]
+    return np.clip(tela+(r if ruido==RUIDO else r*(ruido/RUIDO)),0,255).astype(np.uint8)
 
-def desenhar(camera,objetos,i=0):
-    """Imagem em tons de cinza com as âncoras e os objetos: dict(numero, x, y, z, lado, guinada, inclinacao, eixo, borrao_ms, cobrir)."""
+@lru_cache(maxsize=8)
+def campo_de_luz(largura,altura,lado,vinheta):
+    """Luz mais forte de um lado e mais fraca nos cantos, multiplicando a imagem."""
+    x=np.linspace(-1,1,largura,dtype=np.float32)[None,:]; y=np.linspace(-1,1,altura,dtype=np.float32)[:,None]*altura/largura
+    r2=(x*x+y*y)/(1+(altura/largura)**2)
+    return (1+lado*x)*(1-vinheta*r2)
+
+@lru_cache(maxsize=8)
+def _mapa_lente(largura,altura,k1):
+    x,y=np.meshgrid(np.arange(largura,dtype=np.float32),np.arange(altura,dtype=np.float32))
+    cx,cy,n=(largura-1)/2,(altura-1)/2,largura/2
+    xn,yn=(x-cx)/n,(y-cy)/n; f=1/(1+k1*(xn*xn+yn*yn))
+    return (cx+xn*f*n).astype(np.float32),(cy+yn*f*n).astype(np.float32)
+
+def distorcer(tela,k1):
+    """Distorção radial: com k1 negativo, em barril, os cantos se aproximam do centro."""
+    mx,my=_mapa_lente(tela.shape[1],tela.shape[0],k1)
+    return cv2.remap(tela,mx,my,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
+
+def _mancha(tela,centro,raio,suave):
+    """Disco de bordas suaves só no recorte em volta dele: (recorte da tela, máscara de 0 a 1)."""
+    folga=raio+3*suave+2
+    x0,y0=max(int(centro[0]-folga),0),max(int(centro[1]-folga),0)
+    x1,y1=min(int(centro[0]+folga)+1,tela.shape[1]),min(int(centro[1]+folga)+1,tela.shape[0])
+    if x0>=x1 or y0>=y1:
+        return None,None
+    m=np.zeros((y1-y0,x1-x0),np.float32)
+    cv2.circle(m,(round((centro[0]-x0)*16),round((centro[1]-y0)*16)),max(1,round(raio*16)),1.0,-1,cv2.LINE_AA,shift=4)
+    return tela[y0:y1,x0:x1],cv2.GaussianBlur(m,(0,0),suave,borderType=cv2.BORDER_CONSTANT)
+
+def desenhar(camera,objetos,i=0,condicoes=None,brilho=1.0):
+    """Imagem em tons de cinza com as âncoras e os objetos: dict(numero, x, y, z, lado, guinada, inclinacao, eixo, borrao_ms, cobrir, reflexo).
+    condicoes: valores de perfil(); None desenha como antes do contrato 21. brilho: o do minuto, sorteado por quem chama."""
     v=camera.vista; tela=fundo(camera.largura,camera.altura).copy()
     total=lambda lado:lado_total(v.familia,lado)
+    contraste=condicoes['contraste'] if condicoes else 1.0
     for a in v.ancoras:
-        colar(tela,v.familia,a.numero,camera.projetar(cantos_3d(a.centro.x,a.centro.y,0,total(v.lado_ancora_mm))))
+        colar(tela,v.familia,a.numero,camera.projetar(cantos_3d(a.centro.x,a.centro.y,0,total(v.lado_ancora_mm))),contraste=contraste)
+    quads=[]
     for o in objetos:
         q=camera.projetar(cantos_3d(o['x'],o['y'],o['z'],total(o['lado']),o.get('guinada',0),o.get('inclinacao',0),o.get('eixo',0)))
         px=VELOCIDADE_MM_S*o.get('borrao_ms',0)/1000/camera.mm_por_px(o['z'])
-        colar(tela,v.familia,o['numero'],q,(px,o.get('angulo',0)),o.get('cobrir',0),o.get('cobrir_lado',0))
-    return revelar(tela,i)
+        colar(tela,v.familia,o['numero'],q,(px,o.get('angulo',0)),o.get('cobrir',0),o.get('cobrir_lado',0),contraste)
+        quads.append(q)
+    if condicoes is None:
+        return revelar(tela,i)
+    c=condicoes
+    if c['sombra']:   # a mão faz sombra em volta do que segura
+        for o,q in zip(objetos,quads):
+            if o['z']>0:
+                lado_px=float(np.linalg.norm(q[1]-q[0]))
+                roi,m=_mancha(tela,q.mean(0),1.3*lado_px,.4*lado_px)
+                if roi is not None:
+                    roi*=1-c['sombra']*m
+    if c['lado'] or c['vinheta']:
+        tela*=campo_de_luz(camera.largura,camera.altura,c['lado'],c['vinheta'])
+    if brilho!=1:
+        tela*=brilho
+    for o,q in zip(objetos,quads):   # reflexo: saturado, por cima da luz
+        if o.get('reflexo'):
+            fracao,u,w=o['reflexo']
+            centro=(q[0]*(1-u)+q[1]*u)*(1-w)+(q[3]*(1-u)+q[2]*u)*w
+            d1,d2=q[2]-q[0],q[3]-q[1]; area=.5*abs(d1[0]*d2[1]-d1[1]*d2[0])
+            roi,m=_mancha(tela,centro,(fracao*area/pi)**.5,1.0)
+            if roi is not None:
+                roi[:]=roi*(1-m)+255*m
+    if c['k1']:
+        tela=distorcer(tela,c['k1'])
+    return revelar(tela,i,c['ruido'])
 
 def _vagas(r,nx,ny):
     return [(r.x0+(r.x1-r.x0)*(i+.5)/nx,r.y0+(r.y1-r.y0)*(j+.5)/ny) for j in range(ny) for i in range(nx)]
@@ -139,6 +222,26 @@ def vagas(vista):
                          mao=_vagas(Retangulo(x0=c-195,x1=c+195,y0=20,y1=320),3,3))
     return saida
 
+def condicionar(objetos,condicoes,semente,t_ms):
+    """Mão cobrindo a pulseira, a cada 0,5 s, e reflexo na embalagem, fixo por embalagem e lugar. Frações em passos de 5%."""
+    chance,menor,maior=condicoes['cobrir']; chance_reflexo,reflexo=condicoes['reflexo']; saida=[]
+    for o in objetos:
+        o=dict(o)
+        if o['tipo']=='pulseira' and chance:
+            r=gerador(semente,f"cobrir:{o['codigo']}:{t_ms//500}")
+            if r.random()<chance:
+                o|=dict(cobrir=round(r.uniform(menor,maior)*20)/20,cobrir_lado=r.randrange(4))
+        if o['tipo']=='embalagem' and chance_reflexo:
+            r=gerador(semente,f"reflexo:{o['codigo']}:{o['lugar']}")
+            if r.random()<chance_reflexo:
+                o['reflexo']=(round(r.uniform(.05,reflexo)*20)/20,round(r.uniform(.2,.8),2),round(r.uniform(.2,.8),2))
+        saida.append(o)
+    return saida
+
+def sortear_brilho(condicoes,semente,t_ms):
+    """Brilho do minuto, em passos de 1%."""
+    return round(gerador(semente,f'luz:{t_ms//60000}').uniform(*condicoes['brilho']),2) if condicoes else 1.0
+
 def objeto(semente,codigo,numero,lugar,x,y,lado,exposicao_ms=0.0):
     """Altura, giro e inclinação fixos por código, para a cena não mudar a cada quadro."""
     r=gerador(semente,f'marcador:{codigo}:{lugar}')
@@ -148,7 +251,8 @@ def objeto(semente,codigo,numero,lugar,x,y,lado,exposicao_ms=0.0):
                 eixo=r.uniform(0,2*pi),borrao_ms=exposicao_ms,angulo=r.uniform(0,2*pi))
 
 def leiaute(quadro,vista,tabela,semente=0,exposicao_ms=0.0,lados=None):
-    """Objetos de um quadro do simulador. Devolve (objetos, sem_vaga): o que não coube não é desenhado."""
+    """Objetos de um quadro do simulador. Devolve (objetos, sem_vaga): o que não coube não é desenhado.
+    Cada objeto leva tipo, código e lugar, para as condições do contrato 21; o desenho os ignora."""
     lados=lados or dict(embalagem=vista.lado_embalagem_mm,pulseira=vista.lado_pulseira_mm)
     livres={z:{k:list(range(len(v))) for k,v in d.items()} for z,d in vagas(vista).items()}
     todas=vagas(vista); objetos=[]; sem_vaga=0
@@ -163,5 +267,5 @@ def leiaute(quadro,vista,tabela,semente=0,exposicao_ms=0.0,lados=None):
         vaga=min(disponiveis,key=lambda i:(i-preferida)%len(todas[zona][lugar]))
         disponiveis.remove(vaga)
         x,y=todas[zona][lugar][vaga]
-        objetos.append(objeto(semente,codigo,numero,lugar,x,y,lados[tipo],exposicao_ms if lugar=='mao' else 0.0))
+        objetos.append(objeto(semente,codigo,numero,lugar,x,y,lados[tipo],exposicao_ms if lugar=='mao' else 0.0)|dict(tipo=tipo,codigo=codigo,lugar=lugar))
     return objetos,sem_vaga

@@ -6,6 +6,9 @@ import httpx
 from . import anotar,campanha,conciliacao,conferencia,ensaios,equipamentos,etapas,fusao,relatorio
 from .sensores import CENARIOS
 
+# Perfis da câmera virtual (contrato 21), sem importar o OpenCV; test_condicoes confere com cena_sintetica.PERFIS.
+PERFIS=('ideal','sala','dificil',*(f'dificil-{g}' for g in ('luz','sombra','mao','reflexo','impressao','ruido','lente')))
+
 def pasta(nome):
     """Um nome simples fica em simulator/saida/; um caminho é usado como está."""
     p=Path(nome)
@@ -13,10 +16,10 @@ def pasta(nome):
 
 def opcoes_camera(a):
     """None para a câmera direta; senão, as opções da câmera virtual. Recusa opção de câmera virtual sem ela."""
-    dadas={k:v for k,v in dict(resolucao=a.resolucao,exposicao_ms=a.exposicao,lado_pulseira_mm=a.lado_pulseira,lado_embalagem_mm=a.lado_embalagem).items() if v is not None}
+    dadas={k:v for k,v in dict(resolucao=a.resolucao,exposicao_ms=a.exposicao,lado_pulseira_mm=a.lado_pulseira,lado_embalagem_mm=a.lado_embalagem,condicoes=a.condicoes).items() if v is not None}
     if a.camera=='direta':
         if dadas:
-            sys.exit('--resolucao, --exposicao, --lado-pulseira e --lado-embalagem valem só com --camera virtual')
+            sys.exit('--resolucao, --exposicao, --lado-pulseira, --lado-embalagem e --condicoes valem só com --camera virtual')
         return None
     if a.equipamento!='simulado':
         sys.exit('A câmera virtual só existe com --equipamento simulado')
@@ -40,6 +43,15 @@ def marcadores_cli(a):
     except ImportError:
         sys.exit('Falta a dependência da bancada: python -m pip install -r requirements-bancada.txt')
     a.pasta.mkdir(parents=True,exist_ok=True)
+    if a.acao=='ensaio' and a.condicoes:   # contrato 21: só a leitura com as condições pedidas
+        perfis=a.condicoes.split(',')
+        if errados:=[x for x in perfis if x not in PERFIS]:
+            sys.exit(f"Condições desconhecidas: {', '.join(errados)}. Use: {', '.join(PERFIS)}")
+        s=marcadores_ensaio.condicoes(a.familia or marcadores.FAMILIA,perfis,a.semente,lambda t:print(t,flush=True))
+        etapas.gravar_json(a.pasta/'condicoes.json',s)
+        (a.pasta/'condicoes.md').write_text(marcadores_ensaio.relatorio_condicoes(s),encoding='utf8',newline='\n')
+        print(f"Relatório em {a.pasta/'condicoes.md'}")
+        return
     if a.acao=='ensaio':
         s=marcadores_ensaio.ensaio(a.semente,lambda t:print(t,flush=True))
         etapas.gravar_json(a.pasta/'marcadores.json',s)
@@ -105,6 +117,7 @@ def main(argv=None):
     k.add_argument('--exposicao',type=float,help='câmera virtual, em ms; padrão 0, sem borrão')
     k.add_argument('--lado-pulseira',type=float,help='câmera virtual, marcador da pulseira em mm; padrão 40')
     k.add_argument('--lado-embalagem',type=float,help='câmera virtual, marcador da embalagem em mm; padrão 50')
+    k.add_argument('--condicoes',choices=PERFIS,help='câmera virtual: luz, sombra, mão, reflexo, impressão, ruído e lente (contrato 21); padrão ideal')
     k=sub.add_parser('anotar',help='abre a tela de um anotador, só nesta máquina')
     k.add_argument('pasta',type=pasta)
     k.add_argument('--anotador',type=int,choices=(1,2),required=True)
@@ -127,6 +140,7 @@ def main(argv=None):
     m.add_argument('--embalagens',type=int,default=0,help='sem campanha: quantas embalagens numerar')
     m.add_argument('--pulseiras',type=int,default=40)
     m.add_argument('--semente',type=int,default=1)
+    m.add_argument('--condicoes',help='ensaio: perfis separados por vírgula (contrato 21); mede só a leitura com essas condições')
     c=sub.add_parser('conferir',help='compara uma execução encerrada com a verdade do motor; só lê')
     c.add_argument('run_id')
     c.add_argument('--porta',type=int,default=8000,help='porta da API em 127.0.0.1')
@@ -163,7 +177,8 @@ def main(argv=None):
             if 'camera' in d:
                 k=d['camera']
                 print(f"Câmera: {k['resolucao']}, {k['exposicao_ms']:g} ms, pulseira de {k['lado_pulseira_mm']:g} mm, embalagem de {k['lado_embalagem_mm']:g} mm; "
-                      f"{k['quadros_diferentes']} de {k['quadros']} quadros diferentes da cena")
+                      f"{k['quadros_diferentes']} de {k['quadros']} quadros diferentes da cena"
+                      +(f"; condições {k['condicoes']}, {k['codigos_errados']} códigos errados" if 'condicoes' in k else ''))
             for k,n in d['avisos'].items():
                 print(f'Aviso: {k}: {n}')
         elif a.comando=='anotar':

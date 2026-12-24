@@ -61,6 +61,9 @@ A câmera não reconhece pessoas nem produtos: ela só lê **marcadores impresso
 | Densidade | Marcador com pelo menos 24 pixels de lado na imagem; 40 ou mais dá folga | Ensaio sintético (contrato 18): AprilTag 36h11 lido em 99% a partir de 20 px nítido e de 24 px com borrão de 4 px. Era hipótese de 40 px; conferir no dia de calibração com os marcadores reais |
 | Borrão | Exposição de até 2 ms, com luz forte e constante | Ensaio sintético: até 2 ms, todas as pulseiras lidas nas duas câmeras. Com 4 ms em 4K (borrão de 12 px), a de 30 mm caiu para 60% e uma de 50 mm foi para a zona vizinha |
 | Atraso | Até 500 ms entre o gesto e o quadro chegar, junto com a balança | Limite do contrato para o par balança e câmera |
+| Marcadores foscos | Etiquetas e embalagens sem brilho onde fica o marcador, e luz que não reflita direto na lente | Contrato 21: com reflexo do nível `dificil`, a leitura das embalagens caiu para 58% e as retiradas automáticas de 524 para 194, em 794 |
+| Lente | Distorção baixa nos cantos, ou corrigida por calibração | Contrato 21: com a lente do nível `dificil`, sem correção, 30% das embalagens deixaram de ser lidas e 9.368 leituras foram para o lugar vizinho |
+| Pulseira à vista | Pulseira que a mão não cubra ao pegar, como no pulso e não na palma | Contrato 21: com a mão cobrindo, a leitura das pulseiras caiu para 66% |
 
 **Conta da densidade.** Pixels por milímetro = largura da imagem em pixels ÷ largura coberta. Supondo 1,5 m para as três zonas com margem:
 
@@ -69,7 +72,9 @@ A câmera não reconhece pessoas nem produtos: ela só lê **marcadores impresso
 | 1080p (1920 px) | 1,3 | 38 px | 64 px |
 | 4K (3840 px) | 2,6 | 77 px | 128 px |
 
-Pelo ensaio sintético, 1080p basta: a pulseira de 30 mm, na altura da mão, fica com 45 px, e foi lida em todos os casos até 4 ms de exposição. Com 4K, o mesmo gesto dá o dobro de pixels de borrão, então a exposição precisa ficar em até 2 ms. O leitor fez 26 a 60 quadros por segundo em 1080p e 8 a 16 em 4K nesta máquina, com a CPU de 40% a 83% ocupada antes da medida; com ela em 100%, por testes de outro projeto, caiu para 4 em 1080p.
+Com a imagem ideal do ensaio sintético, 1080p basta: a pulseira de 30 mm, na altura da mão, fica com 45 px, e foi lida em todos os casos até 4 ms de exposição. Com 4K, o mesmo gesto dá o dobro de pixels de borrão, então a exposição precisa ficar em até 2 ms. O leitor fez 26 a 60 quadros por segundo em 1080p e 8 a 16 em 4K nesta máquina, com a CPU de 40% a 83% ocupada antes da medida; com ela em 100%, por testes de outro projeto, caiu para 4 em 1080p.
+
+**Com imagem pior, a leitura cai, mas sem erro de código (contrato 21).** O ensaio repetido com condições fictícias de uma sala comum (luz desigual, sombra, mão, reflexo, impressão fraca, ruído e lente) leu, em 1080p sem borrão, 82% das pulseiras e 65% das embalagens, contra 100% na imagem ideal. Na bancada simulada, as retiradas automáticas caíram de 524 para 345, em 794, e o resto foi para revisão: nenhuma retirada errada e nenhum código lido que não estava na imagem. Os maiores efeitos vieram do reflexo, da lente e da mão; luz desigual, sombra e impressão fraca, sozinhas, não mudaram nada. Com todas as condições no nível `dificil`, houve 2 retiradas erradas em 794 com a regra 1.2.0 e 1 com a 1.3.0. As condições são escolhas, não medidas da sala: o dia de calibração decide quanto disso acontece.
 
 **Pulseira ilegível é pessoa invisível.** Com marcadores de 10 mm, a câmera deixou de ver quem estava ao lado, e uma retirada foi para a visita errada, como no caso das duas pessoas (contrato 17). O tamanho da pulseira não é economia: com 20 mm ou mais, nenhum erro.
 
@@ -103,6 +108,7 @@ Opções: leitores 2D de mesa vendidos para PDV. Cerca de R$ 140 a R$ 200 nos ma
 3. Atraso entre balança e câmera, com um gesto marcado: até 500 ms.
 4. Tamanho dos marcadores na imagem, na pior posição da prateleira, e quantos são lidos com a mão em movimento.
 5. Se a exposição e o foco continuam fixos depois de horas ligados.
+6. Quantos marcadores são lidos com a luz da sala, nas embalagens com brilho e nos cantos da imagem, comparados ao centro (contrato 21).
 
 ## O que ainda falta além da compra
 - Programas que leem cada equipamento e entregam os sinais no formato da captura (`peso`, `quadro` e `leitor`).

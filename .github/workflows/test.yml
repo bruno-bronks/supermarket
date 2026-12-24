@@ -19,7 +19,7 @@ jobs:
       - run: python demo.py
       # Leitor de marcadores (contrato 18): a suíte acima roda sem a dependência; aqui, com ela.
       - run: python -m pip install -r requirements-bancada.txt
-      - run: python -m unittest -v test_marcadores test_camera_virtual test_freio_camera test_bancada test_captura
+      - run: python -m unittest -v test_marcadores test_camera_virtual test_freio_camera test_condicoes test_bancada test_captura
   # Os mesmos testes da API no PostgreSQL, mais isolamento, travas, queda e cópia.
   postgresql:
     runs-on: ubuntu-24.04

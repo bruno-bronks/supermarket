@@ -1,0 +1,8239 @@
+{
+ "contrato": 21,
+ "sementes": [
+  1501,
+  1502,
+  1503,
+  1504,
+  1505
+ ],
+ "visitas": 60,
+ "semente_leitor": 1501,
+ "processos": 4,
+ "nucleos": 8,
+ "opencv": "5.1.0",
+ "inicio": "2026-12-23 16:14",
+ "resultados": [
+  {
+   "tipo": "leitor",
+   "semente": 1501,
+   "perfil": "ideal",
+   "linhas": [
+    {
+     "tipo": "pulseira",
+     "lado_mm": 10,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 101,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 10,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 50,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 10,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 0,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 15,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 15,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 267,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 15,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 47,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 20,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 20,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 20,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 211,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 30,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 30,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 30,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 40,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 40,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 40,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 50,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 50,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 50,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 10,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 43,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 10,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 23,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 10,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 0,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 15,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 15,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 236,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 15,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 138,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 20,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 20,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 20,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 210,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 30,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 30,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 30,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 239,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 40,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 40,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 40,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 50,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 50,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 50,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    }
+   ],
+   "segundos": 157
+  },
+  {
+   "tipo": "leitor",
+   "semente": 1501,
+   "perfil": "sala",
+   "linhas": [
+    {
+     "tipo": "pulseira",
+     "lado_mm": 10,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 25,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 10,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 7,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 10,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 0,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 15,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 219,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 15,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 188,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 15,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 15,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 20,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 223,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 20,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 220,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 20,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 137,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 30,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 226,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 30,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 223,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 30,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 218,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 40,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 220,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 40,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 222,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 40,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 220,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 50,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 220,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 50,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 223,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 50,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 220,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 10,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 11,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 10,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 2,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 10,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 0,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 15,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 141,
+     "errados": 0,
+     "zona_ou_lugar": 13,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 15,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 126,
+     "errados": 0,
+     "zona_ou_lugar": 13,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 15,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 68,
+     "errados": 0,
+     "zona_ou_lugar": 13,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 20,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 154,
+     "errados": 0,
+     "zona_ou_lugar": 5,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 20,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 154,
+     "errados": 0,
+     "zona_ou_lugar": 5,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 20,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 119,
+     "errados": 0,
+     "zona_ou_lugar": 5,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 30,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 158,
+     "errados": 0,
+     "zona_ou_lugar": 2,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 30,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 158,
+     "errados": 0,
+     "zona_ou_lugar": 2,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 30,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 157,
+     "errados": 0,
+     "zona_ou_lugar": 2,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 40,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 160,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 40,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 160,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 40,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 160,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 50,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 160,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 50,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 160,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 50,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 160,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    }
+   ],
+   "segundos": 571
+  },
+  {
+   "tipo": "leitor",
+   "semente": 1501,
+   "perfil": "dificil",
+   "linhas": [
+    {
+     "tipo": "pulseira",
+     "lado_mm": 10,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 2,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 10,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 0,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 10,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 0,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 15,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 57,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 15,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 24,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 15,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 0,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 20,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 90,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 20,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 56,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 20,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 19,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 30,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 116,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 30,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 102,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 30,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 67,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 40,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 114,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 40,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 106,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 40,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 89,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 50,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 89,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 50,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 84,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 50,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 70,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 10,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 0,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 10,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 0,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 10,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 0,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 15,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 39,
+     "errados": 0,
+     "zona_ou_lugar": 27,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 15,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 22,
+     "errados": 0,
+     "zona_ou_lugar": 27,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 15,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 15,
+     "errados": 0,
+     "zona_ou_lugar": 27,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 20,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 49,
+     "errados": 0,
+     "zona_ou_lugar": 38,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 20,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 40,
+     "errados": 0,
+     "zona_ou_lugar": 38,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 20,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 26,
+     "errados": 0,
+     "zona_ou_lugar": 38,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 30,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 72,
+     "errados": 0,
+     "zona_ou_lugar": 32,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 30,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 68,
+     "errados": 0,
+     "zona_ou_lugar": 32,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 30,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 56,
+     "errados": 0,
+     "zona_ou_lugar": 32,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 40,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 66,
+     "errados": 0,
+     "zona_ou_lugar": 40,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 40,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 63,
+     "errados": 0,
+     "zona_ou_lugar": 40,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 40,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 59,
+     "errados": 0,
+     "zona_ou_lugar": 40,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 50,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 69,
+     "errados": 0,
+     "zona_ou_lugar": 33,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 50,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 69,
+     "errados": 0,
+     "zona_ou_lugar": 33,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 50,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 61,
+     "errados": 0,
+     "zona_ou_lugar": 33,
+     "recusadas": 0
+    }
+   ],
+   "segundos": 644
+  },
+  {
+   "tipo": "leitor",
+   "semente": 1501,
+   "perfil": "dificil-luz",
+   "linhas": [
+    {
+     "tipo": "pulseira",
+     "lado_mm": 10,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 99,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 10,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 43,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 10,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 0,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 15,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 15,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 265,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 15,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 41,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 20,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 20,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 20,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 204,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 30,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 30,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 30,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 40,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 40,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 40,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 50,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 50,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 50,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 10,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 43,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 10,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 19,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 10,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 0,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 15,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 15,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 235,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 15,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 136,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 20,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 20,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 20,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 205,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 30,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 30,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 30,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 238,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 40,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 40,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 40,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 50,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 50,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 50,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    }
+   ],
+   "segundos": 172
+  },
+  {
+   "tipo": "leitor",
+   "semente": 1501,
+   "perfil": "dificil-sombra",
+   "linhas": [
+    {
+     "tipo": "pulseira",
+     "lado_mm": 10,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 99,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 10,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 51,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 10,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 1,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 15,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 15,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 264,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 15,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 43,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 20,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 20,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 20,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 205,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 30,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 30,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 30,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 40,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 40,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 40,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 50,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 50,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 50,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 10,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 43,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 10,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 25,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 10,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 0,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 15,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 15,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 234,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 15,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 138,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 20,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 20,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 20,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 211,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 30,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 30,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 30,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 239,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 40,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 40,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 40,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 50,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 50,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 50,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    }
+   ],
+   "segundos": 407
+  },
+  {
+   "tipo": "leitor",
+   "semente": 1501,
+   "perfil": "dificil-mao",
+   "linhas": [
+    {
+     "tipo": "pulseira",
+     "lado_mm": 10,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 69,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 10,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 30,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 10,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 0,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 15,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 170,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 15,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 163,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 15,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 28,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 20,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 176,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 20,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 172,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 20,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 128,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 30,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 178,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 30,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 169,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 30,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 163,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 40,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 178,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 40,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 166,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 40,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 166,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 50,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 170,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 50,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 163,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 50,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 163,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 10,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 43,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 10,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 23,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 10,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 0,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 15,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 15,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 236,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 15,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 138,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 20,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 20,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 20,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 210,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 30,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 30,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 30,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 239,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 40,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 40,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 40,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 50,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 50,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 50,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    }
+   ],
+   "segundos": 124
+  },
+  {
+   "tipo": "leitor",
+   "semente": 1501,
+   "perfil": "dificil-reflexo",
+   "linhas": [
+    {
+     "tipo": "pulseira",
+     "lado_mm": 10,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 101,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 10,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 50,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 10,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 0,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 15,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 15,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 267,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 15,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 47,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 20,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 20,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 20,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 211,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 30,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 30,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 30,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 40,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 40,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 40,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 50,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 50,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 50,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 10,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 31,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 10,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 14,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 10,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 0,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 15,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 140,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 15,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 139,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 15,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 69,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 20,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 140,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 20,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 140,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 20,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 118,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 30,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 140,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 30,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 140,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 30,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 140,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 40,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 140,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 40,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 140,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 40,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 140,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 50,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 140,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 50,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 140,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 50,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 140,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    }
+   ],
+   "segundos": 109
+  },
+  {
+   "tipo": "leitor",
+   "semente": 1501,
+   "perfil": "dificil-impressao",
+   "linhas": [
+    {
+     "tipo": "pulseira",
+     "lado_mm": 10,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 98,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 10,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 52,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 10,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 1,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 15,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 15,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 262,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 15,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 43,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 20,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 20,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 20,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 203,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 30,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 30,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 30,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 40,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 40,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 40,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 50,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 50,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 50,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 10,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 43,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 10,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 24,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 10,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 0,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 15,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 15,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 234,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 15,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 137,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 20,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 20,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 20,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 210,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 30,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 30,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 30,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 239,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 40,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 40,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 40,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 50,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 50,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 50,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 240,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    }
+   ],
+   "segundos": 127
+  },
+  {
+   "tipo": "leitor",
+   "semente": 1501,
+   "perfil": "dificil-ruido",
+   "linhas": [
+    {
+     "tipo": "pulseira",
+     "lado_mm": 10,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 106,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 10,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 47,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 10,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 0,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 15,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 15,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 257,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 15,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 49,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 20,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 20,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 20,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 205,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 30,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 30,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 30,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 40,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 40,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 40,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 50,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 50,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 50,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 10,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 44,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 10,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 18,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 10,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 0,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 15,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 237,
+     "errados": 0,
+     "zona_ou_lugar": 3,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 15,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 230,
+     "errados": 0,
+     "zona_ou_lugar": 3,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 15,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 138,
+     "errados": 0,
+     "zona_ou_lugar": 3,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 20,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 238,
+     "errados": 0,
+     "zona_ou_lugar": 2,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 20,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 238,
+     "errados": 0,
+     "zona_ou_lugar": 2,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 20,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 200,
+     "errados": 0,
+     "zona_ou_lugar": 2,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 30,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 234,
+     "errados": 0,
+     "zona_ou_lugar": 6,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 30,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 234,
+     "errados": 0,
+     "zona_ou_lugar": 6,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 30,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 233,
+     "errados": 0,
+     "zona_ou_lugar": 6,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 40,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 236,
+     "errados": 0,
+     "zona_ou_lugar": 4,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 40,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 236,
+     "errados": 0,
+     "zona_ou_lugar": 4,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 40,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 236,
+     "errados": 0,
+     "zona_ou_lugar": 4,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 50,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 238,
+     "errados": 0,
+     "zona_ou_lugar": 2,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 50,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 238,
+     "errados": 0,
+     "zona_ou_lugar": 2,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 50,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 238,
+     "errados": 0,
+     "zona_ou_lugar": 2,
+     "recusadas": 0
+    }
+   ],
+   "segundos": 635
+  },
+  {
+   "tipo": "leitor",
+   "semente": 1501,
+   "perfil": "dificil-lente",
+   "linhas": [
+    {
+     "tipo": "pulseira",
+     "lado_mm": 10,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 17,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 10,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 4,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 10,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 0,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 15,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 15,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 261,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 15,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 41,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 20,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 20,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 20,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 215,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 30,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 30,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 30,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 40,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 40,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 40,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 50,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 50,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "pulseira",
+     "lado_mm": 50,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 270,
+     "certos": 270,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 10,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 8,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 10,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 1,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 10,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 0,
+     "errados": 0,
+     "zona_ou_lugar": 0,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 15,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 170,
+     "errados": 0,
+     "zona_ou_lugar": 68,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 15,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 165,
+     "errados": 0,
+     "zona_ou_lugar": 68,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 15,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 66,
+     "errados": 0,
+     "zona_ou_lugar": 68,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 20,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 167,
+     "errados": 0,
+     "zona_ou_lugar": 73,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 20,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 166,
+     "errados": 0,
+     "zona_ou_lugar": 73,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 20,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 143,
+     "errados": 0,
+     "zona_ou_lugar": 73,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 30,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 174,
+     "errados": 0,
+     "zona_ou_lugar": 66,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 30,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 174,
+     "errados": 0,
+     "zona_ou_lugar": 66,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 30,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 173,
+     "errados": 0,
+     "zona_ou_lugar": 66,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 40,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 168,
+     "errados": 0,
+     "zona_ou_lugar": 72,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 40,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 168,
+     "errados": 0,
+     "zona_ou_lugar": 72,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 40,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 168,
+     "errados": 0,
+     "zona_ou_lugar": 72,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 50,
+     "exposicao_ms": 0,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 171,
+     "errados": 0,
+     "zona_ou_lugar": 69,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 50,
+     "exposicao_ms": 2,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 171,
+     "errados": 0,
+     "zona_ou_lugar": 69,
+     "recusadas": 0
+    },
+    {
+     "tipo": "embalagem",
+     "lado_mm": 50,
+     "exposicao_ms": 4,
+     "imagens": 10,
+     "colocados": 240,
+     "certos": 171,
+     "errados": 0,
+     "zona_ou_lugar": 69,
+     "recusadas": 0
+    }
+   ],
+   "segundos": 327
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1501,
+   "falha": "nenhuma",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 9630,
+    "imagens_lidas": 850,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 105,
+    "errada": 0,
+    "abstencao": 64,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 105,
+    "errada": 0,
+    "abstencao": 64,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 169,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 105
+   },
+   "segundos": 570
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1501,
+   "falha": "nenhuma",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 9630,
+    "imagens_lidas": 1450,
+    "recusados": 0,
+    "quadros_diferentes": 2677,
+    "embalagens_perdidas": 2439,
+    "lugar_trocado": 16,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 1073,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 64,
+    "errada": 0,
+    "abstencao": 105,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 64,
+    "errada": 0,
+    "abstencao": 105,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 169,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 64
+   },
+   "segundos": 1994
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1501,
+   "falha": "nenhuma",
+   "perfil": "dificil",
+   "camera": {
+    "quadros": 9630,
+    "imagens_lidas": 1831,
+    "recusados": 0,
+    "quadros_diferentes": 4254,
+    "embalagens_perdidas": 4645,
+    "lugar_trocado": 1101,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 3355,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 14,
+    "errada": 0,
+    "abstencao": 155,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 2,
+    "errada": 0,
+    "abstencao": 167,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 169,
+     "sem_pulseira": 34,
+     "revisadas": 12
+    },
+    "hipoteses_na_1_2_0": 14
+   },
+   "segundos": 3068
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1501,
+   "falha": "nenhuma",
+   "perfil": "dificil-luz",
+   "camera": {
+    "quadros": 9630,
+    "imagens_lidas": 971,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 105,
+    "errada": 0,
+    "abstencao": 64,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 105,
+    "errada": 0,
+    "abstencao": 64,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 169,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 105
+   },
+   "segundos": 439
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1501,
+   "falha": "nenhuma",
+   "perfil": "dificil-sombra",
+   "camera": {
+    "quadros": 9630,
+    "imagens_lidas": 850,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 105,
+    "errada": 0,
+    "abstencao": 64,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 105,
+    "errada": 0,
+    "abstencao": 64,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 169,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 105
+   },
+   "segundos": 596
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1501,
+   "falha": "nenhuma",
+   "perfil": "dificil-mao",
+   "camera": {
+    "quadros": 9630,
+    "imagens_lidas": 1714,
+    "recusados": 0,
+    "quadros_diferentes": 1830,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 2025,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 104,
+    "errada": 0,
+    "abstencao": 65,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 104,
+    "errada": 0,
+    "abstencao": 65,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 169,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 104
+   },
+   "segundos": 572
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1501,
+   "falha": "nenhuma",
+   "perfil": "dificil-reflexo",
+   "camera": {
+    "quadros": 9630,
+    "imagens_lidas": 850,
+    "recusados": 0,
+    "quadros_diferentes": 3085,
+    "embalagens_perdidas": 4062,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 34,
+    "errada": 0,
+    "abstencao": 135,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 34,
+    "errada": 0,
+    "abstencao": 135,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 169,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 34
+   },
+   "segundos": 311
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1501,
+   "falha": "nenhuma",
+   "perfil": "dificil-impressao",
+   "camera": {
+    "quadros": 9630,
+    "imagens_lidas": 850,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 105,
+    "errada": 0,
+    "abstencao": 64,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 105,
+    "errada": 0,
+    "abstencao": 64,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 169,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 105
+   },
+   "segundos": 353
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1501,
+   "falha": "nenhuma",
+   "perfil": "dificil-ruido",
+   "camera": {
+    "quadros": 9630,
+    "imagens_lidas": 850,
+    "recusados": 0,
+    "quadros_diferentes": 15,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 15,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 105,
+    "errada": 0,
+    "abstencao": 64,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 105,
+    "errada": 0,
+    "abstencao": 64,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 169,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 105
+   },
+   "segundos": 1212
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1501,
+   "falha": "nenhuma",
+   "perfil": "dificil-lente",
+   "camera": {
+    "quadros": 9630,
+    "imagens_lidas": 850,
+    "recusados": 0,
+    "quadros_diferentes": 1412,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 1807,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 77,
+    "errada": 0,
+    "abstencao": 92,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 77,
+    "errada": 0,
+    "abstencao": 92,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 169,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 77
+   },
+   "segundos": 682
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1502,
+   "falha": "nenhuma",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 9708,
+    "imagens_lidas": 838,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 103,
+    "errada": 0,
+    "abstencao": 62,
+    "nao_detectada": 6
+   },
+   "1.3.0": {
+    "certa": 103,
+    "errada": 0,
+    "abstencao": 62,
+    "nao_detectada": 6,
+    "camera": {
+     "gestos": 165,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 103
+   },
+   "segundos": 592
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1502,
+   "falha": "nenhuma",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 9708,
+    "imagens_lidas": 1456,
+    "recusados": 0,
+    "quadros_diferentes": 2303,
+    "embalagens_perdidas": 2070,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 1029,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 60,
+    "errada": 0,
+    "abstencao": 105,
+    "nao_detectada": 6
+   },
+   "1.3.0": {
+    "certa": 60,
+    "errada": 0,
+    "abstencao": 105,
+    "nao_detectada": 6,
+    "camera": {
+     "gestos": 165,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 60
+   },
+   "segundos": 1964
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1502,
+   "falha": "nenhuma",
+   "perfil": "dificil",
+   "camera": {
+    "quadros": 9708,
+    "imagens_lidas": 1797,
+    "recusados": 0,
+    "quadros_diferentes": 3853,
+    "embalagens_perdidas": 4210,
+    "lugar_trocado": 917,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 2515,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 15,
+    "errada": 0,
+    "abstencao": 150,
+    "nao_detectada": 6
+   },
+   "1.3.0": {
+    "certa": 9,
+    "errada": 0,
+    "abstencao": 156,
+    "nao_detectada": 6,
+    "camera": {
+     "gestos": 165,
+     "sem_pulseira": 8,
+     "revisadas": 7
+    },
+    "hipoteses_na_1_2_0": 15
+   },
+   "segundos": 2749
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1502,
+   "falha": "nenhuma",
+   "perfil": "dificil-luz",
+   "camera": {
+    "quadros": 9708,
+    "imagens_lidas": 962,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 103,
+    "errada": 0,
+    "abstencao": 62,
+    "nao_detectada": 6
+   },
+   "1.3.0": {
+    "certa": 103,
+    "errada": 0,
+    "abstencao": 62,
+    "nao_detectada": 6,
+    "camera": {
+     "gestos": 165,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 103
+   },
+   "segundos": 519
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1502,
+   "falha": "nenhuma",
+   "perfil": "dificil-sombra",
+   "camera": {
+    "quadros": 9708,
+    "imagens_lidas": 838,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 103,
+    "errada": 0,
+    "abstencao": 62,
+    "nao_detectada": 6
+   },
+   "1.3.0": {
+    "certa": 103,
+    "errada": 0,
+    "abstencao": 62,
+    "nao_detectada": 6,
+    "camera": {
+     "gestos": 165,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 103
+   },
+   "segundos": 549
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1502,
+   "falha": "nenhuma",
+   "perfil": "dificil-mao",
+   "camera": {
+    "quadros": 9708,
+    "imagens_lidas": 1679,
+    "recusados": 0,
+    "quadros_diferentes": 1723,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 1937,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 101,
+    "errada": 0,
+    "abstencao": 64,
+    "nao_detectada": 6
+   },
+   "1.3.0": {
+    "certa": 101,
+    "errada": 0,
+    "abstencao": 64,
+    "nao_detectada": 6,
+    "camera": {
+     "gestos": 165,
+     "sem_pulseira": 2,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 101
+   },
+   "segundos": 602
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1502,
+   "falha": "nenhuma",
+   "perfil": "dificil-reflexo",
+   "camera": {
+    "quadros": 9708,
+    "imagens_lidas": 838,
+    "recusados": 0,
+    "quadros_diferentes": 2892,
+    "embalagens_perdidas": 3779,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 29,
+    "errada": 0,
+    "abstencao": 136,
+    "nao_detectada": 6
+   },
+   "1.3.0": {
+    "certa": 29,
+    "errada": 0,
+    "abstencao": 136,
+    "nao_detectada": 6,
+    "camera": {
+     "gestos": 165,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 29
+   },
+   "segundos": 396
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1502,
+   "falha": "nenhuma",
+   "perfil": "dificil-impressao",
+   "camera": {
+    "quadros": 9708,
+    "imagens_lidas": 838,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 103,
+    "errada": 0,
+    "abstencao": 62,
+    "nao_detectada": 6
+   },
+   "1.3.0": {
+    "certa": 103,
+    "errada": 0,
+    "abstencao": 62,
+    "nao_detectada": 6,
+    "camera": {
+     "gestos": 165,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 103
+   },
+   "segundos": 428
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1502,
+   "falha": "nenhuma",
+   "perfil": "dificil-ruido",
+   "camera": {
+    "quadros": 9708,
+    "imagens_lidas": 838,
+    "recusados": 0,
+    "quadros_diferentes": 35,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 35,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 101,
+    "errada": 0,
+    "abstencao": 64,
+    "nao_detectada": 6
+   },
+   "1.3.0": {
+    "certa": 101,
+    "errada": 0,
+    "abstencao": 64,
+    "nao_detectada": 6,
+    "camera": {
+     "gestos": 165,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 101
+   },
+   "segundos": 986
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1502,
+   "falha": "nenhuma",
+   "perfil": "dificil-lente",
+   "camera": {
+    "quadros": 9708,
+    "imagens_lidas": 838,
+    "recusados": 0,
+    "quadros_diferentes": 1381,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 1754,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 72,
+    "errada": 0,
+    "abstencao": 93,
+    "nao_detectada": 6
+   },
+   "1.3.0": {
+    "certa": 72,
+    "errada": 0,
+    "abstencao": 93,
+    "nao_detectada": 6,
+    "camera": {
+     "gestos": 165,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 72
+   },
+   "segundos": 467
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1503,
+   "falha": "nenhuma",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 9670,
+    "imagens_lidas": 769,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 96,
+    "errada": 0,
+    "abstencao": 58,
+    "nao_detectada": 2
+   },
+   "1.3.0": {
+    "certa": 96,
+    "errada": 0,
+    "abstencao": 58,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 154,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 96
+   },
+   "segundos": 369
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1503,
+   "falha": "nenhuma",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 9670,
+    "imagens_lidas": 1323,
+    "recusados": 0,
+    "quadros_diferentes": 2388,
+    "embalagens_perdidas": 2179,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 989,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 67,
+    "errada": 0,
+    "abstencao": 87,
+    "nao_detectada": 2
+   },
+   "1.3.0": {
+    "certa": 67,
+    "errada": 0,
+    "abstencao": 87,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 154,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 67
+   },
+   "segundos": 1567
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1503,
+   "falha": "nenhuma",
+   "perfil": "dificil",
+   "camera": {
+    "quadros": 9670,
+    "imagens_lidas": 1696,
+    "recusados": 0,
+    "quadros_diferentes": 3766,
+    "embalagens_perdidas": 3906,
+    "lugar_trocado": 1083,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 2606,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 22,
+    "errada": 2,
+    "abstencao": 130,
+    "nao_detectada": 2
+   },
+   "1.3.0": {
+    "certa": 7,
+    "errada": 1,
+    "abstencao": 146,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 155,
+     "sem_pulseira": 9,
+     "revisadas": 16
+    },
+    "hipoteses_na_1_2_0": 24
+   },
+   "segundos": 2421
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1503,
+   "falha": "nenhuma",
+   "perfil": "dificil-luz",
+   "camera": {
+    "quadros": 9670,
+    "imagens_lidas": 891,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 96,
+    "errada": 0,
+    "abstencao": 58,
+    "nao_detectada": 2
+   },
+   "1.3.0": {
+    "certa": 96,
+    "errada": 0,
+    "abstencao": 58,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 154,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 96
+   },
+   "segundos": 340
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1503,
+   "falha": "nenhuma",
+   "perfil": "dificil-sombra",
+   "camera": {
+    "quadros": 9670,
+    "imagens_lidas": 769,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 96,
+    "errada": 0,
+    "abstencao": 58,
+    "nao_detectada": 2
+   },
+   "1.3.0": {
+    "certa": 96,
+    "errada": 0,
+    "abstencao": 58,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 154,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 96
+   },
+   "segundos": 480
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1503,
+   "falha": "nenhuma",
+   "perfil": "dificil-mao",
+   "camera": {
+    "quadros": 9670,
+    "imagens_lidas": 1580,
+    "recusados": 0,
+    "quadros_diferentes": 1715,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 1899,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 96,
+    "errada": 0,
+    "abstencao": 58,
+    "nao_detectada": 2
+   },
+   "1.3.0": {
+    "certa": 96,
+    "errada": 0,
+    "abstencao": 58,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 154,
+     "sem_pulseira": 1,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 96
+   },
+   "segundos": 627
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1503,
+   "falha": "nenhuma",
+   "perfil": "dificil-reflexo",
+   "camera": {
+    "quadros": 9670,
+    "imagens_lidas": 769,
+    "recusados": 0,
+    "quadros_diferentes": 2602,
+    "embalagens_perdidas": 3390,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 42,
+    "errada": 0,
+    "abstencao": 112,
+    "nao_detectada": 2
+   },
+   "1.3.0": {
+    "certa": 42,
+    "errada": 0,
+    "abstencao": 112,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 154,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 42
+   },
+   "segundos": 369
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1503,
+   "falha": "nenhuma",
+   "perfil": "dificil-impressao",
+   "camera": {
+    "quadros": 9670,
+    "imagens_lidas": 769,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 96,
+    "errada": 0,
+    "abstencao": 58,
+    "nao_detectada": 2
+   },
+   "1.3.0": {
+    "certa": 96,
+    "errada": 0,
+    "abstencao": 58,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 154,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 96
+   },
+   "segundos": 323
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1503,
+   "falha": "nenhuma",
+   "perfil": "dificil-ruido",
+   "camera": {
+    "quadros": 9670,
+    "imagens_lidas": 769,
+    "recusados": 0,
+    "quadros_diferentes": 51,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 51,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 96,
+    "errada": 0,
+    "abstencao": 58,
+    "nao_detectada": 2
+   },
+   "1.3.0": {
+    "certa": 96,
+    "errada": 0,
+    "abstencao": 58,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 154,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 96
+   },
+   "segundos": 896
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1503,
+   "falha": "nenhuma",
+   "perfil": "dificil-lente",
+   "camera": {
+    "quadros": 9670,
+    "imagens_lidas": 769,
+    "recusados": 0,
+    "quadros_diferentes": 1450,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 1928,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 64,
+    "errada": 0,
+    "abstencao": 90,
+    "nao_detectada": 2
+   },
+   "1.3.0": {
+    "certa": 64,
+    "errada": 0,
+    "abstencao": 90,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 154,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 64
+   },
+   "segundos": 367
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1504,
+   "falha": "nenhuma",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 9608,
+    "imagens_lidas": 768,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 106,
+    "errada": 0,
+    "abstencao": 44,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 106,
+    "errada": 0,
+    "abstencao": 44,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 150,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 106
+   },
+   "segundos": 348
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1504,
+   "falha": "nenhuma",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 9608,
+    "imagens_lidas": 1291,
+    "recusados": 0,
+    "quadros_diferentes": 2272,
+    "embalagens_perdidas": 2169,
+    "lugar_trocado": 2,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 875,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 74,
+    "errada": 0,
+    "abstencao": 76,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 74,
+    "errada": 0,
+    "abstencao": 76,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 151,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 74
+   },
+   "segundos": 3341
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1504,
+   "falha": "nenhuma",
+   "perfil": "dificil",
+   "camera": {
+    "quadros": 9608,
+    "imagens_lidas": 1658,
+    "recusados": 0,
+    "quadros_diferentes": 3680,
+    "embalagens_perdidas": 4017,
+    "lugar_trocado": 985,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 2548,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 25,
+    "errada": 0,
+    "abstencao": 125,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 4,
+    "errada": 0,
+    "abstencao": 146,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 150,
+     "sem_pulseira": 23,
+     "revisadas": 22
+    },
+    "hipoteses_na_1_2_0": 25
+   },
+   "segundos": 3464
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1504,
+   "falha": "nenhuma",
+   "perfil": "dificil-luz",
+   "camera": {
+    "quadros": 9608,
+    "imagens_lidas": 880,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 106,
+    "errada": 0,
+    "abstencao": 44,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 106,
+    "errada": 0,
+    "abstencao": 44,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 150,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 106
+   },
+   "segundos": 452
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1504,
+   "falha": "nenhuma",
+   "perfil": "dificil-sombra",
+   "camera": {
+    "quadros": 9608,
+    "imagens_lidas": 768,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 106,
+    "errada": 0,
+    "abstencao": 44,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 106,
+    "errada": 0,
+    "abstencao": 44,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 150,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 106
+   },
+   "segundos": 608
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1504,
+   "falha": "nenhuma",
+   "perfil": "dificil-mao",
+   "camera": {
+    "quadros": 9608,
+    "imagens_lidas": 1553,
+    "recusados": 0,
+    "quadros_diferentes": 1592,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 1701,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 106,
+    "errada": 0,
+    "abstencao": 44,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 106,
+    "errada": 0,
+    "abstencao": 44,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 150,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 106
+   },
+   "segundos": 585
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1504,
+   "falha": "nenhuma",
+   "perfil": "dificil-reflexo",
+   "camera": {
+    "quadros": 9608,
+    "imagens_lidas": 768,
+    "recusados": 0,
+    "quadros_diferentes": 2701,
+    "embalagens_perdidas": 3489,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 47,
+    "errada": 0,
+    "abstencao": 103,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 47,
+    "errada": 0,
+    "abstencao": 103,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 150,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 47
+   },
+   "segundos": 310
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1504,
+   "falha": "nenhuma",
+   "perfil": "dificil-impressao",
+   "camera": {
+    "quadros": 9608,
+    "imagens_lidas": 768,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 106,
+    "errada": 0,
+    "abstencao": 44,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 106,
+    "errada": 0,
+    "abstencao": 44,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 150,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 106
+   },
+   "segundos": 1960
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1504,
+   "falha": "nenhuma",
+   "perfil": "dificil-ruido",
+   "camera": {
+    "quadros": 9608,
+    "imagens_lidas": 768,
+    "recusados": 0,
+    "quadros_diferentes": 40,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 40,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 106,
+    "errada": 0,
+    "abstencao": 44,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 106,
+    "errada": 0,
+    "abstencao": 44,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 150,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 106
+   },
+   "segundos": 2061
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1504,
+   "falha": "nenhuma",
+   "perfil": "dificil-lente",
+   "camera": {
+    "quadros": 9608,
+    "imagens_lidas": 768,
+    "recusados": 0,
+    "quadros_diferentes": 1431,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 1972,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 67,
+    "errada": 0,
+    "abstencao": 83,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 67,
+    "errada": 0,
+    "abstencao": 83,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 150,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 67
+   },
+   "segundos": 88
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1505,
+   "falha": "nenhuma",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 9874,
+    "imagens_lidas": 817,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 114,
+    "errada": 0,
+    "abstencao": 42,
+    "nao_detectada": 4
+   },
+   "1.3.0": {
+    "certa": 114,
+    "errada": 0,
+    "abstencao": 42,
+    "nao_detectada": 4,
+    "camera": {
+     "gestos": 156,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 114
+   },
+   "segundos": 83
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1505,
+   "falha": "nenhuma",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 9874,
+    "imagens_lidas": 1347,
+    "recusados": 0,
+    "quadros_diferentes": 2199,
+    "embalagens_perdidas": 2063,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 842,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 80,
+    "errada": 0,
+    "abstencao": 76,
+    "nao_detectada": 4
+   },
+   "1.3.0": {
+    "certa": 80,
+    "errada": 0,
+    "abstencao": 76,
+    "nao_detectada": 4,
+    "camera": {
+     "gestos": 156,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 80
+   },
+   "segundos": 755
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1505,
+   "falha": "nenhuma",
+   "perfil": "dificil",
+   "camera": {
+    "quadros": 9874,
+    "imagens_lidas": 1673,
+    "recusados": 0,
+    "quadros_diferentes": 3873,
+    "embalagens_perdidas": 4432,
+    "lugar_trocado": 1001,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 2493,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 17,
+    "errada": 0,
+    "abstencao": 138,
+    "nao_detectada": 5
+   },
+   "1.3.0": {
+    "certa": 3,
+    "errada": 0,
+    "abstencao": 152,
+    "nao_detectada": 5,
+    "camera": {
+     "gestos": 155,
+     "sem_pulseira": 23,
+     "revisadas": 14
+    },
+    "hipoteses_na_1_2_0": 17
+   },
+   "segundos": 1358
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1505,
+   "falha": "nenhuma",
+   "perfil": "dificil-luz",
+   "camera": {
+    "quadros": 9874,
+    "imagens_lidas": 936,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 114,
+    "errada": 0,
+    "abstencao": 42,
+    "nao_detectada": 4
+   },
+   "1.3.0": {
+    "certa": 114,
+    "errada": 0,
+    "abstencao": 42,
+    "nao_detectada": 4,
+    "camera": {
+     "gestos": 156,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 114
+   },
+   "segundos": 108
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1505,
+   "falha": "nenhuma",
+   "perfil": "dificil-sombra",
+   "camera": {
+    "quadros": 9874,
+    "imagens_lidas": 817,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 114,
+    "errada": 0,
+    "abstencao": 42,
+    "nao_detectada": 4
+   },
+   "1.3.0": {
+    "certa": 114,
+    "errada": 0,
+    "abstencao": 42,
+    "nao_detectada": 4,
+    "camera": {
+     "gestos": 156,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 114
+   },
+   "segundos": 213
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1505,
+   "falha": "nenhuma",
+   "perfil": "dificil-mao",
+   "camera": {
+    "quadros": 9874,
+    "imagens_lidas": 1561,
+    "recusados": 0,
+    "quadros_diferentes": 1681,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 1790,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 113,
+    "errada": 0,
+    "abstencao": 43,
+    "nao_detectada": 4
+   },
+   "1.3.0": {
+    "certa": 105,
+    "errada": 0,
+    "abstencao": 51,
+    "nao_detectada": 4,
+    "camera": {
+     "gestos": 156,
+     "sem_pulseira": 2,
+     "revisadas": 8
+    },
+    "hipoteses_na_1_2_0": 113
+   },
+   "segundos": 301
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1505,
+   "falha": "nenhuma",
+   "perfil": "dificil-reflexo",
+   "camera": {
+    "quadros": 9874,
+    "imagens_lidas": 817,
+    "recusados": 0,
+    "quadros_diferentes": 2709,
+    "embalagens_perdidas": 3891,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 42,
+    "errada": 0,
+    "abstencao": 114,
+    "nao_detectada": 4
+   },
+   "1.3.0": {
+    "certa": 42,
+    "errada": 0,
+    "abstencao": 114,
+    "nao_detectada": 4,
+    "camera": {
+     "gestos": 156,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 42
+   },
+   "segundos": 219
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1505,
+   "falha": "nenhuma",
+   "perfil": "dificil-impressao",
+   "camera": {
+    "quadros": 9874,
+    "imagens_lidas": 817,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 114,
+    "errada": 0,
+    "abstencao": 42,
+    "nao_detectada": 4
+   },
+   "1.3.0": {
+    "certa": 114,
+    "errada": 0,
+    "abstencao": 42,
+    "nao_detectada": 4,
+    "camera": {
+     "gestos": 156,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 114
+   },
+   "segundos": 244
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1505,
+   "falha": "nenhuma",
+   "perfil": "dificil-ruido",
+   "camera": {
+    "quadros": 9874,
+    "imagens_lidas": 817,
+    "recusados": 0,
+    "quadros_diferentes": 27,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 27,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 113,
+    "errada": 0,
+    "abstencao": 43,
+    "nao_detectada": 4
+   },
+   "1.3.0": {
+    "certa": 113,
+    "errada": 0,
+    "abstencao": 43,
+    "nao_detectada": 4,
+    "camera": {
+     "gestos": 156,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 113
+   },
+   "segundos": 750
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1505,
+   "falha": "nenhuma",
+   "perfil": "dificil-lente",
+   "camera": {
+    "quadros": 9874,
+    "imagens_lidas": 817,
+    "recusados": 0,
+    "quadros_diferentes": 1435,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 1907,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 82,
+    "errada": 0,
+    "abstencao": 73,
+    "nao_detectada": 5
+   },
+   "1.3.0": {
+    "certa": 82,
+    "errada": 0,
+    "abstencao": 73,
+    "nao_detectada": 5,
+    "camera": {
+     "gestos": 155,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 82
+   },
+   "segundos": 340
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1501,
+   "falha": "camera",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 7222,
+    "imagens_lidas": 635,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 81,
+    "errada": 0,
+    "abstencao": 88,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 81,
+    "errada": 0,
+    "abstencao": 88,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 124,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 81
+   },
+   "segundos": 237
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1501,
+   "falha": "camera",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 7222,
+    "imagens_lidas": 1074,
+    "recusados": 0,
+    "quadros_diferentes": 1927,
+    "embalagens_perdidas": 1687,
+    "lugar_trocado": 16,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 753,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 46,
+    "errada": 0,
+    "abstencao": 123,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 46,
+    "errada": 0,
+    "abstencao": 123,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 124,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 46
+   },
+   "segundos": 914
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1501,
+   "falha": "balanca",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 9630,
+    "imagens_lidas": 1317,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 89,
+    "errada": 0,
+    "abstencao": 79,
+    "nao_detectada": 4
+   },
+   "1.3.0": {
+    "certa": 89,
+    "errada": 0,
+    "abstencao": 79,
+    "nao_detectada": 4,
+    "camera": {
+     "gestos": 169,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 89
+   },
+   "segundos": 381
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1501,
+   "falha": "balanca",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 9630,
+    "imagens_lidas": 2008,
+    "recusados": 0,
+    "quadros_diferentes": 2681,
+    "embalagens_perdidas": 2443,
+    "lugar_trocado": 16,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 1074,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 52,
+    "errada": 0,
+    "abstencao": 109,
+    "nao_detectada": 11
+   },
+   "1.3.0": {
+    "certa": 52,
+    "errada": 0,
+    "abstencao": 109,
+    "nao_detectada": 11,
+    "camera": {
+     "gestos": 162,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 52
+   },
+   "segundos": 1451
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1501,
+   "falha": "troca",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 9630,
+    "imagens_lidas": 857,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 65,
+    "errada": 0,
+    "abstencao": 104,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 65,
+    "errada": 0,
+    "abstencao": 104,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 169,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 65
+   },
+   "segundos": 198
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1501,
+   "falha": "troca",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 9630,
+    "imagens_lidas": 1479,
+    "recusados": 0,
+    "quadros_diferentes": 2684,
+    "embalagens_perdidas": 2439,
+    "lugar_trocado": 16,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 1108,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 39,
+    "errada": 0,
+    "abstencao": 130,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 39,
+    "errada": 0,
+    "abstencao": 130,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 169,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 39
+   },
+   "segundos": 1095
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1501,
+   "falha": "saida",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 9630,
+    "imagens_lidas": 850,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 95,
+    "errada": 0,
+    "abstencao": 74,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 95,
+    "errada": 0,
+    "abstencao": 74,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 169,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 95
+   },
+   "segundos": 259
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1501,
+   "falha": "saida",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 9630,
+    "imagens_lidas": 1450,
+    "recusados": 0,
+    "quadros_diferentes": 2677,
+    "embalagens_perdidas": 2439,
+    "lugar_trocado": 16,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 1073,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 57,
+    "errada": 0,
+    "abstencao": 112,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 57,
+    "errada": 0,
+    "abstencao": 112,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 169,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 57
+   },
+   "segundos": 976
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1501,
+   "falha": "deriva",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 9630,
+    "imagens_lidas": 850,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 100,
+    "errada": 0,
+    "abstencao": 69,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 100,
+    "errada": 0,
+    "abstencao": 69,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 169,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 100
+   },
+   "segundos": 185
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1501,
+   "falha": "deriva",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 9630,
+    "imagens_lidas": 1450,
+    "recusados": 0,
+    "quadros_diferentes": 2677,
+    "embalagens_perdidas": 2439,
+    "lugar_trocado": 16,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 1073,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 62,
+    "errada": 0,
+    "abstencao": 107,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 62,
+    "errada": 0,
+    "abstencao": 107,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 169,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 62
+   },
+   "segundos": 961
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1501,
+   "falha": "pulseira",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 9630,
+    "imagens_lidas": 885,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 104,
+    "errada": 0,
+    "abstencao": 65,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 104,
+    "errada": 0,
+    "abstencao": 65,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 169,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 104
+   },
+   "segundos": 179
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1501,
+   "falha": "pulseira",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 9630,
+    "imagens_lidas": 1460,
+    "recusados": 0,
+    "quadros_diferentes": 2638,
+    "embalagens_perdidas": 2439,
+    "lugar_trocado": 16,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 992,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 64,
+    "errada": 0,
+    "abstencao": 105,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 64,
+    "errada": 0,
+    "abstencao": 105,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 169,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 64
+   },
+   "segundos": 939
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1502,
+   "falha": "camera",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 7281,
+    "imagens_lidas": 629,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 76,
+    "errada": 0,
+    "abstencao": 89,
+    "nao_detectada": 6
+   },
+   "1.3.0": {
+    "certa": 76,
+    "errada": 0,
+    "abstencao": 89,
+    "nao_detectada": 6,
+    "camera": {
+     "gestos": 124,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 76
+   },
+   "segundos": 127
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1502,
+   "falha": "camera",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 7281,
+    "imagens_lidas": 1102,
+    "recusados": 0,
+    "quadros_diferentes": 1683,
+    "embalagens_perdidas": 1489,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 780,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 47,
+    "errada": 0,
+    "abstencao": 118,
+    "nao_detectada": 6
+   },
+   "1.3.0": {
+    "certa": 47,
+    "errada": 0,
+    "abstencao": 118,
+    "nao_detectada": 6,
+    "camera": {
+     "gestos": 124,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 47
+   },
+   "segundos": 679
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1502,
+   "falha": "balanca",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 9708,
+    "imagens_lidas": 1284,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 88,
+    "errada": 0,
+    "abstencao": 77,
+    "nao_detectada": 6
+   },
+   "1.3.0": {
+    "certa": 88,
+    "errada": 0,
+    "abstencao": 77,
+    "nao_detectada": 6,
+    "camera": {
+     "gestos": 165,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 88
+   },
+   "segundos": 246
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1502,
+   "falha": "balanca",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 9708,
+    "imagens_lidas": 1956,
+    "recusados": 0,
+    "quadros_diferentes": 2307,
+    "embalagens_perdidas": 2070,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 1028,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 56,
+    "errada": 0,
+    "abstencao": 96,
+    "nao_detectada": 19
+   },
+   "1.3.0": {
+    "certa": 56,
+    "errada": 0,
+    "abstencao": 96,
+    "nao_detectada": 19,
+    "camera": {
+     "gestos": 152,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 56
+   },
+   "segundos": 1473
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1502,
+   "falha": "troca",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 9708,
+    "imagens_lidas": 839,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 58,
+    "errada": 1,
+    "abstencao": 106,
+    "nao_detectada": 6
+   },
+   "1.3.0": {
+    "certa": 58,
+    "errada": 1,
+    "abstencao": 106,
+    "nao_detectada": 6,
+    "camera": {
+     "gestos": 165,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 59
+   },
+   "segundos": 181
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1502,
+   "falha": "troca",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 9708,
+    "imagens_lidas": 1456,
+    "recusados": 0,
+    "quadros_diferentes": 2312,
+    "embalagens_perdidas": 2070,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 1041,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 36,
+    "errada": 1,
+    "abstencao": 128,
+    "nao_detectada": 6
+   },
+   "1.3.0": {
+    "certa": 36,
+    "errada": 1,
+    "abstencao": 128,
+    "nao_detectada": 6,
+    "camera": {
+     "gestos": 165,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 37
+   },
+   "segundos": 1120
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1502,
+   "falha": "saida",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 9708,
+    "imagens_lidas": 838,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 93,
+    "errada": 0,
+    "abstencao": 72,
+    "nao_detectada": 6
+   },
+   "1.3.0": {
+    "certa": 93,
+    "errada": 0,
+    "abstencao": 72,
+    "nao_detectada": 6,
+    "camera": {
+     "gestos": 165,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 93
+   },
+   "segundos": 241
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1502,
+   "falha": "saida",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 9708,
+    "imagens_lidas": 1456,
+    "recusados": 0,
+    "quadros_diferentes": 2303,
+    "embalagens_perdidas": 2070,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 1029,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 54,
+    "errada": 0,
+    "abstencao": 111,
+    "nao_detectada": 6
+   },
+   "1.3.0": {
+    "certa": 54,
+    "errada": 0,
+    "abstencao": 111,
+    "nao_detectada": 6,
+    "camera": {
+     "gestos": 165,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 54
+   },
+   "segundos": 1170
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1502,
+   "falha": "deriva",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 9708,
+    "imagens_lidas": 838,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 103,
+    "errada": 0,
+    "abstencao": 62,
+    "nao_detectada": 6
+   },
+   "1.3.0": {
+    "certa": 103,
+    "errada": 0,
+    "abstencao": 62,
+    "nao_detectada": 6,
+    "camera": {
+     "gestos": 165,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 103
+   },
+   "segundos": 235
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1502,
+   "falha": "deriva",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 9708,
+    "imagens_lidas": 1456,
+    "recusados": 0,
+    "quadros_diferentes": 2303,
+    "embalagens_perdidas": 2070,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 1029,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 60,
+    "errada": 0,
+    "abstencao": 105,
+    "nao_detectada": 6
+   },
+   "1.3.0": {
+    "certa": 60,
+    "errada": 0,
+    "abstencao": 105,
+    "nao_detectada": 6,
+    "camera": {
+     "gestos": 165,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 60
+   },
+   "segundos": 1109
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1502,
+   "falha": "pulseira",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 9708,
+    "imagens_lidas": 852,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 103,
+    "errada": 0,
+    "abstencao": 62,
+    "nao_detectada": 6
+   },
+   "1.3.0": {
+    "certa": 103,
+    "errada": 0,
+    "abstencao": 62,
+    "nao_detectada": 6,
+    "camera": {
+     "gestos": 165,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 103
+   },
+   "segundos": 239
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1502,
+   "falha": "pulseira",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 9708,
+    "imagens_lidas": 1447,
+    "recusados": 0,
+    "quadros_diferentes": 2295,
+    "embalagens_perdidas": 2070,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 989,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 60,
+    "errada": 0,
+    "abstencao": 105,
+    "nao_detectada": 6
+   },
+   "1.3.0": {
+    "certa": 60,
+    "errada": 0,
+    "abstencao": 105,
+    "nao_detectada": 6,
+    "camera": {
+     "gestos": 165,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 60
+   },
+   "segundos": 1095
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1503,
+   "falha": "camera",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 7253,
+    "imagens_lidas": 581,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 72,
+    "errada": 0,
+    "abstencao": 82,
+    "nao_detectada": 2
+   },
+   "1.3.0": {
+    "certa": 72,
+    "errada": 0,
+    "abstencao": 82,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 113,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 72
+   },
+   "segundos": 152
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1503,
+   "falha": "camera",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 7253,
+    "imagens_lidas": 1005,
+    "recusados": 0,
+    "quadros_diferentes": 1773,
+    "embalagens_perdidas": 1618,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 746,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 49,
+    "errada": 0,
+    "abstencao": 105,
+    "nao_detectada": 2
+   },
+   "1.3.0": {
+    "certa": 49,
+    "errada": 0,
+    "abstencao": 105,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 113,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 49
+   },
+   "segundos": 750
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1503,
+   "falha": "balanca",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 9670,
+    "imagens_lidas": 1159,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 87,
+    "errada": 0,
+    "abstencao": 67,
+    "nao_detectada": 2
+   },
+   "1.3.0": {
+    "certa": 87,
+    "errada": 0,
+    "abstencao": 67,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 154,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 87
+   },
+   "segundos": 258
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1503,
+   "falha": "balanca",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 9670,
+    "imagens_lidas": 1784,
+    "recusados": 0,
+    "quadros_diferentes": 2393,
+    "embalagens_perdidas": 2187,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 984,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 60,
+    "errada": 0,
+    "abstencao": 90,
+    "nao_detectada": 6
+   },
+   "1.3.0": {
+    "certa": 60,
+    "errada": 0,
+    "abstencao": 90,
+    "nao_detectada": 6,
+    "camera": {
+     "gestos": 150,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 60
+   },
+   "segundos": 1351
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1503,
+   "falha": "troca",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 9670,
+    "imagens_lidas": 771,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 69,
+    "errada": 1,
+    "abstencao": 84,
+    "nao_detectada": 2
+   },
+   "1.3.0": {
+    "certa": 69,
+    "errada": 1,
+    "abstencao": 84,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 154,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 70
+   },
+   "segundos": 211
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1503,
+   "falha": "troca",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 9670,
+    "imagens_lidas": 1321,
+    "recusados": 0,
+    "quadros_diferentes": 2347,
+    "embalagens_perdidas": 2179,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 945,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 51,
+    "errada": 0,
+    "abstencao": 103,
+    "nao_detectada": 2
+   },
+   "1.3.0": {
+    "certa": 51,
+    "errada": 0,
+    "abstencao": 103,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 154,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 51
+   },
+   "segundos": 1000
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1503,
+   "falha": "saida",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 9670,
+    "imagens_lidas": 769,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 93,
+    "errada": 0,
+    "abstencao": 61,
+    "nao_detectada": 2
+   },
+   "1.3.0": {
+    "certa": 93,
+    "errada": 0,
+    "abstencao": 61,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 154,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 93
+   },
+   "segundos": 220
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1503,
+   "falha": "saida",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 9670,
+    "imagens_lidas": 1323,
+    "recusados": 0,
+    "quadros_diferentes": 2388,
+    "embalagens_perdidas": 2179,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 989,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 65,
+    "errada": 0,
+    "abstencao": 89,
+    "nao_detectada": 2
+   },
+   "1.3.0": {
+    "certa": 65,
+    "errada": 0,
+    "abstencao": 89,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 154,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 65
+   },
+   "segundos": 1006
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1503,
+   "falha": "deriva",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 9670,
+    "imagens_lidas": 769,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 93,
+    "errada": 0,
+    "abstencao": 61,
+    "nao_detectada": 2
+   },
+   "1.3.0": {
+    "certa": 93,
+    "errada": 0,
+    "abstencao": 61,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 154,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 93
+   },
+   "segundos": 205
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1503,
+   "falha": "deriva",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 9670,
+    "imagens_lidas": 1323,
+    "recusados": 0,
+    "quadros_diferentes": 2388,
+    "embalagens_perdidas": 2179,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 989,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 66,
+    "errada": 0,
+    "abstencao": 88,
+    "nao_detectada": 2
+   },
+   "1.3.0": {
+    "certa": 66,
+    "errada": 0,
+    "abstencao": 88,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 154,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 66
+   },
+   "segundos": 888
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1503,
+   "falha": "pulseira",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 9670,
+    "imagens_lidas": 783,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 97,
+    "errada": 0,
+    "abstencao": 57,
+    "nao_detectada": 2
+   },
+   "1.3.0": {
+    "certa": 97,
+    "errada": 0,
+    "abstencao": 57,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 154,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 97
+   },
+   "segundos": 205
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1503,
+   "falha": "pulseira",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 9670,
+    "imagens_lidas": 1328,
+    "recusados": 0,
+    "quadros_diferentes": 2378,
+    "embalagens_perdidas": 2179,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 961,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 68,
+    "errada": 0,
+    "abstencao": 86,
+    "nao_detectada": 2
+   },
+   "1.3.0": {
+    "certa": 68,
+    "errada": 0,
+    "abstencao": 86,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 154,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 68
+   },
+   "segundos": 818
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1504,
+   "falha": "camera",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 7206,
+    "imagens_lidas": 565,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 76,
+    "errada": 0,
+    "abstencao": 74,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 76,
+    "errada": 0,
+    "abstencao": 74,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 108,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 76
+   },
+   "segundos": 137
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1504,
+   "falha": "camera",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 7206,
+    "imagens_lidas": 934,
+    "recusados": 0,
+    "quadros_diferentes": 1632,
+    "embalagens_perdidas": 1612,
+    "lugar_trocado": 5,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 614,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 53,
+    "errada": 0,
+    "abstencao": 97,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 53,
+    "errada": 0,
+    "abstencao": 97,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 108,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 53
+   },
+   "segundos": 556
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1504,
+   "falha": "balanca",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 9608,
+    "imagens_lidas": 1174,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 88,
+    "errada": 0,
+    "abstencao": 62,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 88,
+    "errada": 0,
+    "abstencao": 62,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 151,
+     "sem_pulseira": 1,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 88
+   },
+   "segundos": 218
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1504,
+   "falha": "balanca",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 9608,
+    "imagens_lidas": 1788,
+    "recusados": 0,
+    "quadros_diferentes": 2263,
+    "embalagens_perdidas": 2169,
+    "lugar_trocado": 5,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 863,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 59,
+    "errada": 0,
+    "abstencao": 86,
+    "nao_detectada": 8
+   },
+   "1.3.0": {
+    "certa": 59,
+    "errada": 0,
+    "abstencao": 86,
+    "nao_detectada": 8,
+    "camera": {
+     "gestos": 146,
+     "sem_pulseira": 2,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 59
+   },
+   "segundos": 1222
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1504,
+   "falha": "troca",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 9608,
+    "imagens_lidas": 770,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 70,
+    "errada": 1,
+    "abstencao": 79,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 70,
+    "errada": 1,
+    "abstencao": 79,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 150,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 71
+   },
+   "segundos": 151
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1504,
+   "falha": "troca",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 9608,
+    "imagens_lidas": 1298,
+    "recusados": 0,
+    "quadros_diferentes": 2290,
+    "embalagens_perdidas": 2169,
+    "lugar_trocado": 2,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 868,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 52,
+    "errada": 1,
+    "abstencao": 97,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 52,
+    "errada": 1,
+    "abstencao": 97,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 151,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 53
+   },
+   "segundos": 917
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1504,
+   "falha": "saida",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 9608,
+    "imagens_lidas": 768,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 96,
+    "errada": 0,
+    "abstencao": 54,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 96,
+    "errada": 0,
+    "abstencao": 54,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 150,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 96
+   },
+   "segundos": 142
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1504,
+   "falha": "saida",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 9608,
+    "imagens_lidas": 1291,
+    "recusados": 0,
+    "quadros_diferentes": 2272,
+    "embalagens_perdidas": 2169,
+    "lugar_trocado": 2,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 875,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 68,
+    "errada": 0,
+    "abstencao": 82,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 68,
+    "errada": 0,
+    "abstencao": 82,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 151,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 68
+   },
+   "segundos": 932
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1504,
+   "falha": "deriva",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 9608,
+    "imagens_lidas": 768,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 104,
+    "errada": 0,
+    "abstencao": 46,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 104,
+    "errada": 0,
+    "abstencao": 46,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 150,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 104
+   },
+   "segundos": 207
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1504,
+   "falha": "deriva",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 9608,
+    "imagens_lidas": 1291,
+    "recusados": 0,
+    "quadros_diferentes": 2272,
+    "embalagens_perdidas": 2169,
+    "lugar_trocado": 2,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 875,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 73,
+    "errada": 0,
+    "abstencao": 77,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 73,
+    "errada": 0,
+    "abstencao": 77,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 151,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 73
+   },
+   "segundos": 902
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1504,
+   "falha": "pulseira",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 9608,
+    "imagens_lidas": 781,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 107,
+    "errada": 0,
+    "abstencao": 43,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 107,
+    "errada": 0,
+    "abstencao": 43,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 150,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 107
+   },
+   "segundos": 165
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1504,
+   "falha": "pulseira",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 9608,
+    "imagens_lidas": 1296,
+    "recusados": 0,
+    "quadros_diferentes": 2269,
+    "embalagens_perdidas": 2169,
+    "lugar_trocado": 2,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 855,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 74,
+    "errada": 0,
+    "abstencao": 76,
+    "nao_detectada": 3
+   },
+   "1.3.0": {
+    "certa": 74,
+    "errada": 0,
+    "abstencao": 76,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 151,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 74
+   },
+   "segundos": 896
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1505,
+   "falha": "camera",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 7406,
+    "imagens_lidas": 637,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 84,
+    "errada": 0,
+    "abstencao": 72,
+    "nao_detectada": 4
+   },
+   "1.3.0": {
+    "certa": 84,
+    "errada": 0,
+    "abstencao": 72,
+    "nao_detectada": 4,
+    "camera": {
+     "gestos": 118,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 84
+   },
+   "segundos": 134
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1505,
+   "falha": "camera",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 7406,
+    "imagens_lidas": 1052,
+    "recusados": 0,
+    "quadros_diferentes": 1676,
+    "embalagens_perdidas": 1496,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 653,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 60,
+    "errada": 0,
+    "abstencao": 96,
+    "nao_detectada": 4
+   },
+   "1.3.0": {
+    "certa": 60,
+    "errada": 0,
+    "abstencao": 96,
+    "nao_detectada": 4,
+    "camera": {
+     "gestos": 118,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 60
+   },
+   "segundos": 689
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1505,
+   "falha": "balanca",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 9874,
+    "imagens_lidas": 1234,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 101,
+    "errada": 0,
+    "abstencao": 54,
+    "nao_detectada": 5
+   },
+   "1.3.0": {
+    "certa": 101,
+    "errada": 0,
+    "abstencao": 54,
+    "nao_detectada": 5,
+    "camera": {
+     "gestos": 156,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 101
+   },
+   "segundos": 252
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1505,
+   "falha": "balanca",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 9874,
+    "imagens_lidas": 1831,
+    "recusados": 0,
+    "quadros_diferentes": 2206,
+    "embalagens_perdidas": 2077,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 849,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 71,
+    "errada": 0,
+    "abstencao": 79,
+    "nao_detectada": 10
+   },
+   "1.3.0": {
+    "certa": 71,
+    "errada": 0,
+    "abstencao": 79,
+    "nao_detectada": 10,
+    "camera": {
+     "gestos": 151,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 71
+   },
+   "segundos": 53408
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1505,
+   "falha": "troca",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 9874,
+    "imagens_lidas": 822,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 66,
+    "errada": 0,
+    "abstencao": 90,
+    "nao_detectada": 4
+   },
+   "1.3.0": {
+    "certa": 66,
+    "errada": 0,
+    "abstencao": 90,
+    "nao_detectada": 4,
+    "camera": {
+     "gestos": 156,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 66
+   },
+   "segundos": 187
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1505,
+   "falha": "troca",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 9874,
+    "imagens_lidas": 1360,
+    "recusados": 0,
+    "quadros_diferentes": 2214,
+    "embalagens_perdidas": 2063,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 867,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 48,
+    "errada": 0,
+    "abstencao": 108,
+    "nao_detectada": 4
+   },
+   "1.3.0": {
+    "certa": 48,
+    "errada": 0,
+    "abstencao": 108,
+    "nao_detectada": 4,
+    "camera": {
+     "gestos": 156,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 48
+   },
+   "segundos": 1068
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1505,
+   "falha": "saida",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 9874,
+    "imagens_lidas": 817,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 103,
+    "errada": 0,
+    "abstencao": 53,
+    "nao_detectada": 4
+   },
+   "1.3.0": {
+    "certa": 103,
+    "errada": 0,
+    "abstencao": 53,
+    "nao_detectada": 4,
+    "camera": {
+     "gestos": 156,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 103
+   },
+   "segundos": 215
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1505,
+   "falha": "saida",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 9874,
+    "imagens_lidas": 1347,
+    "recusados": 0,
+    "quadros_diferentes": 2199,
+    "embalagens_perdidas": 2063,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 842,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 74,
+    "errada": 0,
+    "abstencao": 82,
+    "nao_detectada": 4
+   },
+   "1.3.0": {
+    "certa": 74,
+    "errada": 0,
+    "abstencao": 82,
+    "nao_detectada": 4,
+    "camera": {
+     "gestos": 156,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 74
+   },
+   "segundos": 52958
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1505,
+   "falha": "deriva",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 9874,
+    "imagens_lidas": 817,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 113,
+    "errada": 0,
+    "abstencao": 43,
+    "nao_detectada": 4
+   },
+   "1.3.0": {
+    "certa": 113,
+    "errada": 0,
+    "abstencao": 43,
+    "nao_detectada": 4,
+    "camera": {
+     "gestos": 156,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 113
+   },
+   "segundos": 195
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1505,
+   "falha": "deriva",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 9874,
+    "imagens_lidas": 1347,
+    "recusados": 0,
+    "quadros_diferentes": 2199,
+    "embalagens_perdidas": 2063,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 842,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 80,
+    "errada": 0,
+    "abstencao": 76,
+    "nao_detectada": 4
+   },
+   "1.3.0": {
+    "certa": 80,
+    "errada": 0,
+    "abstencao": 76,
+    "nao_detectada": 4,
+    "camera": {
+     "gestos": 156,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 80
+   },
+   "segundos": 52768
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1505,
+   "falha": "pulseira",
+   "perfil": "ideal",
+   "camera": {
+    "quadros": 9874,
+    "imagens_lidas": 825,
+    "recusados": 0,
+    "quadros_diferentes": 0,
+    "embalagens_perdidas": 0,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 0,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 115,
+    "errada": 0,
+    "abstencao": 41,
+    "nao_detectada": 4
+   },
+   "1.3.0": {
+    "certa": 115,
+    "errada": 0,
+    "abstencao": 41,
+    "nao_detectada": 4,
+    "camera": {
+     "gestos": 156,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 115
+   },
+   "segundos": 52154
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1505,
+   "falha": "pulseira",
+   "perfil": "sala",
+   "camera": {
+    "quadros": 9874,
+    "imagens_lidas": 1349,
+    "recusados": 0,
+    "quadros_diferentes": 2191,
+    "embalagens_perdidas": 2063,
+    "lugar_trocado": 0,
+    "embalagens_a_mais": 0,
+    "pulseiras_perdidas": 825,
+    "pulseiras_a_mais": 0,
+    "desconhecidos": 0,
+    "codigos_errados": 0
+   },
+   "1.2.0": {
+    "certa": 81,
+    "errada": 0,
+    "abstencao": 75,
+    "nao_detectada": 4
+   },
+   "1.3.0": {
+    "certa": 81,
+    "errada": 0,
+    "abstencao": 75,
+    "nao_detectada": 4,
+    "camera": {
+     "gestos": 156,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "hipoteses_na_1_2_0": 81
+   },
+   "segundos": 312
+  }
+ ],
+ "fim": "2026-12-24 12:30"
+}

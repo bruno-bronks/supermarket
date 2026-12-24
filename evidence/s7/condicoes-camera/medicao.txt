@@ -1,0 +1,122 @@
+120 tarefas, 4 processos
+16:17 1/120 leitor 1501 - ideal: 157 s
+16:17 2/120 leitor 1501 - dificil-luz: 172 s
+16:19 3/120 leitor 1501 - dificil-mao: 124 s
+16:21 4/120 leitor 1501 - dificil-reflexo: 109 s
+16:23 5/120 leitor 1501 - dificil-impressao: 127 s
+16:24 6/120 leitor 1501 - dificil-sombra: 407 s
+16:24 7/120 leitor 1501 - sala: 571 s
+16:25 8/120 leitor 1501 - dificil: 644 s
+16:29 9/120 leitor 1501 - dificil-lente: 327 s
+16:33 10/120 bancada 1501 nenhuma ideal: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 570 s
+16:34 11/120 leitor 1501 - dificil-ruido: 635 s
+16:41 12/120 bancada 1501 nenhuma dificil-luz: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 439 s
+16:44 13/120 bancada 1501 nenhuma dificil-sombra: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 596 s
+16:49 14/120 bancada 1501 nenhuma dificil-reflexo: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 311 s
+16:50 15/120 bancada 1501 nenhuma dificil-mao: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 572 s
+16:55 16/120 bancada 1501 nenhuma dificil-impressao: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 353 s
+16:58 17/120 bancada 1501 nenhuma sala: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 1994 s
+17:06 18/120 bancada 1501 nenhuma dificil-lente: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 682 s
+17:08 19/120 bancada 1502 nenhuma ideal: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 592 s
+17:11 20/120 bancada 1501 nenhuma dificil-ruido: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 1212 s
+17:19 21/120 bancada 1502 nenhuma dificil-luz: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 519 s
+17:20 22/120 bancada 1501 nenhuma dificil: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 3068 s
+17:28 23/120 bancada 1502 nenhuma dificil-sombra: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 549 s
+17:31 24/120 bancada 1502 nenhuma dificil-mao: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 602 s
+17:35 25/120 bancada 1502 nenhuma dificil-reflexo: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 396 s
+17:38 26/120 bancada 1502 nenhuma dificil-impressao: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 428 s
+17:39 27/120 bancada 1502 nenhuma sala: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 1964 s
+17:45 28/120 bancada 1503 nenhuma ideal: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 369 s
+17:45 29/120 bancada 1502 nenhuma dificil-lente: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 467 s
+17:51 30/120 bancada 1502 nenhuma dificil-ruido: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 986 s
+17:54 31/120 bancada 1502 nenhuma dificil: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 2749 s
+17:57 32/120 bancada 1503 nenhuma dificil-luz: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 340 s
+18:02 33/120 bancada 1503 nenhuma dificil-sombra: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 480 s
+18:07 34/120 bancada 1503 nenhuma dificil-mao: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 627 s
+18:08 35/120 bancada 1503 nenhuma dificil-reflexo: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 369 s
+18:11 36/120 bancada 1503 nenhuma sala: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 1567 s
+18:13 37/120 bancada 1503 nenhuma dificil-impressao: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 323 s
+18:17 38/120 bancada 1503 nenhuma dificil-lente: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 367 s
+18:19 39/120 bancada 1504 nenhuma ideal: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 348 s
+18:23 40/120 bancada 1503 nenhuma dificil-ruido: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 896 s
+18:26 41/120 bancada 1503 nenhuma dificil: 1.2.0 2 erradas, 1.3.0 1, 0 códigos errados, 2421 s
+18:31 42/120 bancada 1504 nenhuma dificil-luz: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 452 s
+18:36 43/120 bancada 1504 nenhuma dificil-sombra: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 608 s
+18:41 44/120 bancada 1504 nenhuma dificil-mao: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 585 s
+18:41 45/120 bancada 1504 nenhuma dificil-reflexo: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 310 s
+19:13 46/120 bancada 1504 nenhuma sala: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 3341 s
+19:13 47/120 bancada 1504 nenhuma dificil-impressao: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 1960 s
+19:15 48/120 bancada 1504 nenhuma dificil-lente: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 88 s
+19:15 49/120 bancada 1505 nenhuma ideal: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 83 s
+19:15 50/120 bancada 1504 nenhuma dificil-ruido: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 2061 s
+19:16 51/120 bancada 1504 nenhuma dificil: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 3464 s
+19:17 52/120 bancada 1505 nenhuma dificil-luz: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 108 s
+19:20 53/120 bancada 1505 nenhuma dificil-sombra: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 213 s
+19:22 54/120 bancada 1505 nenhuma dificil-mao: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 301 s
+19:24 55/120 bancada 1505 nenhuma dificil-reflexo: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 219 s
+19:26 56/120 bancada 1505 nenhuma dificil-impressao: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 244 s
+19:27 57/120 bancada 1505 nenhuma sala: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 755 s
+19:31 58/120 bancada 1501 camera ideal: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 237 s
+19:32 59/120 bancada 1505 nenhuma dificil-lente: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 340 s
+19:36 60/120 bancada 1505 nenhuma dificil-ruido: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 750 s
+19:37 61/120 bancada 1505 nenhuma dificil: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 1358 s
+19:38 62/120 bancada 1501 balanca ideal: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 381 s
+19:41 63/120 bancada 1501 troca ideal: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 198 s
+19:45 64/120 bancada 1501 saida ideal: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 259 s
+19:46 65/120 bancada 1501 camera sala: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 914 s
+19:49 66/120 bancada 1501 deriva ideal: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 185 s
+19:57 67/120 bancada 1501 troca sala: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 1095 s
+20:00 68/120 bancada 1501 pulseira ideal: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 179 s
+20:00 69/120 bancada 1501 balanca sala: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 1451 s
+20:01 70/120 bancada 1501 saida sala: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 976 s
+20:02 71/120 bancada 1502 camera ideal: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 127 s
+20:05 72/120 bancada 1501 deriva sala: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 961 s
+20:07 73/120 bancada 1502 balanca ideal: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 246 s
+20:10 74/120 bancada 1502 troca ideal: 1.2.0 1 erradas, 1.3.0 1, 0 códigos errados, 181 s
+20:12 75/120 bancada 1502 camera sala: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 679 s
+20:15 76/120 bancada 1501 pulseira sala: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 939 s
+20:16 77/120 bancada 1502 saida ideal: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 241 s
+20:20 78/120 bancada 1502 deriva ideal: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 235 s
+20:28 79/120 bancada 1502 troca sala: 1.2.0 1 erradas, 1.3.0 1, 0 códigos errados, 1120 s
+20:30 80/120 bancada 1502 balanca sala: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 1473 s
+20:32 81/120 bancada 1502 pulseira ideal: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 239 s
+20:35 82/120 bancada 1502 saida sala: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 1170 s
+20:35 83/120 bancada 1503 camera ideal: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 152 s
+20:39 84/120 bancada 1502 deriva sala: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 1109 s
+20:39 85/120 bancada 1503 balanca ideal: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 258 s
+20:43 86/120 bancada 1503 troca ideal: 1.2.0 1 erradas, 1.3.0 1, 0 códigos errados, 211 s
+20:47 87/120 bancada 1503 camera sala: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 750 s
+20:48 88/120 bancada 1502 pulseira sala: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 1095 s
+20:51 89/120 bancada 1503 saida ideal: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 220 s
+20:54 90/120 bancada 1503 deriva ideal: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 205 s
+20:59 91/120 bancada 1503 troca sala: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 1000 s
+21:01 92/120 bancada 1503 balanca sala: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 1351 s
+21:03 93/120 bancada 1503 pulseira ideal: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 205 s
+21:05 94/120 bancada 1504 camera ideal: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 137 s
+21:05 95/120 bancada 1503 saida sala: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 1006 s
+21:09 96/120 bancada 1504 balanca ideal: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 218 s
+21:09 97/120 bancada 1503 deriva sala: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 888 s
+21:12 98/120 bancada 1504 troca ideal: 1.2.0 1 erradas, 1.3.0 1, 0 códigos errados, 151 s
+21:14 99/120 bancada 1504 camera sala: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 556 s
+21:15 100/120 bancada 1503 pulseira sala: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 818 s
+21:17 101/120 bancada 1504 saida ideal: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 142 s
+21:20 102/120 bancada 1504 deriva ideal: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 207 s
+21:27 103/120 bancada 1504 troca sala: 1.2.0 1 erradas, 1.3.0 1, 0 códigos errados, 917 s
+21:29 104/120 bancada 1504 balanca sala: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 1222 s
+21:30 105/120 bancada 1504 pulseira ideal: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 165 s
+21:31 106/120 bancada 1504 saida sala: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 932 s
+21:32 107/120 bancada 1505 camera ideal: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 134 s
+21:35 108/120 bancada 1504 deriva sala: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 902 s
+21:36 109/120 bancada 1505 balanca ideal: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 252 s
+21:39 110/120 bancada 1505 troca ideal: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 187 s
+21:42 111/120 bancada 1505 camera sala: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 689 s
+21:44 112/120 bancada 1504 pulseira sala: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 896 s
+21:46 113/120 bancada 1505 saida ideal: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 215 s
+21:49 114/120 bancada 1505 deriva ideal: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 195 s
+21:57 115/120 bancada 1505 troca sala: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 1068 s
+12:25 116/120 bancada 1505 balanca sala: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 53408 s
+12:26 117/120 bancada 1505 pulseira ideal: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 52154 s
+12:27 118/120 bancada 1505 saida sala: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 52958 s
+12:28 119/120 bancada 1505 deriva sala: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 52768 s
+12:30 120/120 bancada 1505 pulseira sala: 1.2.0 0 erradas, 1.3.0 0, 0 códigos errados, 312 s
+Resultado em medicao.json

@@ -72,3 +72,7 @@
 | RF69 | Com câmera que não perde pulseira, a regra 1.3.0 dá as mesmas previsões da 1.2.0, na bancada e em `ensaios` | test_freio_camera.Bancada.test_camera_boa_igual_a_anterior, test_camera_virtual.Virtual.test_regra_nova_com_camera_ruim, evidence/s7/regra-1.3.0/ |
 | RF70 | A campanha pode trocar janela, mínimo e limite; ausente, `campanha.json` fica como antes | test_freio_camera.Regra.test_campanha_troca_os_valores, Bancada.test_campanha_gravada_como_antes |
 | RF71 | O relatório de avaliação mostra os gestos sem pulseira e quantas hipóteses o freio levou à revisão | test_freio_camera.Bancada.test_relatorio |
+| RF72 | A câmera virtual desenha luz, sombra, mão, reflexo, impressão, ruído e lente conforme o perfil escolhido, com a mesma imagem para a mesma semente | test_condicoes.Imagem, test_condicoes.Captura.test_ideal_como_antes_e_sala_repetivel |
+| RF73 | Com o perfil `ideal`, imagens e arquivos são os de antes do contrato 21 | test_condicoes.Captura.test_ideal_como_antes_e_sala_repetivel, evidence/s7/condicoes-camera/referencia.py |
+| RF74 | Fora do perfil `ideal`, `captura.json` e o relatório mostram o perfil e os códigos lidos que não estavam na cena | test_condicoes.Captura.test_ideal_como_antes_e_sala_repetivel |
+| RF75 | O ensaio do leitor mede a leitura por tamanho, borrão e perfil, com os códigos errados à parte | test_condicoes.Captura.test_ensaio_do_leitor |

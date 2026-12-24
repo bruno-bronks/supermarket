@@ -384,3 +384,39 @@ Requisito: falha intermitente registrada em "Câmera virtual" e "Regra 1.3.0": `
 - O mesmo roteiro de 600 recusas, depois da correção: nenhuma falha, em duas rodadas.
 - `python -m unittest test_captura.Tela`, 40 vezes seguidas: todas aprovadas. Uma primeira versão do teste novo enviava o corpo grande demais e falhou 5 vezes em 30, pelo mesmo motivo; passou a só anunciá-lo.
 - `python -m unittest`: 278 testes, 254 aprovados e 24 pulados por exigirem PostgreSQL. O PostgreSQL, o frontend e a integração não foram repetidos, porque a página de anotação não é usada por eles.
+
+## Condições da câmera virtual • 24/12/2026
+Requisito: contrato em docs/twin/21-contrato-condicoes-camera.md, aprovado em 23/12/2026 (D94 a D102, ADR-026, RF72 a RF75). Só simulação.
+
+**Mudanças.**
+- `cena_sintetica.py` e `camera_virtual.py` ganharam perfis de imagem:
+  - `ideal`: igual ao de antes, byte a byte;
+  - `sala` e `dificil`;
+  - `dificil-<condição>`: uma condição só, para luz, sombra, mão, reflexo, impressão, ruído ou lente.
+- `capturar` e `marcadores ensaio` ganharam `--condicoes`.
+- Fora do `ideal`, `captura.json` e o relatório mostram o perfil e os códigos lidos que não estavam na cena.
+- Leitor, captura, regras, `shadow.py`, a API e as telas não mudaram.
+- Novo: `test_condicoes.py`, com 10 testes, também no workflow.
+- A especificação dos equipamentos foi revista com os resultados (D101). Ela ganhou três requisitos: marcadores foscos, lente com pouca distorção ou corrigida, e pulseira que a mão não cubra.
+
+**Comandos e resultados** (evidence/s7/condicoes-camera/).
+- **Referência do `ideal`:** `referencia.py gravar` antes da mudança e `conferir` depois. Os 140 arquivos ficaram iguais.
+- **Medição única:**
+  - Rodada com `medir.py congelar` e depois `rodar`, mais `resumo.py`: sementes 1501 a 1505, 60 visitas, 120 tarefas.
+  - O código congelado foi conferido depois da rodada: igual ao selo.
+  - **Os três resultados que mudariam o plano não aconteceram:**
+    - nenhum código errado;
+    - nenhuma retirada errada com `sala` sem falha do simulador;
+    - freio da 1.3.0 em 0 de 345 hipóteses com `sala`.
+  - **Leitor:** com `sala`, leu de 82% a 84% das pulseiras e de 64% a 67% das embalagens, contra 100% no `ideal`.
+  - **Bancada:** com `sala`, 345 retiradas certas, 0 erradas e 449 em revisão, em 794 ou 795, contra 524, 0 e 270 no `ideal`.
+  - **Efeito de cada condição:** reflexo, lente e mão são o que pesa; luz, sombra e impressão, sozinhas, não mudaram nada.
+  - **Perfil `dificil`:** 2 retiradas erradas com a 1.2.0 e 1 com a 1.3.0. O freio levou à revisão 71 das 95 hipóteses.
+- **`python -m unittest`:**
+  - Com o OpenCV: 288 testes, 264 aprovados e 24 pulados por exigirem PostgreSQL.
+  - Sem o OpenCV: 240 aprovados e 48 pulados.
+  - PostgreSQL, em contêiner temporário já removido: 151 testes, 148 aprovados e 3 pulados.
+- **Frontend:** 134 testes, tipos sem erro.
+- **Integração:** 10 de 10, com a API na porta 8765.
+
+**Limitações.** As condições são escolhas, não medidas de uma sala, e imagens, condições, leitor e simulador têm o mesmo autor. Não há cor, foco nem compressão de vídeo. As três cópias do marcador na ficha podem compensar a mão, e esse ganho não foi medido. O computador entrou em espera durante a rodada, e o tempo registrado de quatro tarefas inclui a pausa. Com o `dificil` completo, uma retirada errada passou pela 1.3.0.

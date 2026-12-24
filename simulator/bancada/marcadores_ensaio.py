@@ -226,6 +226,76 @@ def cumprido(s):
     a['velocidade']=next(x for x in s['velocidade'] if x['resolucao']=='1080p')['por_segundo']>=10
     return a
 
+LADOS_CONDICOES=(10,15,20,30,40,50)    # mm (contrato 21)
+EXPOSICOES_CONDICOES=(0,2,4)            # ms
+IMAGENS_CONDICOES=10
+
+def _com_condicoes(objetos,tipo,prefixo):
+    return [o|dict(tipo=tipo,codigo=f"{prefixo}{o['numero']}",lugar=o.get('lugar','mao')) for o in objetos]
+
+def leitura_condicoes(familia,nome,semente=1,imagens=IMAGENS_CONDICOES):
+    """Pulseiras na mão e embalagens na prateleira e na mão, em 1080p, com as condições do perfil.
+    As mesmas imagens, mão e brilho em cada lado e exposição, para a comparação ser pareada."""
+    c=cs.perfil(nome); w,h=cs.RESOLUCOES['1080p']; linhas=[]
+    for tipo in ('pulseira','embalagem'):
+        for lado in LADOS_CONDICOES:
+            vista=cs.vista_padrao(familia,w).model_copy(update={f'lado_{tipo}_mm':lado})   # D80: a vista declara o tamanho impresso
+            camera=cs.Camera(vista,w,h)
+            tabela=mk.Tabela(familia=familia,embalagens={f'E{n}':n for n in range(4,100)} if tipo=='embalagem' else {},
+                             pulseiras={f'P{n}':n for n in range(4,31)} if tipo=='pulseira' else {})
+            leitor=mk.Leitor(vista,tabela); leitor.calibrar(cs.desenhar(camera,[],0,c))
+            for ms in EXPOSICOES_CONDICOES:
+                n=dict(colocados=0,certos=0,errados=0,zona_ou_lugar=0,recusadas=0)
+                for i in range(imagens):
+                    rotulo=f'condicoes:{tipo}:{i}'
+                    if tipo=='pulseira':
+                        obj=_com_condicoes(_aleatorios(vista,27,lado,semente,rotulo,exposicao_ms=ms),'pulseira','P')
+                    else:
+                        obj=[o|dict(lugar='prateleira') for o in _aleatorios(vista,12,lado,semente,rotulo+':p','prateleira')]
+                        obj+=[o|dict(numero=o['numero']+48,lugar='mao') for o in _aleatorios(vista,12,lado,semente,rotulo+':m',exposicao_ms=ms)]
+                        obj=_com_condicoes(obj,'embalagem','E')
+                    t_ms=i*60000; brilho=1.0
+                    if c:
+                        obj=cs.condicionar(obj,c,semente,t_ms); brilho=cs.sortear_brilho(c,semente,t_ms)
+                    q=leitor.ler(cs.desenhar(camera,obj,i,c,brilho),0)
+                    esperado={o['codigo']:(o['zona'],'mao' if tipo=='pulseira' else o['lugar']) for o in obj}
+                    n['colocados']+=len(esperado); n['recusadas']+=q is None
+                    lidos=[(m.codigo,m.zona,'mao') for m in q.pulseiras] if q and tipo=='pulseira' else [(m.codigo,m.zona,m.lugar) for m in q.embalagens] if q else []
+                    for codigo,zona,lugar in lidos:
+                        if codigo not in esperado:
+                            n['errados']+=1          # código que não estava na imagem
+                        elif esperado[codigo]!=(zona,lugar):
+                            n['zona_ou_lugar']+=1    # código certo, zona ou lugar errado
+                        else:
+                            n['certos']+=1
+                linhas.append(dict(tipo=tipo,lado_mm=lado,exposicao_ms=ms,imagens=imagens,**n))
+    return linhas
+
+def condicoes(familia,perfis,semente=1,progresso=print):
+    saida=dict(versao=1,semente=semente,familia=familia,opencv=cv2.__version__,perfis={})
+    for nome in perfis:
+        progresso(f'{familia}: condições {nome}'); saida['perfis'][nome]=leitura_condicoes(familia,nome,semente)
+    return saida
+
+def relatorio_condicoes(s):
+    L=['# Leitura dos marcadores com condições de imagem','',
+       'Contrato 21. Imagens 1080p geradas pelo próprio programa, com luz, sombra, mão, reflexo, impressão, ruído e lente de cada perfil. '
+       'Os perfis são escolhas fixadas antes da rodada, não medidas de uma sala: o resultado mede o programa, não uma câmera.','',
+       f"Família `{s['familia']}`, OpenCV {s['opencv']}, semente {s['semente']}. Leitura: código, zona e lugar certos. "
+       'Errado: código que não estava na imagem. Recusadas: imagens em que o leitor não achou as âncoras.','',
+       '| Perfil | Códigos errados | Zona ou lugar errado | Imagens recusadas |','|---|---|---|---|']
+    for nome,v in s['perfis'].items():
+        L.append(f"| `{nome}` | {sum(x['errados'] for x in v)} em {sum(x['colocados'] for x in v)} | {sum(x['zona_ou_lugar'] for x in v)} | "
+                 f"{sum(x['recusadas'] for x in v)} de {sum(x['imagens'] for x in v)} |")
+    for tipo,titulo in (('pulseira','Pulseiras na mão'),('embalagem','Embalagens, metade na prateleira e metade na mão')):
+        L+=['',f'## {titulo}','','| Perfil | Lado | '+' | '.join(f'exposição {m} ms' if m else 'sem borrão' for m in EXPOSICOES_CONDICOES)+' |',
+            '|---|---|'+'---|'*len(EXPOSICOES_CONDICOES)]
+        for nome,v in s['perfis'].items():
+            for lado in LADOS_CONDICOES:
+                c=[x for x in v if x['tipo']==tipo and x['lado_mm']==lado]
+                L.append(f"| `{nome}` | {lado} mm | "+' | '.join(pct(x['certos'],x['colocados'])+(f" ({x['errados']} errados)" if x['errados'] else '') for x in c)+' |')
+    return '\n'.join(L)+'\n'
+
 def pct(a,b):
     return '—' if not b else f'{100*a/b:.1f}%'.replace('.',',')
 

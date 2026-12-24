@@ -115,6 +115,8 @@ def uma_avaliacao(r):
                      f" e {numero(v['lado_embalagem_mm'])} mm na embalagem. {v['quadros_diferentes']} de {v['quadros']} quadros diferentes da cena:"
                      f" {v['embalagens_perdidas']} embalagens perdidas, {v['lugar_trocado']} com lugar trocado, {v['pulseiras_perdidas']} pulseiras perdidas"
                      f" e {v['pulseiras_a_mais']} a mais; {v['recusados']} quadros recusados pelo leitor.")
+            if 'condicoes' in v:   # contrato 21
+                origem+=f" Condições da imagem: {v['condicoes']}; {v['codigos_errados']} códigos lidos que não estavam na cena."
     else:
         titulo,aviso,origem='# Bancada','Sem cenario.json: origem dos dados não informada.',''
     g=r.get('regra')
