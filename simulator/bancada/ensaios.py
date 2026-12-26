@@ -39,8 +39,8 @@ def rf10(semente,n):
 # 1101 a 1105 avaliaram a regra 1.0.0, e 1201 a 1205, a 1.1.0.
 COMPARACAO=dict(ajuste=range(101,106),avaliacao=range(1301,1306))
 COMPARADAS=(fusao.ANTERIOR[0],'nova')   # regra nova anterior × regra nova
-# Regra 1.3.0 (contrato 20): aqui, gesto sem pulseira sempre vem com oclusão, e a regra precisa sair igual à 1.2.0.
-# O ganho dela é medido na bancada com câmera virtual, em evidence/s7/regra-1.3.0/.
+# Regras 1.3.0 e 1.4.0 (contratos 20 e 22): aqui, gesto sem pulseira sempre vem com oclusão, e a regra precisa sair igual à anterior.
+# O ganho delas é medido na bancada com câmera virtual, em evidence/s7/regra-1.3.0/ e evidence/s7/regra-1.4.0/.
 EXIGEM_GANHO=()
 EXIGEM_IGUAL=tuple(CENARIOS)
 SO_RELATADOS=()

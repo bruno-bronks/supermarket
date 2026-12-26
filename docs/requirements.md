@@ -76,3 +76,6 @@
 | RF73 | Com o perfil `ideal`, imagens e arquivos são os de antes do contrato 21 | test_condicoes.Captura.test_ideal_como_antes_e_sala_repetivel, evidence/s7/condicoes-camera/referencia.py |
 | RF74 | Fora do perfil `ideal`, `captura.json` e o relatório mostram o perfil e os códigos lidos que não estavam na cena | test_condicoes.Captura.test_ideal_como_antes_e_sala_repetivel |
 | RF75 | O ensaio do leitor mede a leitura por tamanho, borrão e perfil, com os códigos errados à parte | test_condicoes.Captura.test_ensaio_do_leitor |
+| RF76 | Regra 1.4.0: com mais de 2% de gestos sem pulseira nos 10 min anteriores e ao menos 8 observações, a hipótese vai à revisão por `câmera perdendo pulseiras` | test_regra_1_4_0.Regra |
+| RF77 | A regra 1.3.0, com 5%, continua disponível para comparação, e um limite gravado na campanha vale nas duas | test_regra_1_4_0.Regra.test_versoes, test_regra_1_4_0.Regra.test_campanha_troca_os_valores |
+| RF78 | Avaliação única da 1.4.0 contra a 1.3.0 nas mesmas capturas, com a 1.3.0 conferida contra a avaliação dela | evidence/s7/regra-1.4.0/avaliar.py |

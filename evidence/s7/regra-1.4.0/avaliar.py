@@ -1,0 +1,95 @@
+"""Avaliação única da regra 1.4.0 (contrato 22, D107). Precisa de requirements-bancada.txt.
+
+python evidence/s7/regra-1.4.0/avaliar.py congelar   grava regra-congelada.sha256
+python evidence/s7/regra-1.4.0/avaliar.py rodar      confere os arquivos congelados e roda uma vez
+
+Bancada: sementes 1601 a 1605, nunca usadas, 60 visitas, câmera virtual e anotação perfeita, 1.3.0 × 1.4.0 nas mesmas capturas.
+`ideal` com as sete falhas; `sala`, `dificil` e 12/15 mm sem falha.
+Conferência da 1.3.0 mantida: 12/15 mm nas sementes 1401 a 1405 precisa repetir a avaliação dela, e nos `ensaios`
+(sementes 1301 a 1305) ela precisa repetir os números da 1.2.0, com que saiu igual.
+As tarefas são independentes e determinísticas; rodam em processos paralelos, e o resultado não depende da ordem."""
+import hashlib,json,os,sys,tempfile,time
+from concurrent.futures import ProcessPoolExecutor,as_completed
+from pathlib import Path
+RAIZ=Path(__file__).resolve().parents[3]
+sys.path.insert(0,str(RAIZ))
+AQUI=Path(__file__).parent
+CONGELADOS=('shadow.py','simulator/bancada/fusao.py','simulator/bancada/campanha.py','simulator/bancada/previsor.py',
+            'simulator/bancada/captura.py','simulator/bancada/camera_virtual.py','simulator/bancada/marcadores.py',
+            'simulator/bancada/cena_sintetica.py','simulator/bancada/marcadores_ensaio.py','simulator/bancada/equipamentos.py',
+            'simulator/bancada/fisica.py','simulator/bancada/sensores.py','simulator/bancada/ensaios.py','simulator/bancada/etapas.py',
+            'simulator/bancada/avaliador.py','simulator/bancada/conciliacao.py','evidence/s7/regra-1.4.0/avaliar.py')
+SEMENTES=range(1601,1606); CONFERENCIA=range(1401,1406); VISITAS=60; PROCESSOS=4
+CAMERAS={'ideal':{},'sala':dict(condicoes='sala'),'dificil':dict(condicoes='dificil'),'12/15 mm':dict(lado_pulseira_mm=12,lado_embalagem_mm=15)}
+SELO=AQUI/'regra-congelada.sha256'; REGISTRO=AQUI/'avaliacao-regra-1.4.0.json'
+
+def selo():
+    return ''.join(f'{hashlib.sha256((RAIZ/f).read_bytes().replace(b"\r\n",b"\n")).hexdigest()} *{f}\n' for f in CONGELADOS)
+
+def tarefas():
+    from simulator.bancada import equipamentos
+    t=[('bancada',s,f,'ideal') for s in SEMENTES for f in equipamentos.FALHAS]
+    t+=[('bancada',s,'nenhuma',c) for s in SEMENTES for c in ('sala','dificil','12/15 mm')]
+    t+=[('conferencia',s,'nenhuma','12/15 mm') for s in CONFERENCIA]
+    return [('ensaios',0,'-','-'),*t]
+
+def executar(tarefa):
+    from simulator.bancada import camera_virtual,captura,conciliacao,ensaios,equipamentos,fusao
+    from simulator.bancada.avaliador import julgar,resumir
+    from simulator.bancada.marcadores_ensaio import _perfeito
+    tipo,s,falha,camera=tarefa; t0=time.perf_counter()
+    if tipo=='ensaios':
+        antes=json.loads((RAIZ/'evidence/s7/regra-1.2.0/ensaios.json').read_text(encoding='utf8'))['comparacao']
+        with tempfile.TemporaryDirectory() as d:
+            x=ensaios.comparar('avaliacao',antes['visitas'],Path(d))
+        cen={n:dict(igual_a_anterior=c['criterio']['cumprido'],anterior_repete_1_2_0=c['anterior']==antes['cenarios'][n]['nova'])
+             for n,c in x['cenarios'].items()}
+        return dict(tipo=tipo,versao_anterior=x['versao_anterior'],versao_regra=x['versao_regra'],cenarios=cen,segundos=round(time.perf_counter()-t0))
+    e,c,v=equipamentos.simular(s,VISITAS,falha)
+    lidos,k=camera_virtual.ler(e,s,**CAMERAS[camera])
+    x=captura.montar(lidos,c)
+    _,a=conciliacao.conciliar([_perfeito(v,x['marcos'],d) for d in (5000,900000)],x['marcos'],x['entradas'],[])
+    r={}
+    for nome,correcoes in (('1.3.0',fusao.ANTERIOR[1]),('1.4.0',fusao.CORRECOES)):
+        p=fusao.prever(x['observacoes'],x['saidas'],correcoes,campanha=c,referencias=x['referencias'])
+        r[nome]=resumir([julgar(a,p,c.tolerancia_pareamento_ms)])['resultados']|dict(camera=fusao.medir_camera(x['observacoes'],p))
+    return dict(tipo=tipo,semente=s,falha=falha,camera=camera,quadros_diferentes=k['quadros_diferentes'],**r,segundos=round(time.perf_counter()-t0))
+
+def chave(r):
+    return (r['tipo'],r.get('semente',0),r.get('falha','-'),r.get('camera','-'))
+
+def rodar():
+    from simulator.bancada import fusao
+    if REGISTRO.exists():
+        sys.exit(f'A regra {fusao.VERSAO} já foi avaliada: {REGISTRO.name}')
+    if not SELO.exists() or SELO.read_text(encoding='utf8')!=selo():
+        sys.exit('Arquivos diferentes dos congelados: congele antes e não mude depois')
+    lista=tarefas()
+    saida=dict(contrato=22,versao_regra=fusao.VERSAO,versao_anterior=fusao.ANTERIOR[0],sementes=list(SEMENTES),conferencia=list(CONFERENCIA),
+               visitas=VISITAS,processos=PROCESSOS,nucleos=os.cpu_count(),inicio=time.strftime('%Y-%m-%d %H:%M'),resultados=[])
+    print(f'{len(lista)} tarefas, {PROCESSOS} processos',flush=True)
+    with ProcessPoolExecutor(PROCESSOS) as ex:
+        futuros={ex.submit(executar,t):t for t in lista}
+        for n,f in enumerate(as_completed(futuros),1):
+            r=f.result(); saida['resultados'].append(r)
+            if r['tipo']=='ensaios':
+                resumo=f"{sum(c['igual_a_anterior'] for c in r['cenarios'].values())} de {len(r['cenarios'])} iguais à anterior, {r['segundos']} s"
+            else:
+                q=lambda v:f"{r[v]['certa']} • {r[v]['errada']} • {r[v]['abstencao']}"
+                resumo=f"1.3.0 {q('1.3.0')}; 1.4.0 {q('1.4.0')}; {r['segundos']} s"
+            print(f"{time.strftime('%H:%M')} {n}/{len(lista)} {' '.join(map(str,futuros[f]))}: {resumo}",flush=True)
+    ordem={chave(dict(tipo=t,semente=s,falha=f,camera=c)) if t!='ensaios' else ('ensaios',0,'-','-'):i for i,(t,s,f,c) in enumerate(lista)}
+    saida['resultados'].sort(key=lambda r:ordem[chave(r)])
+    saida['fim']=time.strftime('%Y-%m-%d %H:%M')
+    REGISTRO.write_text(json.dumps(saida,ensure_ascii=False,indent=1)+'\n',encoding='utf8',newline='\n')
+    print(f'Resultado em {REGISTRO.name}')
+
+if __name__=='__main__':
+    if sys.argv[1:]==['congelar']:
+        if REGISTRO.exists():
+            sys.exit('Já avaliada: congelar de novo não é permitido')
+        SELO.write_text(selo(),encoding='utf8',newline='\n'); print(SELO.read_text(encoding='utf8'))
+    elif sys.argv[1:]==['rodar']:
+        rodar()
+    else:
+        sys.exit(__doc__)

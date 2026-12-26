@@ -1,0 +1,6 @@
+1603 1215 C17-1 A cafe pegar 1 ['visita'] t 83.7 s pessoas 1 janela 1 freio 1/7 outra pessoa na verdade: True
+1404 1215 C10-1 A cafe pegar 1 ['visita'] t 79.9 s pessoas 1 janela 1 freio 2/5 outra pessoa na verdade: True
+1401 1215 C35-1 B arroz pegar 2 ['visita'] t 272.5 s pessoas 1 janela 1 freio 0/42 outra pessoa na verdade: True
+1401 1215 C35-2 B arroz pegar 2 ['visita'] t 870.3 s pessoas 1 janela 1 freio 0/111 outra pessoa na verdade: True
+1405 1215 C33-2 B arroz pegar 2 ['visita'] t 718.5 s pessoas 1 janela 1 freio 1/101 outra pessoa na verdade: True
+1605 dificil C30-1 A cafe pegar 1 ['unidades'] t 74.9 s pessoas 1 janela 1 freio 3/7 outra pessoa na verdade: True

@@ -1,18 +1,21 @@
-"""Regra nova da fusão (D29 a D35, D61 a D66, D86 a D90). Chama shadow.assess e só troca hipótese por revisão ou corrige o peso lido.
+"""Regra nova da fusão (D29 a D35, D61 a D66, D86 a D90, D103 a D105). Chama shadow.assess e só troca hipótese por revisão ou corrige o peso lido.
 
 Só conhece observações e saídas. Nada aqui reatribui uma compra ou escreve em carrinho."""
 from bisect import bisect_left,bisect_right
 from collections import Counter,defaultdict
 from itertools import accumulate
-from .campanha import FREIO_CAMERA,NOMINAL,UNIDADES,Campanha
+from .campanha import FREIO_CAMERA,FREIO_CAMERA_1_3_0,NOMINAL,UNIDADES,Campanha
 from .modelos import Observacao,Previsao,Referencia,Saida
 from .previsor import prever as regra_atual
 
-VERSAO='1.3.0'   # 1.0.0 estimava o ganho por múltiplos de 500 g; 1.1.0 usa o peso padrão; 1.2.0 confere a janela de pessoas;
-                 # 1.3.0 para de atribuir quando a câmera perde pulseiras
+VERSAO='1.4.0'   # 1.0.0 estimava o ganho por múltiplos de 500 g; 1.1.0 usa o peso padrão; 1.2.0 confere a janela de pessoas;
+                 # 1.3.0 para de atribuir quando a câmera perde pulseiras; 1.4.0 faz o mesmo com o limite de 2%
 CORRECOES=('ganho','historico','saida','janela','camera')
-ANTERIORES={'1.1.0':('ganho','historico','saida'),'1.2.0':('ganho','historico','saida','janela')}   # mantidas para comparação (D61, D86)
-ANTERIOR=('1.2.0',ANTERIORES['1.2.0'])
+# Mantidas para comparação (D61, D86, D104). `camera-1.3.0` é a conferência da câmera com o limite de 5% da 1.3.0.
+ANTERIORES={'1.1.0':('ganho','historico','saida'),'1.2.0':('ganho','historico','saida','janela'),
+            '1.3.0':('ganho','historico','saida','janela','camera-1.3.0')}
+ANTERIOR=('1.3.0',ANTERIORES['1.3.0'])
+CONHECIDAS=(*CORRECOES,'camera-1.3.0')
 CAMERA_PERDENDO='câmera perdendo pulseiras'
 
 def revisar(p,motivo,quando=0):
@@ -46,11 +49,12 @@ def sem_pulseira(o:Observacao):
     """Gesto sem pulseira: a câmera funcionava e não leu ninguém (D87)."""
     return not o.oclusao and o.pessoas==0
 
-def conferir_camera(ps:list[Previsao],obs:list[Observacao],c:Campanha=NOMINAL):
+def conferir_camera(ps:list[Previsao],obs:list[Observacao],c:Campanha=NOMINAL,padrao=FREIO_CAMERA):
     """C: muitos gestos sem pulseira nos minutos anteriores tornam "uma pessoa vista" duvidoso, porque pode ser uma de duas (D87, D88).
 
-    Só olha observações prontas antes do instante da hipótese: uma observação futura não muda a decisão."""
-    f=c.freio_camera or FREIO_CAMERA
+    Só olha observações prontas antes do instante da hipótese: uma observação futura não muda a decisão.
+    O limite gravado na campanha vale nas duas versões; sem ele, vale o da versão (D105)."""
+    f=c.freio_camera or padrao
     gestos=sorted((o.disponivel_ms,sem_pulseira(o)) for o in obs if not o.oclusao)
     prontos=[t for t,_ in gestos]; soma=list(accumulate((z for _,z in gestos),initial=0))
     instante={o.id:o.t_ms for o in obs}
@@ -107,7 +111,7 @@ def conferir_saida(ps:list[Previsao],saidas:list[Saida]):
     return saida
 
 def prever(observacoes:list[Observacao],saidas:list[Saida]|None,correcoes=CORRECOES,campanha=NOMINAL,referencias=()):
-    if desconhecidas:=set(correcoes)-set(CORRECOES):
+    if desconhecidas:=set(correcoes)-set(CONHECIDAS):
         raise ValueError(f"Correção desconhecida: {', '.join(sorted(desconhecidas))}")
     if 'saida' in correcoes and saidas is None:
         raise ValueError('A conferência na saída precisa das saídas')
@@ -119,8 +123,12 @@ def prever(observacoes:list[Observacao],saidas:list[Saida]|None,correcoes=CORREC
     ps=regra_atual(obs,campanha.regra())
     if 'janela' in correcoes:   # antes do histórico: uma revisão aqui também deixa o rastro em dúvida
         ps=conferir_janela(ps,obs)
+    if 'camera' in correcoes and 'camera-1.3.0' in correcoes:
+        raise ValueError('Duas conferências da câmera: escolha uma')
     if 'camera' in correcoes:   # também antes do histórico, pelo mesmo motivo (D90)
         ps=conferir_camera(ps,obs,campanha)
+    elif 'camera-1.3.0' in correcoes:
+        ps=conferir_camera(ps,obs,campanha,FREIO_CAMERA_1_3_0)
     if 'historico' in correcoes:
         ps=conferir_historico(ps,obs,campanha)
     if 'saida' in correcoes:

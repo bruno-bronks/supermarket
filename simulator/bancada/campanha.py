@@ -24,7 +24,8 @@ class FreioCamera(Fechado):
     minimo:int=Field(ge=1,le=1000,description='Observações com a câmera ligada que a janela precisa ter')
     limite:float=Field(ge=0,le=1,description='Parcela de gestos sem pulseira acima da qual a hipótese vai à revisão')
 
-FREIO_CAMERA=FreioCamera(janela_ms=600000,minimo=8,limite=.05)   # fictício, até a bancada real medir
+FREIO_CAMERA=FreioCamera(janela_ms=600000,minimo=8,limite=.02)   # regra 1.4.0 (D103); fictício, até a bancada real medir
+FREIO_CAMERA_1_3_0=FreioCamera(janela_ms=600000,minimo=8,limite=.05)   # regra 1.3.0, mantida para comparação (D104)
 
 class Equipamento(Fechado):
     id:Name

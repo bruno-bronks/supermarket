@@ -420,3 +420,36 @@ Requisito: contrato em docs/twin/21-contrato-condicoes-camera.md, aprovado em 23
 - **Integração:** 10 de 10, com a API na porta 8765.
 
 **Limitações.** As condições são escolhas, não medidas de uma sala, e imagens, condições, leitor e simulador têm o mesmo autor. Não há cor, foco nem compressão de vídeo. As três cópias do marcador na ficha podem compensar a mão, e esse ganho não foi medido. O computador entrou em espera durante a rodada, e o tempo registrado de quatro tarefas inclui a pausa. Com o `dificil` completo, uma retirada errada passou pela 1.3.0.
+
+## Regra 1.4.0: freio da câmera mais sensível • 25/12/2026
+Requisito: contrato em docs/twin/22-contrato-regra-1.4.0.md, aprovado em 24/12/2026 (D103 a D108, ADR-027, RF76 a RF78). Só simulação.
+
+**Mudanças.**
+- `fusao.py`: regra 1.4.0, a 1.3.0 com o limite nominal do freio em 2%. A 1.3.0, com 5%, continua como anterior de comparação, pela conferência `camera-1.3.0`.
+- `campanha.py`: dois limites nominais. Um limite gravado na campanha vale nas duas regras.
+- Versão da bancada: 1.5.0.
+- `prever --regra` aceita `1.3.0`.
+- Novo: `test_regra_1_4_0.py`. `test_freio_camera.py` passou a testar a 1.3.0 explicitamente.
+- `shadow.py`, a API, a captura, os formatos e as telas não mudaram.
+
+**Comandos e resultados** (evidence/s7/regra-1.4.0/).
+- **Diagnóstico:** `diagnostico.py`, semente 1503. A retirada errada do contrato 21 foi cobrada de quem estava ao lado, com 1 gesto sem pulseira em 40 observações.
+- **Protótipo:** `prototipo.py` e `prototipo.jsonl`, sementes de ajuste 21 e 22. "Outra pessoa por perto" foi descartada: com câmera boa, perdeu de 25% a 69% das certas.
+- **Avaliação única:**
+  - Rodada com `avaliar.py congelar` e depois `rodar`: sementes 1601 a 1605, 56 tarefas.
+  - Os arquivos congelados foram conferidos depois: iguais ao selo.
+  - **Câmera dentro da especificação:** `ideal`, as sete falhas e `sala` deram números idênticos nas duas regras, sem nenhuma revisão pelo freio.
+  - **Câmera ruim ou mediana:** em `dificil` e 12/15 mm, 2 retiradas erradas nas duas regras, e a 1.4.0 perdeu 127 certas. **O aceite principal não foi cumprido.**
+  - **Conferência da 1.3.0:** em 12/15 mm nas sementes 1401 a 1405, repetiu exatamente a avaliação dela. A 1.4.0 errou 4 vezes, contra 5.
+  - **`ensaios`:** iguais nos 14 cenários.
+  - **Por que os erros passaram** (`diagnostico-avaliacao.py`): três no começo da sessão, com menos de 8 observações; dois sem nenhum gesto perdido antes; um com 1 gesto em 101. O da semente 1605 erra a quantidade, não a visita.
+- **`python -m unittest`:**
+  - Com o OpenCV: 296 testes, 272 aprovados e 24 pulados por exigirem PostgreSQL.
+  - Sem o OpenCV: 248 aprovados e 48 pulados.
+  - PostgreSQL, em contêiner temporário já removido: 151 testes, 148 aprovados e 3 pulados.
+- **Frontend:** 134 testes, tipos sem erro.
+- **Integração:** 10 de 10, com a API na porta 8765.
+
+**Decisão de 25/12/2026:** a 1.4.0 continua como regra nova, mesmo sem cumprir o aceite principal. Com câmera boa ela não custa nada e nunca errou mais que a 1.3.0; com câmera ruim, a revisão a mais só custa tempo.
+
+**Limitações.** A pessoa escondida no instante do gesto, sem gesto perdido antes, continua passando, assim como os erros do começo da sessão. A evidência a favor da 1.4.0 é pequena: 7 erros da 1.3.0 contra 6 da 1.4.0, somadas as dez sementes. As imagens, as condições e o simulador têm o mesmo autor.

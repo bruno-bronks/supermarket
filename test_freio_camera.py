@@ -1,10 +1,12 @@
-"""Regra 1.3.0: câmera perdendo pulseiras. Contrato em docs/twin/20-contrato-regra-1.3.0.md."""
+"""Regra 1.3.0: câmera perdendo pulseiras. Contrato em docs/twin/20-contrato-regra-1.3.0.md.
+
+Os casos de limite usam a 1.3.0, com 5%; a 1.4.0, com 2%, está em test_regra_1_4_0.py."""
 import io,json,tempfile,unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 from simulator.bancada import captura,equipamentos,etapas,fusao
 from simulator.bancada.__main__ import main
-from simulator.bancada.campanha import FREIO_CAMERA,NOMINAL,Campanha,FreioCamera
+from simulator.bancada.campanha import FREIO_CAMERA,FREIO_CAMERA_1_3_0,NOMINAL,Campanha,FreioCamera
 from test_fusao import obs,sai
 
 MIN=60000
@@ -13,7 +15,7 @@ def gesto(t,perdido=False,oclusao=False):
     return obs(t,'B',None if perdido else 'r9','pegar','arroz',pessoas=0 if perdido else 1,oclusao=oclusao)
 
 class Regra(unittest.TestCase):
-    def prever(self,os,correcoes=fusao.CORRECOES,campanha=NOMINAL):
+    def prever(self,os,correcoes=fusao.ANTERIORES['1.3.0'],campanha=NOMINAL):
         return {p.id:p for p in fusao.prever(os,[sai(10**8,'r1','r1'),sai(10**8,'r9','r9')],correcoes,campanha=campanha)}
 
     def alvo(self,antes,depois=(),**kw):
@@ -51,10 +53,10 @@ class Regra(unittest.TestCase):
         frouxa=NOMINAL.model_copy(update=dict(freio_camera=FreioCamera(janela_ms=600000,minimo=8,limite=.5)))
         self.assertEqual(self.alvo(self.historia(20,5),campanha=frouxa).status,'hipotese')
         self.assertEqual(self.alvo(self.historia(20,5)).status,'revisao')
-        self.assertEqual((FREIO_CAMERA.janela_ms,FREIO_CAMERA.minimo,FREIO_CAMERA.limite),(600000,8,.05))
+        self.assertEqual((FREIO_CAMERA_1_3_0.janela_ms,FREIO_CAMERA_1_3_0.minimo,FREIO_CAMERA_1_3_0.limite),(600000,8,.05))
 
     def test_regras_anteriores_ignoram(self):
-        for v in fusao.ANTERIORES.values():
+        for v in (fusao.ANTERIORES['1.1.0'],fusao.ANTERIORES['1.2.0']):
             self.assertEqual(self.alvo(self.historia(20,20),correcoes=v).status,'hipotese')
 
     def test_historico_fica_em_duvida(self):
@@ -68,7 +70,7 @@ class Regra(unittest.TestCase):
 
 class Bancada(unittest.TestCase):
     def test_camera_boa_igual_a_anterior(self):
-        """Sem câmera virtual, a câmera do simulador não perde pulseira: 1.3.0 e 1.2.0 dão as mesmas previsões nas sete falhas."""
+        """Sem câmera virtual, a câmera do simulador não perde pulseira: a regra nova e a anterior dão as mesmas previsões nas sete falhas."""
         for falha in equipamentos.FALHAS:
             e,c,_=equipamentos.simular(21,40,falha); r=captura.montar(e,c)
             p=lambda correcoes:fusao.prever(r['observacoes'],r['saidas'],correcoes,campanha=c,referencias=r['referencias'])

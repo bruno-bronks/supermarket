@@ -1,4 +1,4 @@
 """Bancada virtual (S5): gera observações, prevê e avalia em arquivos. Contrato em docs/twin/11-contrato-s5.md.
 
 Nada aqui escreve na API ou no banco. Nenhuma hipótese vira carrinho, estoque ou cobrança."""
-VERSAO='1.4.0'   # 1.3.0: contagem de pessoas na janela e outra pessoa na anotação; 1.4.0: regra 1.3.0, freio da câmera
+VERSAO='1.5.0'   # 1.3.0: contagem de pessoas na janela e outra pessoa na anotação; 1.4.0: regra 1.3.0, freio da câmera; 1.5.0: regra 1.4.0

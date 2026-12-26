@@ -23,6 +23,7 @@
 - [19 • Contrato da câmera virtual](twin/19-contrato-camera-virtual.md)
 - [20 • Contrato da regra 1.3.0: câmera perdendo pulseiras](twin/20-contrato-regra-1.3.0.md)
 - [21 • Contrato das condições da câmera virtual](twin/21-contrato-condicoes-camera.md)
+- [22 • Contrato da regra 1.4.0: freio da câmera mais sensível](twin/22-contrato-regra-1.4.0.md)
 - [Documentos da bancada, em rascunho](bancada/LEIA-ME.md)
 - [Especificação da balança, da câmera e dos leitores](bancada/especificacao-equipamentos.md)
 
