@@ -79,3 +79,6 @@
 | RF76 | Regra 1.4.0: com mais de 2% de gestos sem pulseira nos 10 min anteriores e ao menos 8 observações, a hipótese vai à revisão por `câmera perdendo pulseiras` | test_regra_1_4_0.Regra |
 | RF77 | A regra 1.3.0, com 5%, continua disponível para comparação, e um limite gravado na campanha vale nas duas | test_regra_1_4_0.Regra.test_versoes, test_regra_1_4_0.Regra.test_campanha_troca_os_valores |
 | RF78 | Avaliação única da 1.4.0 contra a 1.3.0 nas mesmas capturas, com a 1.3.0 conferida contra a avaliação dela | evidence/s7/regra-1.4.0/avaliar.py |
+| RF79 | Regra 1.5.0: o freio da câmera vale desde a primeira observação; sem gesto perdido, nada muda | test_regra_1_5_0.Regra |
+| RF80 | A 1.4.0, com mínimo 8, continua disponível para comparação, e um mínimo gravado na campanha vale em todas as versões | test_regra_1_5_0.Regra.test_versoes, test_regra_1_5_0.Regra.test_campanha_troca_os_valores |
+| RF81 | Avaliação única da 1.5.0 contra a 1.4.0, com cada retirada errada acompanhada das observações e gestos sem pulseira anteriores | evidence/s7/regra-1.5.0/avaliar.py |

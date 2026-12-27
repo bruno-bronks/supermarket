@@ -1,12 +1,14 @@
-"""Regra 1.4.0: o freio da câmera com o limite de 2%. Contrato em docs/twin/22-contrato-regra-1.4.0.md."""
+"""Regra 1.4.0: o freio da câmera com o limite de 2%. Contrato em docs/twin/22-contrato-regra-1.4.0.md.
+
+Desde a 1.5.0, a 1.4.0 é a anterior de comparação, e estes casos a chamam explicitamente; a 1.5.0 está em test_regra_1_5_0.py."""
 import unittest
-from simulator.bancada import VERSAO,ensaios,etapas,fusao
-from simulator.bancada.campanha import FREIO_CAMERA,FREIO_CAMERA_1_3_0,NOMINAL,FreioCamera
+from simulator.bancada import etapas,fusao
+from simulator.bancada.campanha import FREIO_CAMERA_1_3_0,FREIO_CAMERA_1_4_0,NOMINAL,FreioCamera
 from test_freio_camera import MIN,Regra as Base,gesto
 
 class Regra(Base):
     """Os mesmos casos da 1.3.0, com a regra nova: os que não dependem do limite saem iguais (herdados), e os de limite mudam (abaixo)."""
-    def prever(self,os,correcoes=fusao.CORRECOES,campanha=NOMINAL):
+    def prever(self,os,correcoes=fusao.ANTERIORES['1.4.0'],campanha=NOMINAL):
         return super().prever(os,correcoes,campanha)
 
     def test_abaixo_e_acima_do_limite(self):
@@ -30,18 +32,16 @@ class Regra(Base):
         self.assertEqual(self.alvo(h,campanha=cinco).status,'hipotese')
         dois=NOMINAL.model_copy(update=dict(freio_camera=FreioCamera(janela_ms=600000,minimo=8,limite=.02)))
         self.assertEqual(self.alvo(h,correcoes=fusao.ANTERIORES['1.3.0'],campanha=dois).status,'revisao')
-        self.assertEqual((FREIO_CAMERA.janela_ms,FREIO_CAMERA.minimo,FREIO_CAMERA.limite),(600000,8,.02))
+        self.assertEqual((FREIO_CAMERA_1_4_0.janela_ms,FREIO_CAMERA_1_4_0.minimo,FREIO_CAMERA_1_4_0.limite),(600000,8,.02))
 
     def test_versoes(self):
-        """D104: a 1.3.0, com 5%, é a anterior; um gesto em 20 só trava a nova."""
+        """D104: com 5%, a 1.3.0 não trava com um gesto em 20; a 1.4.0 trava."""
         h=self.historia(20,1)
         self.assertEqual(self.alvo(h,correcoes=fusao.ANTERIORES['1.3.0']).status,'hipotese')
         self.assertEqual(self.alvo(h).status,'revisao')
-        self.assertEqual((fusao.VERSAO,VERSAO,fusao.ANTERIOR[0]),('1.4.0','1.5.0','1.3.0'))
-        self.assertEqual(ensaios.COMPARADAS,('1.3.0','nova'))
         self.assertIn('1.3.0',etapas.REGRAS)
         with self.assertRaisesRegex(ValueError,'Duas conferências'):
-            self.prever(h,(*fusao.CORRECOES,'camera-1.3.0'))
+            self.prever(h,(*fusao.ANTERIORES['1.4.0'],'camera-1.3.0'))
         with self.assertRaisesRegex(ValueError,'desconhecida'):
             self.prever(h,('ganho','saida','camera-1.2.0'))
 

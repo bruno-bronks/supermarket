@@ -1,21 +1,23 @@
-"""Regra nova da fusão (D29 a D35, D61 a D66, D86 a D90, D103 a D105). Chama shadow.assess e só troca hipótese por revisão ou corrige o peso lido.
+"""Regra nova da fusão (D29 a D35, D61 a D66, D86 a D90, D103 a D105, D109 a D111). Chama shadow.assess e só troca hipótese por revisão ou corrige o peso lido.
 
 Só conhece observações e saídas. Nada aqui reatribui uma compra ou escreve em carrinho."""
 from bisect import bisect_left,bisect_right
 from collections import Counter,defaultdict
 from itertools import accumulate
-from .campanha import FREIO_CAMERA,FREIO_CAMERA_1_3_0,NOMINAL,UNIDADES,Campanha
+from .campanha import FREIO_CAMERA,FREIO_CAMERA_1_3_0,FREIO_CAMERA_1_4_0,NOMINAL,UNIDADES,Campanha
 from .modelos import Observacao,Previsao,Referencia,Saida
 from .previsor import prever as regra_atual
 
-VERSAO='1.4.0'   # 1.0.0 estimava o ganho por múltiplos de 500 g; 1.1.0 usa o peso padrão; 1.2.0 confere a janela de pessoas;
-                 # 1.3.0 para de atribuir quando a câmera perde pulseiras; 1.4.0 faz o mesmo com o limite de 2%
+VERSAO='1.5.0'   # 1.0.0 estimava o ganho por múltiplos de 500 g; 1.1.0 usa o peso padrão; 1.2.0 confere a janela de pessoas;
+                 # 1.3.0 para de atribuir quando a câmera perde pulseiras; 1.4.0 faz o mesmo com o limite de 2%;
+                 # 1.5.0 aplica o freio desde a primeira observação
 CORRECOES=('ganho','historico','saida','janela','camera')
-# Mantidas para comparação (D61, D86, D104). `camera-1.3.0` é a conferência da câmera com o limite de 5% da 1.3.0.
+# Mantidas para comparação (D61, D86, D104, D110). `camera-1.3.0` e `camera-1.4.0` são a conferência da câmera com os valores daquelas versões.
 ANTERIORES={'1.1.0':('ganho','historico','saida'),'1.2.0':('ganho','historico','saida','janela'),
-            '1.3.0':('ganho','historico','saida','janela','camera-1.3.0')}
-ANTERIOR=('1.3.0',ANTERIORES['1.3.0'])
-CONHECIDAS=(*CORRECOES,'camera-1.3.0')
+            '1.3.0':('ganho','historico','saida','janela','camera-1.3.0'),'1.4.0':('ganho','historico','saida','janela','camera-1.4.0')}
+ANTERIOR=('1.4.0',ANTERIORES['1.4.0'])
+FREIOS={'camera':FREIO_CAMERA,'camera-1.4.0':FREIO_CAMERA_1_4_0,'camera-1.3.0':FREIO_CAMERA_1_3_0}
+CONHECIDAS=(*CORRECOES,'camera-1.3.0','camera-1.4.0')
 CAMERA_PERDENDO='câmera perdendo pulseiras'
 
 def revisar(p,motivo,quando=0):
@@ -123,12 +125,11 @@ def prever(observacoes:list[Observacao],saidas:list[Saida]|None,correcoes=CORREC
     ps=regra_atual(obs,campanha.regra())
     if 'janela' in correcoes:   # antes do histórico: uma revisão aqui também deixa o rastro em dúvida
         ps=conferir_janela(ps,obs)
-    if 'camera' in correcoes and 'camera-1.3.0' in correcoes:
+    cameras=[k for k in FREIOS if k in correcoes]
+    if len(cameras)>1:
         raise ValueError('Duas conferências da câmera: escolha uma')
-    if 'camera' in correcoes:   # também antes do histórico, pelo mesmo motivo (D90)
-        ps=conferir_camera(ps,obs,campanha)
-    elif 'camera-1.3.0' in correcoes:
-        ps=conferir_camera(ps,obs,campanha,FREIO_CAMERA_1_3_0)
+    if cameras:   # também antes do histórico, pelo mesmo motivo (D90)
+        ps=conferir_camera(ps,obs,campanha,FREIOS[cameras[0]])
     if 'historico' in correcoes:
         ps=conferir_historico(ps,obs,campanha)
     if 'saida' in correcoes:

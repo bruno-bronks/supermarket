@@ -1,0 +1,6698 @@
+{
+ "contrato": 23,
+ "versao_regra": "1.5.0",
+ "versao_anterior": "1.4.0",
+ "sementes": [
+  1701,
+  1702,
+  1703,
+  1704,
+  1705,
+  1706,
+  1707,
+  1708,
+  1709,
+  1710,
+  1711,
+  1712,
+  1713,
+  1714,
+  1715,
+  1716,
+  1717,
+  1718,
+  1719,
+  1720
+ ],
+ "conferencia": [
+  1601,
+  1602,
+  1603,
+  1604,
+  1605
+ ],
+ "visitas": 20,
+ "processos": 4,
+ "nucleos": 8,
+ "inicio": "2026-12-26 13:09",
+ "resultados": [
+  {
+   "tipo": "ensaios",
+   "versao_anterior": "1.4.0",
+   "versao_regra": "1.5.0",
+   "cenarios": {
+    "ideal": {
+     "igual_a_anterior": true,
+     "anterior_repete_1_2_0": true
+    },
+    "oclusao": {
+     "igual_a_anterior": true,
+     "anterior_repete_1_2_0": true
+    },
+    "ruido": {
+     "igual_a_anterior": true,
+     "anterior_repete_1_2_0": true
+    },
+    "deriva": {
+     "igual_a_anterior": true,
+     "anterior_repete_1_2_0": true
+    },
+    "atraso": {
+     "igual_a_anterior": true,
+     "anterior_repete_1_2_0": true
+    },
+    "confusao": {
+     "igual_a_anterior": true,
+     "anterior_repete_1_2_0": true
+    },
+    "identidade": {
+     "igual_a_anterior": true,
+     "anterior_repete_1_2_0": true
+    },
+    "saida": {
+     "igual_a_anterior": true,
+     "anterior_repete_1_2_0": true
+    },
+    "duas_pessoas": {
+     "igual_a_anterior": true,
+     "anterior_repete_1_2_0": true
+    },
+    "prateleira_errada": {
+     "igual_a_anterior": true,
+     "anterior_repete_1_2_0": true
+    },
+    "prateleira_confusao": {
+     "igual_a_anterior": true,
+     "anterior_repete_1_2_0": true
+    },
+    "combinado": {
+     "igual_a_anterior": true,
+     "anterior_repete_1_2_0": true
+    },
+    "embalagem": {
+     "igual_a_anterior": true,
+     "anterior_repete_1_2_0": true
+    },
+    "embalagem_combinado": {
+     "igual_a_anterior": true,
+     "anterior_repete_1_2_0": true
+    }
+   },
+   "segundos": 986
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1701,
+   "falha": "nenhuma",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 27,
+    "errada": 0,
+    "abstencao": 21,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 27,
+    "errada": 0,
+    "abstencao": 21,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 32
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1701,
+   "falha": "camera",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 23,
+    "errada": 0,
+    "abstencao": 25,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 37,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 23,
+    "errada": 0,
+    "abstencao": 25,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 37,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 25
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1701,
+   "falha": "balanca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 11,
+    "errada": 0,
+    "abstencao": 37,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 49,
+     "sem_pulseira": 1,
+     "revisadas": 14
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 11,
+    "errada": 0,
+    "abstencao": 37,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 49,
+     "sem_pulseira": 1,
+     "revisadas": 14
+    },
+    "erradas": []
+   },
+   "segundos": 43
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1701,
+   "falha": "troca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 17,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 17,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 28
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1701,
+   "falha": "saida",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 26,
+    "errada": 0,
+    "abstencao": 22,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 26,
+    "errada": 0,
+    "abstencao": 22,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 26
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1701,
+   "falha": "deriva",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 28,
+    "errada": 0,
+    "abstencao": 20,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 28,
+    "errada": 0,
+    "abstencao": 20,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 23
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1701,
+   "falha": "pulseira",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 27,
+    "errada": 0,
+    "abstencao": 21,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 27,
+    "errada": 0,
+    "abstencao": 21,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 23
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1702,
+   "falha": "nenhuma",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 41,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 57,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 41,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 57,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 26
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1702,
+   "falha": "camera",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 26,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 39,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 26,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 39,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 18
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1702,
+   "falha": "balanca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 22,
+    "errada": 0,
+    "abstencao": 35,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 58,
+     "sem_pulseira": 1,
+     "revisadas": 11
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 22,
+    "errada": 0,
+    "abstencao": 35,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 58,
+     "sem_pulseira": 1,
+     "revisadas": 11
+    },
+    "erradas": []
+   },
+   "segundos": 46
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1702,
+   "falha": "troca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 22,
+    "errada": 0,
+    "abstencao": 35,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 57,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 22,
+    "errada": 0,
+    "abstencao": 35,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 57,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 32
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1702,
+   "falha": "saida",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 39,
+    "errada": 0,
+    "abstencao": 18,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 57,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 39,
+    "errada": 0,
+    "abstencao": 18,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 57,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 31
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1702,
+   "falha": "deriva",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 41,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 57,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 41,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 57,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 28
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1702,
+   "falha": "pulseira",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 41,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 57,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 41,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 57,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 28
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1703,
+   "falha": "nenhuma",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 34,
+    "errada": 0,
+    "abstencao": 7,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 41,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 34,
+    "errada": 0,
+    "abstencao": 7,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 41,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 20
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1703,
+   "falha": "camera",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 22,
+    "errada": 0,
+    "abstencao": 19,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 27,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 22,
+    "errada": 0,
+    "abstencao": 19,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 27,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 15
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1703,
+   "falha": "balanca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 14,
+    "errada": 0,
+    "abstencao": 27,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 42,
+     "sem_pulseira": 1,
+     "revisadas": 13
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 14,
+    "errada": 0,
+    "abstencao": 27,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 42,
+     "sem_pulseira": 1,
+     "revisadas": 13
+    },
+    "erradas": []
+   },
+   "segundos": 32
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1703,
+   "falha": "troca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 30,
+    "errada": 0,
+    "abstencao": 11,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 41,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 30,
+    "errada": 0,
+    "abstencao": 11,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 41,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 21
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1703,
+   "falha": "saida",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 29,
+    "errada": 0,
+    "abstencao": 12,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 41,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 29,
+    "errada": 0,
+    "abstencao": 12,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 41,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 18
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1703,
+   "falha": "deriva",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 6,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 41,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 6,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 41,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 20
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1703,
+   "falha": "pulseira",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 34,
+    "errada": 0,
+    "abstencao": 7,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 41,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 34,
+    "errada": 0,
+    "abstencao": 7,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 41,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 22
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1704,
+   "falha": "nenhuma",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 34,
+    "errada": 0,
+    "abstencao": 30,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 34,
+    "errada": 0,
+    "abstencao": 30,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 35
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1704,
+   "falha": "camera",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 24,
+    "errada": 0,
+    "abstencao": 40,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 41,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 24,
+    "errada": 0,
+    "abstencao": 40,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 41,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 22
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1704,
+   "falha": "balanca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 26,
+    "errada": 0,
+    "abstencao": 38,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 26,
+    "errada": 0,
+    "abstencao": 38,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 62
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1704,
+   "falha": "troca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 10,
+    "errada": 0,
+    "abstencao": 54,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 10,
+    "errada": 0,
+    "abstencao": 54,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 37
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1704,
+   "falha": "saida",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 32,
+    "errada": 0,
+    "abstencao": 32,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 32,
+    "errada": 0,
+    "abstencao": 32,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 39
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1704,
+   "falha": "deriva",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 34,
+    "errada": 0,
+    "abstencao": 30,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 34,
+    "errada": 0,
+    "abstencao": 30,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 41
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1704,
+   "falha": "pulseira",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 33,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 33,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 40
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1705,
+   "falha": "nenhuma",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 40,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 40,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 32
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1705,
+   "falha": "camera",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 29,
+    "errada": 0,
+    "abstencao": 27,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 40,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 29,
+    "errada": 0,
+    "abstencao": 27,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 40,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 18
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1705,
+   "falha": "balanca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 27,
+    "errada": 0,
+    "abstencao": 29,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 57,
+     "sem_pulseira": 1,
+     "revisadas": 9
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 27,
+    "errada": 0,
+    "abstencao": 29,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 57,
+     "sem_pulseira": 1,
+     "revisadas": 9
+    },
+    "erradas": []
+   },
+   "segundos": 49
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1705,
+   "falha": "troca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 21,
+    "errada": 0,
+    "abstencao": 35,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 21,
+    "errada": 0,
+    "abstencao": 35,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 33
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1705,
+   "falha": "saida",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 37,
+    "errada": 0,
+    "abstencao": 19,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 37,
+    "errada": 0,
+    "abstencao": 19,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 32
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1705,
+   "falha": "deriva",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 40,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 40,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 31
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1705,
+   "falha": "pulseira",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 40,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 40,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 39
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1706,
+   "falha": "nenhuma",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 38,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 54,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 38,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 54,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 36
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1706,
+   "falha": "camera",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 27,
+    "errada": 0,
+    "abstencao": 27,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 35,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 27,
+    "errada": 0,
+    "abstencao": 27,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 35,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 25
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1706,
+   "falha": "balanca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 32,
+    "errada": 0,
+    "abstencao": 22,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 55,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 32,
+    "errada": 0,
+    "abstencao": 22,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 55,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 49
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1706,
+   "falha": "troca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 22,
+    "errada": 0,
+    "abstencao": 32,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 54,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 22,
+    "errada": 0,
+    "abstencao": 32,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 54,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 35
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1706,
+   "falha": "saida",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 38,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 54,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 38,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 54,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 35
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1706,
+   "falha": "deriva",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 38,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 54,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 38,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 54,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 33
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1706,
+   "falha": "pulseira",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 38,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 54,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 38,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 54,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 35
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1707,
+   "falha": "nenhuma",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 33,
+    "errada": 0,
+    "abstencao": 20,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 33,
+    "errada": 0,
+    "abstencao": 20,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 35
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1707,
+   "falha": "camera",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 26,
+    "errada": 0,
+    "abstencao": 27,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 39,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 26,
+    "errada": 0,
+    "abstencao": 27,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 39,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 24
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1707,
+   "falha": "balanca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 30,
+    "errada": 0,
+    "abstencao": 23,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 30,
+    "errada": 0,
+    "abstencao": 23,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 46
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1707,
+   "falha": "troca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 28,
+    "errada": 0,
+    "abstencao": 25,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 28,
+    "errada": 0,
+    "abstencao": 25,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 33
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1707,
+   "falha": "saida",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 32,
+    "errada": 0,
+    "abstencao": 21,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 32,
+    "errada": 0,
+    "abstencao": 21,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 31
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1707,
+   "falha": "deriva",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 33,
+    "errada": 0,
+    "abstencao": 20,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 33,
+    "errada": 0,
+    "abstencao": 20,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 31
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1707,
+   "falha": "pulseira",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 33,
+    "errada": 0,
+    "abstencao": 20,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 33,
+    "errada": 0,
+    "abstencao": 20,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 34
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1708,
+   "falha": "nenhuma",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 32,
+    "errada": 0,
+    "abstencao": 12,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 44,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 32,
+    "errada": 0,
+    "abstencao": 12,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 44,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 29
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1708,
+   "falha": "camera",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 23,
+    "errada": 0,
+    "abstencao": 21,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 29,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 23,
+    "errada": 0,
+    "abstencao": 21,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 29,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 18
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1708,
+   "falha": "balanca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 12,
+    "errada": 0,
+    "abstencao": 32,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 45,
+     "sem_pulseira": 1,
+     "revisadas": 14
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 12,
+    "errada": 0,
+    "abstencao": 32,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 45,
+     "sem_pulseira": 1,
+     "revisadas": 14
+    },
+    "erradas": []
+   },
+   "segundos": 40
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1708,
+   "falha": "troca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 8,
+    "errada": 0,
+    "abstencao": 36,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 44,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 8,
+    "errada": 0,
+    "abstencao": 36,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 44,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 23
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1708,
+   "falha": "saida",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 31,
+    "errada": 0,
+    "abstencao": 13,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 44,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 31,
+    "errada": 0,
+    "abstencao": 13,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 44,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 26
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1708,
+   "falha": "deriva",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 32,
+    "errada": 0,
+    "abstencao": 12,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 44,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 32,
+    "errada": 0,
+    "abstencao": 12,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 44,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 25
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1708,
+   "falha": "pulseira",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 32,
+    "errada": 0,
+    "abstencao": 12,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 44,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 32,
+    "errada": 0,
+    "abstencao": 12,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 44,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 21
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1709,
+   "falha": "nenhuma",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 41,
+    "errada": 0,
+    "abstencao": 11,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 52,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 41,
+    "errada": 0,
+    "abstencao": 11,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 52,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 28
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1709,
+   "falha": "camera",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 32,
+    "errada": 0,
+    "abstencao": 20,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 39,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 32,
+    "errada": 0,
+    "abstencao": 20,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 39,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 23
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1709,
+   "falha": "balanca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 22,
+    "errada": 0,
+    "abstencao": 30,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 1,
+     "revisadas": 15
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 22,
+    "errada": 0,
+    "abstencao": 30,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 1,
+     "revisadas": 15
+    },
+    "erradas": []
+   },
+   "segundos": 40
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1709,
+   "falha": "troca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 26,
+    "errada": 0,
+    "abstencao": 26,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 52,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 26,
+    "errada": 0,
+    "abstencao": 26,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 52,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 23
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1709,
+   "falha": "saida",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 37,
+    "errada": 0,
+    "abstencao": 15,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 52,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 37,
+    "errada": 0,
+    "abstencao": 15,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 52,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 23
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1709,
+   "falha": "deriva",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 39,
+    "errada": 0,
+    "abstencao": 13,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 52,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 39,
+    "errada": 0,
+    "abstencao": 13,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 52,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 29
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1709,
+   "falha": "pulseira",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 41,
+    "errada": 0,
+    "abstencao": 11,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 52,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 41,
+    "errada": 0,
+    "abstencao": 11,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 52,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 29
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1710,
+   "falha": "nenhuma",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 36,
+    "errada": 0,
+    "abstencao": 19,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 55,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 36,
+    "errada": 0,
+    "abstencao": 19,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 55,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 29
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1710,
+   "falha": "camera",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 24,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 39,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 24,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 39,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 22
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1710,
+   "falha": "balanca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 26,
+    "errada": 0,
+    "abstencao": 29,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 55,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 26,
+    "errada": 0,
+    "abstencao": 29,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 55,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 45
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1710,
+   "falha": "troca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 26,
+    "errada": 0,
+    "abstencao": 29,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 55,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 26,
+    "errada": 0,
+    "abstencao": 29,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 55,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 29
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1710,
+   "falha": "saida",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 20,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 55,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 20,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 55,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 27
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1710,
+   "falha": "deriva",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 20,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 55,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 20,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 55,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 31
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1710,
+   "falha": "pulseira",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 36,
+    "errada": 0,
+    "abstencao": 19,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 55,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 36,
+    "errada": 0,
+    "abstencao": 19,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 55,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 30
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1711,
+   "falha": "nenhuma",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 42,
+    "errada": 0,
+    "abstencao": 22,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 42,
+    "errada": 0,
+    "abstencao": 22,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 36
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1711,
+   "falha": "camera",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 30,
+    "errada": 0,
+    "abstencao": 34,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 42,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 30,
+    "errada": 0,
+    "abstencao": 34,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 42,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 32
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1711,
+   "falha": "balanca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 29,
+    "errada": 0,
+    "abstencao": 35,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 65,
+     "sem_pulseira": 1,
+     "revisadas": 6
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 29,
+    "errada": 0,
+    "abstencao": 35,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 65,
+     "sem_pulseira": 1,
+     "revisadas": 6
+    },
+    "erradas": []
+   },
+   "segundos": 115
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1711,
+   "falha": "troca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 21,
+    "errada": 1,
+    "abstencao": 42,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": [
+     {
+      "visita": "C30-1",
+      "zona": "A",
+      "campos": [
+       "visita"
+      ],
+      "t_ms": 168000,
+      "observacoes_antes": 27,
+      "sem_pulseira_antes": 0
+     }
+    ]
+   },
+   "1.5.0": {
+    "certa": 21,
+    "errada": 1,
+    "abstencao": 42,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": [
+     {
+      "visita": "C30-1",
+      "zona": "A",
+      "campos": [
+       "visita"
+      ],
+      "t_ms": 168000,
+      "observacoes_antes": 27,
+      "sem_pulseira_antes": 0
+     }
+    ]
+   },
+   "segundos": 83
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1711,
+   "falha": "saida",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 37,
+    "errada": 0,
+    "abstencao": 27,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 37,
+    "errada": 0,
+    "abstencao": 27,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 75
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1711,
+   "falha": "deriva",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 42,
+    "errada": 0,
+    "abstencao": 22,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 42,
+    "errada": 0,
+    "abstencao": 22,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 53
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1711,
+   "falha": "pulseira",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 42,
+    "errada": 0,
+    "abstencao": 22,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 42,
+    "errada": 0,
+    "abstencao": 22,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 57
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1712,
+   "falha": "nenhuma",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 38,
+    "errada": 0,
+    "abstencao": 13,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 38,
+    "errada": 0,
+    "abstencao": 13,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 45
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1712,
+   "falha": "camera",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 25,
+    "errada": 0,
+    "abstencao": 26,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 35,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 25,
+    "errada": 0,
+    "abstencao": 26,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 35,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 32
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1712,
+   "falha": "balanca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 19,
+    "errada": 0,
+    "abstencao": 32,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 52,
+     "sem_pulseira": 1,
+     "revisadas": 12
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 19,
+    "errada": 0,
+    "abstencao": 32,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 52,
+     "sem_pulseira": 1,
+     "revisadas": 12
+    },
+    "erradas": []
+   },
+   "segundos": 62
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1712,
+   "falha": "troca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 27,
+    "errada": 0,
+    "abstencao": 24,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 27,
+    "errada": 0,
+    "abstencao": 24,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 40
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1712,
+   "falha": "saida",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 38,
+    "errada": 0,
+    "abstencao": 13,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 38,
+    "errada": 0,
+    "abstencao": 13,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 38
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1712,
+   "falha": "deriva",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 38,
+    "errada": 0,
+    "abstencao": 13,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 38,
+    "errada": 0,
+    "abstencao": 13,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 43
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1712,
+   "falha": "pulseira",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 38,
+    "errada": 0,
+    "abstencao": 13,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 38,
+    "errada": 0,
+    "abstencao": 13,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 45
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1713,
+   "falha": "nenhuma",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 21,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 21,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 48
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1713,
+   "falha": "camera",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 25,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 45,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 25,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 45,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 40
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1713,
+   "falha": "balanca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 29,
+    "errada": 0,
+    "abstencao": 27,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 57,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 29,
+    "errada": 0,
+    "abstencao": 27,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 57,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 69
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1713,
+   "falha": "troca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 11,
+    "errada": 0,
+    "abstencao": 45,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 11,
+    "errada": 0,
+    "abstencao": 45,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 52
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1713,
+   "falha": "saida",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 34,
+    "errada": 0,
+    "abstencao": 22,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 34,
+    "errada": 0,
+    "abstencao": 22,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 49
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1713,
+   "falha": "deriva",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 21,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 21,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 52
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1713,
+   "falha": "pulseira",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 21,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 21,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 51
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1714,
+   "falha": "nenhuma",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 32,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 32,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 44
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1714,
+   "falha": "camera",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 20,
+    "errada": 0,
+    "abstencao": 28,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 32,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 20,
+    "errada": 0,
+    "abstencao": 28,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 32,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 28
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1714,
+   "falha": "balanca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 17,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 49,
+     "sem_pulseira": 1,
+     "revisadas": 13
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 17,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 49,
+     "sem_pulseira": 1,
+     "revisadas": 13
+    },
+    "erradas": []
+   },
+   "segundos": 68
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1714,
+   "falha": "troca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 24,
+    "errada": 0,
+    "abstencao": 24,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 24,
+    "errada": 0,
+    "abstencao": 24,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 44
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1714,
+   "falha": "saida",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 26,
+    "errada": 0,
+    "abstencao": 22,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 26,
+    "errada": 0,
+    "abstencao": 22,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 44
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1714,
+   "falha": "deriva",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 32,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 32,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 45
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1714,
+   "falha": "pulseira",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 32,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 32,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 39
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1715,
+   "falha": "nenhuma",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 44,
+    "errada": 0,
+    "abstencao": 20,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 44,
+    "errada": 0,
+    "abstencao": 20,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 51
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1715,
+   "falha": "camera",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 30,
+    "errada": 0,
+    "abstencao": 34,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 44,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 30,
+    "errada": 0,
+    "abstencao": 34,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 44,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 33
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1715,
+   "falha": "balanca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 27,
+    "errada": 0,
+    "abstencao": 37,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 65,
+     "sem_pulseira": 1,
+     "revisadas": 12
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 27,
+    "errada": 0,
+    "abstencao": 37,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 65,
+     "sem_pulseira": 1,
+     "revisadas": 12
+    },
+    "erradas": []
+   },
+   "segundos": 77
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1715,
+   "falha": "troca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 21,
+    "errada": 0,
+    "abstencao": 43,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 21,
+    "errada": 0,
+    "abstencao": 43,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 49
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1715,
+   "falha": "saida",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 43,
+    "errada": 0,
+    "abstencao": 21,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 43,
+    "errada": 0,
+    "abstencao": 21,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 48
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1715,
+   "falha": "deriva",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 45,
+    "errada": 0,
+    "abstencao": 19,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 45,
+    "errada": 0,
+    "abstencao": 19,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 48
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1715,
+   "falha": "pulseira",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 44,
+    "errada": 0,
+    "abstencao": 20,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 44,
+    "errada": 0,
+    "abstencao": 20,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 51
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1716,
+   "falha": "nenhuma",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 37,
+    "errada": 0,
+    "abstencao": 14,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 37,
+    "errada": 0,
+    "abstencao": 14,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 38
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1716,
+   "falha": "camera",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 25,
+    "errada": 0,
+    "abstencao": 26,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 34,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 25,
+    "errada": 0,
+    "abstencao": 26,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 34,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 28
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1716,
+   "falha": "balanca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 15,
+    "errada": 0,
+    "abstencao": 36,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 52,
+     "sem_pulseira": 1,
+     "revisadas": 14
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 15,
+    "errada": 0,
+    "abstencao": 36,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 52,
+     "sem_pulseira": 1,
+     "revisadas": 14
+    },
+    "erradas": []
+   },
+   "segundos": 61
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1716,
+   "falha": "troca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 33,
+    "errada": 0,
+    "abstencao": 18,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 33,
+    "errada": 0,
+    "abstencao": 18,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 37
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1716,
+   "falha": "saida",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 34,
+    "errada": 0,
+    "abstencao": 17,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 34,
+    "errada": 0,
+    "abstencao": 17,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 37
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1716,
+   "falha": "deriva",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 37,
+    "errada": 0,
+    "abstencao": 14,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 37,
+    "errada": 0,
+    "abstencao": 14,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 41
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1716,
+   "falha": "pulseira",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 37,
+    "errada": 0,
+    "abstencao": 14,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 37,
+    "errada": 0,
+    "abstencao": 14,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 42
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1717,
+   "falha": "nenhuma",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 36,
+    "errada": 0,
+    "abstencao": 17,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 36,
+    "errada": 0,
+    "abstencao": 17,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 44
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1717,
+   "falha": "camera",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 22,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 36,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 22,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 36,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 31
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1717,
+   "falha": "balanca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 24,
+    "errada": 0,
+    "abstencao": 29,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 24,
+    "errada": 0,
+    "abstencao": 29,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 73
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1717,
+   "falha": "troca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 21,
+    "errada": 0,
+    "abstencao": 32,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 21,
+    "errada": 0,
+    "abstencao": 32,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 44
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1717,
+   "falha": "saida",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 29,
+    "errada": 0,
+    "abstencao": 24,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 29,
+    "errada": 0,
+    "abstencao": 24,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 45
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1717,
+   "falha": "deriva",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 36,
+    "errada": 0,
+    "abstencao": 17,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 36,
+    "errada": 0,
+    "abstencao": 17,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 45
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1717,
+   "falha": "pulseira",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 36,
+    "errada": 0,
+    "abstencao": 17,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 36,
+    "errada": 0,
+    "abstencao": 17,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 42
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1718,
+   "falha": "nenhuma",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 25,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 60,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 25,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 60,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 51
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1718,
+   "falha": "camera",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 25,
+    "errada": 0,
+    "abstencao": 35,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 42,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 25,
+    "errada": 0,
+    "abstencao": 35,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 42,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 35
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1718,
+   "falha": "balanca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 27,
+    "errada": 0,
+    "abstencao": 32,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 60,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 27,
+    "errada": 0,
+    "abstencao": 32,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 60,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 80
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1718,
+   "falha": "troca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 29,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 60,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 29,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 60,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 51
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1718,
+   "falha": "saida",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 33,
+    "errada": 0,
+    "abstencao": 27,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 60,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 33,
+    "errada": 0,
+    "abstencao": 27,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 60,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 51
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1718,
+   "falha": "deriva",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 25,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 60,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 25,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 60,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 51
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1718,
+   "falha": "pulseira",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 25,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 60,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 25,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 60,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 54
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1719,
+   "falha": "nenhuma",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 14,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 49,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 14,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 49,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 44
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1719,
+   "falha": "camera",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 23,
+    "errada": 0,
+    "abstencao": 26,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 33,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 23,
+    "errada": 0,
+    "abstencao": 26,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 33,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 30
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1719,
+   "falha": "balanca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 11,
+    "errada": 0,
+    "abstencao": 38,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 50,
+     "sem_pulseira": 1,
+     "revisadas": 15
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 11,
+    "errada": 0,
+    "abstencao": 38,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 50,
+     "sem_pulseira": 1,
+     "revisadas": 15
+    },
+    "erradas": []
+   },
+   "segundos": 72
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1719,
+   "falha": "troca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 18,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 49,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 18,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 49,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 48
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1719,
+   "falha": "saida",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 31,
+    "errada": 0,
+    "abstencao": 18,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 49,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 31,
+    "errada": 0,
+    "abstencao": 18,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 49,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 45
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1719,
+   "falha": "deriva",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 14,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 49,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 14,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 49,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 48
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1719,
+   "falha": "pulseira",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 14,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 49,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 14,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 49,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 48
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1720,
+   "falha": "nenhuma",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 24,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 59,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 24,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 59,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 62
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1720,
+   "falha": "camera",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 28,
+    "errada": 0,
+    "abstencao": 29,
+    "nao_detectada": 5,
+    "camera": {
+     "gestos": 38,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 28,
+    "errada": 0,
+    "abstencao": 29,
+    "nao_detectada": 5,
+    "camera": {
+     "gestos": 38,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 37
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1720,
+   "falha": "balanca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 22,
+    "errada": 0,
+    "abstencao": 37,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 60,
+     "sem_pulseira": 1,
+     "revisadas": 7
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 22,
+    "errada": 0,
+    "abstencao": 37,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 60,
+     "sem_pulseira": 1,
+     "revisadas": 7
+    },
+    "erradas": []
+   },
+   "segundos": 98
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1720,
+   "falha": "troca",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 17,
+    "errada": 0,
+    "abstencao": 42,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 59,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 17,
+    "errada": 0,
+    "abstencao": 42,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 59,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 67
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1720,
+   "falha": "saida",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 24,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 59,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 24,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 59,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 64
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1720,
+   "falha": "deriva",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 24,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 59,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 24,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 59,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 62
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1720,
+   "falha": "pulseira",
+   "camera": "ideal",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 24,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 59,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 24,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 59,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 63
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1701,
+   "falha": "nenhuma",
+   "camera": "sala",
+   "quadros_diferentes": 691,
+   "1.4.0": {
+    "certa": 17,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 17,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 262
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1701,
+   "falha": "nenhuma",
+   "camera": "dificil",
+   "quadros_diferentes": 1354,
+   "1.4.0": {
+    "certa": 0,
+    "errada": 0,
+    "abstencao": 48,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 49,
+     "sem_pulseira": 17,
+     "revisadas": 4
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 0,
+    "errada": 0,
+    "abstencao": 48,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 49,
+     "sem_pulseira": 17,
+     "revisadas": 4
+    },
+    "erradas": []
+   },
+   "segundos": 405
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1701,
+   "falha": "nenhuma",
+   "camera": "12/15 mm",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 27,
+    "errada": 0,
+    "abstencao": 21,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 27,
+    "errada": 0,
+    "abstencao": 21,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 50
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1702,
+   "falha": "nenhuma",
+   "camera": "sala",
+   "quadros_diferentes": 822,
+   "1.4.0": {
+    "certa": 26,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 57,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 26,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 57,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 312
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1702,
+   "falha": "nenhuma",
+   "camera": "dificil",
+   "quadros_diferentes": 1446,
+   "1.4.0": {
+    "certa": 9,
+    "errada": 0,
+    "abstencao": 48,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 57,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 9,
+    "errada": 0,
+    "abstencao": 48,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 57,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 458
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1702,
+   "falha": "nenhuma",
+   "camera": "12/15 mm",
+   "quadros_diferentes": 7,
+   "1.4.0": {
+    "certa": 41,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 57,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 41,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 57,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 57
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1703,
+   "falha": "nenhuma",
+   "camera": "sala",
+   "quadros_diferentes": 658,
+   "1.4.0": {
+    "certa": 21,
+    "errada": 0,
+    "abstencao": 20,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 41,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 21,
+    "errada": 0,
+    "abstencao": 20,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 41,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 213
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1703,
+   "falha": "nenhuma",
+   "camera": "dificil",
+   "quadros_diferentes": 1052,
+   "1.4.0": {
+    "certa": 0,
+    "errada": 0,
+    "abstencao": 41,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 41,
+     "sem_pulseira": 5,
+     "revisadas": 3
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 0,
+    "errada": 0,
+    "abstencao": 41,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 41,
+     "sem_pulseira": 5,
+     "revisadas": 3
+    },
+    "erradas": []
+   },
+   "segundos": 339
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1703,
+   "falha": "nenhuma",
+   "camera": "12/15 mm",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 34,
+    "errada": 0,
+    "abstencao": 7,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 41,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 34,
+    "errada": 0,
+    "abstencao": 7,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 41,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 40
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1704,
+   "falha": "nenhuma",
+   "camera": "sala",
+   "quadros_diferentes": 1058,
+   "1.4.0": {
+    "certa": 9,
+    "errada": 0,
+    "abstencao": 55,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 1,
+     "revisadas": 14
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 9,
+    "errada": 0,
+    "abstencao": 55,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 1,
+     "revisadas": 14
+    },
+    "erradas": []
+   },
+   "segundos": 372
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1704,
+   "falha": "nenhuma",
+   "camera": "dificil",
+   "quadros_diferentes": 1507,
+   "1.4.0": {
+    "certa": 5,
+    "errada": 0,
+    "abstencao": 59,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 1,
+     "revisadas": 2
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 5,
+    "errada": 0,
+    "abstencao": 59,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 1,
+     "revisadas": 2
+    },
+    "erradas": []
+   },
+   "segundos": 510
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1704,
+   "falha": "nenhuma",
+   "camera": "12/15 mm",
+   "quadros_diferentes": 30,
+   "1.4.0": {
+    "certa": 33,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 1,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 33,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 1,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 68
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1705,
+   "falha": "nenhuma",
+   "camera": "sala",
+   "quadros_diferentes": 885,
+   "1.4.0": {
+    "certa": 24,
+    "errada": 0,
+    "abstencao": 32,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 24,
+    "errada": 0,
+    "abstencao": 32,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 266
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1705,
+   "falha": "nenhuma",
+   "camera": "dificil",
+   "quadros_diferentes": 1319,
+   "1.4.0": {
+    "certa": 2,
+    "errada": 0,
+    "abstencao": 54,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 6,
+     "revisadas": 2
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 2,
+    "errada": 0,
+    "abstencao": 54,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 6,
+     "revisadas": 2
+    },
+    "erradas": []
+   },
+   "segundos": 405
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1705,
+   "falha": "nenhuma",
+   "camera": "12/15 mm",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 40,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 40,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 51
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1706,
+   "falha": "nenhuma",
+   "camera": "sala",
+   "quadros_diferentes": 769,
+   "1.4.0": {
+    "certa": 23,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 54,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 23,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 54,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 272
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1706,
+   "falha": "nenhuma",
+   "camera": "dificil",
+   "quadros_diferentes": 1219,
+   "1.4.0": {
+    "certa": 6,
+    "errada": 0,
+    "abstencao": 48,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 54,
+     "sem_pulseira": 7,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 6,
+    "errada": 0,
+    "abstencao": 48,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 54,
+     "sem_pulseira": 7,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 415
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1706,
+   "falha": "nenhuma",
+   "camera": "12/15 mm",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 38,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 54,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 38,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 54,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 50
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1707,
+   "falha": "nenhuma",
+   "camera": "sala",
+   "quadros_diferentes": 763,
+   "1.4.0": {
+    "certa": 16,
+    "errada": 0,
+    "abstencao": 37,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 16,
+    "errada": 0,
+    "abstencao": 37,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 288
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1707,
+   "falha": "nenhuma",
+   "camera": "dificil",
+   "quadros_diferentes": 1252,
+   "1.4.0": {
+    "certa": 1,
+    "errada": 0,
+    "abstencao": 52,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 1,
+     "revisadas": 2
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 1,
+    "errada": 0,
+    "abstencao": 52,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 1,
+     "revisadas": 2
+    },
+    "erradas": []
+   },
+   "segundos": 441
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1707,
+   "falha": "nenhuma",
+   "camera": "12/15 mm",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 33,
+    "errada": 0,
+    "abstencao": 20,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 33,
+    "errada": 0,
+    "abstencao": 20,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 52
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1708,
+   "falha": "nenhuma",
+   "camera": "sala",
+   "quadros_diferentes": 669,
+   "1.4.0": {
+    "certa": 20,
+    "errada": 0,
+    "abstencao": 24,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 44,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 20,
+    "errada": 0,
+    "abstencao": 24,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 44,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 231
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1708,
+   "falha": "nenhuma",
+   "camera": "dificil",
+   "quadros_diferentes": 1085,
+   "1.4.0": {
+    "certa": 1,
+    "errada": 0,
+    "abstencao": 43,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 44,
+     "sem_pulseira": 4,
+     "revisadas": 10
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 1,
+    "errada": 0,
+    "abstencao": 43,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 44,
+     "sem_pulseira": 4,
+     "revisadas": 10
+    },
+    "erradas": []
+   },
+   "segundos": 376
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1708,
+   "falha": "nenhuma",
+   "camera": "12/15 mm",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 32,
+    "errada": 0,
+    "abstencao": 12,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 44,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 32,
+    "errada": 0,
+    "abstencao": 12,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 44,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 41
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1709,
+   "falha": "nenhuma",
+   "camera": "sala",
+   "quadros_diferentes": 768,
+   "1.4.0": {
+    "certa": 29,
+    "errada": 0,
+    "abstencao": 23,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 52,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 29,
+    "errada": 0,
+    "abstencao": 23,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 52,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 308
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1709,
+   "falha": "nenhuma",
+   "camera": "dificil",
+   "quadros_diferentes": 1290,
+   "1.4.0": {
+    "certa": 4,
+    "errada": 0,
+    "abstencao": 48,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 52,
+     "sem_pulseira": 3,
+     "revisadas": 5
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 4,
+    "errada": 0,
+    "abstencao": 48,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 52,
+     "sem_pulseira": 3,
+     "revisadas": 5
+    },
+    "erradas": []
+   },
+   "segundos": 436
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1709,
+   "falha": "nenhuma",
+   "camera": "12/15 mm",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 41,
+    "errada": 0,
+    "abstencao": 11,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 52,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 41,
+    "errada": 0,
+    "abstencao": 11,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 52,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 61
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1710,
+   "falha": "nenhuma",
+   "camera": "sala",
+   "quadros_diferentes": 801,
+   "1.4.0": {
+    "certa": 20,
+    "errada": 0,
+    "abstencao": 35,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 55,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 20,
+    "errada": 0,
+    "abstencao": 35,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 55,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 284
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1710,
+   "falha": "nenhuma",
+   "camera": "dificil",
+   "quadros_diferentes": 1365,
+   "1.4.0": {
+    "certa": 2,
+    "errada": 0,
+    "abstencao": 53,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 55,
+     "sem_pulseira": 6,
+     "revisadas": 9
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 2,
+    "errada": 0,
+    "abstencao": 53,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 55,
+     "sem_pulseira": 6,
+     "revisadas": 9
+    },
+    "erradas": []
+   },
+   "segundos": 409
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1710,
+   "falha": "nenhuma",
+   "camera": "12/15 mm",
+   "quadros_diferentes": 17,
+   "1.4.0": {
+    "certa": 36,
+    "errada": 0,
+    "abstencao": 19,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 55,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 36,
+    "errada": 0,
+    "abstencao": 19,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 55,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 62
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1711,
+   "falha": "nenhuma",
+   "camera": "sala",
+   "quadros_diferentes": 976,
+   "1.4.0": {
+    "certa": 26,
+    "errada": 0,
+    "abstencao": 38,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 26,
+    "errada": 0,
+    "abstencao": 38,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 304
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1711,
+   "falha": "nenhuma",
+   "camera": "dificil",
+   "quadros_diferentes": 1571,
+   "1.4.0": {
+    "certa": 1,
+    "errada": 0,
+    "abstencao": 63,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 7,
+     "revisadas": 5
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 1,
+    "errada": 0,
+    "abstencao": 63,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 7,
+     "revisadas": 5
+    },
+    "erradas": []
+   },
+   "segundos": 442
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1711,
+   "falha": "nenhuma",
+   "camera": "12/15 mm",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 42,
+    "errada": 0,
+    "abstencao": 22,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 42,
+    "errada": 0,
+    "abstencao": 22,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 61
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1712,
+   "falha": "nenhuma",
+   "camera": "sala",
+   "quadros_diferentes": 745,
+   "1.4.0": {
+    "certa": 25,
+    "errada": 0,
+    "abstencao": 26,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 1,
+     "revisadas": 1
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 25,
+    "errada": 0,
+    "abstencao": 26,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 1,
+     "revisadas": 1
+    },
+    "erradas": []
+   },
+   "segundos": 230
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1712,
+   "falha": "nenhuma",
+   "camera": "dificil",
+   "quadros_diferentes": 1185,
+   "1.4.0": {
+    "certa": 8,
+    "errada": 0,
+    "abstencao": 43,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 7,
+     "revisadas": 1
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 8,
+    "errada": 0,
+    "abstencao": 43,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 7,
+     "revisadas": 1
+    },
+    "erradas": []
+   },
+   "segundos": 374
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1712,
+   "falha": "nenhuma",
+   "camera": "12/15 mm",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 38,
+    "errada": 0,
+    "abstencao": 13,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 38,
+    "errada": 0,
+    "abstencao": 13,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 41
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1713,
+   "falha": "nenhuma",
+   "camera": "sala",
+   "quadros_diferentes": 933,
+   "1.4.0": {
+    "certa": 16,
+    "errada": 0,
+    "abstencao": 40,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 16,
+    "errada": 0,
+    "abstencao": 40,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 268
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1713,
+   "falha": "nenhuma",
+   "camera": "dificil",
+   "quadros_diferentes": 1406,
+   "1.4.0": {
+    "certa": 0,
+    "errada": 0,
+    "abstencao": 56,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 4,
+     "revisadas": 3
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 0,
+    "errada": 0,
+    "abstencao": 56,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 4,
+     "revisadas": 3
+    },
+    "erradas": []
+   },
+   "segundos": 392
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1713,
+   "falha": "nenhuma",
+   "camera": "12/15 mm",
+   "quadros_diferentes": 142,
+   "1.4.0": {
+    "certa": 22,
+    "errada": 0,
+    "abstencao": 34,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 1,
+     "revisadas": 14
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 22,
+    "errada": 0,
+    "abstencao": 34,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 1,
+     "revisadas": 14
+    },
+    "erradas": []
+   },
+   "segundos": 51
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1714,
+   "falha": "nenhuma",
+   "camera": "sala",
+   "quadros_diferentes": 637,
+   "1.4.0": {
+    "certa": 24,
+    "errada": 0,
+    "abstencao": 24,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 24,
+    "errada": 0,
+    "abstencao": 24,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 215
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1714,
+   "falha": "nenhuma",
+   "camera": "dificil",
+   "quadros_diferentes": 1091,
+   "1.4.0": {
+    "certa": 4,
+    "errada": 0,
+    "abstencao": 44,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 4,
+     "revisadas": 7
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 4,
+    "errada": 0,
+    "abstencao": 44,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 4,
+     "revisadas": 7
+    },
+    "erradas": []
+   },
+   "segundos": 320
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1714,
+   "falha": "nenhuma",
+   "camera": "12/15 mm",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 32,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 32,
+    "errada": 0,
+    "abstencao": 16,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 43
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1715,
+   "falha": "nenhuma",
+   "camera": "sala",
+   "quadros_diferentes": 1039,
+   "1.4.0": {
+    "certa": 29,
+    "errada": 0,
+    "abstencao": 35,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 29,
+    "errada": 0,
+    "abstencao": 35,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 273
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1715,
+   "falha": "nenhuma",
+   "camera": "dificil",
+   "quadros_diferentes": 1674,
+   "1.4.0": {
+    "certa": 0,
+    "errada": 0,
+    "abstencao": 64,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 21,
+     "revisadas": 5
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 0,
+    "errada": 0,
+    "abstencao": 64,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 21,
+     "revisadas": 5
+    },
+    "erradas": []
+   },
+   "segundos": 431
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1715,
+   "falha": "nenhuma",
+   "camera": "12/15 mm",
+   "quadros_diferentes": 219,
+   "1.4.0": {
+    "certa": 33,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 4,
+     "revisadas": 9
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 33,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 4,
+     "revisadas": 9
+    },
+    "erradas": []
+   },
+   "segundos": 49
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1716,
+   "falha": "nenhuma",
+   "camera": "sala",
+   "quadros_diferentes": 691,
+   "1.4.0": {
+    "certa": 27,
+    "errada": 0,
+    "abstencao": 24,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 27,
+    "errada": 0,
+    "abstencao": 24,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 235
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1716,
+   "falha": "nenhuma",
+   "camera": "dificil",
+   "quadros_diferentes": 1268,
+   "1.4.0": {
+    "certa": 0,
+    "errada": 0,
+    "abstencao": 51,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 10,
+     "revisadas": 1
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 0,
+    "errada": 0,
+    "abstencao": 51,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 10,
+     "revisadas": 1
+    },
+    "erradas": []
+   },
+   "segundos": 362
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1716,
+   "falha": "nenhuma",
+   "camera": "12/15 mm",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 37,
+    "errada": 0,
+    "abstencao": 14,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 37,
+    "errada": 0,
+    "abstencao": 14,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 39
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1717,
+   "falha": "nenhuma",
+   "camera": "sala",
+   "quadros_diferentes": 805,
+   "1.4.0": {
+    "certa": 21,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 52,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 21,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 52,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 252
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1717,
+   "falha": "nenhuma",
+   "camera": "dificil",
+   "quadros_diferentes": 1305,
+   "1.4.0": {
+    "certa": 0,
+    "errada": 0,
+    "abstencao": 52,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 52,
+     "sem_pulseira": 2,
+     "revisadas": 5
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 0,
+    "errada": 0,
+    "abstencao": 52,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 52,
+     "sem_pulseira": 2,
+     "revisadas": 5
+    },
+    "erradas": []
+   },
+   "segundos": 382
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1717,
+   "falha": "nenhuma",
+   "camera": "12/15 mm",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 36,
+    "errada": 0,
+    "abstencao": 17,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 36,
+    "errada": 0,
+    "abstencao": 17,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 51
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1718,
+   "falha": "nenhuma",
+   "camera": "sala",
+   "quadros_diferentes": 827,
+   "1.4.0": {
+    "certa": 26,
+    "errada": 0,
+    "abstencao": 34,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 60,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 26,
+    "errada": 0,
+    "abstencao": 34,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 60,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 270
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1718,
+   "falha": "nenhuma",
+   "camera": "dificil",
+   "quadros_diferentes": 1408,
+   "1.4.0": {
+    "certa": 1,
+    "errada": 0,
+    "abstencao": 59,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 60,
+     "sem_pulseira": 8,
+     "revisadas": 9
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 0,
+    "errada": 0,
+    "abstencao": 60,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 60,
+     "sem_pulseira": 8,
+     "revisadas": 10
+    },
+    "erradas": []
+   },
+   "segundos": 420
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1718,
+   "falha": "nenhuma",
+   "camera": "12/15 mm",
+   "quadros_diferentes": 90,
+   "1.4.0": {
+    "certa": 12,
+    "errada": 0,
+    "abstencao": 48,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 60,
+     "sem_pulseira": 2,
+     "revisadas": 23
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 12,
+    "errada": 0,
+    "abstencao": 48,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 60,
+     "sem_pulseira": 2,
+     "revisadas": 23
+    },
+    "erradas": []
+   },
+   "segundos": 51
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1719,
+   "falha": "nenhuma",
+   "camera": "sala",
+   "quadros_diferentes": 750,
+   "1.4.0": {
+    "certa": 23,
+    "errada": 0,
+    "abstencao": 26,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 49,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 23,
+    "errada": 0,
+    "abstencao": 26,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 49,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 233
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1719,
+   "falha": "nenhuma",
+   "camera": "dificil",
+   "quadros_diferentes": 1194,
+   "1.4.0": {
+    "certa": 5,
+    "errada": 0,
+    "abstencao": 44,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 49,
+     "sem_pulseira": 5,
+     "revisadas": 2
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 5,
+    "errada": 0,
+    "abstencao": 44,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 49,
+     "sem_pulseira": 5,
+     "revisadas": 2
+    },
+    "erradas": []
+   },
+   "segundos": 349
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1719,
+   "falha": "nenhuma",
+   "camera": "12/15 mm",
+   "quadros_diferentes": 31,
+   "1.4.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 14,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 49,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 14,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 49,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 44
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1720,
+   "falha": "nenhuma",
+   "camera": "sala",
+   "quadros_diferentes": 935,
+   "1.4.0": {
+    "certa": 22,
+    "errada": 0,
+    "abstencao": 37,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 59,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 22,
+    "errada": 0,
+    "abstencao": 37,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 59,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 298
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1720,
+   "falha": "nenhuma",
+   "camera": "dificil",
+   "quadros_diferentes": 1414,
+   "1.4.0": {
+    "certa": 6,
+    "errada": 0,
+    "abstencao": 52,
+    "nao_detectada": 4,
+    "camera": {
+     "gestos": 58,
+     "sem_pulseira": 8,
+     "revisadas": 2
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 6,
+    "errada": 0,
+    "abstencao": 52,
+    "nao_detectada": 4,
+    "camera": {
+     "gestos": 58,
+     "sem_pulseira": 8,
+     "revisadas": 2
+    },
+    "erradas": []
+   },
+   "segundos": 431
+  },
+  {
+   "tipo": "bancada",
+   "semente": 1720,
+   "falha": "nenhuma",
+   "camera": "12/15 mm",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 24,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 59,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 35,
+    "errada": 0,
+    "abstencao": 24,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 59,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 54
+  },
+  {
+   "tipo": "conferencia",
+   "semente": 1601,
+   "falha": "nenhuma",
+   "camera": "12/15 mm",
+   "quadros_diferentes": 0,
+   "1.4.0": {
+    "certa": 116,
+    "errada": 0,
+    "abstencao": 47,
+    "nao_detectada": 4,
+    "camera": {
+     "gestos": 163,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 116,
+    "errada": 0,
+    "abstencao": 47,
+    "nao_detectada": 4,
+    "camera": {
+     "gestos": 163,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 158
+  },
+  {
+   "tipo": "conferencia",
+   "semente": 1602,
+   "falha": "nenhuma",
+   "camera": "12/15 mm",
+   "quadros_diferentes": 141,
+   "1.4.0": {
+    "certa": 88,
+    "errada": 0,
+    "abstencao": 71,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 159,
+     "sem_pulseira": 2,
+     "revisadas": 22
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 88,
+    "errada": 0,
+    "abstencao": 71,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 159,
+     "sem_pulseira": 2,
+     "revisadas": 22
+    },
+    "erradas": []
+   },
+   "segundos": 141
+  },
+  {
+   "tipo": "conferencia",
+   "semente": 1603,
+   "falha": "nenhuma",
+   "camera": "12/15 mm",
+   "quadros_diferentes": 69,
+   "1.4.0": {
+    "certa": 83,
+    "errada": 1,
+    "abstencao": 79,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 163,
+     "sem_pulseira": 1,
+     "revisadas": 29
+    },
+    "erradas": [
+     {
+      "visita": "C17-1",
+      "zona": "A",
+      "campos": [
+       "visita"
+      ],
+      "t_ms": 83700,
+      "observacoes_antes": 7,
+      "sem_pulseira_antes": 1
+     }
+    ]
+   },
+   "1.5.0": {
+    "certa": 81,
+    "errada": 0,
+    "abstencao": 82,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 163,
+     "sem_pulseira": 1,
+     "revisadas": 32
+    },
+    "erradas": []
+   },
+   "segundos": 139
+  },
+  {
+   "tipo": "conferencia",
+   "semente": 1604,
+   "falha": "nenhuma",
+   "camera": "12/15 mm",
+   "quadros_diferentes": 135,
+   "1.4.0": {
+    "certa": 76,
+    "errada": 0,
+    "abstencao": 90,
+    "nao_detectada": 5,
+    "camera": {
+     "gestos": 166,
+     "sem_pulseira": 3,
+     "revisadas": 26
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 72,
+    "errada": 0,
+    "abstencao": 94,
+    "nao_detectada": 5,
+    "camera": {
+     "gestos": 166,
+     "sem_pulseira": 3,
+     "revisadas": 32
+    },
+    "erradas": []
+   },
+   "segundos": 147
+  },
+  {
+   "tipo": "conferencia",
+   "semente": 1605,
+   "falha": "nenhuma",
+   "camera": "12/15 mm",
+   "quadros_diferentes": 90,
+   "1.4.0": {
+    "certa": 58,
+    "errada": 0,
+    "abstencao": 102,
+    "nao_detectada": 4,
+    "camera": {
+     "gestos": 160,
+     "sem_pulseira": 3,
+     "revisadas": 51
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 58,
+    "errada": 0,
+    "abstencao": 102,
+    "nao_detectada": 4,
+    "camera": {
+     "gestos": 160,
+     "sem_pulseira": 3,
+     "revisadas": 51
+    },
+    "erradas": []
+   },
+   "segundos": 136
+  }
+ ],
+ "fim": "2026-12-26 14:41"
+}

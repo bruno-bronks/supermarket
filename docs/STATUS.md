@@ -453,3 +453,34 @@ Requisito: contrato em docs/twin/22-contrato-regra-1.4.0.md, aprovado em 24/12/2
 **Decisão de 25/12/2026:** a 1.4.0 continua como regra nova, mesmo sem cumprir o aceite principal. Com câmera boa ela não custa nada e nunca errou mais que a 1.3.0; com câmera ruim, a revisão a mais só custa tempo.
 
 **Limitações.** A pessoa escondida no instante do gesto, sem gesto perdido antes, continua passando, assim como os erros do começo da sessão. A evidência a favor da 1.4.0 é pequena: 7 erros da 1.3.0 contra 6 da 1.4.0, somadas as dez sementes. As imagens, as condições e o simulador têm o mesmo autor.
+
+## Regra 1.5.0: freio da câmera desde o começo da sessão • 27/12/2026
+Requisito: contrato em docs/twin/23-contrato-regra-1.5.0.md, aprovado em 26/12/2026 (D109 a D114, ADR-028, RF79 a RF81). Só simulação.
+
+**Mudanças.**
+- `fusao.py`: regra 1.5.0, a 1.4.0 com o mínimo nominal do freio em 1 observação, no lugar de 8. A 1.4.0 continua como anterior de comparação, pela conferência `camera-1.4.0`; a 1.3.0 segue pela `camera-1.3.0`.
+- `campanha.py`: três freios nominais. Um mínimo gravado na campanha vale em todas as versões.
+- Versão da bancada: 1.6.0.
+- `prever --regra` aceita `1.4.0`.
+- Novo: `test_regra_1_5_0.py`. `test_regra_1_4_0.py` passou a testar a 1.4.0 explicitamente.
+- `shadow.py`, a API, a captura, os formatos e as telas não mudaram.
+
+**Comandos e resultados** (evidence/s7/regra-1.5.0/).
+- **Protótipo:** `prototipo.py` e `prototipo.jsonl`, sementes de ajuste 21 e 22 e a captura da semente 1503. Mínimo de 1, 4 ou 8 deu números idênticos nas 21 capturas. O "aquecimento", nenhuma atribuição antes de 8 observações, foi descartado: perdia até 7 certas por sessão, também com câmera boa.
+- **Avaliação única:**
+  - Rodada com `avaliar.py congelar` e depois `rodar`: sementes 1701 a 1720, 20 visitas cada, 206 tarefas, de 26/12/2026 13:09 a 14:41.
+  - Os arquivos congelados foram conferidos depois: iguais ao selo.
+  - **Câmera dentro da especificação:** `ideal`, as sete falhas e `sala` deram números idênticos nas duas regras, sem nenhuma revisão nova.
+  - **Câmera ruim ou mediana:** em `dificil` e 12/15 mm, a 1.4.0 não errou nenhuma retirada. **Sem caso para medir**, como o contrato previa. A 1.5.0 perdeu 1 certa, na semente 1718 com `dificil`.
+  - **Conferência da 1.4.0:** em 12/15 mm nas sementes 1601 a 1605, repetiu exatamente a avaliação dela. Nessas sementes já usadas, a 1.5.0 tirou o erro da 1603 e perdeu 6 certas.
+  - **`ensaios`:** iguais nos 14 cenários.
+- **`python -m unittest`:**
+  - Com o OpenCV: 305 testes, 281 aprovados e 24 pulados por exigirem PostgreSQL.
+  - Sem o OpenCV: 257 aprovados e 48 pulados.
+  - PostgreSQL, em contêiner temporário já removido: 151 testes, 148 aprovados e 3 pulados. A primeira tentativa travou porque o computador entrou em espera e o contêiner perdeu as conexões; foi parada e repetida do zero.
+- **Frontend:** 134 testes, tipos sem erro.
+- **Integração:** 10 de 10, com a API na porta 8765.
+
+**Decisão de 27/12/2026:** a 1.5.0 continua como regra nova. Com câmera dentro da especificação não custa nada; com câmera ruim custou 1 certa em 40 sessões novas.
+
+**Limitações.** O ganho só foi visto no caso do diagnóstico, em semente já usada: nas 40 sessões novas com câmera ruim ou mediana, nenhum erro aconteceu no começo da sessão. A pessoa escondida no instante do gesto, sem gesto perdido antes, continua passando. As imagens, as condições e o simulador têm o mesmo autor.
