@@ -1,12 +1,12 @@
 """Contrato 24: as trocas refeitas para a avaliação e a troca que se desfaz (D115 a D117)."""
 import ast,unittest
 from pathlib import Path
-from simulator.bancada import VERSAO,equipamentos,fusao
+from simulator.bancada import equipamentos,fusao
 
 class Trocas(unittest.TestCase):
     def test_versoes(self):
-        """D121: a bancada muda de versão; a regra continua a 1.5.0 (D115)."""
-        self.assertEqual((VERSAO,fusao.VERSAO),('1.7.0','1.5.0'))
+        """D115: a regra continua a 1.5.0. A versão da bancada passou a ser conferida no teste do contrato 25."""
+        self.assertEqual(fusao.VERSAO,'1.5.0')
 
     @classmethod
     def setUpClass(cls):

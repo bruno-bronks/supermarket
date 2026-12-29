@@ -85,3 +85,6 @@
 | RF82 | A troca de pulseiras que se desfaz antes da saída é limite conhecido: a regra não muda, e a previsão não recebe as trocas da simulação | test_troca_desfeita.Trocas.test_previsao_nao_recebe_a_verdade |
 | RF83 | As trocas da simulação podem ser refeitas para a avaliação, e uma retirada errada entre duas trocas do mesmo par é contada à parte | test_troca_desfeita.Trocas, evidence/s7/troca-desfeita/conferir.py |
 | RF84 | Rodadas longas pedem ao Windows para não entrar em espera só enquanto rodam, sem mudar a configuração de energia | test_acordado.Acordado |
+| RF85 | A câmera virtual pode ler cada quadro com uma segunda câmera, e as leituras se juntam antes da captura; com uma câmera, a saída é a de antes | test_segunda_camera.Juntar, test_segunda_camera.DuasCameras, test_camera_virtual |
+| RF86 | A previsão não sabe quantas câmeras houve: a regra, `shadow.py` e os formatos da previsão não mudam | test_segunda_camera.Versoes.test_previsao_nao_usa_a_camera_virtual |
+| RF87 | Com duas câmeras, `captura.json` registra o que cada uma leu, as pulseiras que só a câmera 2 achou e os desencontros | test_segunda_camera.DuasCameras.test_resumo_de_duas_cameras |

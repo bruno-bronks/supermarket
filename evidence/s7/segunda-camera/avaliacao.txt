@@ -1,0 +1,63 @@
+Contrato 25 • avaliação única • bancada 1.8.0 • regra 1.5.0 • sementes 1801–1805 • 60 visitas • 2026-12-29 16:15 a 2026-12-29 20:11
+Câmera 2: {'y_mm': 500.0, 'altura_mm': 1200.0, 'mira_y_mm': -100.0, 'cobertura_mm': 1500.0}; cobre_nas_duas 0.5
+
+Captura (falha)        câmeras  certa  errada  abstenção  sem pulseira  desencontros
+dificil (nenhuma)            1     39       0        747            54              
+dificil (nenhuma)            2     93       0        693            38          1320
+12/15 mm (nenhuma)           1    318       1        467            11              
+12/15 mm (nenhuma)           2    408       1        377             6           249
+sala (nenhuma)               1    329       0        457             0              
+sala (nenhuma)               2    453       0        333             0           342
+ideal (balanca)              1    441       0        344             2              
+ideal (balanca)              2    441       0        344             2            32
+ideal (camera)               1    381       0        405             0              
+ideal (camera)               2    381       0        405             0            32
+ideal (deriva)               1    510       0        276             0              
+ideal (deriva)               2    510       0        276             0            32
+ideal (nenhuma)              1    512       0        274             0              
+ideal (nenhuma)              2    512       0        274             0            32
+ideal (pulseira)             1    514       0        272             0              
+ideal (pulseira)             2    514       0        272             0            32
+ideal (saida)                1    469       0        317             0              
+ideal (saida)                2    469       0        317             0            32
+ideal (troca)                1    329       6        451             0              
+ideal (troca)                2    329       6        451             0            32
+
+Cada retirada errada com duas câmeras, comparada com a mesma retirada numa câmera só
+Captura (falha)        semente  caso  visita  zona  pessoas 2  uma câmera (resultado; pessoas)
+12/15 mm (nenhuma)        1805    41   C17-1     A          1  errada; 1
+ideal (troca)             1802    98   C14-1     A          1  errada; 1
+ideal (troca)             1803   139   C02-2     A          1  errada; 1
+ideal (troca)             1803   158   C22-2     B          1  errada; 1
+ideal (troca)             1803   159   C14-2     A          1  errada; 1
+ideal (troca)             1803   165   C09-2     A          1  errada; 1
+ideal (troca)             1804    90   C24-1     B          1  errada; 1
+
+Tipos (uma câmera: resultado, pessoas → duas câmeras: pessoas):
+  errada, 1 → 1: 7
+
+Erradas com uma câmera que deixaram de ser erradas com duas: 0
+
+Mudanças caso a caso, de uma para duas câmeras (somadas as cinco sementes)
+  dificil (nenhuma)      abstencao→certa: 54
+  12/15 mm (nenhuma)     abstencao→certa: 90
+  sala (nenhuma)         abstencao→certa: 124
+  ideal (balanca)        nenhuma
+  ideal (camera)         nenhuma
+  ideal (deriva)         nenhuma
+  ideal (nenhuma)        nenhuma
+  ideal (pulseira)       nenhuma
+  ideal (saida)          nenhuma
+  ideal (troca)          nenhuma
+
+Aceitação (D125): ideal e sala sem errada a mais; dificil e 12/15 mm com menos sem pulseira e sem errada a mais
+  dificil (nenhuma)      errada 0→0; sem pulseira 54→38; certa 39→93: cumpre
+  12/15 mm (nenhuma)     errada 1→1; sem pulseira 11→6; certa 318→408: cumpre
+  sala (nenhuma)         errada 0→0; sem pulseira 0→0; certa 329→453: cumpre
+  ideal (balanca)        errada 0→0; sem pulseira 2→2; certa 441→441: cumpre
+  ideal (camera)         errada 0→0; sem pulseira 0→0; certa 381→381: cumpre
+  ideal (deriva)         errada 0→0; sem pulseira 0→0; certa 510→510: cumpre
+  ideal (nenhuma)        errada 0→0; sem pulseira 0→0; certa 512→512: cumpre
+  ideal (pulseira)       errada 0→0; sem pulseira 0→0; certa 514→514: cumpre
+  ideal (saida)          errada 0→0; sem pulseira 0→0; certa 469→469: cumpre
+  ideal (troca)          errada 6→6; sem pulseira 0→0; certa 329→329: cumpre

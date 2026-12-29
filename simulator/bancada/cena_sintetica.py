@@ -53,8 +53,10 @@ def vista_padrao(familia,largura=1920):
                  tolerancia_px=4*largura/1920)
 
 class Camera:
-    def __init__(self,vista,largura,altura,cobertura_mm=COBERTURA_MM):
-        self.vista,self.largura,self.altura=vista,largura,altura
+    """inclinacao (radianos, contrato 25): a lente pende para y negativo, na direção da prateleira, e camera_sobre continua
+    sendo o ponto logo abaixo dela. Com 0, olha reto para baixo, como antes."""
+    def __init__(self,vista,largura,altura,cobertura_mm=COBERTURA_MM,inclinacao=0.0):
+        self.vista,self.largura,self.altura,self.inclinacao=vista,largura,altura,inclinacao
         self.f=largura*vista.altura_camera_mm/cobertura_mm
         self.c=np.array([(largura-1)/2,(altura-1)/2])
 
@@ -62,10 +64,14 @@ class Camera:
         """Pontos (n, 3) em mm, z para cima a partir da prateleira → pixels (n, 2)."""
         c0=np.array([self.vista.camera_sobre.x,self.vista.camera_sobre.y])
         d=self.vista.altura_camera_mm-p[:,2]
-        return self.c+self.f*(p[:,:2]-c0)/d[:,None]
+        if not self.inclinacao:
+            return self.c+self.f*(p[:,:2]-c0)/d[:,None]
+        a=self.inclinacao; dx,dy=p[:,0]-c0[0],p[:,1]-c0[1]
+        frente=-dy*sin(a)+d*cos(a)   # distância ao longo do eixo da lente
+        return self.c+self.f*np.stack([dx,dy*cos(a)+d*sin(a)],1)/frente[:,None]
 
     def mm_por_px(self,z):
-        return (self.vista.altura_camera_mm-z)/self.f
+        return (self.vista.altura_camera_mm-z)/self.f/cos(self.inclinacao)
 
 def girar(guinada,inclinacao,eixo):
     """Matriz de rotação: inclina em torno de um eixo do plano, depois gira em torno da vertical."""
@@ -222,17 +228,21 @@ def vagas(vista):
                          mao=_vagas(Retangulo(x0=c-195,x1=c+195,y0=20,y1=320),3,3))
     return saida
 
-def condicionar(objetos,condicoes,semente,t_ms):
-    """Mão cobrindo a pulseira, a cada 0,5 s, e reflexo na embalagem, fixo por embalagem e lugar. Frações em passos de 5%."""
+def condicionar(objetos,condicoes,semente,t_ms,camera=1,cobre_nas_duas=1.0):
+    """Mão cobrindo a pulseira, a cada 0,5 s, e reflexo na embalagem, fixo por embalagem e lugar. Frações em passos de 5%.
+    camera=2 (contrato 25): com chance cobre_nas_duas, a mão cobre a pulseira como na câmera 1, com a mesma fração e o mesmo lado;
+    senão, o sorteio é próprio. Com 1, as duas coberturas são iguais; com 0, independentes. O reflexo da câmera 2 é sempre próprio."""
     chance,menor,maior=condicoes['cobrir']; chance_reflexo,reflexo=condicoes['reflexo']; saida=[]
     for o in objetos:
         o=dict(o)
         if o['tipo']=='pulseira' and chance:
             r=gerador(semente,f"cobrir:{o['codigo']}:{t_ms//500}")
+            if camera==2 and gerador(semente,f"cobre-nas-duas:{o['codigo']}:{t_ms//500}").random()>=cobre_nas_duas:
+                r=gerador(semente,f"cobrir-2:{o['codigo']}:{t_ms//500}")
             if r.random()<chance:
                 o|=dict(cobrir=round(r.uniform(menor,maior)*20)/20,cobrir_lado=r.randrange(4))
         if o['tipo']=='embalagem' and chance_reflexo:
-            r=gerador(semente,f"reflexo:{o['codigo']}:{o['lugar']}")
+            r=gerador(semente,f"reflexo:{o['codigo']}:{o['lugar']}" if camera==1 else f"reflexo-2:{o['codigo']}:{o['lugar']}")
             if r.random()<chance_reflexo:
                 o['reflexo']=(round(r.uniform(.05,reflexo)*20)/20,round(r.uniform(.2,.8),2),round(r.uniform(.2,.8),2))
         saida.append(o)

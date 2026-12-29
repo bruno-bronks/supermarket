@@ -513,3 +513,30 @@ Requisito: contrato em docs/twin/24-contrato-troca-desfeita.md, aprovado em 27/1
 - O computador não entrou em espera em nenhuma rodada.
 
 **Limitações.** O erro continua: o contrato mede e documenta, não tira nenhuma retirada errada. A chance de troca e de troca de volta é inventada pelo simulador; só a bancada real dirá se isso acontece numa loja. O teste `test_divergencias` ainda falha por acaso em cerca de 4% das rodadas.
+
+## Segunda câmera virtual • 29/12/2026
+Requisito: contrato em docs/twin/25-contrato-segunda-camera.md, aprovado em 29/12/2026 (D122 a D129, ADR-030, RF85 a RF87). Só simulação: nenhuma câmera foi ligada nem comprada. A regra continua a 1.5.0.
+
+**Mudanças.**
+- `cena_sintetica.py`: a câmera ganhou inclinação (com 0, a projeção é a de antes), e as condições podem ser sorteadas para a câmera 2, com a chance `cobre_nas_duas` de repetir a cobertura da câmera 1.
+- `camera_virtual.py`: `ler(..., cameras=2)` desenha e lê cada quadro pelas duas câmeras e junta as leituras antes da captura. O resumo registra o que cada câmera leu, as pulseiras que só a câmera 2 achou e os desencontros. Com uma câmera, a saída ficou idêntica nos 7 casos conferidos.
+- Versão da bancada: 1.8.0.
+- Novo: `test_segunda_camera.py`. A versão da bancada saiu de `test_troca_desfeita.py`.
+- A regra, `shadow.py`, a API, a captura, os formatos da previsão e as telas não mudaram.
+
+**Comandos e resultados** (evidence/s7/segunda-camera/).
+- **Protótipo:** `prototipo.py`, sementes de ajuste 21 e 22. Escolhida a câmera 2 a 27°; em `dificil`, os gestos sem pulseira caíram de 18 para 6. Apareceu 1 retirada errada nova, explicada em `diagnostico.py`: quem pegou estava invisível para as duas câmeras, e a câmera 2 viu outra pessoa; a observação passou de 0 para 1 pessoa e saiu da revisão.
+- **Avaliação única:** `avaliar.py`, pelo `acordado.py`, arquivos congelados antes, sementes nunca usadas 1801 a 1805, 60 visitas, das 16:15 às 20:11. Resumo por `resumo.py` em `avaliacao.txt`:
+  - `dificil`: sem pulseira 54 → 38; certas 39 → 93; erradas 0 → 0.
+  - 12/15 mm: sem pulseira 11 → 6; certas 318 → 408; erradas 1 → 1, a mesma retirada.
+  - `sala`: certas 329 → 453; erradas 0 → 0.
+  - `ideal` com as sete falhas: resultados iguais com uma e duas câmeras.
+  - Nenhuma revisão nova: todas as mudanças foram de revisão para certa. O caminho de 0 para 1 pessoa não apareceu.
+- **`python -m unittest`,** tudo pelo `acordado.py`:
+  - Com o OpenCV: 332 testes, 308 aprovados e 24 pulados por exigirem PostgreSQL.
+  - Sem o OpenCV: 332 testes, 273 aprovados e 59 pulados.
+  - PostgreSQL, em contêiner temporário já removido: 151 testes, 148 aprovados e 3 pulados.
+- **Frontend:** 134 testes, tipos sem erro.
+- **Integração:** 10 de 10, com a API na porta 8765.
+
+**Limitações.** O ganho depende de valores inventados: `cobre_nas_duas` (no protótipo, 0 deixou 3 gestos sem pulseira e 1 deixou 10), as condições e a posição da câmera 2. A pessoa escondida das duas câmeras continua passando, e pode virar cobrança errada quando a câmera 2 vê outra pessoa. As imagens, as condições, o simulador e a segunda câmera têm o mesmo autor. O resultado é uma pergunta para a bancada real, quando ela existir, e não uma compra.
