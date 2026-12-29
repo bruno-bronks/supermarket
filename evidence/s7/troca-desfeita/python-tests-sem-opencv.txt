@@ -1,0 +1,55 @@
+﻿.\.venv\Scripts\python.exe : 
+<projeto>\.venv\Lib\site-packages\fastapi\testclient.py:1: 
+StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+No <temporario>\regressao24-sem-pg.ps1:6 caractere:1
++ .\.venv\Scripts\python.exe -c "import sys,unittest; sys.modules['cv2' ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (<caminho>...ttpx2` instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  from starlette.testclient import TestClient as TestClient  # noqa
+....................................acordado: sem pedido ao Windows; o comando roda assim mesmo
+.acordado: sem pedido ao Windows; o comando roda assim mesmo
+....acordado: programa n├úo encontrado: nao-existe-este-programa
+..Mant├®m o Windows acordado enquanto uma rodada longa roda (contrato 24, D119). N├úo muda a configura├º├úo de energia.
+
+python acordado.py -- COMANDO [ARGUMENTOS]   roda o comando e devolve o c├│digo de sa├¡da dele
+Em c├│digo: with acordado(): ...
+
+O pedido vale s├│ enquanto o comando roda e some quando ele termina, at├® se ele falhar.
+Inclui a tela: nos computadores com espera moderna, a espera come├ºa quando a tela apaga.
+Quem fecha a tampa ou manda suspender continua mandando. Fora do Windows, nada acontece.
+Mant├®m o Windows acordado enquanto uma rodada longa roda (contrato 24, D119). N├úo muda a configura├º├úo de energia.
+
+python acordado.py -- COMANDO [ARGUMENTOS]   roda o comando e devolve o c├│digo de sa├¡da dele
+Em c├│digo: with acordado(): ...
+
+O pedido vale s├│ enquanto o comando roda e some quando ele termina, at├® se ele falhar.
+Inclui a tela: nos computadores com espera moderna, a espera come├ºa quando a tela apaga.
+Quem fecha a tampa ou manda suspender continua mandando. Fora do Windows, nada acontece.
+...F......................s..........................sssssss..ssssssssssssssss...sssss...........................ss.sss
+ssss.................................................sss...sssssss.....................................................
+......................................
+======================================================================
+FAIL: test_divergencias (test_assistant.Assistente.test_divergencias)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<projeto>\test_assistant.py", line 112, in test_divergencias
+    self.assertNotIn('c2',json.dumps(r))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'c2' unexpectedly found in '{"situacao": "respondida", "classe": null, "texto": "Leituras em 
+revis\\u00e3o: 66,7%, 2 de 3 leituras. Por motivo: c\\u00e2mera e balan\\u00e7a em desacordo 0, um s\\u00f3 sensor 0, 
+baixa confian\\u00e7a 1, sem saldo 1. Pend\\u00eancias abertas no momento da leitura: 2. A mais antiga espera h\\u00e1 
+0,0 s.", "leituras": [{"ferramenta": "resumir_divergencias", "argumentos": {}, "run_id": "r-4c91c2c1ef71", "cursor": 
+6, "lida_em": "2026-12-29T12:40:17Z", "regra": "1.1.0", "valores": [{"nome": "divergencia", "numerador": 2, 
+"denominador": 3, "valor": 0.6667}, {"nome": "divergencia", "valor": 0}, {"nome": "sinal_unico", "valor": 0}, {"nome": 
+"confianca", "valor": 1}, {"nome": "sem_saldo", "valor": 1}, {"nome": "pendencias_abertas", "valor": 2}, {"nome": 
+"espera_mais_antiga", "unidade": "s", "valor": 0.0}]}], "avisos": ["Dados simulados. N\\u00e3o representam taxa 
+comercial medida.", "A espera pelo revisor est\\u00e1 inclu\\u00edda na perman\\u00eancia e no mapa.", "Visitas 
+abertas ficam fora do funil. No mapa, contam at\\u00e9 o \\u00faltimo registro recebido."], "custo": {"leituras": 1, 
+"duracao_ms": 7, "tokens": 0, "gasto_centavos": 0}}'
+
+----------------------------------------------------------------------
+Ran 319 tests in 239.266s
+
+FAILED (failures=1, skipped=48)

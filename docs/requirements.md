@@ -82,3 +82,6 @@
 | RF79 | Regra 1.5.0: o freio da câmera vale desde a primeira observação; sem gesto perdido, nada muda | test_regra_1_5_0.Regra |
 | RF80 | A 1.4.0, com mínimo 8, continua disponível para comparação, e um mínimo gravado na campanha vale em todas as versões | test_regra_1_5_0.Regra.test_versoes, test_regra_1_5_0.Regra.test_campanha_troca_os_valores |
 | RF81 | Avaliação única da 1.5.0 contra a 1.4.0, com cada retirada errada acompanhada das observações e gestos sem pulseira anteriores | evidence/s7/regra-1.5.0/avaliar.py |
+| RF82 | A troca de pulseiras que se desfaz antes da saída é limite conhecido: a regra não muda, e a previsão não recebe as trocas da simulação | test_troca_desfeita.Trocas.test_previsao_nao_recebe_a_verdade |
+| RF83 | As trocas da simulação podem ser refeitas para a avaliação, e uma retirada errada entre duas trocas do mesmo par é contada à parte | test_troca_desfeita.Trocas, evidence/s7/troca-desfeita/conferir.py |
+| RF84 | Rodadas longas pedem ao Windows para não entrar em espera só enquanto rodam, sem mudar a configuração de energia | test_acordado.Acordado |

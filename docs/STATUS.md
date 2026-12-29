@@ -484,3 +484,32 @@ Requisito: contrato em docs/twin/23-contrato-regra-1.5.0.md, aprovado em 26/12/2
 **Decisão de 27/12/2026:** a 1.5.0 continua como regra nova. Com câmera dentro da especificação não custa nada; com câmera ruim custou 1 certa em 40 sessões novas.
 
 **Limitações.** O ganho só foi visto no caso do diagnóstico, em semente já usada: nas 40 sessões novas com câmera ruim ou mediana, nenhum erro aconteceu no começo da sessão. A pessoa escondida no instante do gesto, sem gesto perdido antes, continua passando. As imagens, as condições e o simulador têm o mesmo autor.
+
+## Troca que se desfaz • 29/12/2026
+Requisito: contrato em docs/twin/24-contrato-troca-desfeita.md, aprovado em 27/12/2026 (D115 a D121, ADR-029, RF82 a RF84). Só simulação. A regra continua a 1.5.0.
+
+**Mudanças.**
+- `equipamentos.py`: o sorteio das trocas virou função própria. Novas `trocas(semente, visitas)`, que refaz as trocas de uma simulação, e `entre_trocas`, que diz se uma retirada caiu entre duas trocas do mesmo par. Só os roteiros de avaliação as usam. A saída de `simular` ficou idêntica nos 28 casos conferidos.
+- Versão da bancada: 1.7.0.
+- `acordado.py`: roda um comando com o Windows acordado, sistema e tela, e devolve o pedido no fim. Não muda a configuração de energia; fora do Windows não faz nada.
+- `docs/bancada/bancada-operacao.md`: cenário **Troca desfeita**; o total passou de 600 para 660 retiradas.
+- `docs/operations.md`: a troca desfeita e a seção "Rodadas longas".
+- Novos: `test_troca_desfeita.py` e `test_acordado.py`. A versão da bancada saiu de `test_regra_1_5_0.py`.
+- A regra, `shadow.py`, a API, a captura, os formatos e as telas não mudaram.
+
+**Comandos e resultados** (evidence/s7/troca-desfeita/).
+- **Diagnóstico:** `diagnostico.py`. As 9 retiradas erradas com a falha `troca` (8 em 1601 a 1605, 1 em 1711) caíram entre duas trocas do mesmo par. Nenhum sinal testado as separa das certas.
+- **Conferência:** `conferir.py`, pelo `acordado.py`, nas 25 sementes já avaliadas, sem sementes novas.
+  - As trocas refeitas explicam a pulseira lida nas 700 saídas.
+  - As 9 erradas foram contadas como troca desfeita, nas regras 1.4.0 e 1.5.0; nenhuma de outra causa.
+  - As duas regras repetiram as avaliações dos contratos 22 e 23.
+  - Duas tentativas anteriores não gravaram nada: uma parou com o fim da sessão de trabalho, outra esbarrou num erro do utilitário com caminho relativo, corrigido e testado.
+- **`python -m unittest`,** tudo pelo `acordado.py`:
+  - Com o OpenCV: 319 testes, 295 aprovados e 24 pulados por exigirem PostgreSQL.
+  - Sem o OpenCV: na primeira rodada, 1 falha em `test_assistant.test_divergencias`. O teste procura o texto `c2` na resposta, e o identificador sorteado da rodada saiu `r-4c91c2c1ef71`. É um defeito antigo do teste, fora deste contrato. A repetição deu 271 aprovados e 48 pulados; os dois registros ficam na evidência.
+  - PostgreSQL, em contêiner temporário já removido: 151 testes, 148 aprovados e 3 pulados.
+- **Frontend:** 134 testes, tipos sem erro.
+- **Integração:** 10 de 10, com a API na porta 8765.
+- O computador não entrou em espera em nenhuma rodada.
+
+**Limitações.** O erro continua: o contrato mede e documenta, não tira nenhuma retirada errada. A chance de troca e de troca de volta é inventada pelo simulador; só a bancada real dirá se isso acontece numa loja. O teste `test_divergencias` ainda falha por acaso em cerca de 4% das rodadas.

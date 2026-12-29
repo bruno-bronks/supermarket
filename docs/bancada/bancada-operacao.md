@@ -33,7 +33,7 @@ O operador não anota. Os anotadores não conversam durante o ensaio. A terceira
 5. **Outra pessoa ao alcance.** Em cada ação, os anotadores marcam se havia outra pessoa ao alcance da gôndola. É o que permite medir quanto a câmera deixa de ver alguém ao lado.
 
 ## Situações
-60 repetições de cada uma. O total é de 600; a duração real precisa ser medida no dia de calibração.
+60 repetições de cada uma. O total é de 660; a duração real precisa ser medida no dia de calibração.
 
 | Situação | O que o voluntário faz |
 |---|---|
@@ -46,6 +46,7 @@ O operador não anota. Os anotadores não conversam durante o ensaio. A terceira
 | 1 café devolvido em B | Pega em A e devolve em B |
 | 2 cafés devolvidos em B | Pega em A e devolve em B, de uma vez |
 | Troca de pulseira | Dois voluntários trocam as pulseiras no meio da visita |
+| Troca desfeita | Dois voluntários trocam as pulseiras, um deles pega um produto e os dois destrocam antes de sair. Os anotadores marcam os instantes das duas trocas. A saída não percebe; a retirada pode ir para quem é dono da pulseira, e esta situação mede quantas vezes isso acontece (contrato 24) |
 | Saída não lida | O voluntário sai com a pulseira coberta |
 
 ## Quando algo falha

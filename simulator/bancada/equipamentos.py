@@ -21,12 +21,9 @@ PESAGEM_MS=10000
 def _intervalos(t,fim):
     return range(-(-t//PASSO_MS)*PASSO_MS,fim+1,PASSO_MS)
 
-def simular(semente,visitas,falha='nenhuma'):
-    """(eventos, campanha, verdade). A verdade traz o cartão de cada interação; a captura não a recebe."""
-    if falha not in FALHAS:
-        raise ValueError(f'Falha desconhecida: {falha}')
+def _visitas(semente,visitas):
+    """Roteiro, instantes, cartões e pulseiras de uma simulação; simular e trocas partem daqui."""
     v=fisica.gerar(semente,visitas,{k:n for s in SITUACOES.values() for k,n in s.items()})
-    c=CAMPANHAS['ficticia']
     rng=lambda nome:gerador(semente,f'equipamento:{nome}')
     inicio=20000
     entrou={x['visita']:x['t_ms']+inicio for x in v['entradas']}
@@ -46,13 +43,36 @@ def simular(semente,visitas,falha='nenhuma'):
             livres.append(heappop(usando)[1])
         n=livres.pop(0); heappush(usando,(saiu[k],n))
         cartao[k],pulseira[k]=f'C{n:02d}',f'P{(n*7)%41:02d}'
+    return v,rng,inicio,entrou,saiu,inter,fim,cartao,pulseira
+
+def _trocas(v,rng,inicio,entrou,saiu):
+    """Dois voluntários trocam as pulseiras no corredor; o mesmo par pode trocar de novo e desfazer a troca."""
+    saida=[]
+    for i,x in enumerate(v['cruzamentos']):
+        t=x['t_ms']+inicio; a,b=x['visitas']
+        if rng(f'troca:{i}').random()<.3 and all(entrou[q]<t<saiu[q] for q in (a,b)):
+            saida.append((t,a,b))
+    return saida
+
+def trocas(semente,visitas):
+    """As trocas que simular(semente, visitas, 'troca') aplica, como (t_ms, cartão, cartão).
+    Só para classificar erros na avaliação (D116): é verdade da simulação, e a previsão nunca a recebe."""
+    v,rng,inicio,entrou,saiu,_,_,cartao,_=_visitas(semente,visitas)
+    return [(t,cartao[a],cartao[b]) for t,a,b in _trocas(v,rng,inicio,entrou,saiu)]
+
+def entre_trocas(trocas,quem,dono,t_ms):
+    """A retirada de `quem`, atribuída à pulseira de `dono`, caiu entre duas trocas do mesmo par: a troca que se desfaz (D115, D117)."""
+    par={quem,dono}; ts=[t for t,a,b in trocas if {a,b}==par]
+    return quem!=dono and any(t<=t_ms for t in ts) and any(t>t_ms for t in ts)
+
+def simular(semente,visitas,falha='nenhuma'):
+    """(eventos, campanha, verdade). A verdade traz o cartão de cada interação; a captura não a recebe."""
+    if falha not in FALHAS:
+        raise ValueError(f'Falha desconhecida: {falha}')
+    v,rng,inicio,entrou,saiu,inter,fim,cartao,pulseira=_visitas(semente,visitas)
+    c=CAMPANHAS['ficticia']
     eventos=[Leitor(tipo='leitor',t_ms=t,ponto='entrada',cartao=cartao[k],pulseira=pulseira[k]) for k,t in entrou.items()]
-    trocas=[]
-    if falha=='troca':   # dois voluntários trocam as pulseiras no corredor
-        for i,x in enumerate(v['cruzamentos']):
-            t=x['t_ms']+inicio; a,b=x['visitas']
-            if rng(f'troca:{i}').random()<.3 and all(entrou[q]<t<saiu[q] for q in (a,b)):
-                trocas.append((t,a,b))
+    trocas=_trocas(v,rng,inicio,entrou,saiu) if falha=='troca' else []
     def no_pulso(k,t):
         atual=dict(pulseira)
         for quando,a,b in trocas:

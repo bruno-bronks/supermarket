@@ -1,0 +1,1251 @@
+{
+ "contrato": 24,
+ "versao_bancada": "1.7.0",
+ "versao_regra": "1.5.0",
+ "resultados": [
+  {
+   "semente": 1601,
+   "visitas": 60,
+   "trocas": 16,
+   "saidas_explicadas": 60,
+   "saidas_lidas": 60,
+   "1.4.0": {
+    "certa": 81,
+    "errada": 0,
+    "abstencao": 82,
+    "nao_detectada": 4,
+    "camera": {
+     "gestos": 163,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 81,
+    "errada": 0,
+    "abstencao": 82,
+    "nao_detectada": 4,
+    "camera": {
+     "gestos": 163,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 99
+  },
+  {
+   "semente": 1602,
+   "visitas": 60,
+   "trocas": 10,
+   "saidas_explicadas": 60,
+   "saidas_lidas": 60,
+   "1.4.0": {
+    "certa": 81,
+    "errada": 3,
+    "abstencao": 75,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 159,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": [
+     {
+      "visita": "C20-1",
+      "t_ms": 447600,
+      "rastro_de": "C31",
+      "campos": [
+       "visita"
+      ],
+      "causa": "troca desfeita"
+     },
+     {
+      "visita": "C31-1",
+      "t_ms": 449600,
+      "rastro_de": "C20",
+      "campos": [
+       "visita"
+      ],
+      "causa": "troca desfeita"
+     },
+     {
+      "visita": "C20-1",
+      "t_ms": 458100,
+      "rastro_de": "C31",
+      "campos": [
+       "visita"
+      ],
+      "causa": "troca desfeita"
+     }
+    ]
+   },
+   "1.5.0": {
+    "certa": 81,
+    "errada": 3,
+    "abstencao": 75,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 159,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": [
+     {
+      "visita": "C20-1",
+      "t_ms": 447600,
+      "rastro_de": "C31",
+      "campos": [
+       "visita"
+      ],
+      "causa": "troca desfeita"
+     },
+     {
+      "visita": "C31-1",
+      "t_ms": 449600,
+      "rastro_de": "C20",
+      "campos": [
+       "visita"
+      ],
+      "causa": "troca desfeita"
+     },
+     {
+      "visita": "C20-1",
+      "t_ms": 458100,
+      "rastro_de": "C31",
+      "campos": [
+       "visita"
+      ],
+      "causa": "troca desfeita"
+     }
+    ]
+   },
+   "segundos": 96
+  },
+  {
+   "semente": 1603,
+   "visitas": 60,
+   "trocas": 16,
+   "saidas_explicadas": 60,
+   "saidas_lidas": 60,
+   "1.4.0": {
+    "certa": 75,
+    "errada": 1,
+    "abstencao": 87,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 163,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": [
+     {
+      "visita": "C37-1",
+      "t_ms": 161800,
+      "rastro_de": "C11",
+      "campos": [
+       "visita"
+      ],
+      "causa": "troca desfeita"
+     }
+    ]
+   },
+   "1.5.0": {
+    "certa": 75,
+    "errada": 1,
+    "abstencao": 87,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 163,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": [
+     {
+      "visita": "C37-1",
+      "t_ms": 161800,
+      "rastro_de": "C11",
+      "campos": [
+       "visita"
+      ],
+      "causa": "troca desfeita"
+     }
+    ]
+   },
+   "segundos": 95
+  },
+  {
+   "semente": 1604,
+   "visitas": 60,
+   "trocas": 24,
+   "saidas_explicadas": 60,
+   "saidas_lidas": 60,
+   "1.4.0": {
+    "certa": 59,
+    "errada": 3,
+    "abstencao": 104,
+    "nao_detectada": 5,
+    "camera": {
+     "gestos": 166,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": [
+     {
+      "visita": "C33-1",
+      "t_ms": 384100,
+      "rastro_de": "C15",
+      "campos": [
+       "visita"
+      ],
+      "causa": "troca desfeita"
+     },
+     {
+      "visita": "C08-2",
+      "t_ms": 651800,
+      "rastro_de": "C39",
+      "campos": [
+       "visita"
+      ],
+      "causa": "troca desfeita"
+     },
+     {
+      "visita": "C39-2",
+      "t_ms": 654100,
+      "rastro_de": "C08",
+      "campos": [
+       "visita"
+      ],
+      "causa": "troca desfeita"
+     }
+    ]
+   },
+   "1.5.0": {
+    "certa": 59,
+    "errada": 3,
+    "abstencao": 104,
+    "nao_detectada": 5,
+    "camera": {
+     "gestos": 166,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": [
+     {
+      "visita": "C33-1",
+      "t_ms": 384100,
+      "rastro_de": "C15",
+      "campos": [
+       "visita"
+      ],
+      "causa": "troca desfeita"
+     },
+     {
+      "visita": "C08-2",
+      "t_ms": 651800,
+      "rastro_de": "C39",
+      "campos": [
+       "visita"
+      ],
+      "causa": "troca desfeita"
+     },
+     {
+      "visita": "C39-2",
+      "t_ms": 654100,
+      "rastro_de": "C08",
+      "campos": [
+       "visita"
+      ],
+      "causa": "troca desfeita"
+     }
+    ]
+   },
+   "segundos": 100
+  },
+  {
+   "semente": 1605,
+   "visitas": 60,
+   "trocas": 11,
+   "saidas_explicadas": 60,
+   "saidas_lidas": 60,
+   "1.4.0": {
+    "certa": 83,
+    "errada": 1,
+    "abstencao": 76,
+    "nao_detectada": 4,
+    "camera": {
+     "gestos": 160,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": [
+     {
+      "visita": "C17-2",
+      "t_ms": 751900,
+      "rastro_de": "C31",
+      "campos": [
+       "visita"
+      ],
+      "causa": "troca desfeita"
+     }
+    ]
+   },
+   "1.5.0": {
+    "certa": 83,
+    "errada": 1,
+    "abstencao": 76,
+    "nao_detectada": 4,
+    "camera": {
+     "gestos": 160,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": [
+     {
+      "visita": "C17-2",
+      "t_ms": 751900,
+      "rastro_de": "C31",
+      "campos": [
+       "visita"
+      ],
+      "causa": "troca desfeita"
+     }
+    ]
+   },
+   "segundos": 88
+  },
+  {
+   "semente": 1701,
+   "visitas": 20,
+   "trocas": 5,
+   "saidas_explicadas": 20,
+   "saidas_lidas": 20,
+   "1.4.0": {
+    "certa": 17,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 17,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 22
+  },
+  {
+   "semente": 1702,
+   "visitas": 20,
+   "trocas": 6,
+   "saidas_explicadas": 20,
+   "saidas_lidas": 20,
+   "1.4.0": {
+    "certa": 22,
+    "errada": 0,
+    "abstencao": 35,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 57,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 22,
+    "errada": 0,
+    "abstencao": 35,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 57,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 28
+  },
+  {
+   "semente": 1703,
+   "visitas": 20,
+   "trocas": 1,
+   "saidas_explicadas": 20,
+   "saidas_lidas": 20,
+   "1.4.0": {
+    "certa": 30,
+    "errada": 0,
+    "abstencao": 11,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 41,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 30,
+    "errada": 0,
+    "abstencao": 11,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 41,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 18
+  },
+  {
+   "semente": 1704,
+   "visitas": 20,
+   "trocas": 12,
+   "saidas_explicadas": 20,
+   "saidas_lidas": 20,
+   "1.4.0": {
+    "certa": 10,
+    "errada": 0,
+    "abstencao": 54,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 10,
+    "errada": 0,
+    "abstencao": 54,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 37
+  },
+  {
+   "semente": 1705,
+   "visitas": 20,
+   "trocas": 5,
+   "saidas_explicadas": 20,
+   "saidas_lidas": 20,
+   "1.4.0": {
+    "certa": 21,
+    "errada": 0,
+    "abstencao": 35,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 21,
+    "errada": 0,
+    "abstencao": 35,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 31
+  },
+  {
+   "semente": 1706,
+   "visitas": 20,
+   "trocas": 6,
+   "saidas_explicadas": 20,
+   "saidas_lidas": 20,
+   "1.4.0": {
+    "certa": 22,
+    "errada": 0,
+    "abstencao": 32,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 54,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 22,
+    "errada": 0,
+    "abstencao": 32,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 54,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 27
+  },
+  {
+   "semente": 1707,
+   "visitas": 20,
+   "trocas": 2,
+   "saidas_explicadas": 20,
+   "saidas_lidas": 20,
+   "1.4.0": {
+    "certa": 28,
+    "errada": 0,
+    "abstencao": 25,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 28,
+    "errada": 0,
+    "abstencao": 25,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 29
+  },
+  {
+   "semente": 1708,
+   "visitas": 20,
+   "trocas": 9,
+   "saidas_explicadas": 20,
+   "saidas_lidas": 20,
+   "1.4.0": {
+    "certa": 8,
+    "errada": 0,
+    "abstencao": 36,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 44,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 8,
+    "errada": 0,
+    "abstencao": 36,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 44,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 27
+  },
+  {
+   "semente": 1709,
+   "visitas": 20,
+   "trocas": 4,
+   "saidas_explicadas": 20,
+   "saidas_lidas": 20,
+   "1.4.0": {
+    "certa": 26,
+    "errada": 0,
+    "abstencao": 26,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 52,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 26,
+    "errada": 0,
+    "abstencao": 26,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 52,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 31
+  },
+  {
+   "semente": 1710,
+   "visitas": 20,
+   "trocas": 3,
+   "saidas_explicadas": 20,
+   "saidas_lidas": 20,
+   "1.4.0": {
+    "certa": 26,
+    "errada": 0,
+    "abstencao": 29,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 55,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 26,
+    "errada": 0,
+    "abstencao": 29,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 55,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 24
+  },
+  {
+   "semente": 1711,
+   "visitas": 20,
+   "trocas": 7,
+   "saidas_explicadas": 20,
+   "saidas_lidas": 20,
+   "1.4.0": {
+    "certa": 21,
+    "errada": 1,
+    "abstencao": 42,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": [
+     {
+      "visita": "C30-1",
+      "t_ms": 168000,
+      "rastro_de": "C11",
+      "campos": [
+       "visita"
+      ],
+      "causa": "troca desfeita"
+     }
+    ]
+   },
+   "1.5.0": {
+    "certa": 21,
+    "errada": 1,
+    "abstencao": 42,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": [
+     {
+      "visita": "C30-1",
+      "t_ms": 168000,
+      "rastro_de": "C11",
+      "campos": [
+       "visita"
+      ],
+      "causa": "troca desfeita"
+     }
+    ]
+   },
+   "segundos": 29
+  },
+  {
+   "semente": 1712,
+   "visitas": 20,
+   "trocas": 3,
+   "saidas_explicadas": 20,
+   "saidas_lidas": 20,
+   "1.4.0": {
+    "certa": 27,
+    "errada": 0,
+    "abstencao": 24,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 27,
+    "errada": 0,
+    "abstencao": 24,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 22
+  },
+  {
+   "semente": 1713,
+   "visitas": 20,
+   "trocas": 9,
+   "saidas_explicadas": 20,
+   "saidas_lidas": 20,
+   "1.4.0": {
+    "certa": 11,
+    "errada": 0,
+    "abstencao": 45,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 11,
+    "errada": 0,
+    "abstencao": 45,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 56,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 23
+  },
+  {
+   "semente": 1714,
+   "visitas": 20,
+   "trocas": 2,
+   "saidas_explicadas": 20,
+   "saidas_lidas": 20,
+   "1.4.0": {
+    "certa": 24,
+    "errada": 0,
+    "abstencao": 24,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 24,
+    "errada": 0,
+    "abstencao": 24,
+    "nao_detectada": 0,
+    "camera": {
+     "gestos": 48,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 28
+  },
+  {
+   "semente": 1715,
+   "visitas": 20,
+   "trocas": 6,
+   "saidas_explicadas": 20,
+   "saidas_lidas": 20,
+   "1.4.0": {
+    "certa": 21,
+    "errada": 0,
+    "abstencao": 43,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 21,
+    "errada": 0,
+    "abstencao": 43,
+    "nao_detectada": 2,
+    "camera": {
+     "gestos": 64,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 36
+  },
+  {
+   "semente": 1716,
+   "visitas": 20,
+   "trocas": 3,
+   "saidas_explicadas": 20,
+   "saidas_lidas": 20,
+   "1.4.0": {
+    "certa": 33,
+    "errada": 0,
+    "abstencao": 18,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 33,
+    "errada": 0,
+    "abstencao": 18,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 51,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 29
+  },
+  {
+   "semente": 1717,
+   "visitas": 20,
+   "trocas": 6,
+   "saidas_explicadas": 20,
+   "saidas_lidas": 20,
+   "1.4.0": {
+    "certa": 21,
+    "errada": 0,
+    "abstencao": 32,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 21,
+    "errada": 0,
+    "abstencao": 32,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 53,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 30
+  },
+  {
+   "semente": 1718,
+   "visitas": 20,
+   "trocas": 2,
+   "saidas_explicadas": 20,
+   "saidas_lidas": 20,
+   "1.4.0": {
+    "certa": 29,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 60,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 29,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 60,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 23
+  },
+  {
+   "semente": 1719,
+   "visitas": 20,
+   "trocas": 8,
+   "saidas_explicadas": 20,
+   "saidas_lidas": 20,
+   "1.4.0": {
+    "certa": 18,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 49,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 18,
+    "errada": 0,
+    "abstencao": 31,
+    "nao_detectada": 1,
+    "camera": {
+     "gestos": 49,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 18
+  },
+  {
+   "semente": 1720,
+   "visitas": 20,
+   "trocas": 8,
+   "saidas_explicadas": 20,
+   "saidas_lidas": 20,
+   "1.4.0": {
+    "certa": 17,
+    "errada": 0,
+    "abstencao": 42,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 59,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "1.5.0": {
+    "certa": 17,
+    "errada": 0,
+    "abstencao": 42,
+    "nao_detectada": 3,
+    "camera": {
+     "gestos": 59,
+     "sem_pulseira": 0,
+     "revisadas": 0
+    },
+    "erradas": []
+   },
+   "segundos": 20
+  }
+ ],
+ "conferencias": [
+  {
+   "semente": 1601,
+   "versao": "1.4.0",
+   "avaliacao": "regra-1.4.0",
+   "igual": true
+  },
+  {
+   "semente": 1602,
+   "versao": "1.4.0",
+   "avaliacao": "regra-1.4.0",
+   "igual": true
+  },
+  {
+   "semente": 1603,
+   "versao": "1.4.0",
+   "avaliacao": "regra-1.4.0",
+   "igual": true
+  },
+  {
+   "semente": 1604,
+   "versao": "1.4.0",
+   "avaliacao": "regra-1.4.0",
+   "igual": true
+  },
+  {
+   "semente": 1605,
+   "versao": "1.4.0",
+   "avaliacao": "regra-1.4.0",
+   "igual": true
+  },
+  {
+   "semente": 1701,
+   "versao": "1.4.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1701,
+   "versao": "1.5.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1702,
+   "versao": "1.4.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1702,
+   "versao": "1.5.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1703,
+   "versao": "1.4.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1703,
+   "versao": "1.5.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1704,
+   "versao": "1.4.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1704,
+   "versao": "1.5.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1705,
+   "versao": "1.4.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1705,
+   "versao": "1.5.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1706,
+   "versao": "1.4.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1706,
+   "versao": "1.5.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1707,
+   "versao": "1.4.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1707,
+   "versao": "1.5.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1708,
+   "versao": "1.4.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1708,
+   "versao": "1.5.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1709,
+   "versao": "1.4.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1709,
+   "versao": "1.5.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1710,
+   "versao": "1.4.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1710,
+   "versao": "1.5.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1711,
+   "versao": "1.4.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1711,
+   "versao": "1.5.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1712,
+   "versao": "1.4.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1712,
+   "versao": "1.5.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1713,
+   "versao": "1.4.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1713,
+   "versao": "1.5.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1714,
+   "versao": "1.4.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1714,
+   "versao": "1.5.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1715,
+   "versao": "1.4.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1715,
+   "versao": "1.5.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1716,
+   "versao": "1.4.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1716,
+   "versao": "1.5.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1717,
+   "versao": "1.4.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1717,
+   "versao": "1.5.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1718,
+   "versao": "1.4.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1718,
+   "versao": "1.5.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1719,
+   "versao": "1.4.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1719,
+   "versao": "1.5.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1720,
+   "versao": "1.4.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  },
+  {
+   "semente": 1720,
+   "versao": "1.5.0",
+   "avaliacao": "regra-1.5.0",
+   "igual": true
+  }
+ ]
+}

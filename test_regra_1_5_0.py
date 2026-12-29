@@ -1,6 +1,6 @@
 """Regra 1.5.0: o freio da câmera desde a primeira observação. Contrato em docs/twin/23-contrato-regra-1.5.0.md."""
 import unittest
-from simulator.bancada import VERSAO,ensaios,etapas,fusao
+from simulator.bancada import ensaios,etapas,fusao
 from simulator.bancada.campanha import FREIO_CAMERA,FREIO_CAMERA_1_4_0,NOMINAL
 from test_regra_1_4_0 import MIN,Regra as Base,gesto
 
@@ -32,8 +32,8 @@ class Regra(Base):
         self.assertEqual(self.alvo([],[gesto(20*MIN+1000,perdido=True)]).status,'hipotese')
 
     def test_versoes(self):
-        """D110 e D114: a 1.4.0 é a anterior; as três conferências da câmera são exclusivas."""
-        self.assertEqual((fusao.VERSAO,VERSAO,fusao.ANTERIOR[0]),('1.5.0','1.6.0','1.4.0'))
+        """D110: a 1.4.0 é a anterior; as três conferências da câmera são exclusivas. A versão da bancada fica no teste do contrato 24."""
+        self.assertEqual((fusao.VERSAO,fusao.ANTERIOR[0]),('1.5.0','1.4.0'))
         self.assertEqual(ensaios.COMPARADAS,('1.4.0','nova'))
         self.assertTrue({'1.3.0','1.4.0'}<=set(etapas.REGRAS))
         h=self.historia(3,1)

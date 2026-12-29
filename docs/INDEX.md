@@ -25,6 +25,7 @@
 - [21 • Contrato das condições da câmera virtual](twin/21-contrato-condicoes-camera.md)
 - [22 • Contrato da regra 1.4.0: freio da câmera mais sensível](twin/22-contrato-regra-1.4.0.md)
 - [23 • Contrato da regra 1.5.0: freio da câmera desde o começo da sessão](twin/23-contrato-regra-1.5.0.md)
+- [24 • Contrato da troca que se desfaz](twin/24-contrato-troca-desfeita.md)
 - [Documentos da bancada, em rascunho](bancada/LEIA-ME.md)
 - [Especificação da balança, da câmera e dos leitores](bancada/especificacao-equipamentos.md)
 

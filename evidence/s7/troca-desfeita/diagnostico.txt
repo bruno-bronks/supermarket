@@ -1,0 +1,29 @@
+semente 21: 23 trocas, 32 pessoas trocaram, 2 saíram com a própria pulseira, 2 pares trocaram duas vezes ou mais
+  regra 1.5.0: 48 certas, 0 erradas, 120 em revisão
+  certas que vieram de outra zona: 16, a mais rápida 5.0 s depois
+semente 22: 9 trocas, 18 pessoas trocaram, 0 saíram com a própria pulseira, 0 pares trocaram duas vezes ou mais
+  regra 1.5.0: 63 certas, 0 erradas, 75 em revisão
+  certas que vieram de outra zona: 18, a mais rápida 5.2 s depois
+semente 1601: 16 trocas, 20 pessoas trocaram, 3 saíram com a própria pulseira, 3 pares trocaram duas vezes ou mais
+  regra 1.5.0: 81 certas, 0 erradas, 82 em revisão
+  certas que vieram de outra zona: 22, a mais rápida 5.0 s depois
+semente 1602: 10 trocas, 14 pessoas trocaram, 3 saíram com a própria pulseira, 2 pares trocaram duas vezes ou mais
+  errada aos 447.6 s, campos ['visita']: pegou C20, rastro de C31; trocas entre os dois aos 445.5, 463.9 s; gesto 2.1 s depois da troca; salto desde a observação anterior do rastro: primeira observação
+  errada aos 449.6 s, campos ['visita']: pegou C31, rastro de C20; trocas entre os dois aos 445.5, 463.9 s; gesto 4.1 s depois da troca; salto desde a observação anterior do rastro: primeira observação
+  errada aos 458.1 s, campos ['visita']: pegou C20, rastro de C31; trocas entre os dois aos 445.5, 463.9 s; gesto 12.6 s depois da troca; salto desde a observação anterior do rastro: (10500, 'mesma zona')
+  regra 1.5.0: 81 certas, 3 erradas, 75 em revisão
+  certas que vieram de outra zona: 19, a mais rápida 5.1 s depois
+semente 1603: 16 trocas, 20 pessoas trocaram, 3 saíram com a própria pulseira, 3 pares trocaram duas vezes ou mais
+  errada aos 161.8 s, campos ['visita']: pegou C37, rastro de C11; trocas entre os dois aos 159.7, 172.4 s; gesto 2.1 s depois da troca; salto desde a observação anterior do rastro: (4100, 'mesma zona')
+  regra 1.5.0: 75 certas, 1 erradas, 87 em revisão
+  certas que vieram de outra zona: 17, a mais rápida 5.0 s depois
+semente 1604: 24 trocas, 31 pessoas trocaram, 7 saíram com a própria pulseira, 5 pares trocaram duas vezes ou mais
+  errada aos 384.1 s, campos ['visita']: pegou C33, rastro de C15; trocas entre os dois aos 382.1, 386.8 s; gesto 2.0 s depois da troca; salto desde a observação anterior do rastro: (5600, 'mesma zona')
+  errada aos 651.8 s, campos ['visita']: pegou C08, rastro de C39; trocas entre os dois aos 649.7, 662.8 s; gesto 2.1 s depois da troca; salto desde a observação anterior do rastro: primeira observação
+  errada aos 654.1 s, campos ['visita']: pegou C39, rastro de C08; trocas entre os dois aos 649.7, 662.8 s; gesto 4.4 s depois da troca; salto desde a observação anterior do rastro: (7800, 'mesma zona')
+  regra 1.5.0: 59 certas, 3 erradas, 104 em revisão
+  certas que vieram de outra zona: 16, a mais rápida 5.0 s depois
+semente 1605: 11 trocas, 16 pessoas trocaram, 4 saíram com a própria pulseira, 2 pares trocaram duas vezes ou mais
+  errada aos 751.9 s, campos ['visita']: pegou C17, rastro de C31; trocas entre os dois aos 749.8, 760.2 s; gesto 2.1 s depois da troca; salto desde a observação anterior do rastro: (4000, 'mesma zona')
+  regra 1.5.0: 83 certas, 1 erradas, 76 em revisão
+  certas que vieram de outra zona: 19, a mais rápida 5.0 s depois

@@ -114,7 +114,17 @@ $env:PYTHONUTF8=1
 ```
 Repita `resolver` para cada divergência listada. Defeitos disponíveis: `nenhuma`, `camera`, `balanca`, `troca`, `saida` e `deriva`.
 
+Com `troca`, o mesmo par pode trocar de novo antes de sair. Essa troca que se desfaz passa pela saída sem ser vista, e a retirada feita entre as duas trocas pode ir para quem é dono da pulseira: é um limite conhecido, não um defeito da regra (contrato 24). Para separar esses erros numa avaliação, `equipamentos.trocas(semente, visitas)` refaz as trocas da simulação, e `equipamentos.entre_trocas` diz se uma retirada errada caiu entre duas trocas do mesmo par. As duas usam a verdade da simulação: servem só para roteiros de avaliação, nunca para a previsão. O exemplo está em `evidence/s7/troca-desfeita/conferir.py`.
+
 Para ver a tela de um anotador, use `anotar teste --anotador 1` e abra http://127.0.0.1:8010. Para criar uma campanha com embalagens pesadas à mão, veja `calibrar --help`; o arquivo precisa ficar fora do projeto.
+
+### Rodadas longas
+Avaliações, `ensaios` e a regressão completa levam horas. Para o Windows não entrar em espera no meio, rode pelo `acordado.py`:
+
+```powershell
+.\.venv\Scripts\python.exe acordado.py -- .\.venv\Scripts\python.exe -m unittest discover -p "test_*.py"
+```
+O pedido vale só enquanto o comando roda, e o código de saída é o do comando. A tela fica ligada, porque nos computadores com espera moderna a espera começa quando ela apaga. A configuração de energia não muda, e fechar a tampa ou mandar suspender continua funcionando. Fora do Windows, o comando roda sem pedido.
 
 ### Leitor de marcadores
 Precisa da dependência só da bancada, que a API não usa:
