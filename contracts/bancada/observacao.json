@@ -131,6 +131,21 @@
       "default": null,
       "description": "Pulseiras distintas vistas na zona numa janela maior que a de pessoas; nula se não informada (D62)",
       "title": "Pessoas Janela"
+    },
+    "pessoas_principal": {
+      "anyOf": [
+        {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Pessoas que a câmera principal viu, na janela de pessoas; nula com uma câmera (D131)",
+      "title": "Pessoas Principal"
     }
   },
   "required": [

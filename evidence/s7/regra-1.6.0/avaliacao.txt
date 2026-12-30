@@ -1,0 +1,41 @@
+Contrato 26 • avaliação única • bancada 1.9.0 • regra 1.6.0 × 1.5.0 • sementes 1901–1905 • 60 visitas • duas câmeras • 2026-12-30 13:37 a 2026-12-30 16:04
+
+Captura (falha)        1.5.0: certa errada revisão   1.6.0: certa errada revisão   só a auxiliar   principal sem ninguém
+dificil (nenhuma)                73      0     682             71      0     684               2                      22
+12/15 mm (nenhuma)              538      1     216            534      1     220               4                       5
+sala (nenhuma)                  504      0     251            504      0     251               0                       0
+ideal (balanca)                 456      0     299            456      0     299               0                       0
+ideal (camera)                  398      0     357            398      0     357               0                       0
+ideal (deriva)                  530      0     225            530      0     225               0                       0
+ideal (nenhuma)                 539      0     216            539      0     216               0                       0
+ideal (pulseira)                538      0     217            538      0     217               0                       0
+ideal (saida)                   485      0     270            485      0     270               0                       0
+ideal (troca)                   337      6     412            337      6     412               0                       0
+
+Retiradas que mudaram de resultado (1.5.0 → 1.6.0)
+  12/15 mm (nenhuma) semente 1901 caso 98: certa → abstencao; pessoas 1, principal 0; motivos ['só a câmera auxiliar viu']
+  12/15 mm (nenhuma) semente 1902 caso 80: certa → abstencao; pessoas 1, principal 0; motivos ['só a câmera auxiliar viu']
+  12/15 mm (nenhuma) semente 1902 caso 84: certa → abstencao; pessoas 1, principal 0; motivos ['só a câmera auxiliar viu']
+  12/15 mm (nenhuma) semente 1904 caso 70: certa → abstencao; pessoas 1, principal 0; motivos ['só a câmera auxiliar viu']
+  dificil (nenhuma) semente 1901 caso 57: certa → abstencao; pessoas 1, principal 0; motivos ['só a câmera auxiliar viu']
+  dificil (nenhuma) semente 1901 caso 110: certa → abstencao; pessoas 1, principal 0; motivos ['só a câmera auxiliar viu']
+
+Soma: 12/15 mm: certa → abstencao: 4; dificil: certa → abstencao: 2
+
+Erradas da 1.5.0 com a câmera principal sem ninguém (o caminho de 0 para 1 pessoa):
+  nenhuma
+
+Ensaios (uma câmera, 1.6.0 × 1.5.0): 14 de 14 cenários iguais
+
+Aceite (D135): nenhuma errada a mais que a 1.5.0; em dificil e 12/15 mm, a 1.6.0 pega as erradas de 0 para 1 pessoa
+  dificil (nenhuma)      errada 0→0; certa 73→71: cumpre
+  12/15 mm (nenhuma)     errada 1→1; certa 538→534: cumpre
+  sala (nenhuma)         errada 0→0; certa 504→504: cumpre
+  ideal (balanca)        errada 0→0; certa 456→456: cumpre
+  ideal (camera)         errada 0→0; certa 398→398: cumpre
+  ideal (deriva)         errada 0→0; certa 530→530: cumpre
+  ideal (nenhuma)        errada 0→0; certa 539→539: cumpre
+  ideal (pulseira)       errada 0→0; certa 538→538: cumpre
+  ideal (saida)          errada 0→0; certa 485→485: cumpre
+  ideal (troca)          errada 6→6; certa 337→337: cumpre
+  sem caso para medir: sim (0 erradas da 1.5.0 de 0 para 1 pessoa)

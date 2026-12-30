@@ -31,10 +31,14 @@ def diferenca(cena,lido):
 def juntar(q1,q2):
     """(quadro junto, pulseiras que só a câmera 2 leu, embalagens em desencontro) (D123).
     Pulseira lida por qualquer câmera entra; embalagem lida pelas duas em zona ou lugar diferente fica com a leitura da câmera 1.
-    Quadro recusado por uma câmera usa o da outra; recusado pelas duas, some."""
+    Quadro recusado por uma câmera usa o da outra; recusado pelas duas, some.
+    O quadro junto marca em so_auxiliar as pulseiras que a câmera 1 não leu (D131)."""
     if q1 is None or q2 is None:
-        q=q1 or q2
-        return q,(len(q2.pulseiras) if q1 is None and q2 else 0),0
+        if q1 is None and q2 is None:
+            return None,0,0
+        if q1 is None:
+            return q2.model_copy(update=dict(so_auxiliar=list(q2.pulseiras))),len(q2.pulseiras),0
+        return q1.model_copy(update=dict(so_auxiliar=[])),0,0
     emb={m.codigo:m for m in q1.embalagens}; desencontros=0
     for m in q2.embalagens:
         if m.codigo not in emb:
@@ -43,7 +47,8 @@ def juntar(q1,q2):
             desencontros+=1
     p1={(m.codigo,m.zona) for m in q1.pulseiras}; p2={(m.codigo,m.zona) for m in q2.pulseiras}
     return (Quadro(tipo='quadro',t_ms=q1.t_ms,embalagens=[emb[c] for c in sorted(emb)],
-                   pulseiras=[MarcaPulseira(codigo=c,zona=z) for c,z in sorted(p1|p2)]),len(p2-p1),desencontros)
+                   pulseiras=[MarcaPulseira(codigo=c,zona=z) for c,z in sorted(p1|p2)],
+                   so_auxiliar=[MarcaPulseira(codigo=c,zona=z) for c,z in sorted(p2-p1)]),len(p2-p1),desencontros)
 
 class _Conta:
     """Diferenças entre o que a câmera leu e a cena, somadas nos quadros."""

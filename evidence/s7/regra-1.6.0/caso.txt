@@ -1,0 +1,15 @@
+Semente 21, 60 visitas, dificil, duas câmeras {'y_mm': 500.0, 'altura_mm': 1200.0, 'mira_y_mm': -100.0, 'cobertura_mm': 1500.0}, cobre_nas_duas 0.5
+Observações com a câmera principal sem ninguém e alguém visto: 6 de 168
+
+Regra 1.5.0: 32 certas • 1 erradas • 135 em revisão; 0 revisões por 'só a câmera auxiliar viu'
+Regra 1.6.0: 31 certas • 0 erradas • 137 em revisão; 2 revisões por 'só a câmera auxiliar viu'
+
+Retiradas que mudaram de resultado (1.5.0 → 1.6.0):
+  caso 21, visita C05-1, zona B, aos 130.9 s: certa → abstencao; pessoas 1, principal 0; motivos 1.6.0 ['só a câmera auxiliar viu']
+  caso 60, visita C08-1, zona A, aos 372.8 s: errada → abstencao; pessoas 1, principal 0; motivos 1.6.0 ['só a câmera auxiliar viu']
+
+Soma: certa → abstencao: 1; errada → abstencao: 1
+
+Errada dos 372 s na 1.5.0: caso 60
+  na 1.6.0: abstencao, revisao ['só a câmera auxiliar viu']
+  aceite: cumpre

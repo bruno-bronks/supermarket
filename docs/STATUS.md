@@ -540,3 +540,32 @@ Requisito: contrato em docs/twin/25-contrato-segunda-camera.md, aprovado em 29/1
 - **Integração:** 10 de 10, com a API na porta 8765.
 
 **Limitações.** O ganho depende de valores inventados: `cobre_nas_duas` (no protótipo, 0 deixou 3 gestos sem pulseira e 1 deixou 10), as condições e a posição da câmera 2. A pessoa escondida das duas câmeras continua passando, e pode virar cobrança errada quando a câmera 2 vê outra pessoa. As imagens, as condições, o simulador e a segunda câmera têm o mesmo autor. O resultado é uma pergunta para a bancada real, quando ela existir, e não uma compra.
+
+## Regra 1.6.0 • 30/12/2026
+Requisito: contrato em docs/twin/26-contrato-regra-1.6.0.md, aprovado em 30/12/2026 (D130 a D136, ADR-031, RF86 revisto, RF88 a RF90). Só simulação: nenhuma câmera foi ligada nem comprada. Regra 1.6.0 mantida por decisão de 30/12/2026.
+
+**Mudanças.**
+- `modelos.py`: `Quadro.so_auxiliar` e `Observacao.pessoas_principal`, opcionais e fora do arquivo quando nulos. Com uma câmera, os arquivos ficaram byte a byte como antes.
+- `camera_virtual.juntar`: marca as pulseiras que só a câmera 2 leu.
+- `captura.py`: conta `pessoas_principal` na mesma janela de `pessoas`, sem as pulseiras marcadas.
+- `fusao.py`: regra 1.6.0, a 1.5.0 mais a conferência `principal`. Hipótese sem ninguém visto pela câmera principal vai para revisão com o motivo `só a câmera auxiliar viu`, antes do histórico. A 1.5.0 passou a ser a anterior.
+- Versão da bancada: 1.9.0. Schemas `observacao.json` e `bruto.json` regenerados.
+- Novo: `test_regra_1_6_0.py`. As versões saíram de `test_regra_1_5_0.py`, `test_troca_desfeita.py` e `test_segunda_camera.py`.
+- `shadow.py`, a API e as telas não mudaram.
+
+**Comandos e resultados** (evidence/s7/regra-1.6.0/).
+- **Caso do protótipo:** `caso.py`, semente de ajuste 21, `dificil`, duas câmeras. A errada dos 372 s foi para revisão; 1 certa virou revisão.
+- **Avaliação única:** `avaliar.py`, pelo `acordado.py`, arquivos congelados antes e conferidos depois, sementes nunca usadas 1901 a 1905, 60 visitas, duas câmeras, das 13:37 às 16:04. Uma primeira rodada, iniciada às 10:10, parou com o fim da sessão sem gravar nenhum resultado e foi repetida com as mesmas sementes. Resumo por `resumo.py` em `avaliacao.txt`:
+  - `ideal` com as sete falhas e `sala`: os mesmos números nas duas regras.
+  - `dificil`: certas 73 → 71; erradas 0 → 0.
+  - 12/15 mm: certas 538 → 534; erradas 1 → 1, a mesma retirada.
+  - A 1.5.0 não errou nenhuma retirada de 0 para 1 pessoa: **sem caso para medir**.
+  - `ensaios`, com uma câmera: 14 de 14 cenários iguais à 1.5.0.
+- **`python -m unittest`,** tudo pelo `acordado.py`:
+  - Com o OpenCV: 344 testes, 320 aprovados e 24 pulados por exigirem PostgreSQL.
+  - Sem o OpenCV: 344 testes, 284 aprovados e 60 pulados.
+  - PostgreSQL, em contêiner temporário já removido: 151 testes, 148 aprovados e 3 pulados.
+- **Frontend:** 134 testes, tipos sem erro.
+- **Integração:** 10 de 10, com a API na porta 8765.
+
+**Limitações.** O erro que a regra fecha não apareceu nas sementes novas; o ganho só foi visto na semente de ajuste 21. O custo medido foi de 6 certas em 10 sessões com câmera ruim, e nenhum com câmera boa. A câmera 1 é a principal por construção. As imagens, as condições, o simulador e as duas câmeras têm o mesmo autor.

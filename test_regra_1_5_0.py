@@ -1,12 +1,14 @@
-"""Regra 1.5.0: o freio da câmera desde a primeira observação. Contrato em docs/twin/23-contrato-regra-1.5.0.md."""
+"""Regra 1.5.0: o freio da câmera desde a primeira observação. Contrato em docs/twin/23-contrato-regra-1.5.0.md.
+
+Desde a 1.6.0, a 1.5.0 é a anterior de comparação, e estes casos a chamam explicitamente; a 1.6.0 está em test_regra_1_6_0.py."""
 import unittest
-from simulator.bancada import ensaios,etapas,fusao
+from simulator.bancada import etapas,fusao
 from simulator.bancada.campanha import FREIO_CAMERA,FREIO_CAMERA_1_4_0,NOMINAL
 from test_regra_1_4_0 import MIN,Regra as Base,gesto
 
 class Regra(Base):
     """Os casos da 1.4.0 com a regra nova: limite, janela, passado, oclusão e histórico saem iguais (herdados); o mínimo muda (abaixo)."""
-    def prever(self,os,correcoes=fusao.CORRECOES,campanha=NOMINAL):
+    def prever(self,os,correcoes=fusao.ANTERIORES['1.5.0'],campanha=NOMINAL):
         return super().prever(os,correcoes,campanha)
 
     def test_poucas_observacoes(self):
@@ -32,14 +34,12 @@ class Regra(Base):
         self.assertEqual(self.alvo([],[gesto(20*MIN+1000,perdido=True)]).status,'hipotese')
 
     def test_versoes(self):
-        """D110: a 1.4.0 é a anterior; as três conferências da câmera são exclusivas. A versão da bancada fica no teste do contrato 24."""
-        self.assertEqual((fusao.VERSAO,fusao.ANTERIOR[0]),('1.5.0','1.4.0'))
-        self.assertEqual(ensaios.COMPARADAS,('1.4.0','nova'))
-        self.assertTrue({'1.3.0','1.4.0'}<=set(etapas.REGRAS))
+        """D110: a 1.4.0 continua disponível; as três conferências da câmera são exclusivas. Versões em test_regra_1_6_0 (contrato 26)."""
+        self.assertTrue({'1.3.0','1.4.0','1.5.0'}<=set(etapas.REGRAS))
         h=self.historia(3,1)
         for outra in ('camera-1.3.0','camera-1.4.0'):
             with self.assertRaisesRegex(ValueError,'Duas conferências'):
-                self.prever(h,(*fusao.CORRECOES,outra))
+                self.prever(h,(*fusao.ANTERIORES['1.5.0'],outra))
 
 del Base   # não roda os casos da 1.4.0 duas vezes
 

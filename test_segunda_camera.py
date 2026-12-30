@@ -14,8 +14,9 @@ def quadro(pulseiras=(),embalagens=()):
 
 class Versoes(unittest.TestCase):
     def test_versoes(self):
-        from simulator.bancada import fusao
-        self.assertEqual((VERSAO,fusao.VERSAO),('1.8.0','1.5.0'))   # a regra não muda (contrato 25)
+        from simulator.bancada import fusao   # noqa: F401
+        self.assertGreaterEqual(tuple(map(int,VERSAO.split('.'))),(1,8,0))   # versões exatas em test_regra_1_6_0 (contrato 26)
+        self.assertIn('1.5.0',fusao.ANTERIORES)
 
     def test_previsao_nao_usa_a_camera_virtual(self):
         """A regra recebe as observações e não sabe quantas câmeras houve."""
@@ -50,9 +51,15 @@ class Juntar(unittest.TestCase):
 
     def test_quadro_recusado_usa_o_outro(self):
         um=quadro([('P01','A')]); dois=quadro([('P02','B')])
-        self.assertEqual(self.juntar(None,dois),(dois,1,0))
-        self.assertEqual(self.juntar(um,None),(um,0,0))
+        self.assertEqual(self.juntar(None,dois),(dois.model_copy(update=dict(so_auxiliar=dois.pulseiras)),1,0))
+        self.assertEqual(self.juntar(um,None),(um.model_copy(update=dict(so_auxiliar=[])),0,0))
         self.assertEqual(self.juntar(None,None),(None,0,0))
+
+    def test_marca_o_que_so_a_camera_2_leu(self):
+        """Contrato 26 (D131): o quadro junto diz quais pulseiras a câmera 1 não leu."""
+        q,_,_=self.juntar(quadro([('P01','A')]),quadro([('P01','A'),('P02','A'),('P01','M')]))
+        self.assertEqual([(m.codigo,m.zona) for m in q.so_auxiliar],[('P01','M'),('P02','A')])
+        self.assertEqual(self.juntar(quadro([('P01','A')]),quadro([('P01','A')]))[0].so_auxiliar,[])
 
 @unittest.skipIf(cv2 is None,'precisa de requirements-bancada.txt')
 class DuasCameras(unittest.TestCase):
@@ -77,6 +84,7 @@ class DuasCameras(unittest.TestCase):
             with self.subTest(perfil=perfil):
                 um,k1=self.ler(condicoes=perfil)
                 dois,k2=self.ler(condicoes=perfil,cameras=2,cobre_nas_duas=1.0,segunda=igual)
+                self.assertTrue(all(x.pop('so_auxiliar')==[] for x in dois if x['tipo']=='quadro'))   # contrato 26
                 self.assertEqual(dois,um)
                 self.assertEqual((k2['pulseiras_so_camera_2'],k2['desencontros']),(0,0))
                 self.assertEqual({c:k2[c] for c in self.cv.CAMPOS},{c:k1[c] for c in self.cv.CAMPOS})

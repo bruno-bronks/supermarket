@@ -227,6 +227,22 @@
           },
           "title": "Pulseiras",
           "type": "array"
+        },
+        "so_auxiliar": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/MarcaPulseira"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Pulseiras que só a câmera auxiliar leu; nula com uma câmera (D131)",
+          "title": "So Auxiliar"
         }
       },
       "required": [

@@ -27,6 +27,7 @@
 - [23 • Contrato da regra 1.5.0: freio da câmera desde o começo da sessão](twin/23-contrato-regra-1.5.0.md)
 - [24 • Contrato da troca que se desfaz](twin/24-contrato-troca-desfeita.md)
 - [25 • Contrato da segunda câmera virtual](twin/25-contrato-segunda-camera.md)
+- [26 • Contrato da regra 1.6.0: a câmera auxiliar não atribui sozinha](twin/26-contrato-regra-1.6.0.md)
 - [Documentos da bancada, em rascunho](bancada/LEIA-ME.md)
 - [Especificação da balança, da câmera e dos leitores](bancada/especificacao-equipamentos.md)
 

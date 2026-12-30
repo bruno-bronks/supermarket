@@ -1,4 +1,4 @@
-"""Regra nova da fusão (D29 a D35, D61 a D66, D86 a D90, D103 a D105, D109 a D111). Chama shadow.assess e só troca hipótese por revisão ou corrige o peso lido.
+"""Regra nova da fusão (D29 a D35, D61 a D66, D86 a D90, D103 a D105, D109 a D111, D130 a D133). Chama shadow.assess e só troca hipótese por revisão ou corrige o peso lido.
 
 Só conhece observações e saídas. Nada aqui reatribui uma compra ou escreve em carrinho."""
 from bisect import bisect_left,bisect_right
@@ -8,17 +8,19 @@ from .campanha import FREIO_CAMERA,FREIO_CAMERA_1_3_0,FREIO_CAMERA_1_4_0,NOMINAL
 from .modelos import Observacao,Previsao,Referencia,Saida
 from .previsor import prever as regra_atual
 
-VERSAO='1.5.0'   # 1.0.0 estimava o ganho por múltiplos de 500 g; 1.1.0 usa o peso padrão; 1.2.0 confere a janela de pessoas;
+VERSAO='1.6.0'   # 1.0.0 estimava o ganho por múltiplos de 500 g; 1.1.0 usa o peso padrão; 1.2.0 confere a janela de pessoas;
                  # 1.3.0 para de atribuir quando a câmera perde pulseiras; 1.4.0 faz o mesmo com o limite de 2%;
-                 # 1.5.0 aplica o freio desde a primeira observação
-CORRECOES=('ganho','historico','saida','janela','camera')
-# Mantidas para comparação (D61, D86, D104, D110). `camera-1.3.0` e `camera-1.4.0` são a conferência da câmera com os valores daquelas versões.
+                 # 1.5.0 aplica o freio desde a primeira observação; 1.6.0 não deixa a câmera auxiliar atribuir sozinha
+CORRECOES=('ganho','historico','saida','janela','camera','principal')
+# Mantidas para comparação (D61, D86, D104, D110, D133). `camera-1.3.0` e `camera-1.4.0` são a conferência da câmera com os valores daquelas versões.
 ANTERIORES={'1.1.0':('ganho','historico','saida'),'1.2.0':('ganho','historico','saida','janela'),
-            '1.3.0':('ganho','historico','saida','janela','camera-1.3.0'),'1.4.0':('ganho','historico','saida','janela','camera-1.4.0')}
-ANTERIOR=('1.4.0',ANTERIORES['1.4.0'])
+            '1.3.0':('ganho','historico','saida','janela','camera-1.3.0'),'1.4.0':('ganho','historico','saida','janela','camera-1.4.0'),
+            '1.5.0':('ganho','historico','saida','janela','camera')}
+ANTERIOR=('1.5.0',ANTERIORES['1.5.0'])
 FREIOS={'camera':FREIO_CAMERA,'camera-1.4.0':FREIO_CAMERA_1_4_0,'camera-1.3.0':FREIO_CAMERA_1_3_0}
 CONHECIDAS=(*CORRECOES,'camera-1.3.0','camera-1.4.0')
 CAMERA_PERDENDO='câmera perdendo pulseiras'
+SO_AUXILIAR='só a câmera auxiliar viu'
 
 def revisar(p,motivo,quando=0):
     return p.model_copy(update=dict(status='revisao',motivos=p.motivos+[motivo],sku=None,acao=None,unidades=None,
@@ -64,6 +66,11 @@ def conferir_camera(ps:list[Previsao],obs:list[Observacao],c:Campanha=NOMINAL,pa
         i,j=bisect_left(prontos,t-f.janela_ms),bisect_left(prontos,t)
         return j-i>=f.minimo and (soma[j]-soma[i])/(j-i)>f.limite
     return [revisar(p,CAMERA_PERDENDO) if p.status=='hipotese' and perdendo(instante[p.id]) else p for p in ps]
+
+def conferir_principal(ps:list[Previsao],obs:list[Observacao]):
+    """P: com duas câmeras, a auxiliar soma dúvida, mas não atribui sozinha (D130). Sem a contagem da principal, nada muda."""
+    principal={o.id:o.pessoas_principal for o in obs}
+    return [revisar(p,SO_AUXILIAR) if p.status=='hipotese' and principal[p.id]==0 else p for p in ps]
 
 def medir_camera(obs:list[Observacao],ps:list[Previsao]):
     """Para o relatório (D91): gestos com a câmera ligada, quantos sem pulseira e quantas hipóteses o freio levou à revisão."""
@@ -130,6 +137,8 @@ def prever(observacoes:list[Observacao],saidas:list[Saida]|None,correcoes=CORREC
         raise ValueError('Duas conferências da câmera: escolha uma')
     if cameras:   # também antes do histórico, pelo mesmo motivo (D90)
         ps=conferir_camera(ps,obs,campanha,FREIOS[cameras[0]])
+    if 'principal' in correcoes:   # também antes do histórico (D132)
+        ps=conferir_principal(ps,obs)
     if 'historico' in correcoes:
         ps=conferir_historico(ps,obs,campanha)
     if 'saida' in correcoes:

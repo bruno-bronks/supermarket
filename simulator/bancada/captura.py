@@ -161,6 +161,9 @@ def montar(eventos,c):
         fim=max(p['fim'] if p else 0,g['fim'] if g else 0)
         perto=quadros[bisect_left(instantes,t-PRESENCA_MS):bisect_right(instantes,fim+PRESENCA_MS)]
         quem=Counter(m.codigo for q in perto for m in q.pulseiras if m.zona==zona)
+        # Duas câmeras (D131): as mesmas pulseiras, menos as que só a câmera auxiliar leu naquele quadro. Uma câmera: nulo.
+        principal=len({m.codigo for q in perto for m in q.pulseiras if m.zona==zona and m not in (q.so_auxiliar or ())}) \
+            if any(q.so_auxiliar is not None for q in perto) else None
         # Janela larga (D62): mesma câmera, mais tempo antes e depois. Não muda rastro nem pessoas.
         larga=quadros[bisect_left(instantes,t-c.janela_pessoas_ms):bisect_right(instantes,fim+c.janela_pessoas_ms)]
         janela=len({m.codigo for q in larga for m in q.pulseiras if m.zona==zona})
@@ -173,7 +176,7 @@ def montar(eventos,c):
             # Um marcador é lido ou não é: não existe confiança intermediária.
             sku_visual=sku,acao=acao,confianca=1.0 if sku else 0.0,
             delta_g=p['delta'] if p else None,desvio_ms=g['t']-p['inicio'] if p and g else None,
-            estavel=bool(p and p['estavel']),oclusao=not perto,pessoas_janela=janela))
+            estavel=bool(p and p['estavel']),oclusao=not perto,pessoas_janela=janela,pessoas_principal=principal))
     saida.sort(key=lambda o:(o['t_ms'],o['zona']))
     return dict(observacoes=[Observacao(id=f'o{i:06d}',**o) for i,o in enumerate(saida,1)],
                 saidas=saidas,entradas=entradas,referencias=sorted(referencias,key=lambda r:(r.t_ms,r.zona)),

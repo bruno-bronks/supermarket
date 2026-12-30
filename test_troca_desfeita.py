@@ -5,8 +5,8 @@ from simulator.bancada import equipamentos,fusao
 
 class Trocas(unittest.TestCase):
     def test_versoes(self):
-        """D115: a regra continua a 1.5.0. A versão da bancada passou a ser conferida no teste do contrato 25."""
-        self.assertEqual(fusao.VERSAO,'1.5.0')
+        """D115: o contrato 24 não mudou a regra; a 1.5.0 continua disponível como anterior (contrato 26)."""
+        self.assertIn('1.5.0',fusao.ANTERIORES)
 
     @classmethod
     def setUpClass(cls):

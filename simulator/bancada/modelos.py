@@ -1,6 +1,6 @@
 """Formato dos arquivos da bancada, o mesmo para a virtual e a real. Schemas em contracts/bancada/."""
 from typing import Annotated,Literal
-from pydantic import BaseModel,ConfigDict,Field,RootModel,model_validator
+from pydantic import BaseModel,ConfigDict,Field,RootModel,model_serializer,model_validator
 from domain import Action,Name
 from shadow import Sample,Zone
 
@@ -17,6 +17,12 @@ class Observacao(Sample):
     disponivel_ms:Instante=Field(description='Quando a observação ficou pronta para a previsão')
     rastro:Name|None=Field(description='Rastro anônimo da câmera; nulo se ela não viu ninguém')
     pessoas_janela:int|None=Field(None,ge=0,le=100,description='Pulseiras distintas vistas na zona numa janela maior que a de pessoas; nula se não informada (D62)')
+    pessoas_principal:int|None=Field(None,ge=0,le=100,description='Pessoas que a câmera principal viu, na janela de pessoas; nula com uma câmera (D131)')
+
+    @model_serializer(mode='wrap')
+    def _sem_principal_nulo(self,h):
+        """Com uma câmera, o arquivo fica byte a byte como antes do contrato 26."""
+        return {k:v for k,v in h(self).items() if k!='pessoas_principal' or v is not None}
 
 class Entrada(Fechado):
     """Quem anota registra, na entrada, qual rastro a câmera deu à visita."""
@@ -83,6 +89,11 @@ class Quadro(Fechado):
     t_ms:Instante
     embalagens:list[MarcaEmbalagem]
     pulseiras:list[MarcaPulseira]
+    so_auxiliar:list[MarcaPulseira]|None=Field(None,description='Pulseiras que só a câmera auxiliar leu; nula com uma câmera (D131)')
+
+    @model_serializer(mode='wrap')
+    def _sem_auxiliar_nulo(self,h):
+        return {k:v for k,v in h(self).items() if k!='so_auxiliar' or v is not None}
 
 class Leitor(Fechado):
     """O cartão identifica a visita; a pulseira é o que a câmera acompanha."""
