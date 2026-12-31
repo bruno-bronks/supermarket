@@ -1,0 +1,43 @@
+Protótipo do contrato 27 • 1.6.0 × 1.7.0 • certas • erradas • revisão
+
+Bancada, sementes de ajuste (11, 21, 22), 60 visitas, câmera do simulador:
+  11 nenhuma   1.6.0 99 • 0 • 44   1.7.0 110 • 0 • 33   desempatadas 9
+  11 camera    1.6.0 71 • 0 • 72   1.7.0 78 • 0 • 65   desempatadas 6
+  11 balanca   1.6.0 81 • 0 • 62   1.7.0 92 • 0 • 51   desempatadas 9
+  11 troca     1.6.0 82 • 0 • 61   1.7.0 93 • 0 • 50   desempatadas 9
+  11 saida     1.6.0 95 • 0 • 48   1.7.0 105 • 0 • 38   desempatadas 8
+  11 deriva    1.6.0 99 • 0 • 44   1.7.0 109 • 0 • 34   desempatadas 8
+  11 pulseira  1.6.0 99 • 0 • 44   1.7.0 110 • 0 • 33   desempatadas 9
+  21 nenhuma   1.6.0 106 • 0 • 62   1.7.0 116 • 0 • 52   desempatadas 10
+  21 camera    1.6.0 80 • 0 • 88   1.7.0 89 • 0 • 79   desempatadas 9
+  21 balanca   1.6.0 95 • 0 • 73   1.7.0 105 • 0 • 63   desempatadas 10
+  21 troca     1.6.0 48 • 0 • 120   1.7.0 54 • 0 • 114   desempatadas 6
+  21 saida     1.6.0 94 • 0 • 74   1.7.0 102 • 0 • 66   desempatadas 8
+  21 deriva    1.6.0 107 • 0 • 61   1.7.0 116 • 0 • 52   desempatadas 9
+  21 pulseira  1.6.0 106 • 0 • 62   1.7.0 116 • 0 • 52   desempatadas 10
+  22 nenhuma   1.6.0 95 • 0 • 43   1.7.0 102 • 0 • 36   desempatadas 7
+  22 camera    1.6.0 68 • 0 • 70   1.7.0 74 • 0 • 64   desempatadas 6
+  22 balanca   1.6.0 79 • 0 • 59   1.7.0 86 • 0 • 52   desempatadas 7
+  22 troca     1.6.0 63 • 0 • 75   1.7.0 67 • 0 • 71   desempatadas 4
+  22 saida     1.6.0 82 • 0 • 56   1.7.0 88 • 0 • 50   desempatadas 6
+  22 deriva    1.6.0 93 • 0 • 45   1.7.0 100 • 0 • 38   desempatadas 7
+  22 pulseira  1.6.0 95 • 0 • 43   1.7.0 102 • 0 • 36   desempatadas 7
+  soma      1.6.0 1837 • 0 • 1306   1.7.0 2014 • 0 • 1129
+
+Ensaios, sementes de ajuste 101 a 105, 1000 visitas (erros silenciosos; certas • erradas • revisão):
+  ideal                  erros 0 → 0   1.6.0 10379 • 0 • 2023   1.7.0 11301 • 0 • 1101   cumpre
+  oclusao                erros 0 → 0   1.6.0 9258 • 0 • 3144   1.7.0 10081 • 0 • 2321   cumpre
+  ruido                  erros 0 → 0   1.6.0 9296 • 0 • 3106   1.7.0 10119 • 0 • 2283   cumpre
+  deriva                 erros 0 → 0   1.6.0 10375 • 0 • 2027   1.7.0 11297 • 0 • 1105   cumpre
+  atraso                 erros 0 → 0   1.6.0 9385 • 0 • 3017   1.7.0 10217 • 0 • 2185   cumpre
+  confusao               erros 0 → 22   1.6.0 9051 • 0 • 3351   1.7.0 9833 • 22 • 2547   NÃO CUMPRE
+  identidade             erros 6 → 6   1.6.0 9679 • 6 • 2717   1.7.0 10533 • 6 • 1863   cumpre
+  saida                  erros 0 → 0   1.6.0 9892 • 0 • 2510   1.7.0 10770 • 0 • 1632   cumpre
+  duas_pessoas           erros 24 → 26   1.6.0 8948 • 24 • 3732   1.7.0 9761 • 26 • 2917   NÃO CUMPRE
+  prateleira_errada      erros 0 → 0   1.6.0 9478 • 0 • 2924   1.7.0 10323 • 0 • 2079   cumpre
+  prateleira_confusao    erros 0 → 22   1.6.0 8328 • 0 • 4074   1.7.0 9064 • 22 • 3316   NÃO CUMPRE
+  combinado              erros 7 → 28   1.6.0 4513 • 7 • 8180   1.7.0 4904 • 28 • 7768   NÃO CUMPRE
+  embalagem              erros 0 → 0   1.6.0 10379 • 0 • 2023   1.7.0 11301 • 0 • 1101   cumpre
+  embalagem_combinado    erros 9 → 32   1.6.0 4863 • 9 • 7828   1.7.0 5299 • 32 • 7369   NÃO CUMPRE
+
+Aceite do protótipo: nenhuma errada a mais que a 1.6.0: NÃO CUMPRE em ensaios confusao, ensaios duas_pessoas, ensaios prateleira_confusao, ensaios combinado, ensaios embalagem_combinado

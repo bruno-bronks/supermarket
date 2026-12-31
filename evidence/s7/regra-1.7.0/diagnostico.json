@@ -1,0 +1,2597 @@
+[
+ {
+  "semente": 11,
+  "interacoes": 145,
+  "pesos": {
+   "cafe": 517,
+   "arroz": 1031
+  },
+  "tolerancia_g": 35,
+  "casos": [
+   {
+    "motivos": [
+     "peso ambíguo"
+    ],
+    "pessoas": 1,
+    "zona": "M",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -1032,
+    "corrigido_g": -1031,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso de outro produto"
+    ],
+    "pessoas": 1,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "devolver",
+    "lido_g": 1032,
+    "corrigido_g": 1032,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -2062,
+    "corrigido_g": -2062,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta",
+     "produto incompatível"
+    ],
+    "pessoas": 2,
+    "zona": "A",
+    "sku": "arroz",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "devolver",
+    "lido_g": 1024,
+    "corrigido_g": 1023,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso de outro produto"
+    ],
+    "pessoas": 1,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "devolver",
+    "lido_g": 1033,
+    "corrigido_g": 1033,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "A",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -521,
+    "corrigido_g": -521,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "A",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -1036,
+    "corrigido_g": -1035,
+    "rastro_certo": false,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "A",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -517,
+    "corrigido_g": -517,
+    "rastro_certo": false,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "atribuição incerta",
+     "sincronia insuficiente",
+     "visão inconclusiva",
+     "produto incompatível",
+     "sentido divergente"
+    ],
+    "pessoas": 2,
+    "zona": "A",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": null,
+    "acao_visual": null,
+    "lido_g": -516,
+    "corrigido_g": -516,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -2063,
+    "corrigido_g": -2063,
+    "rastro_certo": false,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -1027,
+    "corrigido_g": -1027,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -1036,
+    "corrigido_g": -1036,
+    "rastro_certo": false,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -2062,
+    "corrigido_g": -2062,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 3,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -3084,
+    "corrigido_g": -3084,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso de outro produto"
+    ],
+    "pessoas": 1,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "devolver",
+    "lido_g": 1029,
+    "corrigido_g": 1029,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "A",
+    "sku": "cafe",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "cafe",
+    "acao_visual": "devolver",
+    "lido_g": 515,
+    "corrigido_g": 515,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta",
+     "visão inconclusiva",
+     "peso incompatível",
+     "sentido divergente"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "cafe",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": null,
+    "acao_visual": null,
+    "lido_g": -2591,
+    "corrigido_g": -2591,
+    "rastro_certo": false,
+    "fora_da_zona": true,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "peso de outro produto"
+    ],
+    "pessoas": 1,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "devolver",
+    "unidades": 2,
+    "sku_visual": "arroz",
+    "acao_visual": "devolver",
+    "lido_g": 2071,
+    "corrigido_g": 2071,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "M",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -519,
+    "corrigido_g": -519,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso ambíguo"
+    ],
+    "pessoas": 1,
+    "zona": "M",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 3,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -3091,
+    "corrigido_g": -3089,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "produto incompatível"
+    ],
+    "pessoas": 1,
+    "zona": "A",
+    "sku": "arroz",
+    "acao": "devolver",
+    "unidades": 2,
+    "sku_visual": "arroz",
+    "acao_visual": "devolver",
+    "lido_g": 2062,
+    "corrigido_g": 2061,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "A",
+    "sku": "cafe",
+    "acao": "devolver",
+    "unidades": 3,
+    "sku_visual": "cafe",
+    "acao_visual": "devolver",
+    "lido_g": 1548,
+    "corrigido_g": 1548,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "A",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -1039,
+    "corrigido_g": -1039,
+    "rastro_certo": false,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "peso incompatível"
+    ],
+    "pessoas": 1,
+    "zona": "B",
+    "sku": "cafe",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "cafe",
+    "acao_visual": "devolver",
+    "lido_g": 514,
+    "corrigido_g": 514,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta",
+     "peso ambíguo"
+    ],
+    "pessoas": 2,
+    "zona": "M",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -1031,
+    "corrigido_g": -1030,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso ambíguo"
+    ],
+    "pessoas": 1,
+    "zona": "M",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 3,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -3096,
+    "corrigido_g": -3094,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso ambíguo"
+    ],
+    "pessoas": 1,
+    "zona": "M",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -2068,
+    "corrigido_g": -2067,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso de outro produto"
+    ],
+    "pessoas": 1,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "devolver",
+    "unidades": 2,
+    "sku_visual": "arroz",
+    "acao_visual": "devolver",
+    "lido_g": 2068,
+    "corrigido_g": 2068,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso ambíguo"
+    ],
+    "pessoas": 1,
+    "zona": "M",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -1032,
+    "corrigido_g": -1031,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -1031,
+    "corrigido_g": -1031,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "A",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -1035,
+    "corrigido_g": -1035,
+    "rastro_certo": false,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso ambíguo"
+    ],
+    "pessoas": 1,
+    "zona": "M",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -1034,
+    "corrigido_g": -1033,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso ambíguo"
+    ],
+    "pessoas": 1,
+    "zona": "M",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -1040,
+    "corrigido_g": -1039,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso incompatível"
+    ],
+    "pessoas": 1,
+    "zona": "B",
+    "sku": "cafe",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "cafe",
+    "acao_visual": "devolver",
+    "lido_g": 517,
+    "corrigido_g": 517,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso ambíguo"
+    ],
+    "pessoas": 1,
+    "zona": "M",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -1032,
+    "corrigido_g": -1032,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta",
+     "peso incompatível"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "cafe",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "cafe",
+    "acao_visual": "devolver",
+    "lido_g": 516,
+    "corrigido_g": 516,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -1033,
+    "corrigido_g": -1034,
+    "rastro_certo": false,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "produto incompatível"
+    ],
+    "pessoas": 1,
+    "zona": "B",
+    "sku": "cafe",
+    "acao": "devolver",
+    "unidades": 2,
+    "sku_visual": "cafe",
+    "acao_visual": "devolver",
+    "lido_g": 1030,
+    "corrigido_g": 1031,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -3099,
+    "corrigido_g": -3101,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "peso de outro produto"
+    ],
+    "pessoas": 1,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "devolver",
+    "unidades": 3,
+    "sku_visual": "arroz",
+    "acao_visual": "devolver",
+    "lido_g": 3087,
+    "corrigido_g": 3089,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "produto incompatível"
+    ],
+    "pessoas": 1,
+    "zona": "A",
+    "sku": "arroz",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "devolver",
+    "lido_g": 1030,
+    "corrigido_g": 1029,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "produto incompatível"
+    ],
+    "pessoas": 1,
+    "zona": "A",
+    "sku": "arroz",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "devolver",
+    "lido_g": 1030,
+    "corrigido_g": 1029,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso ambíguo"
+    ],
+    "pessoas": 1,
+    "zona": "M",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -1032,
+    "corrigido_g": -1032,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "produto incompatível"
+    ],
+    "pessoas": 1,
+    "zona": "A",
+    "sku": "arroz",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "devolver",
+    "lido_g": 1032,
+    "corrigido_g": 1031,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   }
+  ]
+ },
+ {
+  "semente": 21,
+  "interacoes": 171,
+  "pesos": {
+   "cafe": 517,
+   "arroz": 1031
+  },
+  "tolerancia_g": 35,
+  "casos": [
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "devolver",
+    "lido_g": 1033,
+    "corrigido_g": 1032,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso ambíguo"
+    ],
+    "pessoas": 1,
+    "zona": "M",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -1033,
+    "corrigido_g": -1033,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "M",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -518,
+    "corrigido_g": -518,
+    "rastro_certo": false,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 3,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -3107,
+    "corrigido_g": -3105,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "A",
+    "sku": "cafe",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "cafe",
+    "acao_visual": "devolver",
+    "lido_g": 518,
+    "corrigido_g": 517,
+    "rastro_certo": false,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "A",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -517,
+    "corrigido_g": -516,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "produto incompatível"
+    ],
+    "pessoas": 1,
+    "zona": "A",
+    "sku": "arroz",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "devolver",
+    "lido_g": 1039,
+    "corrigido_g": 1038,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -1034,
+    "corrigido_g": -1033,
+    "rastro_certo": false,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "A",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -1029,
+    "corrigido_g": -1028,
+    "rastro_certo": false,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "produto incompatível"
+    ],
+    "pessoas": 1,
+    "zona": "A",
+    "sku": "arroz",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "devolver",
+    "lido_g": 1028,
+    "corrigido_g": 1027,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -2061,
+    "corrigido_g": -2060,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso incompatível"
+    ],
+    "pessoas": 1,
+    "zona": "B",
+    "sku": "cafe",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "cafe",
+    "acao_visual": "devolver",
+    "lido_g": 517,
+    "corrigido_g": 517,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso de outro produto"
+    ],
+    "pessoas": 1,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "devolver",
+    "lido_g": 1036,
+    "corrigido_g": 1035,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "produto incompatível"
+    ],
+    "pessoas": 1,
+    "zona": "A",
+    "sku": "arroz",
+    "acao": "devolver",
+    "unidades": 3,
+    "sku_visual": "arroz",
+    "acao_visual": "devolver",
+    "lido_g": 3089,
+    "corrigido_g": 3086,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso ambíguo"
+    ],
+    "pessoas": 1,
+    "zona": "M",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -1034,
+    "corrigido_g": -1034,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta",
+     "sincronia insuficiente",
+     "peso indisponível ou instável",
+     "visão inconclusiva"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": null,
+    "acao_visual": null,
+    "lido_g": null,
+    "corrigido_g": null,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "A",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -1035,
+    "corrigido_g": -1034,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "produto incompatível"
+    ],
+    "pessoas": 1,
+    "zona": "B",
+    "sku": "cafe",
+    "acao": "devolver",
+    "unidades": 2,
+    "sku_visual": "cafe",
+    "acao_visual": "devolver",
+    "lido_g": 1035,
+    "corrigido_g": 1034,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta",
+     "produto incompatível"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "cafe",
+    "acao": "devolver",
+    "unidades": 2,
+    "sku_visual": "cafe",
+    "acao_visual": "devolver",
+    "lido_g": 1033,
+    "corrigido_g": 1032,
+    "rastro_certo": false,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "A",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -2071,
+    "corrigido_g": -2069,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -1027,
+    "corrigido_g": -1026,
+    "rastro_certo": false,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -1030,
+    "corrigido_g": -1029,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 3,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -3084,
+    "corrigido_g": -3082,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso ambíguo"
+    ],
+    "pessoas": 1,
+    "zona": "M",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -1029,
+    "corrigido_g": -1029,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso ambíguo"
+    ],
+    "pessoas": 1,
+    "zona": "M",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 3,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -3088,
+    "corrigido_g": -3088,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso ambíguo"
+    ],
+    "pessoas": 1,
+    "zona": "M",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -1030,
+    "corrigido_g": -1030,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "produto incompatível"
+    ],
+    "pessoas": 1,
+    "zona": "B",
+    "sku": "cafe",
+    "acao": "devolver",
+    "unidades": 2,
+    "sku_visual": "cafe",
+    "acao_visual": "devolver",
+    "lido_g": 1035,
+    "corrigido_g": 1036,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta",
+     "peso ambíguo"
+    ],
+    "pessoas": 2,
+    "zona": "M",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 3,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -3099,
+    "corrigido_g": -3101,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "produto incompatível"
+    ],
+    "pessoas": 1,
+    "zona": "A",
+    "sku": "arroz",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "devolver",
+    "lido_g": 1031,
+    "corrigido_g": 1032,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "A",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -1040,
+    "corrigido_g": -1041,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso ambíguo"
+    ],
+    "pessoas": 1,
+    "zona": "M",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 3,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -3106,
+    "corrigido_g": -3108,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "A",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 3,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -1554,
+    "corrigido_g": -1555,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "A",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -520,
+    "corrigido_g": -520,
+    "rastro_certo": false,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "produto incompatível"
+    ],
+    "pessoas": 1,
+    "zona": "A",
+    "sku": "arroz",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "devolver",
+    "lido_g": 1028,
+    "corrigido_g": 1029,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "A",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -517,
+    "corrigido_g": -517,
+    "rastro_certo": false,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "devolução sem retirada"
+    ],
+    "pessoas": 1,
+    "zona": "A",
+    "sku": "cafe",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "cafe",
+    "acao_visual": "devolver",
+    "lido_g": 516,
+    "corrigido_g": 516,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "A",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -515,
+    "corrigido_g": -515,
+    "rastro_certo": false,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -2065,
+    "corrigido_g": -2067,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "atribuição incerta",
+     "sincronia insuficiente",
+     "visão inconclusiva",
+     "produto incompatível",
+     "sentido divergente"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": null,
+    "acao_visual": null,
+    "lido_g": -2068,
+    "corrigido_g": -2070,
+    "rastro_certo": false,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "peso incompatível"
+    ],
+    "pessoas": 1,
+    "zona": "B",
+    "sku": "cafe",
+    "acao": "devolver",
+    "unidades": 3,
+    "sku_visual": "cafe",
+    "acao_visual": "devolver",
+    "lido_g": 1550,
+    "corrigido_g": 1552,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso de outro produto"
+    ],
+    "pessoas": 1,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "devolver",
+    "lido_g": 1019,
+    "corrigido_g": 1020,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -1028,
+    "corrigido_g": -1027,
+    "rastro_certo": false,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -2065,
+    "corrigido_g": -2064,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "A",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -1032,
+    "corrigido_g": -1032,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -2054,
+    "corrigido_g": -2053,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso de outro produto"
+    ],
+    "pessoas": 1,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "devolver",
+    "lido_g": 1033,
+    "corrigido_g": 1032,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso incompatível"
+    ],
+    "pessoas": 1,
+    "zona": "B",
+    "sku": "cafe",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "cafe",
+    "acao_visual": "devolver",
+    "lido_g": 516,
+    "corrigido_g": 516,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso ambíguo"
+    ],
+    "pessoas": 1,
+    "zona": "M",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -2059,
+    "corrigido_g": -2058,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "M",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -520,
+    "corrigido_g": -520,
+    "rastro_certo": false,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso incompatível"
+    ],
+    "pessoas": 1,
+    "zona": "B",
+    "sku": "cafe",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "cafe",
+    "acao_visual": "devolver",
+    "lido_g": 520,
+    "corrigido_g": 520,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta",
+     "peso incompatível"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "cafe",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "cafe",
+    "acao_visual": "devolver",
+    "lido_g": 517,
+    "corrigido_g": 517,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso ambíguo"
+    ],
+    "pessoas": 1,
+    "zona": "M",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 3,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -3092,
+    "corrigido_g": -3090,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso ambíguo"
+    ],
+    "pessoas": 1,
+    "zona": "M",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -1024,
+    "corrigido_g": -1023,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "A",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -517,
+    "corrigido_g": -517,
+    "rastro_certo": false,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "produto incompatível"
+    ],
+    "pessoas": 1,
+    "zona": "A",
+    "sku": "arroz",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "devolver",
+    "lido_g": 1030,
+    "corrigido_g": 1030,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "M",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -517,
+    "corrigido_g": -517,
+    "rastro_certo": false,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso ambíguo"
+    ],
+    "pessoas": 1,
+    "zona": "M",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -1034,
+    "corrigido_g": -1033,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta",
+     "visão inconclusiva",
+     "peso ambíguo",
+     "sentido divergente"
+    ],
+    "pessoas": 2,
+    "zona": "M",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": null,
+    "acao_visual": null,
+    "lido_g": -2065,
+    "corrigido_g": -2064,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "devolver",
+    "lido_g": 1027,
+    "corrigido_g": 1026,
+    "rastro_certo": false,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -2055,
+    "corrigido_g": -2054,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "A",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -516,
+    "corrigido_g": -516,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso incompatível"
+    ],
+    "pessoas": 1,
+    "zona": "B",
+    "sku": "cafe",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "cafe",
+    "acao_visual": "devolver",
+    "lido_g": 514,
+    "corrigido_g": 514,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   }
+  ]
+ },
+ {
+  "semente": 22,
+  "interacoes": 139,
+  "pesos": {
+   "cafe": 517,
+   "arroz": 1031
+  },
+  "tolerancia_g": 35,
+  "casos": [
+   {
+    "motivos": [
+     "peso ambíguo"
+    ],
+    "pessoas": 1,
+    "zona": "M",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -1032,
+    "corrigido_g": -1031,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "A",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -1032,
+    "corrigido_g": -1031,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -2066,
+    "corrigido_g": -2065,
+    "rastro_certo": false,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso incompatível"
+    ],
+    "pessoas": 1,
+    "zona": "B",
+    "sku": "cafe",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "cafe",
+    "acao_visual": "devolver",
+    "lido_g": 515,
+    "corrigido_g": 515,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "produto incompatível"
+    ],
+    "pessoas": 1,
+    "zona": "A",
+    "sku": "arroz",
+    "acao": "devolver",
+    "unidades": 2,
+    "sku_visual": "arroz",
+    "acao_visual": "devolver",
+    "lido_g": 2061,
+    "corrigido_g": 2060,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso incompatível"
+    ],
+    "pessoas": 1,
+    "zona": "B",
+    "sku": "cafe",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "cafe",
+    "acao_visual": "devolver",
+    "lido_g": 515,
+    "corrigido_g": 515,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso ambíguo"
+    ],
+    "pessoas": 1,
+    "zona": "M",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -1032,
+    "corrigido_g": -1031,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -1033,
+    "corrigido_g": -1032,
+    "rastro_certo": false,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -1028,
+    "corrigido_g": -1027,
+    "rastro_certo": false,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso de outro produto"
+    ],
+    "pessoas": 1,
+    "zona": "A",
+    "sku": "cafe",
+    "acao": "devolver",
+    "unidades": 2,
+    "sku_visual": "cafe",
+    "acao_visual": "devolver",
+    "lido_g": 1032,
+    "corrigido_g": 1032,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "A",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -1033,
+    "corrigido_g": -1033,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "produto incompatível"
+    ],
+    "pessoas": 1,
+    "zona": "A",
+    "sku": "arroz",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "devolver",
+    "lido_g": 1031,
+    "corrigido_g": 1031,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -1033,
+    "corrigido_g": -1033,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "A",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -517,
+    "corrigido_g": -517,
+    "rastro_certo": false,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta",
+     "produto incompatível"
+    ],
+    "pessoas": 2,
+    "zona": "A",
+    "sku": "arroz",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "devolver",
+    "lido_g": 1034,
+    "corrigido_g": 1034,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "A",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 3,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -1551,
+    "corrigido_g": -1551,
+    "rastro_certo": false,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso incompatível"
+    ],
+    "pessoas": 1,
+    "zona": "B",
+    "sku": "cafe",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "cafe",
+    "acao_visual": "devolver",
+    "lido_g": 517,
+    "corrigido_g": 517,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta",
+     "peso ambíguo"
+    ],
+    "pessoas": 2,
+    "zona": "M",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -1037,
+    "corrigido_g": -1038,
+    "rastro_certo": false,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "produto incompatível"
+    ],
+    "pessoas": 1,
+    "zona": "B",
+    "sku": "cafe",
+    "acao": "devolver",
+    "unidades": 2,
+    "sku_visual": "cafe",
+    "acao_visual": "devolver",
+    "lido_g": 1036,
+    "corrigido_g": 1036,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -1024,
+    "corrigido_g": -1024,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -2062,
+    "corrigido_g": -2062,
+    "rastro_certo": false,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "peso ambíguo"
+    ],
+    "pessoas": 1,
+    "zona": "M",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -1034,
+    "corrigido_g": -1035,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "produto incompatível"
+    ],
+    "pessoas": 1,
+    "zona": "A",
+    "sku": "arroz",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "devolver",
+    "lido_g": 1029,
+    "corrigido_g": 1029,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso incompatível"
+    ],
+    "pessoas": 1,
+    "zona": "B",
+    "sku": "cafe",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "cafe",
+    "acao_visual": "devolver",
+    "lido_g": 522,
+    "corrigido_g": 522,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta",
+     "peso incompatível"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "cafe",
+    "acao": "devolver",
+    "unidades": 3,
+    "sku_visual": "cafe",
+    "acao_visual": "devolver",
+    "lido_g": 1554,
+    "corrigido_g": 1554,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "A",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -1036,
+    "corrigido_g": -1036,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "A",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -1032,
+    "corrigido_g": -1032,
+    "rastro_certo": false,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "atribuição incerta",
+     "peso ambíguo"
+    ],
+    "pessoas": 2,
+    "zona": "M",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -1026,
+    "corrigido_g": -1027,
+    "rastro_certo": false,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta",
+     "peso ambíguo"
+    ],
+    "pessoas": 2,
+    "zona": "M",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -1027,
+    "corrigido_g": -1027,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "A",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -2067,
+    "corrigido_g": -2067,
+    "rastro_certo": false,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "atribuição incerta",
+     "peso ambíguo"
+    ],
+    "pessoas": 2,
+    "zona": "M",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -1032,
+    "corrigido_g": -1032,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso ambíguo"
+    ],
+    "pessoas": 1,
+    "zona": "M",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -2062,
+    "corrigido_g": -2062,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso de outro produto"
+    ],
+    "pessoas": 1,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "devolver",
+    "unidades": 2,
+    "sku_visual": "arroz",
+    "acao_visual": "devolver",
+    "lido_g": 2060,
+    "corrigido_g": 2060,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso ambíguo"
+    ],
+    "pessoas": 1,
+    "zona": "M",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -1025,
+    "corrigido_g": -1025,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso ambíguo"
+    ],
+    "pessoas": 1,
+    "zona": "M",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 3,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -3093,
+    "corrigido_g": -3093,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "B",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -1039,
+    "corrigido_g": -1039,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso ambíguo"
+    ],
+    "pessoas": 1,
+    "zona": "M",
+    "sku": "arroz",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "arroz",
+    "acao_visual": "pegar",
+    "lido_g": -2068,
+    "corrigido_g": -2068,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "A",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 1,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -516,
+    "corrigido_g": -516,
+    "rastro_certo": false,
+    "fora_da_zona": false,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "produto incompatível"
+    ],
+    "pessoas": 1,
+    "zona": "A",
+    "sku": "arroz",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "arroz",
+    "acao_visual": "devolver",
+    "lido_g": 1039,
+    "corrigido_g": 1039,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "A",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -1035,
+    "corrigido_g": -1035,
+    "rastro_certo": false,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "atribuição incerta"
+    ],
+    "pessoas": 2,
+    "zona": "A",
+    "sku": "cafe",
+    "acao": "pegar",
+    "unidades": 2,
+    "sku_visual": "cafe",
+    "acao_visual": "pegar",
+    "lido_g": -1028,
+    "corrigido_g": -1028,
+    "rastro_certo": true,
+    "fora_da_zona": false,
+    "outra_retirada_2s": true
+   },
+   {
+    "motivos": [
+     "produto incompatível"
+    ],
+    "pessoas": 1,
+    "zona": "A",
+    "sku": "arroz",
+    "acao": "devolver",
+    "unidades": 3,
+    "sku_visual": "arroz",
+    "acao_visual": "devolver",
+    "lido_g": 3089,
+    "corrigido_g": 3089,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   },
+   {
+    "motivos": [
+     "peso incompatível"
+    ],
+    "pessoas": 1,
+    "zona": "B",
+    "sku": "cafe",
+    "acao": "devolver",
+    "unidades": 1,
+    "sku_visual": "cafe",
+    "acao_visual": "devolver",
+    "lido_g": 518,
+    "corrigido_g": 518,
+    "rastro_certo": true,
+    "fora_da_zona": true,
+    "outra_retirada_2s": false
+   }
+  ]
+ }
+]

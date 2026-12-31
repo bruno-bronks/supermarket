@@ -1,0 +1,18 @@
+Diagnóstico do contrato 27 • sementes de ajuste 11, 21, 22 • 60 visitas • câmera ideal, sem falha • regra 1.6.0
+Interações: 455; revisões: 149; pesos da campanha {'cafe': 517, 'arroz': 1031}, tolerância 35 g
+
+  80  atribuição incerta (2 pessoas), sozinho ou com outros: câmera leu o produto certo 75; outra retirada a até 2 s 36; devolução fora da zona 7; rastro certo 45
+  31  produto ou peso incompatível: câmera leu o produto certo 31; outra retirada a até 2 s 0; devolução fora da zona 31; rastro certo 31
+  26  peso ambíguo: câmera leu o produto certo 26; outra retirada a até 2 s 0; devolução fora da zona 0; rastro certo 26
+  11  peso de outro produto: câmera leu o produto certo 11; outra retirada a até 2 s 0; devolução fora da zona 0; rastro certo 11
+   1  devolução sem retirada: câmera leu o produto certo 1; outra retirada a até 2 s 0; devolução fora da zona 0; rastro certo 1
+
+Exemplos de peso ambíguo (zona, lido, corrigido, embalagem lida, verdade):
+  M -1032 g → -1031 g, leu arroz; foi pegar 1 arroz
+  M -3091 g → -3089 g, leu arroz; foi pegar 3 arroz
+  M -3096 g → -3094 g, leu arroz; foi pegar 3 arroz
+  M -2068 g → -2067 g, leu arroz; foi pegar 2 arroz
+  M -1032 g → -1031 g, leu cafe; foi pegar 2 cafe
+  M -1034 g → -1033 g, leu arroz; foi pegar 1 arroz
+  M -1040 g → -1039 g, leu arroz; foi pegar 1 arroz
+  M -1032 g → -1032 g, leu cafe; foi pegar 2 cafe

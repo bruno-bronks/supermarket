@@ -569,3 +569,24 @@ Requisito: contrato em docs/twin/26-contrato-regra-1.6.0.md, aprovado em 30/12/2
 - **Integração:** 10 de 10, com a API na porta 8765.
 
 **Limitações.** O erro que a regra fecha não apareceu nas sementes novas; o ganho só foi visto na semente de ajuste 21. O custo medido foi de 6 certas em 10 sessões com câmera ruim, e nenhum com câmera boa. A câmera 1 é a principal por construção. As imagens, as condições, o simulador e as duas câmeras têm o mesmo autor.
+
+## Regra 1.7.0, não adotada • 30/12/2026
+Requisito: contrato em docs/twin/27-contrato-regra-1.7.0.md, aprovado em 30/12/2026 (D137 a D143) e encerrado no mesmo dia sem adotar a regra (ADR-032). Só simulação. A regra continua a 1.6.0.
+
+**Mudanças.** Nenhuma no código da bancada, na regra, em `shadow.py`, na API ou nas telas. A correção `embalagem` foi implementada e testada durante o contrato e depois retirada; ela ficou só dentro do roteiro do protótipo. Ficaram o contrato, ADR-032, a entrada no índice e as evidências.
+
+**Comandos e resultados** (evidence/s7/regra-1.7.0/).
+- **Diagnóstico:** `diagnostico.py`, sementes de ajuste 11, 21 e 22, câmera `ideal`, sem falha. Das 149 revisões, 26 eram `peso ambíguo` na zona M, e a câmera leu o produto certo nas 26. As outras eram duas pessoas perto (80), devolução na prateleira errada (31) ou histórico em dúvida (12).
+- **Protótipo:** `prototipo.py`, a 1.6.0 contra a 1.7.0.
+  - Bancada, sementes 11, 21 e 22, sete falhas: certas 1.837 → 2.014, erradas 0 → 0.
+  - `ensaios`, sementes 101 a 105: erros a mais em 5 dos 14 cenários (`confusao` 0 → 22, `prateleira_confusao` 0 → 22, `combinado` 7 → 28, `embalagem_combinado` 9 → 32, `duas_pessoas` 24 → 26).
+  - O aceite não foi cumprido, e o contrato parou antes de congelar. As sementes 2001 a 2005 não foram usadas.
+  - O protótipo rodou de novo depois da retirada do código, com a correção dentro do roteiro: saída idêntica.
+- **`python -m unittest`,** tudo pelo `acordado.py`:
+  - Com o OpenCV: 344 testes, 320 aprovados e 24 pulados por exigirem PostgreSQL.
+  - Sem o OpenCV: 344 testes, 284 aprovados e 60 pulados.
+  - PostgreSQL, em contêiner temporário já removido: 151 testes, 148 aprovados e 3 pulados.
+- **Frontend:** 134 testes, tipos sem erro.
+- **Integração:** 10 de 10, com a API na porta 8765.
+
+**Limitações.** A câmera que erra o produto só existe nos `ensaios`; quanto a câmera real erraria, só a bancada real vai dizer. A causa das 2 erradas a mais em `duas_pessoas` não foi investigada.

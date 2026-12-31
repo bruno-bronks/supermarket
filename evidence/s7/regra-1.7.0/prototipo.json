@@ -1,0 +1,703 @@
+{
+ "bancada": [
+  {
+   "semente": 11,
+   "falha": "nenhuma",
+   "1.6.0": {
+    "certa": 99,
+    "errada": 0,
+    "abstencao": 44,
+    "nao_detectada": 2
+   },
+   "1.7.0": {
+    "certa": 110,
+    "errada": 0,
+    "abstencao": 33,
+    "nao_detectada": 2,
+    "desempatadas": 9
+   }
+  },
+  {
+   "semente": 11,
+   "falha": "camera",
+   "1.6.0": {
+    "certa": 71,
+    "errada": 0,
+    "abstencao": 72,
+    "nao_detectada": 2
+   },
+   "1.7.0": {
+    "certa": 78,
+    "errada": 0,
+    "abstencao": 65,
+    "nao_detectada": 2,
+    "desempatadas": 6
+   }
+  },
+  {
+   "semente": 11,
+   "falha": "balanca",
+   "1.6.0": {
+    "certa": 81,
+    "errada": 0,
+    "abstencao": 62,
+    "nao_detectada": 2
+   },
+   "1.7.0": {
+    "certa": 92,
+    "errada": 0,
+    "abstencao": 51,
+    "nao_detectada": 2,
+    "desempatadas": 9
+   }
+  },
+  {
+   "semente": 11,
+   "falha": "troca",
+   "1.6.0": {
+    "certa": 82,
+    "errada": 0,
+    "abstencao": 61,
+    "nao_detectada": 2
+   },
+   "1.7.0": {
+    "certa": 93,
+    "errada": 0,
+    "abstencao": 50,
+    "nao_detectada": 2,
+    "desempatadas": 9
+   }
+  },
+  {
+   "semente": 11,
+   "falha": "saida",
+   "1.6.0": {
+    "certa": 95,
+    "errada": 0,
+    "abstencao": 48,
+    "nao_detectada": 2
+   },
+   "1.7.0": {
+    "certa": 105,
+    "errada": 0,
+    "abstencao": 38,
+    "nao_detectada": 2,
+    "desempatadas": 8
+   }
+  },
+  {
+   "semente": 11,
+   "falha": "deriva",
+   "1.6.0": {
+    "certa": 99,
+    "errada": 0,
+    "abstencao": 44,
+    "nao_detectada": 2
+   },
+   "1.7.0": {
+    "certa": 109,
+    "errada": 0,
+    "abstencao": 34,
+    "nao_detectada": 2,
+    "desempatadas": 8
+   }
+  },
+  {
+   "semente": 11,
+   "falha": "pulseira",
+   "1.6.0": {
+    "certa": 99,
+    "errada": 0,
+    "abstencao": 44,
+    "nao_detectada": 2
+   },
+   "1.7.0": {
+    "certa": 110,
+    "errada": 0,
+    "abstencao": 33,
+    "nao_detectada": 2,
+    "desempatadas": 9
+   }
+  },
+  {
+   "semente": 21,
+   "falha": "nenhuma",
+   "1.6.0": {
+    "certa": 106,
+    "errada": 0,
+    "abstencao": 62,
+    "nao_detectada": 3
+   },
+   "1.7.0": {
+    "certa": 116,
+    "errada": 0,
+    "abstencao": 52,
+    "nao_detectada": 3,
+    "desempatadas": 10
+   }
+  },
+  {
+   "semente": 21,
+   "falha": "camera",
+   "1.6.0": {
+    "certa": 80,
+    "errada": 0,
+    "abstencao": 88,
+    "nao_detectada": 3
+   },
+   "1.7.0": {
+    "certa": 89,
+    "errada": 0,
+    "abstencao": 79,
+    "nao_detectada": 3,
+    "desempatadas": 9
+   }
+  },
+  {
+   "semente": 21,
+   "falha": "balanca",
+   "1.6.0": {
+    "certa": 95,
+    "errada": 0,
+    "abstencao": 73,
+    "nao_detectada": 3
+   },
+   "1.7.0": {
+    "certa": 105,
+    "errada": 0,
+    "abstencao": 63,
+    "nao_detectada": 3,
+    "desempatadas": 10
+   }
+  },
+  {
+   "semente": 21,
+   "falha": "troca",
+   "1.6.0": {
+    "certa": 48,
+    "errada": 0,
+    "abstencao": 120,
+    "nao_detectada": 3
+   },
+   "1.7.0": {
+    "certa": 54,
+    "errada": 0,
+    "abstencao": 114,
+    "nao_detectada": 3,
+    "desempatadas": 6
+   }
+  },
+  {
+   "semente": 21,
+   "falha": "saida",
+   "1.6.0": {
+    "certa": 94,
+    "errada": 0,
+    "abstencao": 74,
+    "nao_detectada": 3
+   },
+   "1.7.0": {
+    "certa": 102,
+    "errada": 0,
+    "abstencao": 66,
+    "nao_detectada": 3,
+    "desempatadas": 8
+   }
+  },
+  {
+   "semente": 21,
+   "falha": "deriva",
+   "1.6.0": {
+    "certa": 107,
+    "errada": 0,
+    "abstencao": 61,
+    "nao_detectada": 3
+   },
+   "1.7.0": {
+    "certa": 116,
+    "errada": 0,
+    "abstencao": 52,
+    "nao_detectada": 3,
+    "desempatadas": 9
+   }
+  },
+  {
+   "semente": 21,
+   "falha": "pulseira",
+   "1.6.0": {
+    "certa": 106,
+    "errada": 0,
+    "abstencao": 62,
+    "nao_detectada": 3
+   },
+   "1.7.0": {
+    "certa": 116,
+    "errada": 0,
+    "abstencao": 52,
+    "nao_detectada": 3,
+    "desempatadas": 10
+   }
+  },
+  {
+   "semente": 22,
+   "falha": "nenhuma",
+   "1.6.0": {
+    "certa": 95,
+    "errada": 0,
+    "abstencao": 43,
+    "nao_detectada": 1
+   },
+   "1.7.0": {
+    "certa": 102,
+    "errada": 0,
+    "abstencao": 36,
+    "nao_detectada": 1,
+    "desempatadas": 7
+   }
+  },
+  {
+   "semente": 22,
+   "falha": "camera",
+   "1.6.0": {
+    "certa": 68,
+    "errada": 0,
+    "abstencao": 70,
+    "nao_detectada": 1
+   },
+   "1.7.0": {
+    "certa": 74,
+    "errada": 0,
+    "abstencao": 64,
+    "nao_detectada": 1,
+    "desempatadas": 6
+   }
+  },
+  {
+   "semente": 22,
+   "falha": "balanca",
+   "1.6.0": {
+    "certa": 79,
+    "errada": 0,
+    "abstencao": 59,
+    "nao_detectada": 1
+   },
+   "1.7.0": {
+    "certa": 86,
+    "errada": 0,
+    "abstencao": 52,
+    "nao_detectada": 1,
+    "desempatadas": 7
+   }
+  },
+  {
+   "semente": 22,
+   "falha": "troca",
+   "1.6.0": {
+    "certa": 63,
+    "errada": 0,
+    "abstencao": 75,
+    "nao_detectada": 1
+   },
+   "1.7.0": {
+    "certa": 67,
+    "errada": 0,
+    "abstencao": 71,
+    "nao_detectada": 1,
+    "desempatadas": 4
+   }
+  },
+  {
+   "semente": 22,
+   "falha": "saida",
+   "1.6.0": {
+    "certa": 82,
+    "errada": 0,
+    "abstencao": 56,
+    "nao_detectada": 1
+   },
+   "1.7.0": {
+    "certa": 88,
+    "errada": 0,
+    "abstencao": 50,
+    "nao_detectada": 1,
+    "desempatadas": 6
+   }
+  },
+  {
+   "semente": 22,
+   "falha": "deriva",
+   "1.6.0": {
+    "certa": 93,
+    "errada": 0,
+    "abstencao": 45,
+    "nao_detectada": 1
+   },
+   "1.7.0": {
+    "certa": 100,
+    "errada": 0,
+    "abstencao": 38,
+    "nao_detectada": 1,
+    "desempatadas": 7
+   }
+  },
+  {
+   "semente": 22,
+   "falha": "pulseira",
+   "1.6.0": {
+    "certa": 95,
+    "errada": 0,
+    "abstencao": 43,
+    "nao_detectada": 1
+   },
+   "1.7.0": {
+    "certa": 102,
+    "errada": 0,
+    "abstencao": 36,
+    "nao_detectada": 1,
+    "desempatadas": 7
+   }
+  }
+ ],
+ "ensaios": {
+  "versao_anterior": "1.6.0",
+  "versao_regra": "1.7.0",
+  "cenarios": {
+   "ideal": {
+    "criterio": {
+     "exigido": "não maior",
+     "cumprido": true
+    },
+    "anterior": {
+     "erro_silencioso": 0,
+     "resultados": {
+      "certa": 10379,
+      "errada": 0,
+      "abstencao": 2023,
+      "nao_detectada": 0
+     }
+    },
+    "nova": {
+     "erro_silencioso": 0,
+     "resultados": {
+      "certa": 11301,
+      "errada": 0,
+      "abstencao": 1101,
+      "nao_detectada": 0
+     }
+    }
+   },
+   "oclusao": {
+    "criterio": {
+     "exigido": "não maior",
+     "cumprido": true
+    },
+    "anterior": {
+     "erro_silencioso": 0,
+     "resultados": {
+      "certa": 9258,
+      "errada": 0,
+      "abstencao": 3144,
+      "nao_detectada": 0
+     }
+    },
+    "nova": {
+     "erro_silencioso": 0,
+     "resultados": {
+      "certa": 10081,
+      "errada": 0,
+      "abstencao": 2321,
+      "nao_detectada": 0
+     }
+    }
+   },
+   "ruido": {
+    "criterio": {
+     "exigido": "não maior",
+     "cumprido": true
+    },
+    "anterior": {
+     "erro_silencioso": 0,
+     "resultados": {
+      "certa": 9296,
+      "errada": 0,
+      "abstencao": 3106,
+      "nao_detectada": 0
+     }
+    },
+    "nova": {
+     "erro_silencioso": 0,
+     "resultados": {
+      "certa": 10119,
+      "errada": 0,
+      "abstencao": 2283,
+      "nao_detectada": 0
+     }
+    }
+   },
+   "deriva": {
+    "criterio": {
+     "exigido": "não maior",
+     "cumprido": true
+    },
+    "anterior": {
+     "erro_silencioso": 0,
+     "resultados": {
+      "certa": 10375,
+      "errada": 0,
+      "abstencao": 2027,
+      "nao_detectada": 0
+     }
+    },
+    "nova": {
+     "erro_silencioso": 0,
+     "resultados": {
+      "certa": 11297,
+      "errada": 0,
+      "abstencao": 1105,
+      "nao_detectada": 0
+     }
+    }
+   },
+   "atraso": {
+    "criterio": {
+     "exigido": "não maior",
+     "cumprido": true
+    },
+    "anterior": {
+     "erro_silencioso": 0,
+     "resultados": {
+      "certa": 9385,
+      "errada": 0,
+      "abstencao": 3017,
+      "nao_detectada": 0
+     }
+    },
+    "nova": {
+     "erro_silencioso": 0,
+     "resultados": {
+      "certa": 10217,
+      "errada": 0,
+      "abstencao": 2185,
+      "nao_detectada": 0
+     }
+    }
+   },
+   "confusao": {
+    "criterio": {
+     "exigido": "não maior",
+     "cumprido": false
+    },
+    "anterior": {
+     "erro_silencioso": 0,
+     "resultados": {
+      "certa": 9051,
+      "errada": 0,
+      "abstencao": 3351,
+      "nao_detectada": 0
+     }
+    },
+    "nova": {
+     "erro_silencioso": 22,
+     "resultados": {
+      "certa": 9833,
+      "errada": 22,
+      "abstencao": 2547,
+      "nao_detectada": 0
+     }
+    }
+   },
+   "identidade": {
+    "criterio": {
+     "exigido": "não maior",
+     "cumprido": true
+    },
+    "anterior": {
+     "erro_silencioso": 6,
+     "resultados": {
+      "certa": 9679,
+      "errada": 6,
+      "abstencao": 2717,
+      "nao_detectada": 0
+     }
+    },
+    "nova": {
+     "erro_silencioso": 6,
+     "resultados": {
+      "certa": 10533,
+      "errada": 6,
+      "abstencao": 1863,
+      "nao_detectada": 0
+     }
+    }
+   },
+   "saida": {
+    "criterio": {
+     "exigido": "não maior",
+     "cumprido": true
+    },
+    "anterior": {
+     "erro_silencioso": 0,
+     "resultados": {
+      "certa": 9892,
+      "errada": 0,
+      "abstencao": 2510,
+      "nao_detectada": 0
+     }
+    },
+    "nova": {
+     "erro_silencioso": 0,
+     "resultados": {
+      "certa": 10770,
+      "errada": 0,
+      "abstencao": 1632,
+      "nao_detectada": 0
+     }
+    }
+   },
+   "duas_pessoas": {
+    "criterio": {
+     "exigido": "não maior",
+     "cumprido": false
+    },
+    "anterior": {
+     "erro_silencioso": 24,
+     "resultados": {
+      "certa": 8948,
+      "errada": 24,
+      "abstencao": 3732,
+      "nao_detectada": 363
+     }
+    },
+    "nova": {
+     "erro_silencioso": 26,
+     "resultados": {
+      "certa": 9761,
+      "errada": 26,
+      "abstencao": 2917,
+      "nao_detectada": 363
+     }
+    }
+   },
+   "prateleira_errada": {
+    "criterio": {
+     "exigido": "não maior",
+     "cumprido": true
+    },
+    "anterior": {
+     "erro_silencioso": 0,
+     "resultados": {
+      "certa": 9478,
+      "errada": 0,
+      "abstencao": 2924,
+      "nao_detectada": 0
+     }
+    },
+    "nova": {
+     "erro_silencioso": 0,
+     "resultados": {
+      "certa": 10323,
+      "errada": 0,
+      "abstencao": 2079,
+      "nao_detectada": 0
+     }
+    }
+   },
+   "prateleira_confusao": {
+    "criterio": {
+     "exigido": "não maior",
+     "cumprido": false
+    },
+    "anterior": {
+     "erro_silencioso": 0,
+     "resultados": {
+      "certa": 8328,
+      "errada": 0,
+      "abstencao": 4074,
+      "nao_detectada": 0
+     }
+    },
+    "nova": {
+     "erro_silencioso": 22,
+     "resultados": {
+      "certa": 9064,
+      "errada": 22,
+      "abstencao": 3316,
+      "nao_detectada": 0
+     }
+    }
+   },
+   "combinado": {
+    "criterio": {
+     "exigido": "não maior",
+     "cumprido": false
+    },
+    "anterior": {
+     "erro_silencioso": 7,
+     "resultados": {
+      "certa": 4513,
+      "errada": 7,
+      "abstencao": 8180,
+      "nao_detectada": 357
+     }
+    },
+    "nova": {
+     "erro_silencioso": 28,
+     "resultados": {
+      "certa": 4904,
+      "errada": 28,
+      "abstencao": 7768,
+      "nao_detectada": 357
+     }
+    }
+   },
+   "embalagem": {
+    "criterio": {
+     "exigido": "não maior",
+     "cumprido": true
+    },
+    "anterior": {
+     "erro_silencioso": 0,
+     "resultados": {
+      "certa": 10379,
+      "errada": 0,
+      "abstencao": 2023,
+      "nao_detectada": 0
+     }
+    },
+    "nova": {
+     "erro_silencioso": 0,
+     "resultados": {
+      "certa": 11301,
+      "errada": 0,
+      "abstencao": 1101,
+      "nao_detectada": 0
+     }
+    }
+   },
+   "embalagem_combinado": {
+    "criterio": {
+     "exigido": "não maior",
+     "cumprido": false
+    },
+    "anterior": {
+     "erro_silencioso": 9,
+     "resultados": {
+      "certa": 4863,
+      "errada": 9,
+      "abstencao": 7828,
+      "nao_detectada": 357
+     }
+    },
+    "nova": {
+     "erro_silencioso": 32,
+     "resultados": {
+      "certa": 5299,
+      "errada": 32,
+      "abstencao": 7369,
+      "nao_detectada": 357
+     }
+    }
+   }
+  }
+ }
+}
