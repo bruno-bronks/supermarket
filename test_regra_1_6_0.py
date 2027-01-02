@@ -31,8 +31,8 @@ class Regra(unittest.TestCase):
         self.assertEqual([p.motivos for p in fusao.prever(o,s,fusao.ANTERIORES['1.5.0'])],[[],['devolução sem retirada']])
 
     def test_versoes(self):
-        """D133, D136: a 1.5.0 é a anterior; a bancada passa a 1.9.0."""
-        self.assertEqual((VERSAO,fusao.VERSAO,fusao.ANTERIOR[0]),('1.9.0','1.6.0','1.5.0'))
+        """D133, D136: a 1.5.0 é a anterior; a bancada passou a 1.9.0, e a 1.10.0 no contrato 28 (D148)."""
+        self.assertEqual((VERSAO,fusao.VERSAO,fusao.ANTERIOR[0]),('1.10.0','1.6.0','1.5.0'))
         self.assertEqual(ensaios.COMPARADAS,('1.5.0','nova'))
         self.assertIn('1.5.0',etapas.REGRAS)
         self.assertEqual(fusao.CORRECOES,(*fusao.ANTERIORES['1.5.0'],'principal'))

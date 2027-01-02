@@ -1,0 +1,206 @@
+Contrato 28 • o que cada revisão evita • bancada 1.10.0, regra 1.6.0 • só sementes de ajuste
+
+Previsões iguais às de antes do contrato:
+  bancada, câmera do simulador, contra o protótipo do contrato 27: sim
+  ensaios, contra o protótipo do contrato 27, e previsões intactas depois da medição: sim
+  câmera virtual ideal, revisões pareadas contra o diagnóstico do contrato 27: sim
+
+Bancada, sementes 11, 21, 22, 60 visitas, uma câmera:
+  câmera virtual dificil, sem falha: certas 2, erradas 0, revisão 447
+    447 revisões: evitou erro 46, custou 318, sem palpite 83; sem interação 0
+        377  sincronia insuficiente: evitou 41, custou 257, sem palpite 79 (visita 25, produto 17, unidades 20); sozinho 3: evitou 0, custou 3
+        374  sentido divergente: evitou 42, custou 254, sem palpite 78 (visita 26, produto 17, unidades 21, acao 1); nunca sozinho
+        372  visão inconclusiva: evitou 41, custou 253, sem palpite 78 (visita 25, produto 17, unidades 20); nunca sozinho
+        329  produto incompatível: evitou 41, custou 255, sem palpite 33 (visita 25, produto 17, unidades 20); sozinho 2: evitou 0, custou 2
+        102  atribuição incerta: evitou 26, custou 29, sem palpite 47 (visita 24, acao 1, unidades 6, produto 2); sozinho 10: evitou 3, custou 3
+         52  câmera perdendo pulseiras: evitou 1, custou 51, sem palpite 0 (visita 1); sozinho 52: evitou 1, custou 51
+         33  peso ambíguo: evitou 0, custou 0, sem palpite 33 (—); nunca sozinho
+         16  peso incompatível: evitou 1, custou 3, sem palpite 12 (visita 1, acao 1, unidades 1); sozinho 2: evitou 0, custou 2
+          2  outra pessoa na janela: evitou 0, custou 2, sem palpite 0 (—); sozinho 2: evitou 0, custou 2
+          1  peso indisponível ou instável: evitou 0, custou 0, sem palpite 1 (—); nunca sozinho
+  câmera virtual sala, sem falha: certas 193, erradas 0, revisão 256
+    256 revisões: evitou erro 45, custou 192, sem palpite 19; sem interação 0
+        165  sentido divergente: evitou 25, custou 122, sem palpite 18 (visita 13, produto 13, unidades 14, acao 1); nunca sozinho
+        165  sincronia insuficiente: evitou 25, custou 122, sem palpite 18 (visita 12, produto 13, unidades 14); nunca sozinho
+        165  visão inconclusiva: evitou 24, custou 122, sem palpite 19 (visita 12, produto 13, unidades 13); nunca sozinho
+        155  produto incompatível: evitou 24, custou 131, sem palpite 0 (visita 12, produto 13, unidades 13); sozinho 9: evitou 0, custou 9
+         80  atribuição incerta: evitou 35, custou 40, sem palpite 5 (visita 31, produto 3, unidades 7, acao 1); sozinho 42: evitou 17, custou 25
+         33  peso ambíguo: evitou 1, custou 22, sem palpite 10 (visita 1); sozinho 19: evitou 0, custou 19
+         16  peso incompatível: evitou 2, custou 6, sem palpite 8 (visita 2, acao 1, unidades 1); sozinho 5: evitou 0, custou 5
+          8  peso de outro produto: evitou 0, custou 8, sem palpite 0 (—); sozinho 8: evitou 0, custou 8
+          1  peso indisponível ou instável: evitou 0, custou 0, sem palpite 1 (—); nunca sozinho
+  câmera virtual 12/15 mm, sem falha: certas 72, erradas 0, revisão 377
+    377 revisões: evitou erro 35, custou 325, sem palpite 17; sem interação 0
+        234  câmera perdendo pulseiras: evitou 2, custou 232, sem palpite 0 (visita 1, unidades 1); sozinho 234: evitou 2, custou 232
+         85  atribuição incerta: evitou 32, custou 36, sem palpite 17 (visita 30, unidades 2); sozinho 66: evitou 27, custou 29
+         33  peso ambíguo: evitou 2, custou 30, sem palpite 1 (visita 2); sozinho 26: evitou 0, custou 26
+         25  produto incompatível: evitou 4, custou 19, sem palpite 2 (visita 4); sozinho 18: evitou 1, custou 17
+         16  peso incompatível: evitou 0, custou 13, sem palpite 3 (—); sozinho 11: evitou 0, custou 11
+          6  visão inconclusiva: evitou 1, custou 2, sem palpite 3 (visita 1); nunca sozinho
+          5  sentido divergente: evitou 1, custou 2, sem palpite 2 (visita 1); nunca sozinho
+          3  sincronia insuficiente: evitou 1, custou 1, sem palpite 1 (visita 1); nunca sozinho
+          2  peso de outro produto: evitou 0, custou 2, sem palpite 0 (—); sozinho 2: evitou 0, custou 2
+          1  peso indisponível ou instável: evitou 0, custou 0, sem palpite 1 (—); nunca sozinho
+  câmera virtual ideal, sem falha: certas 300, erradas 0, revisão 149
+    149 revisões: evitou erro 36, custou 110, sem palpite 3; sem interação 0
+         80  atribuição incerta: evitou 36, custou 41, sem palpite 3 (visita 34, unidades 3); sozinho 63: evitou 32, custou 31
+         33  peso ambíguo: evitou 2, custou 30, sem palpite 1 (visita 2); sozinho 26: evitou 0, custou 26
+         24  produto incompatível: evitou 2, custou 22, sem palpite 0 (visita 2); sozinho 19: evitou 0, custou 19
+         16  peso incompatível: evitou 0, custou 15, sem palpite 1 (—); sozinho 12: evitou 0, custou 12
+         11  peso de outro produto: evitou 0, custou 11, sem palpite 0 (—); sozinho 11: evitou 0, custou 11
+          5  visão inconclusiva: evitou 1, custou 1, sem palpite 3 (visita 1); nunca sozinho
+          4  sentido divergente: evitou 1, custou 1, sem palpite 2 (visita 1); nunca sozinho
+          3  sincronia insuficiente: evitou 1, custou 1, sem palpite 1 (visita 1); nunca sozinho
+          1  devolução sem retirada: evitou 0, custou 1, sem palpite 0 (—); sozinho 1: evitou 0, custou 1
+          1  peso indisponível ou instável: evitou 0, custou 0, sem palpite 1 (—); nunca sozinho
+  câmera do simulador, sete falhas: certas 1837, erradas 0, revisão 1306
+    1309 revisões: evitou erro 321, custou 781, sem palpite 207; sem interação 3
+        646  atribuição incerta: evitou 234, custou 256, sem palpite 156 (visita 221, unidades 21); sozinho 405: evitou 207, custou 198
+        263  produto incompatível: evitou 20, custou 136, sem palpite 107 (visita 20); sozinho 124: evitou 6, custou 118
+        229  peso ambíguo: evitou 15, custou 199, sem palpite 15 (visita 15); sozinho 180: evitou 3, custou 177
+        207  sincronia insuficiente: evitou 7, custou 7, sem palpite 193 (visita 7); nunca sozinho
+        157  visão inconclusiva: evitou 7, custou 7, sem palpite 143 (visita 7); nunca sozinho
+        147  sentido divergente: evitou 7, custou 7, sem palpite 133 (visita 7); nunca sozinho
+        116  peso incompatível: evitou 7, custou 98, sem palpite 11 (visita 7); sozinho 86: evitou 6, custou 80
+        102  rastro trocado: evitou 67, custou 35, sem palpite 0 (visita 67); sozinho 102: evitou 67, custou 35
+         74  peso de outro produto: evitou 3, custou 71, sem palpite 0 (visita 3); sozinho 74: evitou 3, custou 71
+         74  peso indisponível ou instável: evitou 0, custou 0, sem palpite 74 (—); nunca sozinho
+         29  saída não lida: evitou 0, custou 29, sem palpite 0 (—); sozinho 29: evitou 0, custou 29
+         11  outra pessoa na janela: evitou 0, custou 11, sem palpite 0 (—); sozinho 11: evitou 0, custou 11
+          6  devolução sem retirada: evitou 2, custou 4, sem palpite 0 (visita 2); sozinho 6: evitou 2, custou 4
+
+Ensaios, sementes 101 a 105, 1000 visitas:
+  ideal: certas 10379, erradas 0, revisão 2023
+    2023 revisões: evitou erro 0, custou 2023, sem palpite 0; sem interação 0
+        825  peso ambíguo: evitou 0, custou 825, sem palpite 0 (—); sozinho 825: evitou 0, custou 825
+        605  outra pessoa na janela: evitou 0, custou 605, sem palpite 0 (—); sozinho 605: evitou 0, custou 605
+        593  peso de outro produto: evitou 0, custou 593, sem palpite 0 (—); sozinho 593: evitou 0, custou 593
+  oclusao: certas 9258, erradas 0, revisão 3144
+    3144 revisões: evitou erro 0, custou 2902, sem palpite 242; sem interação 0
+       1211  atribuição incerta: evitou 0, custou 969, sem palpite 242 (—); sozinho 914: evitou 0, custou 914
+        825  peso ambíguo: evitou 0, custou 811, sem palpite 14 (—); sozinho 756: evitou 0, custou 756
+        606  peso de outro produto: evitou 0, custou 606, sem palpite 0 (—); sozinho 606: evitou 0, custou 606
+        550  outra pessoa na janela: evitou 0, custou 550, sem palpite 0 (—); sozinho 550: evitou 0, custou 550
+        242  sentido divergente: evitou 0, custou 0, sem palpite 242 (—); nunca sozinho
+        242  sincronia insuficiente: evitou 0, custou 0, sem palpite 242 (—); nunca sozinho
+        242  visão inconclusiva: evitou 0, custou 0, sem palpite 242 (—); nunca sozinho
+        228  produto incompatível: evitou 0, custou 0, sem palpite 228 (—); nunca sozinho
+         21  devolução sem retirada: evitou 0, custou 21, sem palpite 0 (—); sozinho 21: evitou 0, custou 21
+  ruido: certas 9296, erradas 0, revisão 3106
+    3106 revisões: evitou erro 0, custou 2976, sem palpite 130; sem interação 0
+        772  peso ambíguo: evitou 0, custou 772, sem palpite 0 (—); sozinho 754: evitou 0, custou 754
+        707  peso incompatível: evitou 0, custou 707, sem palpite 0 (—); sozinho 690: evitou 0, custou 690
+        631  peso de outro produto: evitou 0, custou 631, sem palpite 0 (—); sozinho 631: evitou 0, custou 631
+        529  outra pessoa na janela: evitou 0, custou 529, sem palpite 0 (—); sozinho 529: evitou 0, custou 529
+        502  peso indisponível ou instável: evitou 0, custou 372, sem palpite 130 (—); sozinho 337: evitou 0, custou 337
+        130  sincronia insuficiente: evitou 0, custou 0, sem palpite 130 (—); nunca sozinho
+  deriva: certas 10375, erradas 0, revisão 2027
+    2027 revisões: evitou erro 0, custou 2027, sem palpite 0; sem interação 0
+        825  peso ambíguo: evitou 0, custou 825, sem palpite 0 (—); sozinho 825: evitou 0, custou 825
+        605  outra pessoa na janela: evitou 0, custou 605, sem palpite 0 (—); sozinho 605: evitou 0, custou 605
+        593  peso de outro produto: evitou 0, custou 593, sem palpite 0 (—); sozinho 593: evitou 0, custou 593
+          4  peso incompatível: evitou 0, custou 4, sem palpite 0 (—); sozinho 4: evitou 0, custou 4
+  atraso: certas 9385, erradas 0, revisão 3017
+    3017 revisões: evitou erro 0, custou 3017, sem palpite 0; sem interação 0
+       1106  sincronia insuficiente: evitou 0, custou 1106, sem palpite 0 (—); sozinho 1040: evitou 0, custou 1040
+        825  peso ambíguo: evitou 0, custou 825, sem palpite 0 (—); sozinho 759: evitou 0, custou 759
+        609  peso de outro produto: evitou 0, custou 609, sem palpite 0 (—); sozinho 609: evitou 0, custou 609
+        543  outra pessoa na janela: evitou 0, custou 543, sem palpite 0 (—); sozinho 543: evitou 0, custou 543
+  confusao: certas 9051, erradas 0, revisão 3351
+    3351 revisões: evitou erro 617, custou 2734, sem palpite 0; sem interação 0
+        835  visão inconclusiva: evitou 174, custou 661, sem palpite 0 (produto 174, unidades 117); sozinho 548: evitou 0, custou 548
+        825  peso ambíguo: evitou 35, custou 790, sem palpite 0 (produto 35, unidades 35); sozinho 742: evitou 22, custou 720
+        646  peso de outro produto: evitou 0, custou 646, sem palpite 0 (—); sozinho 646: evitou 0, custou 646
+        582  produto incompatível: evitou 582, custou 0, sem palpite 0 (produto 582, unidades 395); sozinho 414: evitou 414, custou 0
+        534  outra pessoa na janela: evitou 0, custou 534, sem palpite 0 (—); sozinho 534: evitou 0, custou 534
+        251  sentido divergente: evitou 11, custou 240, sem palpite 0 (produto 11, unidades 10); sozinho 155: evitou 0, custou 155
+  identidade: certas 9679, erradas 6, revisão 2717
+    2717 revisões: evitou erro 565, custou 2152, sem palpite 0; sem interação 0
+        825  peso ambíguo: evitou 39, custou 786, sem palpite 0 (visita 39); sozinho 825: evitou 39, custou 786
+        653  rastro trocado: evitou 413, custou 240, sem palpite 0 (visita 413); sozinho 653: evitou 413, custou 240
+        605  outra pessoa na janela: evitou 33, custou 572, sem palpite 0 (visita 33); sozinho 605: evitou 33, custou 572
+        597  peso de outro produto: evitou 43, custou 554, sem palpite 0 (visita 43); sozinho 597: evitou 43, custou 554
+         37  devolução sem retirada: evitou 37, custou 0, sem palpite 0 (visita 37); sozinho 37: evitou 37, custou 0
+  saida: certas 9892, erradas 0, revisão 2510
+    2510 revisões: evitou erro 0, custou 2510, sem palpite 0; sem interação 0
+        825  peso ambíguo: evitou 0, custou 825, sem palpite 0 (—); sozinho 825: evitou 0, custou 825
+        605  outra pessoa na janela: evitou 0, custou 605, sem palpite 0 (—); sozinho 605: evitou 0, custou 605
+        593  peso de outro produto: evitou 0, custou 593, sem palpite 0 (—); sozinho 593: evitou 0, custou 593
+        487  saída não lida: evitou 0, custou 487, sem palpite 0 (—); sozinho 487: evitou 0, custou 487
+  duas_pessoas: certas 8948, erradas 24, revisão 3732
+    3732 revisões: evitou erro 373, custou 3319, sem palpite 40; sem interação 0
+       1707  atribuição incerta: evitou 292, custou 1379, sem palpite 36 (visita 292, unidades 281, produto 15, acao 10); sozinho 1540: evitou 243, custou 1297
+        830  peso ambíguo: evitou 15, custou 815, sem palpite 0 (visita 14, produto 5, unidades 9); sozinho 739: evitou 6, custou 733
+        631  peso de outro produto: evitou 1, custou 630, sem palpite 0 (visita 1, acao 1, unidades 1); sozinho 631: evitou 1, custou 630
+        629  outra pessoa na janela: evitou 62, custou 567, sem palpite 0 (visita 54, unidades 13, produto 1); sozinho 629: evitou 62, custou 567
+         43  peso incompatível: evitou 3, custou 0, sem palpite 40 (visita 3, produto 3, unidades 2); sozinho 4: evitou 0, custou 0
+         38  sentido divergente: evitou 38, custou 0, sem palpite 0 (visita 36, unidades 38); sozinho 7: evitou 7, custou 0
+         14  devolução sem retirada: evitou 4, custou 10, sem palpite 0 (visita 4); sozinho 14: evitou 4, custou 10
+          7  produto incompatível: evitou 7, custou 0, sem palpite 0 (visita 7, produto 7, unidades 5); sozinho 1: evitou 1, custou 0
+  prateleira_errada: certas 9478, erradas 0, revisão 2924
+    2924 revisões: evitou erro 0, custou 2924, sem palpite 0; sem interação 0
+        825  peso ambíguo: evitou 0, custou 825, sem palpite 0 (—); sozinho 825: evitou 0, custou 825
+        718  produto incompatível: evitou 0, custou 718, sem palpite 0 (—); sozinho 718: evitou 0, custou 718
+        542  outra pessoa na janela: evitou 0, custou 542, sem palpite 0 (—); sozinho 542: evitou 0, custou 542
+        529  peso incompatível: evitou 0, custou 529, sem palpite 0 (—); sozinho 529: evitou 0, custou 529
+        310  peso de outro produto: evitou 0, custou 310, sem palpite 0 (—); sozinho 310: evitou 0, custou 310
+  prateleira_confusao: certas 8328, erradas 0, revisão 4074
+    4074 revisões: evitou erro 617, custou 3457, sem palpite 0; sem interação 0
+       1202  produto incompatível: evitou 516, custou 686, sem palpite 0 (produto 516, unidades 360); sozinho 1002: evitou 370, custou 632
+        835  visão inconclusiva: evitou 174, custou 661, sem palpite 0 (produto 174, unidades 117); sozinho 496: evitou 8, custou 488
+        825  peso ambíguo: evitou 36, custou 789, sem palpite 0 (produto 36, unidades 36); sozinho 745: evitou 22, custou 723
+        529  peso incompatível: evitou 33, custou 496, sem palpite 0 (produto 33, unidades 1); sozinho 484: evitou 21, custou 463
+        477  outra pessoa na janela: evitou 1, custou 476, sem palpite 0 (produto 1, unidades 1); sozinho 477: evitou 1, custou 476
+        351  peso de outro produto: evitou 22, custou 329, sem palpite 0 (produto 22, unidades 22); sozinho 351: evitou 22, custou 329
+        251  sentido divergente: evitou 11, custou 240, sem palpite 0 (produto 11, unidades 10); sozinho 137: evitou 1, custou 136
+  combinado: certas 4513, erradas 7, revisão 8180
+    8180 revisões: evitou erro 1707, custou 6086, sem palpite 387; sem interação 0
+       2809  atribuição incerta: evitou 586, custou 1943, sem palpite 280 (visita 471, produto 182, unidades 351, acao 30); sozinho 1536: evitou 256, custou 1280
+       1478  sincronia insuficiente: evitou 174, custou 919, sem palpite 385 (produto 67, unidades 71, visita 118, acao 7); sozinho 560: evitou 44, custou 516
+       1472  peso incompatível: evitou 256, custou 1183, sem palpite 33 (visita 190, produto 107, unidades 94, acao 18); sozinho 919: evitou 101, custou 818
+       1300  produto incompatível: evitou 551, custou 544, sem palpite 205 (visita 106, produto 501, unidades 342, acao 14); sozinho 637: evitou 271, custou 366
+       1083  visão inconclusiva: evitou 221, custou 600, sem palpite 262 (visita 64, produto 172, unidades 119, acao 1); sozinho 339: evitou 28, custou 311
+        738  peso ambíguo: evitou 93, custou 627, sem palpite 18 (produto 40, unidades 41, visita 57); sozinho 506: evitou 61, custou 445
+        546  sentido divergente: evitou 67, custou 226, sem palpite 253 (produto 33, visita 55, unidades 34, acao 1); sozinho 101: evitou 3, custou 98
+        511  peso indisponível ou instável: evitou 53, custou 323, sem palpite 135 (visita 34, produto 20, unidades 21); sozinho 197: evitou 18, custou 179
+        478  rastro trocado: evitou 279, custou 199, sem palpite 0 (visita 279); sozinho 478: evitou 279, custou 199
+        354  outra pessoa na janela: evitou 54, custou 300, sem palpite 0 (visita 47, unidades 12, produto 3); sozinho 354: evitou 54, custou 300
+        281  peso de outro produto: evitou 40, custou 241, sem palpite 0 (visita 25, produto 16, unidades 16); sozinho 281: evitou 40, custou 241
+        222  saída não lida: evitou 0, custou 222, sem palpite 0 (—); sozinho 222: evitou 0, custou 222
+         20  devolução sem retirada: evitou 13, custou 7, sem palpite 0 (visita 13); sozinho 20: evitou 13, custou 7
+  embalagem: certas 10379, erradas 0, revisão 2023
+    2023 revisões: evitou erro 0, custou 2023, sem palpite 0; sem interação 0
+        825  peso ambíguo: evitou 0, custou 825, sem palpite 0 (—); sozinho 825: evitou 0, custou 825
+        605  outra pessoa na janela: evitou 0, custou 605, sem palpite 0 (—); sozinho 605: evitou 0, custou 605
+        593  peso de outro produto: evitou 0, custou 593, sem palpite 0 (—); sozinho 593: evitou 0, custou 593
+  embalagem_combinado: certas 4863, erradas 9, revisão 7828
+    7828 revisões: evitou erro 1707, custou 5736, sem palpite 385; sem interação 0
+       2809  atribuição incerta: evitou 588, custou 1943, sem palpite 278 (visita 473, produto 185, unidades 352, acao 31); sozinho 1661: evitou 287, custou 1374
+       1478  sincronia insuficiente: evitou 175, custou 919, sem palpite 384 (produto 68, unidades 71, visita 119, acao 8); sozinho 615: evitou 49, custou 566
+       1400  produto incompatível: evitou 601, custou 575, sem palpite 224 (visita 121, produto 547, unidades 376, acao 15); sozinho 682: evitou 291, custou 391
+       1083  visão inconclusiva: evitou 220, custou 600, sem palpite 263 (visita 63, produto 172, unidades 119, acao 1); sozinho 365: evitou 29, custou 336
+        820  peso ambíguo: evitou 101, custou 698, sem palpite 21 (produto 43, unidades 46, visita 62); sozinho 563: evitou 65, custou 498
+        562  peso incompatível: evitou 121, custou 432, sem palpite 9 (visita 98, produto 56, unidades 22, acao 18); sozinho 355: evitou 44, custou 311
+        547  sentido divergente: evitou 68, custou 226, sem palpite 253 (produto 35, visita 56, unidades 35, acao 1); sozinho 109: evitou 3, custou 106
+        511  peso indisponível ou instável: evitou 53, custou 323, sem palpite 135 (visita 34, produto 20, unidades 21); sozinho 210: evitou 18, custou 192
+        511  rastro trocado: evitou 295, custou 216, sem palpite 0 (visita 295); sozinho 511: evitou 295, custou 216
+        386  outra pessoa na janela: evitou 59, custou 327, sem palpite 0 (visita 52, unidades 14, produto 3); sozinho 386: evitou 59, custou 327
+        306  peso de outro produto: evitou 47, custou 259, sem palpite 0 (visita 29, produto 19, unidades 19); sozinho 306: evitou 47, custou 259
+        239  saída não lida: evitou 0, custou 239, sem palpite 0 (—); sozinho 239: evitou 0, custou 239
+         23  devolução sem retirada: evitou 16, custou 7, sem palpite 0 (visita 16); sozinho 23: evitou 16, custou 7
+
+Conferência com o protótipo da 1.7.0 (peso ambíguo sozinho que evitou erro × erros silenciosos a mais da 1.7.0):
+  ideal                  peso ambíguo sozinho  825: evitou   0, custou  825   1.7.0: 0 → 0 (+0)
+  oclusao                peso ambíguo sozinho  756: evitou   0, custou  756   1.7.0: 0 → 0 (+0)
+  ruido                  peso ambíguo sozinho  754: evitou   0, custou  754   1.7.0: 0 → 0 (+0)
+  deriva                 peso ambíguo sozinho  825: evitou   0, custou  825   1.7.0: 0 → 0 (+0)
+  atraso                 peso ambíguo sozinho  759: evitou   0, custou  759   1.7.0: 0 → 0 (+0)
+  confusao               peso ambíguo sozinho  742: evitou  22, custou  720   1.7.0: 0 → 22 (+22)
+  identidade             peso ambíguo sozinho  825: evitou  39, custou  786   1.7.0: 6 → 6 (+0)
+  saida                  peso ambíguo sozinho  825: evitou   0, custou  825   1.7.0: 0 → 0 (+0)
+  duas_pessoas           peso ambíguo sozinho  739: evitou   6, custou  733   1.7.0: 24 → 26 (+2)
+  prateleira_errada      peso ambíguo sozinho  825: evitou   0, custou  825   1.7.0: 0 → 0 (+0)
+  prateleira_confusao    peso ambíguo sozinho  745: evitou  22, custou  723   1.7.0: 0 → 22 (+22)
+  combinado              peso ambíguo sozinho  506: evitou  61, custou  445   1.7.0: 7 → 28 (+21)
+  embalagem              peso ambíguo sozinho  825: evitou   0, custou  825   1.7.0: 0 → 0 (+0)
+  embalagem_combinado    peso ambíguo sozinho  563: evitou  65, custou  498   1.7.0: 9 → 32 (+23)

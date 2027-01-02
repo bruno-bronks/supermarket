@@ -1,0 +1,4855 @@
+{
+ "versao": "1.10.0",
+ "regra": "1.6.0",
+ "sementes": [
+  11,
+  21,
+  22
+ ],
+ "visitas": 60,
+ "sementes_ensaios": [
+  101,
+  102,
+  103,
+  104,
+  105
+ ],
+ "visitas_ensaios": 1000,
+ "previsoes_de_antes": {
+  "bancada_simulador": true,
+  "ensaios": true,
+  "diagnostico_ideal": true
+ },
+ "bancada": {
+  "câmera virtual dificil, sem falha": {
+   "resultados": {
+    "certa": 2,
+    "errada": 0,
+    "abstencao": 447,
+    "nao_detectada": 6
+   },
+   "protecao": {
+    "revisoes": 447,
+    "classes": {
+     "evitou erro": 46,
+     "custou": 318,
+     "sem palpite": 83
+    },
+    "sem_interacao": 0,
+    "campos": {
+     "visita": 30,
+     "produto": 17,
+     "unidades": 21,
+     "acao": 1
+    },
+    "por_combinacao": {
+     "sincronia insuficiente + visão inconclusiva + produto incompatível + sentido divergente": {
+      "revisoes": 247,
+      "evitou erro": 19,
+      "custou": 228,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 5,
+       "produto": 15,
+       "unidades": 15
+      }
+     },
+     "atribuição incerta + sincronia insuficiente + visão inconclusiva + produto incompatível + sentido divergente": {
+      "revisoes": 80,
+      "evitou erro": 22,
+      "custou": 25,
+      "sem palpite": 33,
+      "campos": {
+       "visita": 20,
+       "unidades": 5,
+       "produto": 2
+      }
+     },
+     "câmera perdendo pulseiras": {
+      "revisoes": 52,
+      "evitou erro": 1,
+      "custou": 51,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1
+      }
+     },
+     "sincronia insuficiente + visão inconclusiva + peso ambíguo + sentido divergente": {
+      "revisoes": 27,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 27,
+      "campos": {}
+     },
+     "atribuição incerta": {
+      "revisoes": 10,
+      "evitou erro": 3,
+      "custou": 3,
+      "sem palpite": 4,
+      "campos": {
+       "visita": 3
+      }
+     },
+     "sincronia insuficiente + visão inconclusiva + peso incompatível + sentido divergente": {
+      "revisoes": 9,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 9,
+      "campos": {}
+     },
+     "atribuição incerta + sincronia insuficiente + visão inconclusiva + peso ambíguo + sentido divergente": {
+      "revisoes": 6,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 6,
+      "campos": {}
+     },
+     "atribuição incerta + sincronia insuficiente + visão inconclusiva + peso incompatível + sentido divergente": {
+      "revisoes": 3,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 3,
+      "campos": {}
+     },
+     "sincronia insuficiente": {
+      "revisoes": 3,
+      "evitou erro": 0,
+      "custou": 3,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "outra pessoa na janela": {
+      "revisoes": 2,
+      "evitou erro": 0,
+      "custou": 2,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso incompatível": {
+      "revisoes": 2,
+      "evitou erro": 0,
+      "custou": 2,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "produto incompatível": {
+      "revisoes": 2,
+      "evitou erro": 0,
+      "custou": 2,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "atribuição incerta + peso incompatível": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "atribuição incerta + peso incompatível + sentido divergente": {
+      "revisoes": 1,
+      "evitou erro": 1,
+      "custou": 0,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1,
+       "acao": 1,
+       "unidades": 1
+      }
+     },
+     "atribuição incerta + sincronia insuficiente + peso indisponível ou instável": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 1,
+      "campos": {}
+     },
+     "sincronia insuficiente + sentido divergente": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {}
+     }
+    },
+    "por_motivo": {
+     "sincronia insuficiente": {
+      "revisoes": 377,
+      "evitou erro": 41,
+      "custou": 257,
+      "sem palpite": 79,
+      "campos": {
+       "visita": 25,
+       "produto": 17,
+       "unidades": 20
+      }
+     },
+     "sentido divergente": {
+      "revisoes": 374,
+      "evitou erro": 42,
+      "custou": 254,
+      "sem palpite": 78,
+      "campos": {
+       "visita": 26,
+       "produto": 17,
+       "unidades": 21,
+       "acao": 1
+      }
+     },
+     "visão inconclusiva": {
+      "revisoes": 372,
+      "evitou erro": 41,
+      "custou": 253,
+      "sem palpite": 78,
+      "campos": {
+       "visita": 25,
+       "produto": 17,
+       "unidades": 20
+      }
+     },
+     "produto incompatível": {
+      "revisoes": 329,
+      "evitou erro": 41,
+      "custou": 255,
+      "sem palpite": 33,
+      "campos": {
+       "visita": 25,
+       "produto": 17,
+       "unidades": 20
+      }
+     },
+     "atribuição incerta": {
+      "revisoes": 102,
+      "evitou erro": 26,
+      "custou": 29,
+      "sem palpite": 47,
+      "campos": {
+       "visita": 24,
+       "acao": 1,
+       "unidades": 6,
+       "produto": 2
+      }
+     },
+     "câmera perdendo pulseiras": {
+      "revisoes": 52,
+      "evitou erro": 1,
+      "custou": 51,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1
+      }
+     },
+     "peso ambíguo": {
+      "revisoes": 33,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 33,
+      "campos": {}
+     },
+     "peso incompatível": {
+      "revisoes": 16,
+      "evitou erro": 1,
+      "custou": 3,
+      "sem palpite": 12,
+      "campos": {
+       "visita": 1,
+       "acao": 1,
+       "unidades": 1
+      }
+     },
+     "outra pessoa na janela": {
+      "revisoes": 2,
+      "evitou erro": 0,
+      "custou": 2,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso indisponível ou instável": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 1,
+      "campos": {}
+     }
+    }
+   }
+  },
+  "câmera virtual sala, sem falha": {
+   "resultados": {
+    "certa": 193,
+    "errada": 0,
+    "abstencao": 256,
+    "nao_detectada": 6
+   },
+   "protecao": {
+    "revisoes": 256,
+    "classes": {
+     "evitou erro": 45,
+     "custou": 192,
+     "sem palpite": 19
+    },
+    "sem_interacao": 0,
+    "campos": {
+     "visita": 31,
+     "produto": 13,
+     "unidades": 17,
+     "acao": 1
+    },
+    "por_combinacao": {
+     "sincronia insuficiente + visão inconclusiva + produto incompatível + sentido divergente": {
+      "revisoes": 121,
+      "evitou erro": 10,
+      "custou": 111,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 10,
+       "unidades": 10
+      }
+     },
+     "atribuição incerta": {
+      "revisoes": 42,
+      "evitou erro": 17,
+      "custou": 25,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 16,
+       "unidades": 2
+      }
+     },
+     "atribuição incerta + sincronia insuficiente + visão inconclusiva + produto incompatível + sentido divergente": {
+      "revisoes": 25,
+      "evitou erro": 14,
+      "custou": 11,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 12,
+       "produto": 3,
+       "unidades": 3
+      }
+     },
+     "peso ambíguo": {
+      "revisoes": 19,
+      "evitou erro": 0,
+      "custou": 19,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "produto incompatível": {
+      "revisoes": 9,
+      "evitou erro": 0,
+      "custou": 9,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso de outro produto": {
+      "revisoes": 8,
+      "evitou erro": 0,
+      "custou": 8,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "sincronia insuficiente + visão inconclusiva + peso ambíguo + sentido divergente": {
+      "revisoes": 7,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 7,
+      "campos": {}
+     },
+     "sincronia insuficiente + visão inconclusiva + peso incompatível + sentido divergente": {
+      "revisoes": 7,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 7,
+      "campos": {}
+     },
+     "peso incompatível": {
+      "revisoes": 5,
+      "evitou erro": 0,
+      "custou": 5,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "atribuição incerta + peso ambíguo": {
+      "revisoes": 4,
+      "evitou erro": 1,
+      "custou": 3,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1
+      }
+     },
+     "atribuição incerta + peso incompatível": {
+      "revisoes": 2,
+      "evitou erro": 1,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1
+      }
+     },
+     "atribuição incerta + sincronia insuficiente + visão inconclusiva + peso ambíguo + sentido divergente": {
+      "revisoes": 2,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 2,
+      "campos": {}
+     },
+     "atribuição incerta + peso incompatível + sentido divergente": {
+      "revisoes": 1,
+      "evitou erro": 1,
+      "custou": 0,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1,
+       "acao": 1,
+       "unidades": 1
+      }
+     },
+     "atribuição incerta + sincronia insuficiente": {
+      "revisoes": 1,
+      "evitou erro": 1,
+      "custou": 0,
+      "sem palpite": 0,
+      "campos": {
+       "unidades": 1
+      }
+     },
+     "atribuição incerta + sincronia insuficiente + peso indisponível ou instável + visão inconclusiva": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 1,
+      "campos": {}
+     },
+     "atribuição incerta + sincronia insuficiente + visão inconclusiva + peso incompatível + sentido divergente": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 1,
+      "campos": {}
+     },
+     "atribuição incerta + visão inconclusiva + peso ambíguo + sentido divergente": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 1,
+      "campos": {}
+     }
+    },
+    "por_motivo": {
+     "sentido divergente": {
+      "revisoes": 165,
+      "evitou erro": 25,
+      "custou": 122,
+      "sem palpite": 18,
+      "campos": {
+       "visita": 13,
+       "produto": 13,
+       "unidades": 14,
+       "acao": 1
+      }
+     },
+     "sincronia insuficiente": {
+      "revisoes": 165,
+      "evitou erro": 25,
+      "custou": 122,
+      "sem palpite": 18,
+      "campos": {
+       "visita": 12,
+       "produto": 13,
+       "unidades": 14
+      }
+     },
+     "visão inconclusiva": {
+      "revisoes": 165,
+      "evitou erro": 24,
+      "custou": 122,
+      "sem palpite": 19,
+      "campos": {
+       "visita": 12,
+       "produto": 13,
+       "unidades": 13
+      }
+     },
+     "produto incompatível": {
+      "revisoes": 155,
+      "evitou erro": 24,
+      "custou": 131,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 12,
+       "produto": 13,
+       "unidades": 13
+      }
+     },
+     "atribuição incerta": {
+      "revisoes": 80,
+      "evitou erro": 35,
+      "custou": 40,
+      "sem palpite": 5,
+      "campos": {
+       "visita": 31,
+       "produto": 3,
+       "unidades": 7,
+       "acao": 1
+      }
+     },
+     "peso ambíguo": {
+      "revisoes": 33,
+      "evitou erro": 1,
+      "custou": 22,
+      "sem palpite": 10,
+      "campos": {
+       "visita": 1
+      }
+     },
+     "peso incompatível": {
+      "revisoes": 16,
+      "evitou erro": 2,
+      "custou": 6,
+      "sem palpite": 8,
+      "campos": {
+       "visita": 2,
+       "acao": 1,
+       "unidades": 1
+      }
+     },
+     "peso de outro produto": {
+      "revisoes": 8,
+      "evitou erro": 0,
+      "custou": 8,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso indisponível ou instável": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 1,
+      "campos": {}
+     }
+    }
+   }
+  },
+  "câmera virtual 12/15 mm, sem falha": {
+   "resultados": {
+    "certa": 72,
+    "errada": 0,
+    "abstencao": 377,
+    "nao_detectada": 6
+   },
+   "protecao": {
+    "revisoes": 377,
+    "classes": {
+     "evitou erro": 35,
+     "custou": 325,
+     "sem palpite": 17
+    },
+    "sem_interacao": 0,
+    "campos": {
+     "visita": 32,
+     "unidades": 3
+    },
+    "por_combinacao": {
+     "câmera perdendo pulseiras": {
+      "revisoes": 234,
+      "evitou erro": 2,
+      "custou": 232,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1,
+       "unidades": 1
+      }
+     },
+     "atribuição incerta": {
+      "revisoes": 66,
+      "evitou erro": 27,
+      "custou": 29,
+      "sem palpite": 10,
+      "campos": {
+       "visita": 25,
+       "unidades": 2
+      }
+     },
+     "peso ambíguo": {
+      "revisoes": 26,
+      "evitou erro": 0,
+      "custou": 26,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "produto incompatível": {
+      "revisoes": 18,
+      "evitou erro": 1,
+      "custou": 17,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1
+      }
+     },
+     "peso incompatível": {
+      "revisoes": 11,
+      "evitou erro": 0,
+      "custou": 11,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "atribuição incerta + peso ambíguo": {
+      "revisoes": 6,
+      "evitou erro": 2,
+      "custou": 4,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 2
+      }
+     },
+     "atribuição incerta + peso incompatível": {
+      "revisoes": 4,
+      "evitou erro": 0,
+      "custou": 2,
+      "sem palpite": 2,
+      "campos": {}
+     },
+     "atribuição incerta + produto incompatível": {
+      "revisoes": 4,
+      "evitou erro": 2,
+      "custou": 0,
+      "sem palpite": 2,
+      "campos": {
+       "visita": 2
+      }
+     },
+     "atribuição incerta + sincronia insuficiente + visão inconclusiva + produto incompatível + sentido divergente": {
+      "revisoes": 2,
+      "evitou erro": 1,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1
+      }
+     },
+     "peso de outro produto": {
+      "revisoes": 2,
+      "evitou erro": 0,
+      "custou": 2,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "atribuição incerta + sincronia insuficiente + peso indisponível ou instável + visão inconclusiva": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 1,
+      "campos": {}
+     },
+     "atribuição incerta + visão inconclusiva + peso ambíguo + sentido divergente": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 1,
+      "campos": {}
+     },
+     "atribuição incerta + visão inconclusiva + peso incompatível + sentido divergente": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 1,
+      "campos": {}
+     },
+     "visão inconclusiva + produto incompatível + sentido divergente": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {}
+     }
+    },
+    "por_motivo": {
+     "câmera perdendo pulseiras": {
+      "revisoes": 234,
+      "evitou erro": 2,
+      "custou": 232,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1,
+       "unidades": 1
+      }
+     },
+     "atribuição incerta": {
+      "revisoes": 85,
+      "evitou erro": 32,
+      "custou": 36,
+      "sem palpite": 17,
+      "campos": {
+       "visita": 30,
+       "unidades": 2
+      }
+     },
+     "peso ambíguo": {
+      "revisoes": 33,
+      "evitou erro": 2,
+      "custou": 30,
+      "sem palpite": 1,
+      "campos": {
+       "visita": 2
+      }
+     },
+     "produto incompatível": {
+      "revisoes": 25,
+      "evitou erro": 4,
+      "custou": 19,
+      "sem palpite": 2,
+      "campos": {
+       "visita": 4
+      }
+     },
+     "peso incompatível": {
+      "revisoes": 16,
+      "evitou erro": 0,
+      "custou": 13,
+      "sem palpite": 3,
+      "campos": {}
+     },
+     "visão inconclusiva": {
+      "revisoes": 6,
+      "evitou erro": 1,
+      "custou": 2,
+      "sem palpite": 3,
+      "campos": {
+       "visita": 1
+      }
+     },
+     "sentido divergente": {
+      "revisoes": 5,
+      "evitou erro": 1,
+      "custou": 2,
+      "sem palpite": 2,
+      "campos": {
+       "visita": 1
+      }
+     },
+     "sincronia insuficiente": {
+      "revisoes": 3,
+      "evitou erro": 1,
+      "custou": 1,
+      "sem palpite": 1,
+      "campos": {
+       "visita": 1
+      }
+     },
+     "peso de outro produto": {
+      "revisoes": 2,
+      "evitou erro": 0,
+      "custou": 2,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso indisponível ou instável": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 1,
+      "campos": {}
+     }
+    }
+   }
+  },
+  "câmera virtual ideal, sem falha": {
+   "resultados": {
+    "certa": 300,
+    "errada": 0,
+    "abstencao": 149,
+    "nao_detectada": 6
+   },
+   "protecao": {
+    "revisoes": 149,
+    "classes": {
+     "evitou erro": 36,
+     "custou": 110,
+     "sem palpite": 3
+    },
+    "sem_interacao": 0,
+    "campos": {
+     "visita": 34,
+     "unidades": 3
+    },
+    "por_combinacao": {
+     "atribuição incerta": {
+      "revisoes": 63,
+      "evitou erro": 32,
+      "custou": 31,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 30,
+       "unidades": 3
+      }
+     },
+     "peso ambíguo": {
+      "revisoes": 26,
+      "evitou erro": 0,
+      "custou": 26,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "produto incompatível": {
+      "revisoes": 19,
+      "evitou erro": 0,
+      "custou": 19,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso incompatível": {
+      "revisoes": 12,
+      "evitou erro": 0,
+      "custou": 12,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso de outro produto": {
+      "revisoes": 11,
+      "evitou erro": 0,
+      "custou": 11,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "atribuição incerta + peso ambíguo": {
+      "revisoes": 6,
+      "evitou erro": 2,
+      "custou": 4,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 2
+      }
+     },
+     "atribuição incerta + peso incompatível": {
+      "revisoes": 3,
+      "evitou erro": 0,
+      "custou": 3,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "atribuição incerta + produto incompatível": {
+      "revisoes": 3,
+      "evitou erro": 1,
+      "custou": 2,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1
+      }
+     },
+     "atribuição incerta + sincronia insuficiente + visão inconclusiva + produto incompatível + sentido divergente": {
+      "revisoes": 2,
+      "evitou erro": 1,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1
+      }
+     },
+     "atribuição incerta + sincronia insuficiente + peso indisponível ou instável + visão inconclusiva": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 1,
+      "campos": {}
+     },
+     "atribuição incerta + visão inconclusiva + peso ambíguo + sentido divergente": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 1,
+      "campos": {}
+     },
+     "atribuição incerta + visão inconclusiva + peso incompatível + sentido divergente": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 1,
+      "campos": {}
+     },
+     "devolução sem retirada": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {}
+     }
+    },
+    "por_motivo": {
+     "atribuição incerta": {
+      "revisoes": 80,
+      "evitou erro": 36,
+      "custou": 41,
+      "sem palpite": 3,
+      "campos": {
+       "visita": 34,
+       "unidades": 3
+      }
+     },
+     "peso ambíguo": {
+      "revisoes": 33,
+      "evitou erro": 2,
+      "custou": 30,
+      "sem palpite": 1,
+      "campos": {
+       "visita": 2
+      }
+     },
+     "produto incompatível": {
+      "revisoes": 24,
+      "evitou erro": 2,
+      "custou": 22,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 2
+      }
+     },
+     "peso incompatível": {
+      "revisoes": 16,
+      "evitou erro": 0,
+      "custou": 15,
+      "sem palpite": 1,
+      "campos": {}
+     },
+     "peso de outro produto": {
+      "revisoes": 11,
+      "evitou erro": 0,
+      "custou": 11,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "visão inconclusiva": {
+      "revisoes": 5,
+      "evitou erro": 1,
+      "custou": 1,
+      "sem palpite": 3,
+      "campos": {
+       "visita": 1
+      }
+     },
+     "sentido divergente": {
+      "revisoes": 4,
+      "evitou erro": 1,
+      "custou": 1,
+      "sem palpite": 2,
+      "campos": {
+       "visita": 1
+      }
+     },
+     "sincronia insuficiente": {
+      "revisoes": 3,
+      "evitou erro": 1,
+      "custou": 1,
+      "sem palpite": 1,
+      "campos": {
+       "visita": 1
+      }
+     },
+     "devolução sem retirada": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso indisponível ou instável": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 1,
+      "campos": {}
+     }
+    }
+   }
+  },
+  "câmera do simulador, sete falhas": {
+   "resultados": {
+    "certa": 1837,
+    "errada": 0,
+    "abstencao": 1306,
+    "nao_detectada": 42
+   },
+   "protecao": {
+    "revisoes": 1309,
+    "classes": {
+     "evitou erro": 321,
+     "custou": 781,
+     "sem palpite": 207
+    },
+    "sem_interacao": 3,
+    "campos": {
+     "visita": 308,
+     "unidades": 21
+    },
+    "por_combinacao": {
+     "atribuição incerta": {
+      "revisoes": 405,
+      "evitou erro": 207,
+      "custou": 198,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 194,
+       "unidades": 21
+      }
+     },
+     "peso ambíguo": {
+      "revisoes": 180,
+      "evitou erro": 3,
+      "custou": 177,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 3
+      }
+     },
+     "produto incompatível": {
+      "revisoes": 124,
+      "evitou erro": 6,
+      "custou": 118,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 6
+      }
+     },
+     "atribuição incerta + sincronia insuficiente + visão inconclusiva + produto incompatível + sentido divergente": {
+      "revisoes": 121,
+      "evitou erro": 7,
+      "custou": 7,
+      "sem palpite": 107,
+      "campos": {
+       "visita": 7
+      }
+     },
+     "rastro trocado": {
+      "revisoes": 102,
+      "evitou erro": 67,
+      "custou": 35,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 67
+      }
+     },
+     "peso incompatível": {
+      "revisoes": 86,
+      "evitou erro": 6,
+      "custou": 80,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 6
+      }
+     },
+     "peso de outro produto": {
+      "revisoes": 74,
+      "evitou erro": 3,
+      "custou": 71,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 3
+      }
+     },
+     "sincronia insuficiente + peso indisponível ou instável": {
+      "revisoes": 51,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 51,
+      "campos": {}
+     },
+     "atribuição incerta + peso ambíguo": {
+      "revisoes": 34,
+      "evitou erro": 12,
+      "custou": 22,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 12
+      }
+     },
+     "saída não lida": {
+      "revisoes": 29,
+      "evitou erro": 0,
+      "custou": 29,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "atribuição incerta + peso incompatível": {
+      "revisoes": 19,
+      "evitou erro": 1,
+      "custou": 18,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1
+      }
+     },
+     "atribuição incerta + produto incompatível": {
+      "revisoes": 18,
+      "evitou erro": 7,
+      "custou": 11,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 7
+      }
+     },
+     "atribuição incerta + sincronia insuficiente + peso indisponível ou instável": {
+      "revisoes": 13,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 13,
+      "campos": {}
+     },
+     "outra pessoa na janela": {
+      "revisoes": 11,
+      "evitou erro": 0,
+      "custou": 11,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "atribuição incerta + sincronia insuficiente + peso indisponível ou instável + visão inconclusiva": {
+      "revisoes": 10,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 10,
+      "campos": {}
+     },
+     "atribuição incerta + sincronia insuficiente + visão inconclusiva + peso ambíguo + sentido divergente": {
+      "revisoes": 8,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 8,
+      "campos": {}
+     },
+     "atribuição incerta + visão inconclusiva + peso ambíguo + sentido divergente": {
+      "revisoes": 7,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 7,
+      "campos": {}
+     },
+     "atribuição incerta + visão inconclusiva + peso incompatível + sentido divergente": {
+      "revisoes": 7,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 7,
+      "campos": {}
+     },
+     "devolução sem retirada": {
+      "revisoes": 6,
+      "evitou erro": 2,
+      "custou": 4,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 2
+      }
+     },
+     "atribuição incerta + sincronia insuficiente + visão inconclusiva + peso incompatível + sentido divergente": {
+      "revisoes": 4,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 4,
+      "campos": {}
+     }
+    },
+    "por_motivo": {
+     "atribuição incerta": {
+      "revisoes": 646,
+      "evitou erro": 234,
+      "custou": 256,
+      "sem palpite": 156,
+      "campos": {
+       "visita": 221,
+       "unidades": 21
+      }
+     },
+     "produto incompatível": {
+      "revisoes": 263,
+      "evitou erro": 20,
+      "custou": 136,
+      "sem palpite": 107,
+      "campos": {
+       "visita": 20
+      }
+     },
+     "peso ambíguo": {
+      "revisoes": 229,
+      "evitou erro": 15,
+      "custou": 199,
+      "sem palpite": 15,
+      "campos": {
+       "visita": 15
+      }
+     },
+     "sincronia insuficiente": {
+      "revisoes": 207,
+      "evitou erro": 7,
+      "custou": 7,
+      "sem palpite": 193,
+      "campos": {
+       "visita": 7
+      }
+     },
+     "visão inconclusiva": {
+      "revisoes": 157,
+      "evitou erro": 7,
+      "custou": 7,
+      "sem palpite": 143,
+      "campos": {
+       "visita": 7
+      }
+     },
+     "sentido divergente": {
+      "revisoes": 147,
+      "evitou erro": 7,
+      "custou": 7,
+      "sem palpite": 133,
+      "campos": {
+       "visita": 7
+      }
+     },
+     "peso incompatível": {
+      "revisoes": 116,
+      "evitou erro": 7,
+      "custou": 98,
+      "sem palpite": 11,
+      "campos": {
+       "visita": 7
+      }
+     },
+     "rastro trocado": {
+      "revisoes": 102,
+      "evitou erro": 67,
+      "custou": 35,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 67
+      }
+     },
+     "peso de outro produto": {
+      "revisoes": 74,
+      "evitou erro": 3,
+      "custou": 71,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 3
+      }
+     },
+     "peso indisponível ou instável": {
+      "revisoes": 74,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 74,
+      "campos": {}
+     },
+     "saída não lida": {
+      "revisoes": 29,
+      "evitou erro": 0,
+      "custou": 29,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "outra pessoa na janela": {
+      "revisoes": 11,
+      "evitou erro": 0,
+      "custou": 11,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "devolução sem retirada": {
+      "revisoes": 6,
+      "evitou erro": 2,
+      "custou": 4,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 2
+      }
+     }
+    }
+   }
+  }
+ },
+ "ensaios": {
+  "ideal": {
+   "resultados": {
+    "certa": 10379,
+    "errada": 0,
+    "abstencao": 2023,
+    "nao_detectada": 0
+   },
+   "erro_silencioso": 0,
+   "protecao": {
+    "revisoes": 2023,
+    "classes": {
+     "evitou erro": 0,
+     "custou": 2023,
+     "sem palpite": 0
+    },
+    "sem_interacao": 0,
+    "campos": {},
+    "por_combinacao": {
+     "peso ambíguo": {
+      "revisoes": 825,
+      "evitou erro": 0,
+      "custou": 825,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "outra pessoa na janela": {
+      "revisoes": 605,
+      "evitou erro": 0,
+      "custou": 605,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso de outro produto": {
+      "revisoes": 593,
+      "evitou erro": 0,
+      "custou": 593,
+      "sem palpite": 0,
+      "campos": {}
+     }
+    },
+    "por_motivo": {
+     "peso ambíguo": {
+      "revisoes": 825,
+      "evitou erro": 0,
+      "custou": 825,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "outra pessoa na janela": {
+      "revisoes": 605,
+      "evitou erro": 0,
+      "custou": 605,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso de outro produto": {
+      "revisoes": 593,
+      "evitou erro": 0,
+      "custou": 593,
+      "sem palpite": 0,
+      "campos": {}
+     }
+    }
+   },
+   "prototipo_1_7_0": {
+    "erro_silencioso_1_6_0": 0,
+    "erro_silencioso_1_7_0": 0
+   }
+  },
+  "oclusao": {
+   "resultados": {
+    "certa": 9258,
+    "errada": 0,
+    "abstencao": 3144,
+    "nao_detectada": 0
+   },
+   "erro_silencioso": 0,
+   "protecao": {
+    "revisoes": 3144,
+    "classes": {
+     "evitou erro": 0,
+     "custou": 2902,
+     "sem palpite": 242
+    },
+    "sem_interacao": 0,
+    "campos": {},
+    "por_combinacao": {
+     "atribuição incerta": {
+      "revisoes": 914,
+      "evitou erro": 0,
+      "custou": 914,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso ambíguo": {
+      "revisoes": 756,
+      "evitou erro": 0,
+      "custou": 756,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso de outro produto": {
+      "revisoes": 606,
+      "evitou erro": 0,
+      "custou": 606,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "outra pessoa na janela": {
+      "revisoes": 550,
+      "evitou erro": 0,
+      "custou": 550,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "atribuição incerta + sincronia insuficiente + visão inconclusiva + produto incompatível + sentido divergente": {
+      "revisoes": 228,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 228,
+      "campos": {}
+     },
+     "atribuição incerta + peso ambíguo": {
+      "revisoes": 55,
+      "evitou erro": 0,
+      "custou": 55,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "devolução sem retirada": {
+      "revisoes": 21,
+      "evitou erro": 0,
+      "custou": 21,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "atribuição incerta + sincronia insuficiente + visão inconclusiva + peso ambíguo + sentido divergente": {
+      "revisoes": 14,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 14,
+      "campos": {}
+     }
+    },
+    "por_motivo": {
+     "atribuição incerta": {
+      "revisoes": 1211,
+      "evitou erro": 0,
+      "custou": 969,
+      "sem palpite": 242,
+      "campos": {}
+     },
+     "peso ambíguo": {
+      "revisoes": 825,
+      "evitou erro": 0,
+      "custou": 811,
+      "sem palpite": 14,
+      "campos": {}
+     },
+     "peso de outro produto": {
+      "revisoes": 606,
+      "evitou erro": 0,
+      "custou": 606,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "outra pessoa na janela": {
+      "revisoes": 550,
+      "evitou erro": 0,
+      "custou": 550,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "sentido divergente": {
+      "revisoes": 242,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 242,
+      "campos": {}
+     },
+     "sincronia insuficiente": {
+      "revisoes": 242,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 242,
+      "campos": {}
+     },
+     "visão inconclusiva": {
+      "revisoes": 242,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 242,
+      "campos": {}
+     },
+     "produto incompatível": {
+      "revisoes": 228,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 228,
+      "campos": {}
+     },
+     "devolução sem retirada": {
+      "revisoes": 21,
+      "evitou erro": 0,
+      "custou": 21,
+      "sem palpite": 0,
+      "campos": {}
+     }
+    }
+   },
+   "prototipo_1_7_0": {
+    "erro_silencioso_1_6_0": 0,
+    "erro_silencioso_1_7_0": 0
+   }
+  },
+  "ruido": {
+   "resultados": {
+    "certa": 9296,
+    "errada": 0,
+    "abstencao": 3106,
+    "nao_detectada": 0
+   },
+   "erro_silencioso": 0,
+   "protecao": {
+    "revisoes": 3106,
+    "classes": {
+     "evitou erro": 0,
+     "custou": 2976,
+     "sem palpite": 130
+    },
+    "sem_interacao": 0,
+    "campos": {},
+    "por_combinacao": {
+     "peso ambíguo": {
+      "revisoes": 754,
+      "evitou erro": 0,
+      "custou": 754,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso incompatível": {
+      "revisoes": 690,
+      "evitou erro": 0,
+      "custou": 690,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso de outro produto": {
+      "revisoes": 631,
+      "evitou erro": 0,
+      "custou": 631,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "outra pessoa na janela": {
+      "revisoes": 529,
+      "evitou erro": 0,
+      "custou": 529,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso indisponível ou instável": {
+      "revisoes": 337,
+      "evitou erro": 0,
+      "custou": 337,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "sincronia insuficiente + peso indisponível ou instável": {
+      "revisoes": 130,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 130,
+      "campos": {}
+     },
+     "peso indisponível ou instável + peso ambíguo": {
+      "revisoes": 18,
+      "evitou erro": 0,
+      "custou": 18,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso indisponível ou instável + peso incompatível": {
+      "revisoes": 17,
+      "evitou erro": 0,
+      "custou": 17,
+      "sem palpite": 0,
+      "campos": {}
+     }
+    },
+    "por_motivo": {
+     "peso ambíguo": {
+      "revisoes": 772,
+      "evitou erro": 0,
+      "custou": 772,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso incompatível": {
+      "revisoes": 707,
+      "evitou erro": 0,
+      "custou": 707,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso de outro produto": {
+      "revisoes": 631,
+      "evitou erro": 0,
+      "custou": 631,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "outra pessoa na janela": {
+      "revisoes": 529,
+      "evitou erro": 0,
+      "custou": 529,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso indisponível ou instável": {
+      "revisoes": 502,
+      "evitou erro": 0,
+      "custou": 372,
+      "sem palpite": 130,
+      "campos": {}
+     },
+     "sincronia insuficiente": {
+      "revisoes": 130,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 130,
+      "campos": {}
+     }
+    }
+   },
+   "prototipo_1_7_0": {
+    "erro_silencioso_1_6_0": 0,
+    "erro_silencioso_1_7_0": 0
+   }
+  },
+  "deriva": {
+   "resultados": {
+    "certa": 10375,
+    "errada": 0,
+    "abstencao": 2027,
+    "nao_detectada": 0
+   },
+   "erro_silencioso": 0,
+   "protecao": {
+    "revisoes": 2027,
+    "classes": {
+     "evitou erro": 0,
+     "custou": 2027,
+     "sem palpite": 0
+    },
+    "sem_interacao": 0,
+    "campos": {},
+    "por_combinacao": {
+     "peso ambíguo": {
+      "revisoes": 825,
+      "evitou erro": 0,
+      "custou": 825,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "outra pessoa na janela": {
+      "revisoes": 605,
+      "evitou erro": 0,
+      "custou": 605,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso de outro produto": {
+      "revisoes": 593,
+      "evitou erro": 0,
+      "custou": 593,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso incompatível": {
+      "revisoes": 4,
+      "evitou erro": 0,
+      "custou": 4,
+      "sem palpite": 0,
+      "campos": {}
+     }
+    },
+    "por_motivo": {
+     "peso ambíguo": {
+      "revisoes": 825,
+      "evitou erro": 0,
+      "custou": 825,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "outra pessoa na janela": {
+      "revisoes": 605,
+      "evitou erro": 0,
+      "custou": 605,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso de outro produto": {
+      "revisoes": 593,
+      "evitou erro": 0,
+      "custou": 593,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso incompatível": {
+      "revisoes": 4,
+      "evitou erro": 0,
+      "custou": 4,
+      "sem palpite": 0,
+      "campos": {}
+     }
+    }
+   },
+   "prototipo_1_7_0": {
+    "erro_silencioso_1_6_0": 0,
+    "erro_silencioso_1_7_0": 0
+   }
+  },
+  "atraso": {
+   "resultados": {
+    "certa": 9385,
+    "errada": 0,
+    "abstencao": 3017,
+    "nao_detectada": 0
+   },
+   "erro_silencioso": 0,
+   "protecao": {
+    "revisoes": 3017,
+    "classes": {
+     "evitou erro": 0,
+     "custou": 3017,
+     "sem palpite": 0
+    },
+    "sem_interacao": 0,
+    "campos": {},
+    "por_combinacao": {
+     "sincronia insuficiente": {
+      "revisoes": 1040,
+      "evitou erro": 0,
+      "custou": 1040,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso ambíguo": {
+      "revisoes": 759,
+      "evitou erro": 0,
+      "custou": 759,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso de outro produto": {
+      "revisoes": 609,
+      "evitou erro": 0,
+      "custou": 609,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "outra pessoa na janela": {
+      "revisoes": 543,
+      "evitou erro": 0,
+      "custou": 543,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "sincronia insuficiente + peso ambíguo": {
+      "revisoes": 66,
+      "evitou erro": 0,
+      "custou": 66,
+      "sem palpite": 0,
+      "campos": {}
+     }
+    },
+    "por_motivo": {
+     "sincronia insuficiente": {
+      "revisoes": 1106,
+      "evitou erro": 0,
+      "custou": 1106,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso ambíguo": {
+      "revisoes": 825,
+      "evitou erro": 0,
+      "custou": 825,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso de outro produto": {
+      "revisoes": 609,
+      "evitou erro": 0,
+      "custou": 609,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "outra pessoa na janela": {
+      "revisoes": 543,
+      "evitou erro": 0,
+      "custou": 543,
+      "sem palpite": 0,
+      "campos": {}
+     }
+    }
+   },
+   "prototipo_1_7_0": {
+    "erro_silencioso_1_6_0": 0,
+    "erro_silencioso_1_7_0": 0
+   }
+  },
+  "confusao": {
+   "resultados": {
+    "certa": 9051,
+    "errada": 0,
+    "abstencao": 3351,
+    "nao_detectada": 0
+   },
+   "erro_silencioso": 0,
+   "protecao": {
+    "revisoes": 3351,
+    "classes": {
+     "evitou erro": 617,
+     "custou": 2734,
+     "sem palpite": 0
+    },
+    "sem_interacao": 0,
+    "campos": {
+     "produto": 617,
+     "unidades": 430
+    },
+    "por_combinacao": {
+     "peso ambíguo": {
+      "revisoes": 742,
+      "evitou erro": 22,
+      "custou": 720,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 22,
+       "unidades": 22
+      }
+     },
+     "peso de outro produto": {
+      "revisoes": 646,
+      "evitou erro": 0,
+      "custou": 646,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "visão inconclusiva": {
+      "revisoes": 548,
+      "evitou erro": 0,
+      "custou": 548,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "outra pessoa na janela": {
+      "revisoes": 534,
+      "evitou erro": 0,
+      "custou": 534,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "produto incompatível": {
+      "revisoes": 414,
+      "evitou erro": 414,
+      "custou": 0,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 414,
+       "unidades": 285
+      }
+     },
+     "visão inconclusiva + produto incompatível": {
+      "revisoes": 157,
+      "evitou erro": 157,
+      "custou": 0,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 157,
+       "unidades": 100
+      }
+     },
+     "sentido divergente": {
+      "revisoes": 155,
+      "evitou erro": 0,
+      "custou": 155,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "visão inconclusiva + sentido divergente": {
+      "revisoes": 61,
+      "evitou erro": 0,
+      "custou": 61,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "visão inconclusiva + peso ambíguo": {
+      "revisoes": 59,
+      "evitou erro": 13,
+      "custou": 46,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 13,
+       "unidades": 13
+      }
+     },
+     "peso ambíguo + sentido divergente": {
+      "revisoes": 18,
+      "evitou erro": 0,
+      "custou": 18,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "produto incompatível + sentido divergente": {
+      "revisoes": 7,
+      "evitou erro": 7,
+      "custou": 0,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 7,
+       "unidades": 6
+      }
+     },
+     "visão inconclusiva + peso ambíguo + sentido divergente": {
+      "revisoes": 6,
+      "evitou erro": 0,
+      "custou": 6,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "visão inconclusiva + produto incompatível + sentido divergente": {
+      "revisoes": 4,
+      "evitou erro": 4,
+      "custou": 0,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 4,
+       "unidades": 4
+      }
+     }
+    },
+    "por_motivo": {
+     "visão inconclusiva": {
+      "revisoes": 835,
+      "evitou erro": 174,
+      "custou": 661,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 174,
+       "unidades": 117
+      }
+     },
+     "peso ambíguo": {
+      "revisoes": 825,
+      "evitou erro": 35,
+      "custou": 790,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 35,
+       "unidades": 35
+      }
+     },
+     "peso de outro produto": {
+      "revisoes": 646,
+      "evitou erro": 0,
+      "custou": 646,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "produto incompatível": {
+      "revisoes": 582,
+      "evitou erro": 582,
+      "custou": 0,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 582,
+       "unidades": 395
+      }
+     },
+     "outra pessoa na janela": {
+      "revisoes": 534,
+      "evitou erro": 0,
+      "custou": 534,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "sentido divergente": {
+      "revisoes": 251,
+      "evitou erro": 11,
+      "custou": 240,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 11,
+       "unidades": 10
+      }
+     }
+    }
+   },
+   "prototipo_1_7_0": {
+    "erro_silencioso_1_6_0": 0,
+    "erro_silencioso_1_7_0": 22
+   }
+  },
+  "identidade": {
+   "resultados": {
+    "certa": 9679,
+    "errada": 6,
+    "abstencao": 2717,
+    "nao_detectada": 0
+   },
+   "erro_silencioso": 6,
+   "protecao": {
+    "revisoes": 2717,
+    "classes": {
+     "evitou erro": 565,
+     "custou": 2152,
+     "sem palpite": 0
+    },
+    "sem_interacao": 0,
+    "campos": {
+     "visita": 565
+    },
+    "por_combinacao": {
+     "peso ambíguo": {
+      "revisoes": 825,
+      "evitou erro": 39,
+      "custou": 786,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 39
+      }
+     },
+     "rastro trocado": {
+      "revisoes": 653,
+      "evitou erro": 413,
+      "custou": 240,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 413
+      }
+     },
+     "outra pessoa na janela": {
+      "revisoes": 605,
+      "evitou erro": 33,
+      "custou": 572,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 33
+      }
+     },
+     "peso de outro produto": {
+      "revisoes": 597,
+      "evitou erro": 43,
+      "custou": 554,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 43
+      }
+     },
+     "devolução sem retirada": {
+      "revisoes": 37,
+      "evitou erro": 37,
+      "custou": 0,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 37
+      }
+     }
+    },
+    "por_motivo": {
+     "peso ambíguo": {
+      "revisoes": 825,
+      "evitou erro": 39,
+      "custou": 786,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 39
+      }
+     },
+     "rastro trocado": {
+      "revisoes": 653,
+      "evitou erro": 413,
+      "custou": 240,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 413
+      }
+     },
+     "outra pessoa na janela": {
+      "revisoes": 605,
+      "evitou erro": 33,
+      "custou": 572,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 33
+      }
+     },
+     "peso de outro produto": {
+      "revisoes": 597,
+      "evitou erro": 43,
+      "custou": 554,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 43
+      }
+     },
+     "devolução sem retirada": {
+      "revisoes": 37,
+      "evitou erro": 37,
+      "custou": 0,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 37
+      }
+     }
+    }
+   },
+   "prototipo_1_7_0": {
+    "erro_silencioso_1_6_0": 6,
+    "erro_silencioso_1_7_0": 6
+   }
+  },
+  "saida": {
+   "resultados": {
+    "certa": 9892,
+    "errada": 0,
+    "abstencao": 2510,
+    "nao_detectada": 0
+   },
+   "erro_silencioso": 0,
+   "protecao": {
+    "revisoes": 2510,
+    "classes": {
+     "evitou erro": 0,
+     "custou": 2510,
+     "sem palpite": 0
+    },
+    "sem_interacao": 0,
+    "campos": {},
+    "por_combinacao": {
+     "peso ambíguo": {
+      "revisoes": 825,
+      "evitou erro": 0,
+      "custou": 825,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "outra pessoa na janela": {
+      "revisoes": 605,
+      "evitou erro": 0,
+      "custou": 605,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso de outro produto": {
+      "revisoes": 593,
+      "evitou erro": 0,
+      "custou": 593,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "saída não lida": {
+      "revisoes": 487,
+      "evitou erro": 0,
+      "custou": 487,
+      "sem palpite": 0,
+      "campos": {}
+     }
+    },
+    "por_motivo": {
+     "peso ambíguo": {
+      "revisoes": 825,
+      "evitou erro": 0,
+      "custou": 825,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "outra pessoa na janela": {
+      "revisoes": 605,
+      "evitou erro": 0,
+      "custou": 605,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso de outro produto": {
+      "revisoes": 593,
+      "evitou erro": 0,
+      "custou": 593,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "saída não lida": {
+      "revisoes": 487,
+      "evitou erro": 0,
+      "custou": 487,
+      "sem palpite": 0,
+      "campos": {}
+     }
+    }
+   },
+   "prototipo_1_7_0": {
+    "erro_silencioso_1_6_0": 0,
+    "erro_silencioso_1_7_0": 0
+   }
+  },
+  "duas_pessoas": {
+   "resultados": {
+    "certa": 8948,
+    "errada": 24,
+    "abstencao": 3732,
+    "nao_detectada": 363
+   },
+   "erro_silencioso": 24,
+   "protecao": {
+    "revisoes": 3732,
+    "classes": {
+     "evitou erro": 373,
+     "custou": 3319,
+     "sem palpite": 40
+    },
+    "sem_interacao": 0,
+    "campos": {
+     "visita": 362,
+     "unidades": 305,
+     "produto": 17,
+     "acao": 11
+    },
+    "por_combinacao": {
+     "atribuição incerta": {
+      "revisoes": 1540,
+      "evitou erro": 243,
+      "custou": 1297,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 243,
+       "unidades": 237,
+       "acao": 10,
+       "produto": 1
+      }
+     },
+     "peso ambíguo": {
+      "revisoes": 739,
+      "evitou erro": 6,
+      "custou": 733,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 5,
+       "unidades": 2
+      }
+     },
+     "peso de outro produto": {
+      "revisoes": 631,
+      "evitou erro": 1,
+      "custou": 630,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1,
+       "acao": 1,
+       "unidades": 1
+      }
+     },
+     "outra pessoa na janela": {
+      "revisoes": 629,
+      "evitou erro": 62,
+      "custou": 567,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 54,
+       "unidades": 13,
+       "produto": 1
+      }
+     },
+     "atribuição incerta + peso ambíguo": {
+      "revisoes": 91,
+      "evitou erro": 9,
+      "custou": 82,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 9,
+       "produto": 5,
+       "unidades": 7
+      }
+     },
+     "atribuição incerta + peso incompatível": {
+      "revisoes": 39,
+      "evitou erro": 3,
+      "custou": 0,
+      "sem palpite": 36,
+      "campos": {
+       "visita": 3,
+       "produto": 3,
+       "unidades": 2
+      }
+     },
+     "atribuição incerta + sentido divergente": {
+      "revisoes": 31,
+      "evitou erro": 31,
+      "custou": 0,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 31,
+       "unidades": 31
+      }
+     },
+     "devolução sem retirada": {
+      "revisoes": 14,
+      "evitou erro": 4,
+      "custou": 10,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 4
+      }
+     },
+     "sentido divergente": {
+      "revisoes": 7,
+      "evitou erro": 7,
+      "custou": 0,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 5,
+       "unidades": 7
+      }
+     },
+     "atribuição incerta + produto incompatível": {
+      "revisoes": 6,
+      "evitou erro": 6,
+      "custou": 0,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 6,
+       "produto": 6,
+       "unidades": 4
+      }
+     },
+     "peso incompatível": {
+      "revisoes": 4,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 4,
+      "campos": {}
+     },
+     "produto incompatível": {
+      "revisoes": 1,
+      "evitou erro": 1,
+      "custou": 0,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1,
+       "produto": 1,
+       "unidades": 1
+      }
+     }
+    },
+    "por_motivo": {
+     "atribuição incerta": {
+      "revisoes": 1707,
+      "evitou erro": 292,
+      "custou": 1379,
+      "sem palpite": 36,
+      "campos": {
+       "visita": 292,
+       "unidades": 281,
+       "produto": 15,
+       "acao": 10
+      }
+     },
+     "peso ambíguo": {
+      "revisoes": 830,
+      "evitou erro": 15,
+      "custou": 815,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 14,
+       "produto": 5,
+       "unidades": 9
+      }
+     },
+     "peso de outro produto": {
+      "revisoes": 631,
+      "evitou erro": 1,
+      "custou": 630,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1,
+       "acao": 1,
+       "unidades": 1
+      }
+     },
+     "outra pessoa na janela": {
+      "revisoes": 629,
+      "evitou erro": 62,
+      "custou": 567,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 54,
+       "unidades": 13,
+       "produto": 1
+      }
+     },
+     "peso incompatível": {
+      "revisoes": 43,
+      "evitou erro": 3,
+      "custou": 0,
+      "sem palpite": 40,
+      "campos": {
+       "visita": 3,
+       "produto": 3,
+       "unidades": 2
+      }
+     },
+     "sentido divergente": {
+      "revisoes": 38,
+      "evitou erro": 38,
+      "custou": 0,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 36,
+       "unidades": 38
+      }
+     },
+     "devolução sem retirada": {
+      "revisoes": 14,
+      "evitou erro": 4,
+      "custou": 10,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 4
+      }
+     },
+     "produto incompatível": {
+      "revisoes": 7,
+      "evitou erro": 7,
+      "custou": 0,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 7,
+       "produto": 7,
+       "unidades": 5
+      }
+     }
+    }
+   },
+   "prototipo_1_7_0": {
+    "erro_silencioso_1_6_0": 24,
+    "erro_silencioso_1_7_0": 26
+   }
+  },
+  "prateleira_errada": {
+   "resultados": {
+    "certa": 9478,
+    "errada": 0,
+    "abstencao": 2924,
+    "nao_detectada": 0
+   },
+   "erro_silencioso": 0,
+   "protecao": {
+    "revisoes": 2924,
+    "classes": {
+     "evitou erro": 0,
+     "custou": 2924,
+     "sem palpite": 0
+    },
+    "sem_interacao": 0,
+    "campos": {},
+    "por_combinacao": {
+     "peso ambíguo": {
+      "revisoes": 825,
+      "evitou erro": 0,
+      "custou": 825,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "produto incompatível": {
+      "revisoes": 718,
+      "evitou erro": 0,
+      "custou": 718,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "outra pessoa na janela": {
+      "revisoes": 542,
+      "evitou erro": 0,
+      "custou": 542,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso incompatível": {
+      "revisoes": 529,
+      "evitou erro": 0,
+      "custou": 529,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso de outro produto": {
+      "revisoes": 310,
+      "evitou erro": 0,
+      "custou": 310,
+      "sem palpite": 0,
+      "campos": {}
+     }
+    },
+    "por_motivo": {
+     "peso ambíguo": {
+      "revisoes": 825,
+      "evitou erro": 0,
+      "custou": 825,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "produto incompatível": {
+      "revisoes": 718,
+      "evitou erro": 0,
+      "custou": 718,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "outra pessoa na janela": {
+      "revisoes": 542,
+      "evitou erro": 0,
+      "custou": 542,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso incompatível": {
+      "revisoes": 529,
+      "evitou erro": 0,
+      "custou": 529,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso de outro produto": {
+      "revisoes": 310,
+      "evitou erro": 0,
+      "custou": 310,
+      "sem palpite": 0,
+      "campos": {}
+     }
+    }
+   },
+   "prototipo_1_7_0": {
+    "erro_silencioso_1_6_0": 0,
+    "erro_silencioso_1_7_0": 0
+   }
+  },
+  "prateleira_confusao": {
+   "resultados": {
+    "certa": 8328,
+    "errada": 0,
+    "abstencao": 4074,
+    "nao_detectada": 0
+   },
+   "erro_silencioso": 0,
+   "protecao": {
+    "revisoes": 4074,
+    "classes": {
+     "evitou erro": 617,
+     "custou": 3457,
+     "sem palpite": 0
+    },
+    "sem_interacao": 0,
+    "campos": {
+     "produto": 617,
+     "unidades": 429
+    },
+    "por_combinacao": {
+     "produto incompatível": {
+      "revisoes": 1002,
+      "evitou erro": 370,
+      "custou": 632,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 370,
+       "unidades": 260
+      }
+     },
+     "peso ambíguo": {
+      "revisoes": 745,
+      "evitou erro": 22,
+      "custou": 723,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 22,
+       "unidades": 22
+      }
+     },
+     "visão inconclusiva": {
+      "revisoes": 496,
+      "evitou erro": 8,
+      "custou": 488,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 8,
+       "unidades": 8
+      }
+     },
+     "peso incompatível": {
+      "revisoes": 484,
+      "evitou erro": 21,
+      "custou": 463,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 21,
+       "unidades": 1
+      }
+     },
+     "outra pessoa na janela": {
+      "revisoes": 477,
+      "evitou erro": 1,
+      "custou": 476,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 1,
+       "unidades": 1
+      }
+     },
+     "peso de outro produto": {
+      "revisoes": 351,
+      "evitou erro": 22,
+      "custou": 329,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 22,
+       "unidades": 22
+      }
+     },
+     "visão inconclusiva + produto incompatível": {
+      "revisoes": 175,
+      "evitou erro": 136,
+      "custou": 39,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 136,
+       "unidades": 91
+      }
+     },
+     "sentido divergente": {
+      "revisoes": 137,
+      "evitou erro": 1,
+      "custou": 136,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 1,
+       "unidades": 1
+      }
+     },
+     "visão inconclusiva + peso ambíguo": {
+      "revisoes": 58,
+      "evitou erro": 14,
+      "custou": 44,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 14,
+       "unidades": 14
+      }
+     },
+     "visão inconclusiva + sentido divergente": {
+      "revisoes": 57,
+      "evitou erro": 0,
+      "custou": 57,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "visão inconclusiva + peso incompatível": {
+      "revisoes": 35,
+      "evitou erro": 12,
+      "custou": 23,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 12
+      }
+     },
+     "produto incompatível + sentido divergente": {
+      "revisoes": 18,
+      "evitou erro": 6,
+      "custou": 12,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 6,
+       "unidades": 5
+      }
+     },
+     "peso ambíguo + sentido divergente": {
+      "revisoes": 16,
+      "evitou erro": 0,
+      "custou": 16,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso incompatível + sentido divergente": {
+      "revisoes": 9,
+      "evitou erro": 0,
+      "custou": 9,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "visão inconclusiva + produto incompatível + sentido divergente": {
+      "revisoes": 7,
+      "evitou erro": 4,
+      "custou": 3,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 4,
+       "unidades": 4
+      }
+     },
+     "visão inconclusiva + peso ambíguo + sentido divergente": {
+      "revisoes": 6,
+      "evitou erro": 0,
+      "custou": 6,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "visão inconclusiva + peso incompatível + sentido divergente": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {}
+     }
+    },
+    "por_motivo": {
+     "produto incompatível": {
+      "revisoes": 1202,
+      "evitou erro": 516,
+      "custou": 686,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 516,
+       "unidades": 360
+      }
+     },
+     "visão inconclusiva": {
+      "revisoes": 835,
+      "evitou erro": 174,
+      "custou": 661,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 174,
+       "unidades": 117
+      }
+     },
+     "peso ambíguo": {
+      "revisoes": 825,
+      "evitou erro": 36,
+      "custou": 789,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 36,
+       "unidades": 36
+      }
+     },
+     "peso incompatível": {
+      "revisoes": 529,
+      "evitou erro": 33,
+      "custou": 496,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 33,
+       "unidades": 1
+      }
+     },
+     "outra pessoa na janela": {
+      "revisoes": 477,
+      "evitou erro": 1,
+      "custou": 476,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 1,
+       "unidades": 1
+      }
+     },
+     "peso de outro produto": {
+      "revisoes": 351,
+      "evitou erro": 22,
+      "custou": 329,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 22,
+       "unidades": 22
+      }
+     },
+     "sentido divergente": {
+      "revisoes": 251,
+      "evitou erro": 11,
+      "custou": 240,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 11,
+       "unidades": 10
+      }
+     }
+    }
+   },
+   "prototipo_1_7_0": {
+    "erro_silencioso_1_6_0": 0,
+    "erro_silencioso_1_7_0": 22
+   }
+  },
+  "combinado": {
+   "resultados": {
+    "certa": 4513,
+    "errada": 7,
+    "abstencao": 8180,
+    "nao_detectada": 357
+   },
+   "erro_silencioso": 7,
+   "protecao": {
+    "revisoes": 8180,
+    "classes": {
+     "evitou erro": 1707,
+     "custou": 6086,
+     "sem palpite": 387
+    },
+    "sem_interacao": 0,
+    "campos": {
+     "visita": 1116,
+     "produto": 681,
+     "unidades": 715,
+     "acao": 35
+    },
+    "por_combinacao": {
+     "atribuição incerta": {
+      "revisoes": 1536,
+      "evitou erro": 256,
+      "custou": 1280,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 248,
+       "unidades": 155,
+       "acao": 2,
+       "produto": 2
+      }
+     },
+     "peso incompatível": {
+      "revisoes": 919,
+      "evitou erro": 101,
+      "custou": 818,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 67,
+       "produto": 37,
+       "acao": 2,
+       "unidades": 21
+      }
+     },
+     "produto incompatível": {
+      "revisoes": 637,
+      "evitou erro": 271,
+      "custou": 366,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 51,
+       "produto": 235,
+       "unidades": 166,
+       "acao": 1
+      }
+     },
+     "sincronia insuficiente": {
+      "revisoes": 560,
+      "evitou erro": 44,
+      "custou": 516,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 41,
+       "unidades": 4,
+       "produto": 1
+      }
+     },
+     "peso ambíguo": {
+      "revisoes": 506,
+      "evitou erro": 61,
+      "custou": 445,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 22,
+       "unidades": 23,
+       "visita": 38
+      }
+     },
+     "rastro trocado": {
+      "revisoes": 478,
+      "evitou erro": 279,
+      "custou": 199,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 279
+      }
+     },
+     "outra pessoa na janela": {
+      "revisoes": 354,
+      "evitou erro": 54,
+      "custou": 300,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 47,
+       "unidades": 12,
+       "produto": 3
+      }
+     },
+     "visão inconclusiva": {
+      "revisoes": 339,
+      "evitou erro": 28,
+      "custou": 311,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 24,
+       "produto": 4,
+       "unidades": 5
+      }
+     },
+     "peso de outro produto": {
+      "revisoes": 281,
+      "evitou erro": 40,
+      "custou": 241,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 25,
+       "produto": 16,
+       "unidades": 16
+      }
+     },
+     "atribuição incerta + peso incompatível": {
+      "revisoes": 237,
+      "evitou erro": 73,
+      "custou": 162,
+      "sem palpite": 2,
+      "campos": {
+       "visita": 63,
+       "produto": 22,
+       "unidades": 41,
+       "acao": 12
+      }
+     },
+     "saída não lida": {
+      "revisoes": 222,
+      "evitou erro": 0,
+      "custou": 222,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "atribuição incerta + sincronia insuficiente + visão inconclusiva + produto incompatível + sentido divergente": {
+      "revisoes": 202,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 202,
+      "campos": {}
+     },
+     "peso indisponível ou instável": {
+      "revisoes": 197,
+      "evitou erro": 18,
+      "custou": 179,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 16,
+       "produto": 2,
+       "unidades": 2
+      }
+     },
+     "atribuição incerta + produto incompatível": {
+      "revisoes": 170,
+      "evitou erro": 86,
+      "custou": 84,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 78,
+       "visita": 31,
+       "unidades": 54,
+       "acao": 10
+      }
+     },
+     "atribuição incerta + sincronia insuficiente": {
+      "revisoes": 142,
+      "evitou erro": 27,
+      "custou": 115,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 27,
+       "unidades": 15,
+       "acao": 1
+      }
+     },
+     "sincronia insuficiente + peso indisponível ou instável": {
+      "revisoes": 120,
+      "evitou erro": 1,
+      "custou": 19,
+      "sem palpite": 100,
+      "campos": {
+       "visita": 1
+      }
+     },
+     "visão inconclusiva + produto incompatível": {
+      "revisoes": 106,
+      "evitou erro": 94,
+      "custou": 12,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 94,
+       "unidades": 54,
+       "visita": 3
+      }
+     },
+     "sentido divergente": {
+      "revisoes": 101,
+      "evitou erro": 3,
+      "custou": 98,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 3
+      }
+     },
+     "atribuição incerta + peso ambíguo": {
+      "revisoes": 100,
+      "evitou erro": 16,
+      "custou": 84,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 12,
+       "produto": 9,
+       "unidades": 9
+      }
+     },
+     "sincronia insuficiente + peso incompatível": {
+      "revisoes": 100,
+      "evitou erro": 16,
+      "custou": 84,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 11,
+       "produto": 5,
+       "unidades": 3,
+       "acao": 1
+      }
+     },
+     "atribuição incerta + visão inconclusiva": {
+      "revisoes": 74,
+      "evitou erro": 11,
+      "custou": 63,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 10,
+       "unidades": 8,
+       "produto": 2
+      }
+     },
+     "sincronia insuficiente + produto incompatível": {
+      "revisoes": 65,
+      "evitou erro": 23,
+      "custou": 42,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 22,
+       "unidades": 18,
+       "visita": 5,
+       "acao": 1
+      }
+     },
+     "visão inconclusiva + peso incompatível": {
+      "revisoes": 53,
+      "evitou erro": 11,
+      "custou": 42,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 11,
+       "unidades": 7,
+       "visita": 1
+      }
+     },
+     "atribuição incerta + peso indisponível ou instável": {
+      "revisoes": 49,
+      "evitou erro": 6,
+      "custou": 43,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 6,
+       "unidades": 4
+      }
+     },
+     "sincronia insuficiente + peso ambíguo": {
+      "revisoes": 37,
+      "evitou erro": 5,
+      "custou": 32,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 4,
+       "produto": 1,
+       "unidades": 1
+      }
+     },
+     "sincronia insuficiente + visão inconclusiva": {
+      "revisoes": 37,
+      "evitou erro": 4,
+      "custou": 33,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 3,
+       "produto": 1,
+       "unidades": 1
+      }
+     },
+     "visão inconclusiva + sentido divergente": {
+      "revisoes": 35,
+      "evitou erro": 2,
+      "custou": 33,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 2,
+       "unidades": 1
+      }
+     },
+     "atribuição incerta + sentido divergente": {
+      "revisoes": 34,
+      "evitou erro": 13,
+      "custou": 21,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 12,
+       "unidades": 11
+      }
+     },
+     "atribuição incerta + sincronia insuficiente + visão inconclusiva + peso incompatível + sentido divergente": {
+      "revisoes": 30,
+      "evitou erro": 0,
+      "custou": 1,
+      "sem palpite": 29,
+      "campos": {}
+     },
+     "visão inconclusiva + peso ambíguo": {
+      "revisoes": 29,
+      "evitou erro": 4,
+      "custou": 25,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 4,
+       "unidades": 4
+      }
+     },
+     "atribuição incerta + sincronia insuficiente + peso indisponível ou instável": {
+      "revisoes": 28,
+      "evitou erro": 2,
+      "custou": 4,
+      "sem palpite": 22,
+      "campos": {
+       "visita": 2,
+       "unidades": 1
+      }
+     },
+     "atribuição incerta + visão inconclusiva + produto incompatível": {
+      "revisoes": 25,
+      "evitou erro": 19,
+      "custou": 6,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 19,
+       "visita": 4,
+       "unidades": 14
+      }
+     },
+     "atribuição incerta + peso incompatível + sentido divergente": {
+      "revisoes": 24,
+      "evitou erro": 23,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 23,
+       "produto": 17,
+       "unidades": 13,
+       "acao": 1
+      }
+     },
+     "sincronia insuficiente + visão inconclusiva + produto incompatível": {
+      "revisoes": 21,
+      "evitou erro": 17,
+      "custou": 4,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 16,
+       "unidades": 11,
+       "visita": 2
+      }
+     },
+     "devolução sem retirada": {
+      "revisoes": 20,
+      "evitou erro": 13,
+      "custou": 7,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 13
+      }
+     },
+     "peso indisponível ou instável + peso incompatível": {
+      "revisoes": 20,
+      "evitou erro": 2,
+      "custou": 18,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 1,
+       "visita": 1
+      }
+     },
+     "atribuição incerta + sincronia insuficiente + peso incompatível": {
+      "revisoes": 18,
+      "evitou erro": 7,
+      "custou": 10,
+      "sem palpite": 1,
+      "campos": {
+       "visita": 7,
+       "unidades": 4,
+       "produto": 2,
+       "acao": 2
+      }
+     },
+     "atribuição incerta + sincronia insuficiente + produto incompatível": {
+      "revisoes": 18,
+      "evitou erro": 11,
+      "custou": 7,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 9,
+       "unidades": 6,
+       "visita": 3,
+       "acao": 1
+      }
+     },
+     "atribuição incerta + sincronia insuficiente + visão inconclusiva + peso ambíguo + sentido divergente": {
+      "revisoes": 18,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 18,
+      "campos": {}
+     },
+     "peso indisponível ou instável + produto incompatível": {
+      "revisoes": 17,
+      "evitou erro": 9,
+      "custou": 8,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 8,
+       "unidades": 6,
+       "visita": 1
+      }
+     },
+     "peso incompatível + sentido divergente": {
+      "revisoes": 16,
+      "evitou erro": 2,
+      "custou": 14,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1,
+       "produto": 2
+      }
+     },
+     "peso indisponível ou instável + peso ambíguo": {
+      "revisoes": 15,
+      "evitou erro": 2,
+      "custou": 13,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 1,
+       "unidades": 1,
+       "visita": 1
+      }
+     },
+     "atribuição incerta + visão inconclusiva + peso incompatível": {
+      "revisoes": 11,
+      "evitou erro": 5,
+      "custou": 6,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 3,
+       "produto": 4,
+       "unidades": 2
+      }
+     },
+     "atribuição incerta + visão inconclusiva + sentido divergente": {
+      "revisoes": 11,
+      "evitou erro": 1,
+      "custou": 10,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1
+      }
+     },
+     "atribuição incerta + peso indisponível ou instável + peso incompatível": {
+      "revisoes": 10,
+      "evitou erro": 3,
+      "custou": 7,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 2,
+       "produto": 1
+      }
+     },
+     "atribuição incerta + sincronia insuficiente + peso ambíguo": {
+      "revisoes": 10,
+      "evitou erro": 0,
+      "custou": 10,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "atribuição incerta + sincronia insuficiente + visão inconclusiva": {
+      "revisoes": 10,
+      "evitou erro": 0,
+      "custou": 10,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "atribuição incerta + peso indisponível ou instável + produto incompatível": {
+      "revisoes": 7,
+      "evitou erro": 3,
+      "custou": 4,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1,
+       "produto": 3,
+       "unidades": 3
+      }
+     },
+     "atribuição incerta + visão inconclusiva + peso ambíguo": {
+      "revisoes": 7,
+      "evitou erro": 3,
+      "custou": 4,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 3,
+       "unidades": 3
+      }
+     },
+     "peso indisponível ou instável + visão inconclusiva": {
+      "revisoes": 7,
+      "evitou erro": 1,
+      "custou": 6,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 1,
+       "unidades": 1
+      }
+     },
+     "produto incompatível + sentido divergente": {
+      "revisoes": 7,
+      "evitou erro": 4,
+      "custou": 3,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 4,
+       "unidades": 2
+      }
+     },
+     "sincronia insuficiente + peso indisponível ou instável + visão inconclusiva": {
+      "revisoes": 7,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 7,
+      "campos": {}
+     },
+     "visão inconclusiva + peso incompatível + sentido divergente": {
+      "revisoes": 7,
+      "evitou erro": 0,
+      "custou": 7,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "atribuição incerta + sincronia insuficiente + visão inconclusiva + peso incompatível": {
+      "revisoes": 6,
+      "evitou erro": 3,
+      "custou": 3,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 3,
+       "produto": 1,
+       "unidades": 1
+      }
+     },
+     "peso ambíguo + sentido divergente": {
+      "revisoes": 6,
+      "evitou erro": 1,
+      "custou": 5,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1
+      }
+     },
+     "peso indisponível ou instável + sentido divergente": {
+      "revisoes": 6,
+      "evitou erro": 0,
+      "custou": 6,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "sincronia insuficiente + visão inconclusiva + peso incompatível": {
+      "revisoes": 6,
+      "evitou erro": 3,
+      "custou": 3,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1,
+       "produto": 3,
+       "unidades": 2
+      }
+     },
+     "sincronia insuficiente + visão inconclusiva + sentido divergente": {
+      "revisoes": 6,
+      "evitou erro": 1,
+      "custou": 5,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1
+      }
+     },
+     "visão inconclusiva + produto incompatível + sentido divergente": {
+      "revisoes": 6,
+      "evitou erro": 4,
+      "custou": 2,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 3,
+       "visita": 1,
+       "unidades": 1
+      }
+     },
+     "sincronia insuficiente + sentido divergente": {
+      "revisoes": 5,
+      "evitou erro": 0,
+      "custou": 5,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "atribuição incerta + peso indisponível ou instável + visão inconclusiva": {
+      "revisoes": 4,
+      "evitou erro": 2,
+      "custou": 2,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1,
+       "produto": 1,
+       "unidades": 1
+      }
+     },
+     "atribuição incerta + produto incompatível + sentido divergente": {
+      "revisoes": 4,
+      "evitou erro": 3,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 3,
+       "visita": 2,
+       "unidades": 2
+      }
+     },
+     "atribuição incerta + sincronia insuficiente + peso incompatível + sentido divergente": {
+      "revisoes": 4,
+      "evitou erro": 4,
+      "custou": 0,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 4,
+       "produto": 1
+      }
+     },
+     "atribuição incerta + sincronia insuficiente + peso indisponível ou instável + visão inconclusiva + produto incompatível + sentido divergente": {
+      "revisoes": 3,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 3,
+      "campos": {}
+     },
+     "atribuição incerta + sincronia insuficiente + sentido divergente": {
+      "revisoes": 3,
+      "evitou erro": 1,
+      "custou": 2,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1,
+       "unidades": 1
+      }
+     },
+     "atribuição incerta + sincronia insuficiente + visão inconclusiva + produto incompatível": {
+      "revisoes": 3,
+      "evitou erro": 3,
+      "custou": 0,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 3,
+       "unidades": 1,
+       "visita": 1,
+       "acao": 1
+      }
+     },
+     "peso indisponível ou instável + visão inconclusiva + produto incompatível": {
+      "revisoes": 3,
+      "evitou erro": 1,
+      "custou": 2,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 1,
+       "unidades": 1
+      }
+     },
+     "atribuição incerta + sincronia insuficiente + peso indisponível ou instável + visão inconclusiva": {
+      "revisoes": 2,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 2,
+      "campos": {}
+     },
+     "atribuição incerta + sincronia insuficiente + produto incompatível + sentido divergente": {
+      "revisoes": 2,
+      "evitou erro": 2,
+      "custou": 0,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 2,
+       "unidades": 2,
+       "visita": 1
+      }
+     },
+     "atribuição incerta + visão inconclusiva + peso incompatível + sentido divergente": {
+      "revisoes": 2,
+      "evitou erro": 2,
+      "custou": 0,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 2
+      }
+     },
+     "peso indisponível ou instável + visão inconclusiva + peso incompatível + sentido divergente": {
+      "revisoes": 2,
+      "evitou erro": 0,
+      "custou": 2,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "sincronia insuficiente + peso ambíguo + sentido divergente": {
+      "revisoes": 2,
+      "evitou erro": 0,
+      "custou": 2,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "sincronia insuficiente + peso indisponível ou instável + peso incompatível": {
+      "revisoes": 2,
+      "evitou erro": 0,
+      "custou": 2,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "sincronia insuficiente + visão inconclusiva + peso ambíguo": {
+      "revisoes": 2,
+      "evitou erro": 0,
+      "custou": 2,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "atribuição incerta + peso ambíguo + sentido divergente": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "atribuição incerta + peso indisponível ou instável + peso ambíguo": {
+      "revisoes": 1,
+      "evitou erro": 1,
+      "custou": 0,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1
+      }
+     },
+     "atribuição incerta + peso indisponível ou instável + produto incompatível + sentido divergente": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "atribuição incerta + sincronia insuficiente + peso indisponível ou instável + peso incompatível": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "atribuição incerta + sincronia insuficiente + peso indisponível ou instável + visão inconclusiva + peso incompatível + sentido divergente": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 1,
+      "campos": {}
+     },
+     "peso indisponível ou instável + visão inconclusiva + peso ambíguo": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso indisponível ou instável + visão inconclusiva + peso incompatível": {
+      "revisoes": 1,
+      "evitou erro": 1,
+      "custou": 0,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1
+      }
+     },
+     "peso indisponível ou instável + visão inconclusiva + produto incompatível + sentido divergente": {
+      "revisoes": 1,
+      "evitou erro": 1,
+      "custou": 0,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 1,
+       "unidades": 1
+      }
+     },
+     "peso indisponível ou instável + visão inconclusiva + sentido divergente": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "sincronia insuficiente + peso indisponível ou instável + peso ambíguo": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "sincronia insuficiente + peso indisponível ou instável + produto incompatível": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "sincronia insuficiente + peso indisponível ou instável + sentido divergente": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "sincronia insuficiente + peso indisponível ou instável + visão inconclusiva + peso incompatível": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "sincronia insuficiente + produto incompatível + sentido divergente": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "sincronia insuficiente + visão inconclusiva + peso ambíguo + sentido divergente": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "sincronia insuficiente + visão inconclusiva + peso incompatível + sentido divergente": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "visão inconclusiva + peso ambíguo + sentido divergente": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {}
+     }
+    },
+    "por_motivo": {
+     "atribuição incerta": {
+      "revisoes": 2809,
+      "evitou erro": 586,
+      "custou": 1943,
+      "sem palpite": 280,
+      "campos": {
+       "visita": 471,
+       "produto": 182,
+       "unidades": 351,
+       "acao": 30
+      }
+     },
+     "sincronia insuficiente": {
+      "revisoes": 1478,
+      "evitou erro": 174,
+      "custou": 919,
+      "sem palpite": 385,
+      "campos": {
+       "produto": 67,
+       "unidades": 71,
+       "visita": 118,
+       "acao": 7
+      }
+     },
+     "peso incompatível": {
+      "revisoes": 1472,
+      "evitou erro": 256,
+      "custou": 1183,
+      "sem palpite": 33,
+      "campos": {
+       "visita": 190,
+       "produto": 107,
+       "unidades": 94,
+       "acao": 18
+      }
+     },
+     "produto incompatível": {
+      "revisoes": 1300,
+      "evitou erro": 551,
+      "custou": 544,
+      "sem palpite": 205,
+      "campos": {
+       "visita": 106,
+       "produto": 501,
+       "unidades": 342,
+       "acao": 14
+      }
+     },
+     "visão inconclusiva": {
+      "revisoes": 1083,
+      "evitou erro": 221,
+      "custou": 600,
+      "sem palpite": 262,
+      "campos": {
+       "visita": 64,
+       "produto": 172,
+       "unidades": 119,
+       "acao": 1
+      }
+     },
+     "peso ambíguo": {
+      "revisoes": 738,
+      "evitou erro": 93,
+      "custou": 627,
+      "sem palpite": 18,
+      "campos": {
+       "produto": 40,
+       "unidades": 41,
+       "visita": 57
+      }
+     },
+     "sentido divergente": {
+      "revisoes": 546,
+      "evitou erro": 67,
+      "custou": 226,
+      "sem palpite": 253,
+      "campos": {
+       "produto": 33,
+       "visita": 55,
+       "unidades": 34,
+       "acao": 1
+      }
+     },
+     "peso indisponível ou instável": {
+      "revisoes": 511,
+      "evitou erro": 53,
+      "custou": 323,
+      "sem palpite": 135,
+      "campos": {
+       "visita": 34,
+       "produto": 20,
+       "unidades": 21
+      }
+     },
+     "rastro trocado": {
+      "revisoes": 478,
+      "evitou erro": 279,
+      "custou": 199,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 279
+      }
+     },
+     "outra pessoa na janela": {
+      "revisoes": 354,
+      "evitou erro": 54,
+      "custou": 300,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 47,
+       "unidades": 12,
+       "produto": 3
+      }
+     },
+     "peso de outro produto": {
+      "revisoes": 281,
+      "evitou erro": 40,
+      "custou": 241,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 25,
+       "produto": 16,
+       "unidades": 16
+      }
+     },
+     "saída não lida": {
+      "revisoes": 222,
+      "evitou erro": 0,
+      "custou": 222,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "devolução sem retirada": {
+      "revisoes": 20,
+      "evitou erro": 13,
+      "custou": 7,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 13
+      }
+     }
+    }
+   },
+   "prototipo_1_7_0": {
+    "erro_silencioso_1_6_0": 7,
+    "erro_silencioso_1_7_0": 28
+   }
+  },
+  "embalagem": {
+   "resultados": {
+    "certa": 10379,
+    "errada": 0,
+    "abstencao": 2023,
+    "nao_detectada": 0
+   },
+   "erro_silencioso": 0,
+   "protecao": {
+    "revisoes": 2023,
+    "classes": {
+     "evitou erro": 0,
+     "custou": 2023,
+     "sem palpite": 0
+    },
+    "sem_interacao": 0,
+    "campos": {},
+    "por_combinacao": {
+     "peso ambíguo": {
+      "revisoes": 825,
+      "evitou erro": 0,
+      "custou": 825,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "outra pessoa na janela": {
+      "revisoes": 605,
+      "evitou erro": 0,
+      "custou": 605,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso de outro produto": {
+      "revisoes": 593,
+      "evitou erro": 0,
+      "custou": 593,
+      "sem palpite": 0,
+      "campos": {}
+     }
+    },
+    "por_motivo": {
+     "peso ambíguo": {
+      "revisoes": 825,
+      "evitou erro": 0,
+      "custou": 825,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "outra pessoa na janela": {
+      "revisoes": 605,
+      "evitou erro": 0,
+      "custou": 605,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso de outro produto": {
+      "revisoes": 593,
+      "evitou erro": 0,
+      "custou": 593,
+      "sem palpite": 0,
+      "campos": {}
+     }
+    }
+   },
+   "prototipo_1_7_0": {
+    "erro_silencioso_1_6_0": 0,
+    "erro_silencioso_1_7_0": 0
+   }
+  },
+  "embalagem_combinado": {
+   "resultados": {
+    "certa": 4863,
+    "errada": 9,
+    "abstencao": 7828,
+    "nao_detectada": 357
+   },
+   "erro_silencioso": 9,
+   "protecao": {
+    "revisoes": 7828,
+    "classes": {
+     "evitou erro": 1707,
+     "custou": 5736,
+     "sem palpite": 385
+    },
+    "sem_interacao": 0,
+    "campos": {
+     "visita": 1116,
+     "produto": 684,
+     "unidades": 716,
+     "acao": 36
+    },
+    "por_combinacao": {
+     "atribuição incerta": {
+      "revisoes": 1661,
+      "evitou erro": 287,
+      "custou": 1374,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 278,
+       "unidades": 177,
+       "acao": 2,
+       "produto": 3
+      }
+     },
+     "produto incompatível": {
+      "revisoes": 682,
+      "evitou erro": 291,
+      "custou": 391,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 54,
+       "produto": 253,
+       "unidades": 178,
+       "acao": 1
+      }
+     },
+     "sincronia insuficiente": {
+      "revisoes": 615,
+      "evitou erro": 49,
+      "custou": 566,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 46,
+       "unidades": 4,
+       "produto": 1
+      }
+     },
+     "peso ambíguo": {
+      "revisoes": 563,
+      "evitou erro": 65,
+      "custou": 498,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 24,
+       "unidades": 25,
+       "visita": 40
+      }
+     },
+     "rastro trocado": {
+      "revisoes": 511,
+      "evitou erro": 295,
+      "custou": 216,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 295
+      }
+     },
+     "outra pessoa na janela": {
+      "revisoes": 386,
+      "evitou erro": 59,
+      "custou": 327,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 52,
+       "unidades": 14,
+       "produto": 3
+      }
+     },
+     "visão inconclusiva": {
+      "revisoes": 365,
+      "evitou erro": 29,
+      "custou": 336,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 24,
+       "produto": 5,
+       "unidades": 6
+      }
+     },
+     "peso incompatível": {
+      "revisoes": 355,
+      "evitou erro": 44,
+      "custou": 311,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 32,
+       "produto": 14,
+       "acao": 2,
+       "unidades": 2
+      }
+     },
+     "peso de outro produto": {
+      "revisoes": 306,
+      "evitou erro": 47,
+      "custou": 259,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 29,
+       "produto": 19,
+       "unidades": 19
+      }
+     },
+     "saída não lida": {
+      "revisoes": 239,
+      "evitou erro": 0,
+      "custou": 239,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "atribuição incerta + sincronia insuficiente + visão inconclusiva + produto incompatível + sentido divergente": {
+      "revisoes": 221,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 221,
+      "campos": {}
+     },
+     "peso indisponível ou instável": {
+      "revisoes": 210,
+      "evitou erro": 18,
+      "custou": 192,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 16,
+       "produto": 2,
+       "unidades": 2
+      }
+     },
+     "atribuição incerta + produto incompatível": {
+      "revisoes": 185,
+      "evitou erro": 99,
+      "custou": 86,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 37,
+       "produto": 89,
+       "unidades": 62,
+       "acao": 11
+      }
+     },
+     "atribuição incerta + sincronia insuficiente": {
+      "revisoes": 151,
+      "evitou erro": 30,
+      "custou": 121,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 30,
+       "unidades": 18,
+       "acao": 1
+      }
+     },
+     "sincronia insuficiente + peso indisponível ou instável": {
+      "revisoes": 122,
+      "evitou erro": 1,
+      "custou": 21,
+      "sem palpite": 100,
+      "campos": {
+       "visita": 1
+      }
+     },
+     "visão inconclusiva + produto incompatível": {
+      "revisoes": 114,
+      "evitou erro": 101,
+      "custou": 13,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 101,
+       "unidades": 60,
+       "visita": 4
+      }
+     },
+     "atribuição incerta + peso ambíguo": {
+      "revisoes": 113,
+      "evitou erro": 19,
+      "custou": 94,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 14,
+       "produto": 10,
+       "unidades": 12
+      }
+     },
+     "sentido divergente": {
+      "revisoes": 109,
+      "evitou erro": 3,
+      "custou": 106,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 3
+      }
+     },
+     "atribuição incerta + peso incompatível": {
+      "revisoes": 82,
+      "evitou erro": 26,
+      "custou": 56,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 10,
+       "visita": 25,
+       "acao": 11,
+       "unidades": 8
+      }
+     },
+     "atribuição incerta + visão inconclusiva": {
+      "revisoes": 77,
+      "evitou erro": 12,
+      "custou": 65,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 11,
+       "unidades": 9,
+       "produto": 2
+      }
+     },
+     "sincronia insuficiente + produto incompatível": {
+      "revisoes": 69,
+      "evitou erro": 26,
+      "custou": 43,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 25,
+       "unidades": 21,
+       "visita": 6,
+       "acao": 1
+      }
+     },
+     "atribuição incerta + peso indisponível ou instável": {
+      "revisoes": 56,
+      "evitou erro": 7,
+      "custou": 49,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 7,
+       "unidades": 4
+      }
+     },
+     "sincronia insuficiente + peso ambíguo": {
+      "revisoes": 41,
+      "evitou erro": 6,
+      "custou": 35,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 5,
+       "produto": 1,
+       "unidades": 1
+      }
+     },
+     "sincronia insuficiente + visão inconclusiva": {
+      "revisoes": 38,
+      "evitou erro": 4,
+      "custou": 34,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 3,
+       "produto": 1,
+       "unidades": 1
+      }
+     },
+     "visão inconclusiva + sentido divergente": {
+      "revisoes": 38,
+      "evitou erro": 2,
+      "custou": 36,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 2,
+       "unidades": 1
+      }
+     },
+     "atribuição incerta + sentido divergente": {
+      "revisoes": 37,
+      "evitou erro": 15,
+      "custou": 22,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 14,
+       "unidades": 13
+      }
+     },
+     "sincronia insuficiente + peso incompatível": {
+      "revisoes": 37,
+      "evitou erro": 7,
+      "custou": 30,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 4,
+       "produto": 2,
+       "acao": 1
+      }
+     },
+     "visão inconclusiva + peso ambíguo": {
+      "revisoes": 32,
+      "evitou erro": 4,
+      "custou": 28,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 4,
+       "unidades": 4
+      }
+     },
+     "atribuição incerta + sincronia insuficiente + peso indisponível ou instável": {
+      "revisoes": 29,
+      "evitou erro": 2,
+      "custou": 5,
+      "sem palpite": 22,
+      "campos": {
+       "visita": 2,
+       "unidades": 1
+      }
+     },
+     "atribuição incerta + visão inconclusiva + produto incompatível": {
+      "revisoes": 28,
+      "evitou erro": 22,
+      "custou": 6,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 6,
+       "produto": 22,
+       "unidades": 15
+      }
+     },
+     "atribuição incerta + peso incompatível + sentido divergente": {
+      "revisoes": 23,
+      "evitou erro": 23,
+      "custou": 0,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 23,
+       "produto": 18,
+       "unidades": 12,
+       "acao": 1
+      }
+     },
+     "devolução sem retirada": {
+      "revisoes": 23,
+      "evitou erro": 16,
+      "custou": 7,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 16
+      }
+     },
+     "sincronia insuficiente + visão inconclusiva + produto incompatível": {
+      "revisoes": 23,
+      "evitou erro": 19,
+      "custou": 4,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 18,
+       "unidades": 13,
+       "visita": 2
+      }
+     },
+     "atribuição incerta + sincronia insuficiente + visão inconclusiva + peso ambíguo + sentido divergente": {
+      "revisoes": 21,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 21,
+      "campos": {}
+     },
+     "atribuição incerta + sincronia insuficiente + produto incompatível": {
+      "revisoes": 20,
+      "evitou erro": 12,
+      "custou": 8,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 4,
+       "produto": 10,
+       "unidades": 7,
+       "acao": 1
+      }
+     },
+     "peso indisponível ou instável + produto incompatível": {
+      "revisoes": 17,
+      "evitou erro": 9,
+      "custou": 8,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 8,
+       "unidades": 6,
+       "visita": 1
+      }
+     },
+     "peso indisponível ou instável + peso ambíguo": {
+      "revisoes": 16,
+      "evitou erro": 2,
+      "custou": 14,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 1,
+       "unidades": 1,
+       "visita": 1
+      }
+     },
+     "visão inconclusiva + peso incompatível": {
+      "revisoes": 16,
+      "evitou erro": 3,
+      "custou": 13,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 3
+      }
+     },
+     "atribuição incerta + sincronia insuficiente + visão inconclusiva": {
+      "revisoes": 14,
+      "evitou erro": 1,
+      "custou": 13,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1
+      }
+     },
+     "atribuição incerta + visão inconclusiva + sentido divergente": {
+      "revisoes": 11,
+      "evitou erro": 1,
+      "custou": 10,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1
+      }
+     },
+     "atribuição incerta + sincronia insuficiente + peso ambíguo": {
+      "revisoes": 10,
+      "evitou erro": 0,
+      "custou": 10,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso indisponível ou instável + visão inconclusiva": {
+      "revisoes": 8,
+      "evitou erro": 2,
+      "custou": 6,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1,
+       "produto": 1,
+       "unidades": 1
+      }
+     },
+     "produto incompatível + sentido divergente": {
+      "revisoes": 8,
+      "evitou erro": 4,
+      "custou": 4,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 4,
+       "unidades": 2
+      }
+     },
+     "sincronia insuficiente + peso indisponível ou instável + visão inconclusiva": {
+      "revisoes": 8,
+      "evitou erro": 0,
+      "custou": 1,
+      "sem palpite": 7,
+      "campos": {}
+     },
+     "atribuição incerta + peso indisponível ou instável + produto incompatível": {
+      "revisoes": 7,
+      "evitou erro": 3,
+      "custou": 4,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1,
+       "produto": 3,
+       "unidades": 3
+      }
+     },
+     "atribuição incerta + sincronia insuficiente + peso incompatível": {
+      "revisoes": 7,
+      "evitou erro": 4,
+      "custou": 3,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 4,
+       "acao": 3,
+       "produto": 1
+      }
+     },
+     "atribuição incerta + sincronia insuficiente + visão inconclusiva + peso incompatível + sentido divergente": {
+      "revisoes": 7,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 7,
+      "campos": {}
+     },
+     "atribuição incerta + visão inconclusiva + peso ambíguo": {
+      "revisoes": 7,
+      "evitou erro": 3,
+      "custou": 4,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 3,
+       "unidades": 3
+      }
+     },
+     "peso ambíguo + sentido divergente": {
+      "revisoes": 7,
+      "evitou erro": 1,
+      "custou": 6,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1
+      }
+     },
+     "sincronia insuficiente + visão inconclusiva + sentido divergente": {
+      "revisoes": 7,
+      "evitou erro": 1,
+      "custou": 6,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1
+      }
+     },
+     "atribuição incerta + visão inconclusiva + peso incompatível": {
+      "revisoes": 6,
+      "evitou erro": 1,
+      "custou": 4,
+      "sem palpite": 1,
+      "campos": {
+       "produto": 1
+      }
+     },
+     "peso incompatível + sentido divergente": {
+      "revisoes": 6,
+      "evitou erro": 2,
+      "custou": 4,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1,
+       "produto": 2
+      }
+     },
+     "peso indisponível ou instável + peso incompatível": {
+      "revisoes": 6,
+      "evitou erro": 2,
+      "custou": 4,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 1,
+       "visita": 1
+      }
+     },
+     "peso indisponível ou instável + sentido divergente": {
+      "revisoes": 6,
+      "evitou erro": 0,
+      "custou": 6,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "visão inconclusiva + produto incompatível + sentido divergente": {
+      "revisoes": 6,
+      "evitou erro": 4,
+      "custou": 2,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 3,
+       "visita": 1,
+       "unidades": 1
+      }
+     },
+     "sincronia insuficiente + sentido divergente": {
+      "revisoes": 5,
+      "evitou erro": 0,
+      "custou": 5,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "atribuição incerta + peso indisponível ou instável + visão inconclusiva": {
+      "revisoes": 4,
+      "evitou erro": 2,
+      "custou": 2,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1,
+       "produto": 1,
+       "unidades": 1
+      }
+     },
+     "atribuição incerta + produto incompatível + sentido divergente": {
+      "revisoes": 4,
+      "evitou erro": 3,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 3,
+       "visita": 2,
+       "unidades": 2
+      }
+     },
+     "atribuição incerta + sincronia insuficiente + peso incompatível + sentido divergente": {
+      "revisoes": 4,
+      "evitou erro": 4,
+      "custou": 0,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 4,
+       "produto": 2
+      }
+     },
+     "atribuição incerta + sincronia insuficiente + visão inconclusiva + produto incompatível": {
+      "revisoes": 4,
+      "evitou erro": 4,
+      "custou": 0,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 4,
+       "unidades": 2,
+       "visita": 2,
+       "acao": 1
+      }
+     },
+     "visão inconclusiva + peso incompatível + sentido divergente": {
+      "revisoes": 4,
+      "evitou erro": 0,
+      "custou": 4,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "atribuição incerta + peso indisponível ou instável + peso incompatível": {
+      "revisoes": 3,
+      "evitou erro": 2,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1,
+       "produto": 1
+      }
+     },
+     "atribuição incerta + sincronia insuficiente + peso indisponível ou instável + visão inconclusiva + produto incompatível + sentido divergente": {
+      "revisoes": 3,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 3,
+      "campos": {}
+     },
+     "atribuição incerta + sincronia insuficiente + sentido divergente": {
+      "revisoes": 3,
+      "evitou erro": 1,
+      "custou": 2,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1,
+       "unidades": 1
+      }
+     },
+     "peso indisponível ou instável + visão inconclusiva + produto incompatível": {
+      "revisoes": 3,
+      "evitou erro": 1,
+      "custou": 2,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 1,
+       "unidades": 1
+      }
+     },
+     "peso indisponível ou instável + visão inconclusiva + sentido divergente": {
+      "revisoes": 3,
+      "evitou erro": 0,
+      "custou": 3,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "sincronia insuficiente + visão inconclusiva + peso incompatível": {
+      "revisoes": 3,
+      "evitou erro": 1,
+      "custou": 2,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1,
+       "produto": 1
+      }
+     },
+     "atribuição incerta + sincronia insuficiente + peso indisponível ou instável + visão inconclusiva": {
+      "revisoes": 2,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 2,
+      "campos": {}
+     },
+     "atribuição incerta + sincronia insuficiente + produto incompatível + sentido divergente": {
+      "revisoes": 2,
+      "evitou erro": 2,
+      "custou": 0,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 2,
+       "unidades": 2,
+       "visita": 1
+      }
+     },
+     "sincronia insuficiente + peso ambíguo + sentido divergente": {
+      "revisoes": 2,
+      "evitou erro": 0,
+      "custou": 2,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "sincronia insuficiente + visão inconclusiva + peso ambíguo": {
+      "revisoes": 2,
+      "evitou erro": 0,
+      "custou": 2,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "atribuição incerta + peso ambíguo + sentido divergente": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "atribuição incerta + peso indisponível ou instável + peso ambíguo": {
+      "revisoes": 1,
+      "evitou erro": 1,
+      "custou": 0,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1
+      }
+     },
+     "atribuição incerta + peso indisponível ou instável + produto incompatível + sentido divergente": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "atribuição incerta + sincronia insuficiente + peso indisponível ou instável + visão inconclusiva + peso incompatível + sentido divergente": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 0,
+      "sem palpite": 1,
+      "campos": {}
+     },
+     "atribuição incerta + sincronia insuficiente + visão inconclusiva + peso incompatível": {
+      "revisoes": 1,
+      "evitou erro": 1,
+      "custou": 0,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1
+      }
+     },
+     "atribuição incerta + sincronia insuficiente + visão inconclusiva + sentido divergente": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "atribuição incerta + visão inconclusiva + peso incompatível + sentido divergente": {
+      "revisoes": 1,
+      "evitou erro": 1,
+      "custou": 0,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 1
+      }
+     },
+     "peso indisponível ou instável + visão inconclusiva + peso ambíguo": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "peso indisponível ou instável + visão inconclusiva + produto incompatível + sentido divergente": {
+      "revisoes": 1,
+      "evitou erro": 1,
+      "custou": 0,
+      "sem palpite": 0,
+      "campos": {
+       "produto": 1,
+       "unidades": 1
+      }
+     },
+     "sincronia insuficiente + peso indisponível ou instável + peso ambíguo": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "sincronia insuficiente + peso indisponível ou instável + produto incompatível": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "sincronia insuficiente + peso indisponível ou instável + sentido divergente": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "sincronia insuficiente + produto incompatível + sentido divergente": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "sincronia insuficiente + visão inconclusiva + peso ambíguo + sentido divergente": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "visão inconclusiva + peso ambíguo + sentido divergente": {
+      "revisoes": 1,
+      "evitou erro": 0,
+      "custou": 1,
+      "sem palpite": 0,
+      "campos": {}
+     }
+    },
+    "por_motivo": {
+     "atribuição incerta": {
+      "revisoes": 2809,
+      "evitou erro": 588,
+      "custou": 1943,
+      "sem palpite": 278,
+      "campos": {
+       "visita": 473,
+       "produto": 185,
+       "unidades": 352,
+       "acao": 31
+      }
+     },
+     "sincronia insuficiente": {
+      "revisoes": 1478,
+      "evitou erro": 175,
+      "custou": 919,
+      "sem palpite": 384,
+      "campos": {
+       "produto": 68,
+       "unidades": 71,
+       "visita": 119,
+       "acao": 8
+      }
+     },
+     "produto incompatível": {
+      "revisoes": 1400,
+      "evitou erro": 601,
+      "custou": 575,
+      "sem palpite": 224,
+      "campos": {
+       "visita": 121,
+       "produto": 547,
+       "unidades": 376,
+       "acao": 15
+      }
+     },
+     "visão inconclusiva": {
+      "revisoes": 1083,
+      "evitou erro": 220,
+      "custou": 600,
+      "sem palpite": 263,
+      "campos": {
+       "visita": 63,
+       "produto": 172,
+       "unidades": 119,
+       "acao": 1
+      }
+     },
+     "peso ambíguo": {
+      "revisoes": 820,
+      "evitou erro": 101,
+      "custou": 698,
+      "sem palpite": 21,
+      "campos": {
+       "produto": 43,
+       "unidades": 46,
+       "visita": 62
+      }
+     },
+     "peso incompatível": {
+      "revisoes": 562,
+      "evitou erro": 121,
+      "custou": 432,
+      "sem palpite": 9,
+      "campos": {
+       "visita": 98,
+       "produto": 56,
+       "unidades": 22,
+       "acao": 18
+      }
+     },
+     "sentido divergente": {
+      "revisoes": 547,
+      "evitou erro": 68,
+      "custou": 226,
+      "sem palpite": 253,
+      "campos": {
+       "produto": 35,
+       "visita": 56,
+       "unidades": 35,
+       "acao": 1
+      }
+     },
+     "peso indisponível ou instável": {
+      "revisoes": 511,
+      "evitou erro": 53,
+      "custou": 323,
+      "sem palpite": 135,
+      "campos": {
+       "visita": 34,
+       "produto": 20,
+       "unidades": 21
+      }
+     },
+     "rastro trocado": {
+      "revisoes": 511,
+      "evitou erro": 295,
+      "custou": 216,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 295
+      }
+     },
+     "outra pessoa na janela": {
+      "revisoes": 386,
+      "evitou erro": 59,
+      "custou": 327,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 52,
+       "unidades": 14,
+       "produto": 3
+      }
+     },
+     "peso de outro produto": {
+      "revisoes": 306,
+      "evitou erro": 47,
+      "custou": 259,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 29,
+       "produto": 19,
+       "unidades": 19
+      }
+     },
+     "saída não lida": {
+      "revisoes": 239,
+      "evitou erro": 0,
+      "custou": 239,
+      "sem palpite": 0,
+      "campos": {}
+     },
+     "devolução sem retirada": {
+      "revisoes": 23,
+      "evitou erro": 16,
+      "custou": 7,
+      "sem palpite": 0,
+      "campos": {
+       "visita": 16
+      }
+     }
+    }
+   },
+   "prototipo_1_7_0": {
+    "erro_silencioso_1_6_0": 9,
+    "erro_silencioso_1_7_0": 32
+   }
+  }
+ }
+}

@@ -5,7 +5,7 @@ from pathlib import Path
 from pydantic import ValidationError
 from domain import Name
 from shadow import Zone
-from . import VERSAO,captura,conciliacao,equipamentos,fisica,fusao
+from . import VERSAO,captura,conciliacao,equipamentos,fisica,fusao,protecao
 from .avaliador import julgar,medir_janela,resumir
 from .campanha import CAMPANHAS,NOMINAL,Campanha,Equipamento
 from .modelos import Anotacao,Entrada,Fechado,Observacao,Previsao,Produto,Referencia,Registro,Saida
@@ -102,14 +102,26 @@ def etapa_prever(pasta,regra='atual'):
     gravar(pasta/'previsoes.jsonl',previsoes)
     gravar_json(pasta/'regra.json',dict(regra=regra,versao=fusao.VERSAO if regra=='nova' else None,**extra))
 
+def vistas(pasta,regra,k):
+    """As observações como a regra as viu: com o peso corrigido quando ela corrige o ganho."""
+    obs=sorted(ler(pasta/'observacoes.jsonl',Observacao),key=lambda o:o.t_ms)
+    correcoes=fusao.CORRECOES if regra=='nova' else fusao.ANTERIORES.get(regra,())
+    if 'ganho' in correcoes and (pasta/'referencias.jsonl').exists():
+        obs=fusao.corrigir_ganho(obs,ler(pasta/'referencias.jsonl',Referencia),k)
+    return obs
+
 def etapa_avaliar(pasta):
     k=ler_campanha(pasta)
     anotacao=[x.root for x in ler(pasta/'anotacao.jsonl',Anotacao)]
-    j=julgar(anotacao,ler(pasta/'previsoes.jsonl',Previsao),k.tolerancia_pareamento_ms)
+    previsoes=ler(pasta/'previsoes.jsonl',Previsao)
+    j=julgar(anotacao,previsoes,k.tolerancia_pareamento_ms)
     janela=medir_janela(anotacao,ler(pasta/'observacoes.jsonl',Observacao),k.tolerancia_pareamento_ms) if (pasta/'observacoes.jsonl').exists() else None
     opcional=lambda n:json.loads((pasta/n).read_text(encoding='utf8')) if (pasta/n).exists() else None
-    r=dict(cenario=opcional('cenario.json'),regra=opcional('regra.json'),campanha=dict(id=k.id,tolerancia_pareamento_ms=k.tolerancia_pareamento_ms),
+    regra=opcional('regra.json')
+    r=dict(cenario=opcional('cenario.json'),regra=regra,campanha=dict(id=k.id,tolerancia_pareamento_ms=k.tolerancia_pareamento_ms),
            conciliacao=opcional('conciliacao.json'),captura=opcional('captura.json'),janela=janela,**resumir([j]))  # a bancada real não tem cenario.json
+    if (pasta/'observacoes.jsonl').exists():   # D148: o que cada revisão evita, só relatado
+        r['protecao']=protecao.resumir([protecao.medir(anotacao,vistas(pasta,regra and regra['regra'],k),previsoes,k,k.tolerancia_pareamento_ms)])
     gravar_json(pasta/'relatorio.json',r)
     (pasta/'relatorio.md').write_text(uma_avaliacao(r),encoding='utf8',newline='\n')
     return j,r

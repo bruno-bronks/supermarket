@@ -96,6 +96,19 @@ NOTAS=('**Como ler.** Par formado por zona e horário, até 1 s de diferença se
     'Os intervalos supõem visitas independentes, e uma troca de identidade afeta duas: nesses cenários eles podem ser estreitos demais. '
     'Na conta de unidades, o que foi para revisão fica fora, e erros opostos na mesma visita podem se cancelar.')
 
+def protecao(p):
+    """D148: só relatado. O palpite é o que uma regra sem a revisão decidiria; nada aqui volta para a previsão."""
+    if not p or not p['revisoes']:
+        return ''
+    x=p['classes']
+    linhas=[[k or 'nenhum',v['revisoes'],v['evitou erro'],v['custou'],v['sem palpite'],
+             ', '.join(f'{a} {b}' for a,b in v['campos'].items()) or '—'] for k,v in p['por_combinacao'].items()]
+    return '\n\n'.join(['## O que cada revisão evita',
+        f"Para cada revisão, o palpite segue a câmera para o produto e o peso para as unidades e a ação, e é julgado como hipótese. "
+        f"Das {p['revisoes']} revisões, {x['evitou erro']} evitaram erro, {x['custou']} custaram uma decisão certa e {x['sem palpite']} não tinham dado para um palpite. "
+        f"{p['sem_interacao']} não correspondem a nenhuma interação. Só relatado: o palpite é uma regra possível, não a única.",
+        tabela(['Motivos da revisão','Revisões','Evitou erro','Custou','Sem palpite','Campos que o palpite erraria'],linhas)])
+
 def pendencias():
     return '## Aguardam bancada real\nNenhum destes ensaios foi executado:\n'+'\n'.join('- '+x for x in AGUARDAM)
 
@@ -133,7 +146,7 @@ def uma_avaliacao(r):
         regra+=f" Campanha {k['id']}, com pareamento de até {k['tolerancia_pareamento_ms']} ms."
     if k:=r.get('conciliacao'):
         regra+=f" Anotadores: {medida(k['concordancia'],True)} de concordância, {k['divergentes']} divergências decididas pela terceira pessoa."
-    return '\n\n'.join(x for x in (titulo,aviso,origem,regra,detalhe(r),NOTAS,pendencias()) if x)+'\n'
+    return '\n\n'.join(x for x in (titulo,aviso,origem,regra,detalhe(r),protecao(r.get('protecao')),NOTAS,pendencias()) if x)+'\n'
 
 def conciliacao(r):
     def lado(x):

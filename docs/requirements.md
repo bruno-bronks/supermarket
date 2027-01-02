@@ -91,3 +91,6 @@
 | RF88 | Com duas câmeras, o quadro junto marca as pulseiras que só a câmera 2 leu, e a observação traz `pessoas_principal`; com uma câmera, os dois ficam nulos e fora dos arquivos | test_regra_1_6_0.Captura, test_regra_1_6_0.Formato, test_segunda_camera.Juntar, test_camera_virtual |
 | RF89 | Na regra 1.6.0, hipótese sem ninguém visto pela câmera principal vai para revisão com o motivo `só a câmera auxiliar viu`, sem mudar quem estava; com o campo nulo, nada muda | test_regra_1_6_0.Regra, evidence/s7/regra-1.6.0/caso.py |
 | RF90 | A 1.5.0 continua disponível como regra anterior de comparação | test_regra_1_5_0, test_regra_1_6_0.Regra.test_versoes |
+| RF91 | Cada revisão recebe um palpite, com o produto lido pela câmera (ou o único que cabe no peso), as unidades e a ação pelo peso corrigido e a visita pelo rastro, e é classificada como evitou erro, custou ou sem palpite | test_protecao.Palpite, test_protecao.Resumo |
+| RF92 | O palpite fica só no relatório: a previsão não importa a medição, a anotação nem a verdade, e as previsões não mudam | test_protecao.Isolamento, test_protecao.Relatorio, evidence/s7/protecao-revisoes/rodadas.py |
+| RF93 | O relatório da bancada traz a seção "O que cada revisão evita", por combinação de motivos, só relatada; a bancada passa a 1.10.0 | test_protecao.Relatorio, test_regra_1_6_0.Regra.test_versoes |

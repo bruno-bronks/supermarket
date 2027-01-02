@@ -29,6 +29,7 @@
 - [25 • Contrato da segunda câmera virtual](twin/25-contrato-segunda-camera.md)
 - [26 • Contrato da regra 1.6.0: a câmera auxiliar não atribui sozinha](twin/26-contrato-regra-1.6.0.md)
 - [27 • Contrato da regra 1.7.0: a embalagem lida desempata o peso (não adotada)](twin/27-contrato-regra-1.7.0.md)
+- [28 • Contrato: o que cada revisão evita](twin/28-contrato-protecao-revisoes.md)
 - [Documentos da bancada, em rascunho](bancada/LEIA-ME.md)
 - [Especificação da balança, da câmera e dos leitores](bancada/especificacao-equipamentos.md)
 

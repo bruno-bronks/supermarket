@@ -590,3 +590,23 @@ Requisito: contrato em docs/twin/27-contrato-regra-1.7.0.md, aprovado em 30/12/2
 - **Integração:** 10 de 10, com a API na porta 8765.
 
 **Limitações.** A câmera que erra o produto só existe nos `ensaios`; quanto a câmera real erraria, só a bancada real vai dizer. A causa das 2 erradas a mais em `duas_pessoas` não foi investigada.
+
+## O que cada revisão evita • 31/12/2026
+Requisito: contrato em docs/twin/28-contrato-protecao-revisoes.md, aprovado em 31/12/2026 (D144 a D148), ADR-033, RF91 a RF93. Só simulação. A regra continua a 1.6.0; `shadow.py`, a API e as telas não mudaram.
+
+**Mudanças.** `simulator/bancada/protecao.py` monta, para cada revisão, o palpite que uma regra sem ela tomaria e o julga contra a anotação: evitou erro, custou ou sem palpite. `etapas.etapa_avaliar` grava a medição em `relatorio.json`, e `relatorio.py` acrescenta a seção "O que cada revisão evita". A bancada passa a 1.10.0. Testes em `test_protecao.py`; `test_regra_1_6_0` passa a esperar a 1.10.0. Na implementação, a revisão sem peso ficou como sem palpite, porque sem peso não há unidades.
+
+**Comandos e resultados** (evidence/s7/protecao-revisoes/).
+- **Rodadas:** `rodadas.py`, regra 1.6.0, só sementes de ajuste: bancada 11, 21 e 22 com uma câmera, `ensaios` 101 a 105 com 1000 visitas. Rodou duas vezes, com os mesmos números.
+  - Previsões iguais às de antes do contrato: bancada e `ensaios` contra o protótipo do contrato 27, câmera virtual `ideal` contra o diagnóstico do contrato 27.
+  - `peso ambíguo` sozinho que evitou erro, ao lado das erradas a mais da 1.7.0: `confusao` 22 e 22, `prateleira_confusao` 22 e 22, `combinado` 61 e 21, `embalagem_combinado` 65 e 23, `identidade` 39 e 0, `duas_pessoas` 6 e 2. Nos outros 8 cenários, 0 e 0. Onde a medição conta mais, as conferências que rodam depois pegaram os erros de visita.
+  - `atribuição incerta` sozinha evitou erro em 32 de 63 revisões na câmera virtual `ideal` e em 207 de 405 com a câmera do simulador e as sete falhas, quase sempre de visita. `rastro trocado` evitou em 67 de 102 na bancada e em 413 de 653 em `identidade`.
+  - Só custaram nas sementes de ajuste: `peso ambíguo` com câmera boa, `saída não lida`, e `outra pessoa na janela` e `peso de outro produto` nos `ensaios` sem falha. `câmera perdendo pulseiras` evitou 3 erros em 286 revisões nas câmeras virtuais.
+- **`python -m unittest`,** tudo pelo `acordado.py`:
+  - Com o OpenCV: 355 testes, 331 aprovados e 24 pulados por exigirem PostgreSQL.
+  - Sem o OpenCV: 355 testes, 295 aprovados e 60 pulados.
+  - PostgreSQL, em contêiner temporário já removido: 151 testes, 148 aprovados e 3 pulados.
+- **Frontend:** 134 testes, tipos sem erro.
+- **Integração:** 10 de 10, com a API na porta 8765.
+
+**Limitações.** O palpite é uma regra possível, não a única. Os números vêm de sementes de ajuste: servem para desenhar uma regra, não para aceitá-la, e as sementes 2001 a 2005 continuam reservadas. O erro de produto da câmera só existe nos `ensaios`, com taxa inventada. As imagens, as condições, o simulador e o palpite têm o mesmo autor.
